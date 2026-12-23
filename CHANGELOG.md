@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 12 · 生活杂项估算（16 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 16 个工具：合租分摊、血型遗传、排卵期、油耗计算、阶梯电费、快递体积重、租房费用、出行油费、停车费、空调匹数、瓷砖用量、食谱缩放、体感温度、风寒指数、露点温度、存款目标。
+- `life-tools` 新增 `life-extra.ts`（houseShare / bloodChildren / ovulationPlan / fuelEconomy / calcPowerBill / calcParcel / calcLease / calcTrip / calcParking / acSize / tileNeed / scaleRecipe / heatIndex / windChill / dewPoint / monthlyGoal）；新增 16 个单元测试。
+- 工具目录 178 项 → 194 项（191 可用 + 3 规划中）；生活计算 67 → 83；三语词条脚本迁移（zh-CN 1998 → 2164 条）。
+- 单元测试 254 → 270 个；无头 Chrome 交互验收 17/17 通过。
+- 更新 `docs/merge-old-site.md`（新增 3.13 批次 12）、`docs/legacy-tools-inventory.md`（已并 185 / 待迁 95 / 已覆盖 2）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+
 ### 新增：合并旧工具站批次 11 · 财税劳动、贷款储蓄与法律估算（18 个工具）
 
 - 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 18 个工具：专项附加个税、年终奖个税、加班费、带薪年假计算器、退休年龄、时薪月薪、五险一金试算、分期付款、车辆购置税、民事诉讼费估算、印花税、住房契税粗算、存款利息、竞业限制补偿、职工养老金粗算、购房首付与月供、房贷提前还款、试用期上限。
