@@ -51,6 +51,7 @@
 | 身份证地区表 `packages/life-tools/src/idcard-regions.json` | life-tools | MIT | 数据源 GB/T 2260（旧站注释标注 MIT `gb-t-2260`）；仅用于展示地区路径，约 90 KB，随 `idcard` 工具按需加载 |
 | 批次 6（v0.9.0）校验与节气工具 | life-tools / culture-tools / apps/web | — | 无新增第三方依赖（节气复用已有 `tyme4ts`） |
 | 批次 7（v0.10.0）财税、干支生肖与生活工具 | life-tools / culture-tools / apps/web | — | 纯 TypeScript 实现，无新增第三方依赖 |
+| 批次 8（v0.10.0）农历扩展、日期与中文小工具 | culture-tools / life-tools / apps/web | — | 无新增第三方依赖；万年历复用已有 `tyme4ts`，免疫规划示意表 `yimiao-data.json` 与节假日安排为旧站自有静态数据（MIT） |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
 - 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。

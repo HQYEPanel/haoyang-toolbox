@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 8 · 农历扩展、日期工具与中文小工具（12 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 12 个工具：万年历、节假日年历、工作日计算、中文数字、市制 / 公制换算、星座生肖、日历事件（.ics）、世界时钟、北京时间 / 校时、三包 / 七日无理由时效、儿童免疫规划时间表、尾号限行说明。
+- `packages/culture-tools` 新增 `almanac.ts`、`holidays.ts`、`cnnum.ts`、`star.ts`、`cnunit.ts`、`sanbao.ts`、`xianxing.ts`、`yimiao.ts` + `yimiao-data.json`；`packages/life-tools` 新增 `ics.ts`；新增 14 个单元测试。
+- 节假日年历与工作日计算改为内置 2025 / 2026 静态数据（不请求 `/api/holidays`）；星座生肖按农历年切换；万年历节日行去重并按语言格式化日期。
+- 工具目录 117 项 → 129 项（126 可用 + 3 规划中）；生活计算 35 → 44 个、传统文化 4 → 6 个、文本处理 17 → 18 个；三语词条脚本迁移（zh-CN 1223 → 1452 条）。
+- 单元测试 174 → 188 个；无头 Chrome 交互验收 15/15 通过；修复市制换算数值字段在 `type=number` 下的 `.trim()` 崩溃。
+- 更新 `docs/merge-old-site.md`（新增 3.9 批次 8）、`docs/legacy-tools-inventory.md`（282 个中已并 120 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+
 ### 新增：合并旧工具站批次 7 · 财税、干支生肖与生活计算（15 个工具）
 
 - 从旧工具站 `E://Cursor//public-api-tools` 继续源码级移植 15 个工具：增值税、公积金粗算、五险缴存粗算、成绩 GPA、鞋码对照、饮水建议、睡眠周期、步数换算、日期计算、今年第几周、时区转换、数字千分位、单价比较、干支纪年、生肖年份。

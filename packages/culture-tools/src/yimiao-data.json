@@ -1,0 +1,339 @@
+{
+  "updatedAt": "2026-11-04",
+  "note": "Simplified national immunization program (NIP) child schedule sketch for reference only. Local CDC / vaccination booklet prevails; not medical advice.",
+  "ages": [
+    {
+      "id": "birth",
+      "ageMonths": 0,
+      "labelZh": "出生",
+      "labelTw": "出生",
+      "labelEn": "Birth",
+      "vaccines": [
+        {
+          "id": "bcg",
+          "nameZh": "卡介苗",
+          "nameTw": "卡介苗",
+          "nameEn": "BCG",
+          "dose": "1",
+          "notesZh": "国家免疫规划",
+          "notesEn": "NIP"
+        },
+        {
+          "id": "hepb1",
+          "nameZh": "乙肝疫苗第1剂",
+          "nameTw": "B肝疫苗第1劑",
+          "nameEn": "HepB dose 1",
+          "dose": "1",
+          "notesZh": "出生后尽早",
+          "notesEn": "As early as possible after birth"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "ageMonths": 1,
+      "labelZh": "1月龄",
+      "labelTw": "1月齡",
+      "labelEn": "1 month",
+      "vaccines": [
+        {
+          "id": "hepb2",
+          "nameZh": "乙肝疫苗第2剂",
+          "nameTw": "B肝疫苗第2劑",
+          "nameEn": "HepB dose 2",
+          "dose": "2",
+          "notesZh": "",
+          "notesEn": ""
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "ageMonths": 2,
+      "labelZh": "2月龄",
+      "labelTw": "2月齡",
+      "labelEn": "2 months",
+      "vaccines": [
+        {
+          "id": "ipv1",
+          "nameZh": "脊灰灭活疫苗（IPV）第1剂",
+          "nameTw": "脊灰滅活疫苗（IPV）第1劑",
+          "nameEn": "IPV dose 1",
+          "dose": "1",
+          "notesZh": "",
+          "notesEn": ""
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "ageMonths": 3,
+      "labelZh": "3月龄",
+      "labelTw": "3月齡",
+      "labelEn": "3 months",
+      "vaccines": [
+        {
+          "id": "ipv2",
+          "nameZh": "脊灰灭活疫苗（IPV）第2剂",
+          "nameTw": "脊灰滅活疫苗（IPV）第2劑",
+          "nameEn": "IPV dose 2",
+          "dose": "2",
+          "notesZh": "",
+          "notesEn": ""
+        },
+        {
+          "id": "dtap1",
+          "nameZh": "百白破疫苗第1剂",
+          "nameTw": "百日咳白喉破傷風疫苗第1劑",
+          "nameEn": "DTaP dose 1",
+          "dose": "1",
+          "notesZh": "",
+          "notesEn": ""
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "ageMonths": 4,
+      "labelZh": "4月龄",
+      "labelTw": "4月齡",
+      "labelEn": "4 months",
+      "vaccines": [
+        {
+          "id": "ipv3",
+          "nameZh": "脊灰灭活疫苗（IPV）第3剂",
+          "nameTw": "脊灰滅活疫苗（IPV）第3劑",
+          "nameEn": "IPV dose 3",
+          "dose": "3",
+          "notesZh": "",
+          "notesEn": ""
+        },
+        {
+          "id": "dtap2",
+          "nameZh": "百白破疫苗第2剂",
+          "nameTw": "百日咳白喉破傷風疫苗第2劑",
+          "nameEn": "DTaP dose 2",
+          "dose": "2",
+          "notesZh": "",
+          "notesEn": ""
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "ageMonths": 5,
+      "labelZh": "5月龄",
+      "labelTw": "5月齡",
+      "labelEn": "5 months",
+      "vaccines": [
+        {
+          "id": "dtap3",
+          "nameZh": "百白破疫苗第3剂",
+          "nameTw": "百日咳白喉破傷風疫苗第3劑",
+          "nameEn": "DTaP dose 3",
+          "dose": "3",
+          "notesZh": "",
+          "notesEn": ""
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "ageMonths": 6,
+      "labelZh": "6月龄",
+      "labelTw": "6月齡",
+      "labelEn": "6 months",
+      "vaccines": [
+        {
+          "id": "hepb3",
+          "nameZh": "乙肝疫苗第3剂",
+          "nameTw": "B肝疫苗第3劑",
+          "nameEn": "HepB dose 3",
+          "dose": "3",
+          "notesZh": "",
+          "notesEn": ""
+        },
+        {
+          "id": "mena1",
+          "nameZh": "A群流脑疫苗第1剂",
+          "nameTw": "A群腦膜炎球菌疫苗第1劑",
+          "nameEn": "MenA dose 1",
+          "dose": "1",
+          "notesZh": "部分地区程序可能调整",
+          "notesEn": "Local schedule may vary"
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "ageMonths": 8,
+      "labelZh": "8月龄",
+      "labelTw": "8月齡",
+      "labelEn": "8 months",
+      "vaccines": [
+        {
+          "id": "mmr1",
+          "nameZh": "麻腮风疫苗第1剂",
+          "nameTw": "麻疹腮腺炎德國麻疹疫苗第1劑",
+          "nameEn": "MMR dose 1",
+          "dose": "1",
+          "notesZh": "",
+          "notesEn": ""
+        },
+        {
+          "id": "je1",
+          "nameZh": "乙脑减毒活疫苗第1剂",
+          "nameTw": "日本腦炎減毒活疫苗第1劑",
+          "nameEn": "JE (live) dose 1",
+          "dose": "1",
+          "notesZh": "灭活程序另计",
+          "notesEn": "Inactivated schedule differs"
+        }
+      ]
+    },
+    {
+      "id": "m9",
+      "ageMonths": 9,
+      "labelZh": "9月龄",
+      "labelTw": "9月齡",
+      "labelEn": "9 months",
+      "vaccines": [
+        {
+          "id": "mena2",
+          "nameZh": "A群流脑疫苗第2剂",
+          "nameTw": "A群腦膜炎球菌疫苗第2劑",
+          "nameEn": "MenA dose 2",
+          "dose": "2",
+          "notesZh": "",
+          "notesEn": ""
+        }
+      ]
+    },
+    {
+      "id": "m18",
+      "ageMonths": 18,
+      "labelZh": "18月龄",
+      "labelTw": "18月齡",
+      "labelEn": "18 months",
+      "vaccines": [
+        {
+          "id": "dtap4",
+          "nameZh": "百白破疫苗第4剂",
+          "nameTw": "百日咳白喉破傷風疫苗第4劑",
+          "nameEn": "DTaP dose 4",
+          "dose": "4",
+          "notesZh": "",
+          "notesEn": ""
+        },
+        {
+          "id": "mmr2",
+          "nameZh": "麻腮风疫苗第2剂",
+          "nameTw": "麻疹腮腺炎德國麻疹疫苗第2劑",
+          "nameEn": "MMR dose 2",
+          "dose": "2",
+          "notesZh": "",
+          "notesEn": ""
+        },
+        {
+          "id": "hepa1",
+          "nameZh": "甲肝减毒活疫苗",
+          "nameTw": "A肝減毒活疫苗",
+          "nameEn": "HepA (live)",
+          "dose": "1",
+          "notesZh": "灭活程序为两剂",
+          "notesEn": "Inactivated HepA is two doses"
+        }
+      ]
+    },
+    {
+      "id": "y2",
+      "ageMonths": 24,
+      "labelZh": "2周岁",
+      "labelTw": "2歲",
+      "labelEn": "2 years",
+      "vaccines": [
+        {
+          "id": "je2",
+          "nameZh": "乙脑减毒活疫苗第2剂",
+          "nameTw": "日本腦炎減毒活疫苗第2劑",
+          "nameEn": "JE (live) dose 2",
+          "dose": "2",
+          "notesZh": "",
+          "notesEn": ""
+        },
+        {
+          "id": "menac1",
+          "nameZh": "A+C群流脑疫苗第1剂",
+          "nameTw": "A+C群腦膜炎球菌疫苗第1劑",
+          "nameEn": "MenAC dose 1",
+          "dose": "1",
+          "notesZh": "",
+          "notesEn": ""
+        }
+      ]
+    },
+    {
+      "id": "y3",
+      "ageMonths": 36,
+      "labelZh": "3周岁",
+      "labelTw": "3歲",
+      "labelEn": "3 years",
+      "vaccines": [
+        {
+          "id": "menac2",
+          "nameZh": "A+C群流脑疫苗第2剂",
+          "nameTw": "A+C群腦膜炎球菌疫苗第2劑",
+          "nameEn": "MenAC dose 2",
+          "dose": "2",
+          "notesZh": "",
+          "notesEn": ""
+        }
+      ]
+    },
+    {
+      "id": "y4",
+      "ageMonths": 48,
+      "labelZh": "4周岁",
+      "labelTw": "4歲",
+      "labelEn": "4 years",
+      "vaccines": [
+        {
+          "id": "ipv4",
+          "nameZh": "脊灰疫苗第4剂",
+          "nameTw": "脊灰疫苗第4劑",
+          "nameEn": "Polio dose 4",
+          "dose": "4",
+          "notesZh": "按当地IPV/二价口服衔接",
+          "notesEn": "Follow local IPV/OPV catch-up"
+        },
+        {
+          "id": "dtap5",
+          "nameZh": "百白破疫苗第5剂",
+          "nameTw": "百日咳白喉破傷風疫苗第5劑",
+          "nameEn": "DTaP dose 5",
+          "dose": "5",
+          "notesZh": "",
+          "notesEn": ""
+        }
+      ]
+    },
+    {
+      "id": "y6",
+      "ageMonths": 72,
+      "labelZh": "6周岁",
+      "labelTw": "6歲",
+      "labelEn": "6 years",
+      "vaccines": [
+        {
+          "id": "dt",
+          "nameZh": "白破疫苗",
+          "nameTw": "白喉破傷風疫苗",
+          "nameEn": "DT booster",
+          "dose": "1",
+          "notesZh": "",
+          "notesEn": ""
+        }
+      ]
+    }
+  ]
+}

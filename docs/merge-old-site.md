@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 对应 **v0.10.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 与批次 8 对应 **v0.10.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -384,6 +384,50 @@
 
 剩余（174 个）：财税其余（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、pp 等）、农历扩展（lunar、almanac、holiday、workday、buqi、xianxing、cnnum、cnunit 等）、更多生活（bjtime、coord、timezone 扩展、sleep/steps 已做、gpa 已做、shoesize 已做、unit 扩展、odds 等）、实用小工具（lorem、slugify、roman、contrast、nato、binary、mime、emailnorm、obfuscate、eta、listconv、keycode、useragent、meta、safelink、codepoint、device、utm、findrep、token、palette、aspect、htmlstrip、wordfreq、until、worldclock、mailto、untrack、vcard、ics、pomodoro 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余 13 个、趣味类 22 个；目录 / admin / pay 不并入。
 
+## 3.9 批次 8 · 农历扩展、日期工具与中文小工具（v0.10.0 开发中，已完成 12 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
+|---|---|---|---|
+| `almanac` | almanac | 传统文化 | 万年历：月历网格（周一起始，含节气 / 节日 / 法定假休班标记）+ 点选某日查看农历、年 / 月 / 日柱、宜忌、冲煞、值神、二十八宿、纳音、胎神、月相、吉凶神煞与 13 时辰宜忌（tyme4ts） |
+| `holiday` | holiday | 生活计算 | 节假日年历：内置 2025 / 2026 国务院放假与调休安排（静态数据），月历着色 + 放假清单 + 下一个假期倒计时 |
+| `workday` | workday | 生活计算 | 工作日计算：区间自然日 / 工作日 / 周末 / 放假 / 调休上班统计，可选是否套用国务院安排（2026-02 全月：28 自然日 → 含法定 16 个工作日，不含 20 个） |
+| `cnnum` | cnnum | 文本处理 | 中文数字 ↔ 阿拉伯数字（±1 万亿内，支持「两」与「万 / 亿」口语写法），非法输入报错 |
+| `cnunit` | cnunit | 生活计算 | 市制 / 公制换算：重量（kg / g / 斤 / 两）、面积（m² / 亩 / 公顷 / km²）、长度（m / cm / km / 里 / 尺 / 寸 / 丈），1 斤 = 500 g、1 亩 = 2000/3 m² |
+| `star` | star | 传统文化 | 星座生肖：按公历月日划分西洋星座，生肖按农历年（春节）切换（2026-02-16 仍为乙巳蛇、02-17 起丙午马） |
+| `ics` | ics | 生活计算 | 日历事件：生成 `BEGIN:VCALENDAR` / `VEVENT` 文本（UTC 时间戳、文本转义），支持复制或下载 `event.ics` |
+| `worldclock` | worldclock | 生活计算 | 世界时钟：北京时间大时钟 + 13 个时区当前当地时间（每秒刷新，不访问外部接口），提供到校时页的链接 |
+| `bjtime` | bjtime | 生活计算 | 北京时间 / 校时：以本机时钟换算 Asia/Shanghai，列出 UTC / 本机时区 / 校时偏移；网络校时请求 worldtimeapi.org（6 秒超时），失败时仍显示本地换算 |
+| `sanbao` | sanbao | 生活计算 | 三包 / 七日无理由时效：按规则条目与购买 / 签收日算截止日（+7 天 / +15 天 / +1 年 / +3 年），或手机常见组合 7 退 / 15 换 / 1 年修 |
+| `yimiao` | yimiao | 生活计算 | 儿童免疫规划时间表：14 个月龄节点、23 剂疫苗的本地示意表，按年龄或疫苗名筛选，三语名称与备注来自数据文件 |
+| `xianxing` | xianxing | 生活计算 | 尾号限行说明：北京 / 天津 / 石家庄 / 廊坊 / 成都的工作日限行尾号静态示意表与免责声明（不接实时接口） |
+
+代码结构变化：
+
+- `packages/culture-tools` 新增 `almanac.ts`（`getAlmanacDay`、`getCalendarMonth`、`localTodayIso`）、`holidays.ts`（`DEFAULT_HOLIDAY_YEARS`、`HOLIDAY_YEARS`、`countWorkdays`、`getHolidayMonthView`、`nextHolidayFrom`、`isWorkday`、`holidaySchedule` 等）、`cnnum.ts`、`star.ts`（`westernSign`、`starOfDate`）、`cnunit.ts`、`sanbao.ts`、`xianxing.ts`、`yimiao.ts` + `yimiao-data.json`。
+- `packages/life-tools` 新增 `ics.ts`（`buildIcs`、`parseDateTimeLocal`、`formatDateTimeLocal`）。
+- 新增测试 `packages/culture-tools/src/batch8.test.ts`（12 个）与 `packages/life-tools/src/ics.test.ts`（2 个）。
+- `catalog.ts` 由 117 项增至 **129 项：126 个可用 + 3 个规划中**；生活计算 35 → 44 个，传统文化 4 → 6 个，文本处理 17 → 18 个。
+- 三语：从旧站词典迁移 12 个工具（`almanac.h.*`、`holiday.w.*`、`cnunit.u.*`、`xianxing.c.*` / `cityNote.*`、`sanbao.i.*` 等点号键展开为嵌套对象）；zh-CN 文案 1223 → **1452 条**。
+- 测试：174 → **188 个**。
+
+与旧站实现的有意差异：
+
+- 旧站 `holiday` / `workday` 会 `fetch("/api/holidays")` 合并后台上传的假日表；本仓库无后端，改为完全内置 2025 / 2026 静态数据，并把提示文案中「后台上传合并」改为「纯本地数据」。
+- `almanac` 不再显示旧站硬编码的「年 / 月 / 大小」中文拼接与「星期 X」单字，改用 `Intl.DateTimeFormat` 按当前语言格式化月份与星期；节日行对法定假名与节日名去重（避免「春节 · 春节」）；详情补充年柱 / 月柱 / 日柱字段。
+- `bjtime` 校时请求增加 6 秒超时（AbortController），失败时仍只显示本地换算的北京时间并给出提示；`worldclock` 的「打开校时页」改为 hash 路由链接。
+- `ics` 生成的 `PRODID` / `UID` 由旧站 `VOMCOM` 改为 `Haoyang Toolbox`；`parseDateTimeLocal` 改为严格校验（2 月 30 日、25:00 等返回 null）。
+- `sanbao` 的截止日展示改用三语模板 `deadlineValue`，不再在组件里硬编码全角括号。
+- `star` 的生肖按农历年（春节）切换，与旧站 Intl 农历口径一致；`almanac` 的干支年柱仍取 tyme4ts 的立春起算口径（与旧站一致）。
+- 踩坑：`cnunit` 数值输入 `type="number"` 下 `v-model` 会把值转成 number，原写的 `value.trim()` 崩溃；改为 `String(value).trim()`，与批次 7 公积金工具同类问题。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 1452 条 / 129 工具、typecheck、188 tests、Web 构建。
+- 无头 Chrome 真实交互验收 **15/15 通过**：首页 129 张卡片（126 可用 + 3 规划）；万年历 2026-12-23 十一月十五 / 丙午 / 辛未 / 安床 / 13 时辰、2026-02 35 格且 17 日为正月初一春节（节日行不重复）；节假日年历 2026-02 28 格 / 9 天放假 / 2 天调休 / 3 天周末；工作日 2026-02 含法定 28/16/3/9/2、不含 28/20/8/0/0 与顺序报错；中文数字 12345 ↔ 一万二千三百四十五、-105 负一百零五、非法报错；市制 1 斤 = 0.5 kg、2 斤 = 1 kg、1 亩 = 666.66666667 m²、1 里 = 0.5 km、空值报错；星座生肖 1990-09-15 处女座 / 马、2026-02-16 水瓶座 / 蛇、02-17 水瓶座 / 马；日历事件 2026-12-25 09:00 → 01:00Z / 10:30 → 02:30Z 与 SUMMARY / LOCATION / DESCRIPTION、结束早于开始报错；世界时钟 13 行与北京时间、校时页链接；北京时间 UTC / 本机 / +0 ms、清除偏移、网络校时失败回退；三包 online7 +7 天与手机组合 7 / 15 / 365 天、非法日期报错；免疫表 14 节点、搜「乙肝」3 组、无结果提示、清空恢复；尾号限行 5 行与成都切换。
+- 体积：首页主包 343.2 KB（gzip 128.8 KB）；12 个新工具组件 1.3–9.0 KB（万年历最大，另有 5.9 KB 样式）；`culture-tools` 共享按需 chunk 225.8 KB（gzip 77.8 KB，含 tyme4ts 与免疫规划示意表），不影响首页主包。
+
+剩余（162 个）：财税其余（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、pp 等）、农历扩展剩余（lunar 旧版、buqi 经济补偿金等）、更多生活（coord、odds、unit 扩展等）、实用小工具（lorem、slugify、roman、contrast、nato、binary、mime、emailnorm、obfuscate、eta、listconv、keycode、useragent、meta、safelink、codepoint、device、utm、findrep、token、palette、aspect、htmlstrip、wordfreq、until、mailto、untrack、vcard、pomodoro 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余 13 个、趣味类 21 个；目录 / admin / pay 不并入。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
@@ -391,8 +435,8 @@
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器与 `findrep` 留待后续 |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）已完成；剩余财税、农历扩展、日期 / 时区、更多生活计算 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
-| 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、holiday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网” |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）已完成；剩余财税、日期 / 时区、更多生活计算与实用小工具 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网”；`holiday` 已在批次 8 改为内置 2025 / 2026 静态数据 |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
 每批流程：读旧 `lib` 与组件 → 纯函数进对应 `packages/*` 并补测试 → 组件改写为 Vue（复用 `.hy-*` 类与 `@haoyang/ui`）→ 脚本迁移旧三语键 → `pnpm verify` → 无头 Chrome 交互/截图验收 → 更新 `docs/legacy-tools-inventory.md` 与本文件。
@@ -410,5 +454,6 @@
 - 批次 5（生活计算 15 个）无新增第三方依赖（纯 TypeScript 实现）。
 - 批次 6（校验与节气 8 个）无新增第三方依赖；身份证地区表 `idcard-regions.json` 来自旧站（数据源 GB/T 2260，MIT `gb-t-2260`），已登记到 `docs/licensing.md`。
 - 批次 7（财税、干支生肖与生活计算 15 个）无新增第三方依赖（纯 TypeScript 实现）。
+- 批次 8（农历扩展、日期与中文小工具 12 个）无新增第三方依赖：万年历复用既有 `tyme4ts`；免疫规划示意表 `yimiao-data.json` 与节假日安排均为旧站自有静态数据（MIT）。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。
