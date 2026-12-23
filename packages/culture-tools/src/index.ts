@@ -139,3 +139,9 @@ export {
   type YimiaoAge,
   type YimiaoVaccine,
 } from "./yimiao";
+export {
+  parseOnThisDayFeed,
+  pickEvenItems,
+  plainEventText,
+  type OnThisDayEvent,
+} from "./onthisday";

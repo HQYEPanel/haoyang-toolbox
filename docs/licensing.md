@@ -61,6 +61,7 @@
 | 批次 14（v0.10.0）字号权限、脱敏与随机小工具 | file-tools / apps/web | — | 无新增第三方依赖（旧站自有 `punycode.ts` / `text-mask.ts` 并入，MIT） |
 | 批次 15（v0.10.0）计算器、编码与互动小工具 | dev-tools / text-tools / file-tools / image-tools / life-tools / apps/web | — | 无新增第三方依赖（纯 TypeScript / Canvas / WebAudio / WebCrypto；`emoji`、`symbols` 为旧站静态数据 MIT） |
 | 批次 16（v0.10.0）编码格式、本地查询与图片小工具 | text-tools / dev-tools / life-tools / file-tools / image-tools / apps/web | `relationship.js` 1.2.9（MIT） | 其余为纯 TypeScript / Canvas；静态数据 `areacode-data.json`、`postal-data.json`、`chengyu-data.json`、`hotline-data.json`、`mac-oui-data.json` 迁自旧站（MIT，来源注释见模块头） |
+| 批次 17（v0.10.0）画布 / 音频互动、证书与 Word | life-tools / file-tools / culture-tools / apps/web | — | 无新增第三方依赖（WebAudio / Canvas / MediaRecorder / getUserMedia / SpeechSynthesis / DecompressionStream 均浏览器原生；`cert` / `docx` 为纯 TypeScript，无新增静态数据） |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
 - 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。

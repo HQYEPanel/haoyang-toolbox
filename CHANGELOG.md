@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 17 · 画布 / 音频互动、证书与 Word（14 个工具）
+
+- 从旧工具站继续源码级移植 14 个工具：节拍器、在线钢琴、语音合成、录音、屏幕直尺、一言、快递单号识别、画板、电子签名、屏幕取色、摄像头拍照、证书查看、Word 转文字、历史上的今天。
+- `life-tools` 新增 `sound.ts`（PIANO_KEYS / midiToFreq / metronomeMs）与 `express.ts`（identifyExpress）；`plans.ts` 增 `pxPerMm`；`file-tools` 新增 `cert.ts`（ASN.1 X.509 解析）与 `docx.ts`（zip + DecompressionStream 抽文本）；`culture-tools` 新增 `onthisday.ts`（维基 feed 清洗抽稀）。无新增第三方依赖。
+- 新增 3 个测试文件 18 个用例（测试总数 366）；工具目录 258 → 272 项（269 可用 + 3 规划中）；图片处理 30 → 34、文件与开发 59 → 61、生活计算 122 → 129、传统文化 7 → 8；zh-CN 文案 2824 → 2946 条；旧站已并 263 个、已覆盖 6 个、未并入 1 个（`payqr`）、待迁 12 个。
+- 无头 Chrome 交互验收 15/15 通过（含假麦克风 / 摄像头真实录音与拍照、真实 Canvas 笔迹与取色像素、DER 证书上传、docx 解压抽文本与简易 PDF、维基 / 一言接口桩）；更新 inventory、merge-old-site（新增 3.18）、README、docs/i18n.md、docs/licensing.md。
+
 ### 新增：合并旧工具站批次 16 · 编码格式、本地查询与图片小工具（21 个工具）
 
 - 从旧工具站继续源码级移植 21 个工具：编码转换（URL/HTML/Unicode）、JS / CSS / HTML 格式化与压缩、MAC 厂商查询、手机号段、EAN/UPC 校验、IMEI 校验、旅行证件校验、发票格式校验、行政区划代码、区号查询、邮编查询、常用服务热线、亲戚称呼、倒班表、涂料估算、成语查询、汉字查询、证件照换底色、网站图标。

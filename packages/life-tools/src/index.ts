@@ -630,3 +630,11 @@ export {
   type HotlineItem,
 } from "./hotline";
 export { paintNeed, shiftDays, type PaintInput, type PaintResult, type ShiftDay, type ShiftKind } from "./plans";
+export { midiToFreq, metronomeMs, PIANO_KEYS, type PianoKey } from "./sound";
+export {
+  identifyExpress,
+  normalizeExpressId,
+  type CarrierMatch,
+  type ExpressIdResult,
+} from "./express";
+export { pxPerMm } from "./plans";

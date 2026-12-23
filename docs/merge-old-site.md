@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 至批次 16 对应 **v0.10.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 至批次 17 对应 **v0.10.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -805,6 +805,49 @@
 
 剩余 27 个：联网 / 查询 12（weather、ip、fx、dog、cat、bingpic、whois、dns、http、icp、pubdns、iptoolbox），画布 / 音频 / 互动 9（metro、draw、sign、piano、speech、record、eyedrop、ruler、snapshot），其他 6（cert、docx、payqr、hitokoto、onthisday、kuaidi）；`payqr` 需服务端短链不并入，联网类需桌面端 / 可选本地服务。
 
+## 3.18 批次 17 · 画布 / 音频互动、证书与 Word（v0.10.0 开发中，已完成 14 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
+|---|---|---|---|
+| `metro` | metro | 生活计算 | 节拍器：40–240 BPM 滑块，每 4 拍重音方波，闪一下并响一声（WebAudio） |
+| `piano` | piano | 生活计算 | 在线钢琴：C4–C6 共 25 键（15 白 10 黑，三角波包络），Z–M / Q–I 两排键盘与指针按下/抬起 |
+| `speech` | speech | 生活计算 | 语音合成：Web Speech `speechSynthesis`，系统声音列表、语速 0.5–1.6 / 音调 0.5–1.8、朗读与停止 |
+| `record` | record | 生活计算 | 录音：`getUserMedia` + `MediaRecorder`，开始 / 停止 / 回放 / 下载 webm，不上传 |
+| `ruler` | ruler | 生活计算 | 屏幕直尺：PPI 50–800 → 每毫米像素，85.6mm 银行卡校准块 + 0–20cm 刻度 |
+| `hitokoto` | hitokoto | 生活计算 | 一言：浏览器直连 `v1.hitokoto.cn`（CORS 公开接口，无密钥），可复制，失败提示 |
+| `kuaidi` | kuaidi | 生活计算 | 快递单号识别：单号规则表（前缀高可信 + 纯数字启发式）输出可能承运商与备选，不查轨迹 |
+| `draw` | draw | 图片处理 | 画板：720×420 白底 Canvas 手绘，颜色 / 粗细 2–28，清空与下载 PNG |
+| `sign` | sign | 图片处理 | 电子签名：720×280 透明 Canvas 手写，粗细 1–10，透明底 PNG 下载 |
+| `eyedrop` | eyedrop | 图片处理 | 屏幕取色：`EyeDropper`（可用时）或上传图片（≤8MB）在图上点选，输出 HEX / RGB / HSL |
+| `snapshot` | snapshot | 图片处理 | 摄像头拍照：`getUserMedia` 取景、Canvas 拍 PNG、关闭释放摄像头与下载 |
+| `cert` | cert | 文件与开发 | 证书查看：PEM / DER（粘贴或上传 .pem/.cer）→ ASN.1 解析持有人、颁发者、序列号与有效期，可下载 CER |
+| `docx` | docx | 文件与开发 | Word 转文字：读 zip 中央目录 + `DecompressionStream("deflate-raw")` 解 `word/document.xml`，复制 / 下载 txt / 生成简易 PDF |
+| `onthisday` | onthisday | 传统文化 | 历史上的今天：浏览器直连维基 REST / Wikimedia feed（zh+en 多端点回退），清洗抽稀 8 条并链回原文 |
+
+代码结构变化：
+
+- `life-tools` 新增 `sound.ts`（`PIANO_KEYS` / `midiToFreq` / `metronomeMs`）与 `express.ts`（`identifyExpress` / `normalizeExpressId`），`plans.ts` 增 `pxPerMm`。
+- `file-tools` 新增 `cert.ts`（`pemToDer` / `derToPem` / `readCertificate`）与 `docx.ts`（`docxXmlToText` / `docxPlainText`）。
+- `culture-tools` 新增 `onthisday.ts`（`plainEventText` / `pickEvenItems` / `parseOnThisDayFeed`）。
+- 新增 3 个测试文件 18 个用例（life 9 / file 5 / culture 4，测试总数 348 → 366）；14 个 Vue 组件手写（WebAudio / Canvas / MediaRecorder / getUserMedia / SpeechSynthesis）。
+- `catalog.ts` 258 → **272 项：269 可用 + 3 规划中**；图片处理 30 → 34、文件与开发 59 → 61、生活计算 122 → 129、传统文化 7 → 8。
+- 三语迁移 14 个工具（zh-CN 2824 → 2946 条）；新增 `metro.start/stop`、`sign.size`、`record.start/stop`、`snapshot.close`、`cert.choose`、`docx.choose`，`speech.sample` 的 VOMCOM 占位改为「昊炀开源工具箱」。
+
+与旧站差异：
+
+- `onthisday` 旧站经 `/api/onthisday` 服务端代理并缓存；新站改为浏览器直连 `zh/en.wikipedia.org` REST 与 `api.wikimedia.org` 四个端点（12 秒超时逐个回退），区分「空结果」与「读取失败」。 mainland 网络不可达维基时显示「暂时读不到维基百科，请稍后再试。」。
+- `hitokoto` 旧站已由浏览器直连，新站保持；`kuaidi` 旧站经按钮查询，新站改为输入即算（computed）。
+- `cert` 上传的 DER 字节自动包成 PEM 回填，旧站仅 1MB 上限；`docx` 改为输入框可直接编辑提取出的文本。
+- 旧站 `metro` 未限制 running 状态切换；新站节拍器在改变 BPM 时重建定时器且保留当前拍号，卸载关闭 AudioContext；`piano` 卸载移除键盘监听并停止全部发声。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 2946 条 / 272 工具、typecheck、366 tests、Web 构建。
+- 无头 Chrome E2E **15/15 通过**（假麦克风 / 摄像头）：首页 272 卡（269 可用 + 3 规划）；节拍器 120 BPM 1.3 秒 ≥2 拍且按钮 停止、240 读数、停 → 开始；钢琴 15 白 10 黑、键盘 Z 点亮 C4 松开熄灭、指针点亮 C5；画板落笔像素 (48,49,51)，粗细 28，清空 → 白；电子签名落笔 alpha 255、清空 → 0；语音合成默认文案含「昊炀开源工具箱」、语速 1.2 标签、空文本禁用朗读、朗读 + 停止无报错；录音假麦克风 1 秒 → blob 音频与下载按钮；取色默认 #16baaa / rgb(22, 186, 170) / hsl(174, 79%, 41%)、非法 HEX 报错、#ff0000、上传 40×40 红蓝图点左/右分别得 #ff0000 / #0000ff；直尺 96 PPI → 银行卡 323.53px / 21 刻度 / 标尺 771.91px，200 PPI → 674.02px，10 → 报错；摄像头 640×480 拍照得 PNG 预览并可关闭释放流；证书上传 DER → PEM + 5 行（CN=example.test… / 1234abcd / 2026-12-23 14:39:19 UTC → 2027-12-23）；Word 上传 txt 拒绝、docx 抽出含 & 实体的多段文本、简易 PDF 生成无错；一言桩 → 引言 + 「— 作者 · 测试出处」、失败提示；历史上的今天桩 → 2 条按年份升序（1969、2020）含链接与维基署名、空日期 / 空 feed / 离线三种提示；快递单号 SF → 顺丰 · 较可信、EA → EMS · 较可信、199… → 3 家（可能 / 可能 / 存疑）、ZZ → 未能识别、abc → 报错、清空复原。
+- 体积：首页主包 543.0 KB（gzip 203.4 KB）；14 个新组件 1.8–6.3 KB（Cert 6.3、Docx 4.6、Kuaidi 4.3、OnThisDay 4.2）；共享 `plans` 块 0.6 KB；无新增第三方依赖。
+
+剩余 12 个：`weather`、`ip`、`fx`、`dog`、`cat`、`bingpic`、`whois`、`dns`、`http`、`icp`、`pubdns`、`iptoolbox`（均需第三方接口 / 服务端代理 / 非浏览器协议，留待桌面端或可选本地服务）；`payqr` 需服务端短链，不并入。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
@@ -812,8 +855,8 @@
 | ~~2 · 开发辅助~~ ✅ 已完成 24 个 | 见 3.1、3.16、3.17 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`、`crongen`、`xml`、`decode`、`js`、`css`、`html`、`macoui`、`hanzi`、`kin`（`findrep` 由 `text-replace`、`base64` 由 `codec`、`json` 由 `json-format` 覆盖） |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）+ 字号权限、脱敏与随机小工具 8 个（3.15）+ 计算器、编码与互动小工具 19 个（3.16）+ 编码格式、本地查询与图片小工具 21 个（3.17）已完成；剩余联网 / 查询 12 个、画布 / 音频 / 互动 9 个、证书 / Word 等 6 个 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
-| 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网”；`holiday` 已在批次 8 改为内置 2025 / 2026 静态数据 |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）+ 字号权限、脱敏与随机小工具 8 个（3.15）+ 计算器、编码与互动小工具 19 个（3.16）+ 编码格式、本地查询与图片小工具 21 个（3.17）已完成；画布 / 音频 / 互动 / 证书 / Word 14 个（3.18）已完成；剩余联网 / 查询 12 个 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网”；`holiday` 已在批次 8 改为内置 2025 / 2026 静态数据；`onthisday`、`hitokoto` 已在批次 17 改为浏览器直连公开且允许 CORS 的接口并保留失败提示，`kuaidi` 为纯本地规则 |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
 每批流程：读旧 `lib` 与组件 → 纯函数进对应 `packages/*` 并补测试 → 组件改写为 Vue（复用 `.hy-*` 类与 `@haoyang/ui`）→ 脚本迁移旧三语键 → `pnpm verify` → 无头 Chrome 交互/截图验收 → 更新 `docs/legacy-tools-inventory.md` 与本文件。
@@ -840,5 +883,6 @@
 - 批次 14（字号权限、脱敏与随机小工具 8 个）无新增第三方依赖（纯 TypeScript / WebCrypto）。
 - 批次 15（计算器、编码与互动小工具 19 个）无新增第三方依赖（纯 TypeScript / Canvas / WebAudio / WebCrypto；`emoji` 与 `symbols` 为旧站静态数据，MIT）。
 - 批次 16 新增 `relationship.js@1.2.9`（MIT，亲戚称呼）；其余为纯 TypeScript / Canvas；静态数据 `areacode-data.json`、`postal-data.json`、`chengyu-data.json`、`hotline-data.json`、`mac-oui-data.json` 均来自旧站（MIT，来源注释见各模块文件头），已登记 `docs/licensing.md`。
+- 批次 17（画布 / 音频互动、证书与 Word 14 个）无新增第三方依赖：WebAudio / Canvas / MediaRecorder / getUserMedia / SpeechSynthesis / DecompressionStream 均为浏览器原生能力，`cert`（ASN.1）与 `docx`（zip 解析）为纯 TypeScript，无新增静态数据文件。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

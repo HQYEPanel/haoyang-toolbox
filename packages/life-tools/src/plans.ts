@@ -52,3 +52,9 @@ export function paintNeed(fields: PaintInput): PaintResult {
   const liters = (area * coats * (1 + waste)) / coverage;
   return { liters, cans: Math.ceil(liters / can - 1e-9) };
 }
+
+/** 屏幕 PPI → 每毫米像素数（50–800，超出抛 "invalid"）。 */
+export function pxPerMm(ppi: number): number {
+  if (!Number.isFinite(ppi) || ppi < 50 || ppi > 800) throw new Error("invalid");
+  return ppi / 25.4;
+}

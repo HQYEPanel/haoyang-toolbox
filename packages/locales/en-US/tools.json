@@ -3322,5 +3322,157 @@
     "size": "Size",
     "bg": "Background",
     "fg": "Letters"
+  },
+  "metro": {
+    "name": "Metronome",
+    "description": "Set beats per minute and hear clicks on this device.",
+    "hint": "After you start, it flashes and clicks on each beat. Sound stays on this device.",
+    "start": "Start",
+    "stop": "Stop"
+  },
+  "draw": {
+    "name": "Sketch pad",
+    "description": "Draw on a white background and download a PNG. Nothing is uploaded.",
+    "hint": "Draw with a mouse or finger. Clear to start over.",
+    "color": "Color",
+    "size": "Thickness"
+  },
+  "sign": {
+    "name": "Signature",
+    "description": "Sign by hand and export a transparent PNG. Nothing is uploaded.",
+    "hint": "Sign with a mouse or finger. The exported image has a transparent background.",
+    "size": "Stroke width"
+  },
+  "piano": {
+    "name": "Piano",
+    "description": "Play two octaves with the mouse or keyboard. Sound is synthesized in the browser.",
+    "hint": "Click the keys, or use Z–M and Q–I. Black keys sit on the number row and inner letters."
+  },
+  "speech": {
+    "name": "Speech",
+    "description": "Read text aloud with the browser’s built-in voices. Adjust rate and pitch.",
+    "placeholder": "Text to speak",
+    "sample": "Welcome to Haoyang Toolbox.",
+    "voice": "Voice",
+    "rate": "Rate",
+    "pitch": "Pitch",
+    "speak": "Speak",
+    "stop": "Stop",
+    "noVoice": "No voices available",
+    "unsupported": "This browser does not support speech synthesis.",
+    "hint": "Voice lists come from the system and differ by device and browser."
+  },
+  "record": {
+    "name": "Voice memo",
+    "description": "Record from the microphone, play it back, and download it. Nothing is uploaded.",
+    "hint": "Allow the microphone after Start. Audio stays on this device.",
+    "unsupported": "This browser cannot record audio.",
+    "denied": "Microphone permission was denied.",
+    "start": "Start recording",
+    "stop": "Stop recording"
+  },
+  "eyedrop": {
+    "name": "Color picker",
+    "description": "Click the screen or a photo to get HEX, RGB, and HSL.",
+    "hint": "Screen picking needs a Chromium browser. You can also upload an image and click it.",
+    "pick": "Pick from screen",
+    "unsupported": "This browser cannot pick from the screen. Click a photo below instead.",
+    "hex": "HEX",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "invalid": "Enter a valid HEX color.",
+    "tooLarge": "The image cannot be larger than 8MB."
+  },
+  "ruler": {
+    "name": "On-screen ruler",
+    "description": "Draw centimeter ticks from screen PPI. Match a bank card to calibrate.",
+    "hint": "Enter PPI first. Hold a real bank card against the gray rectangle and adjust PPI until they match. Laptops are often around 140 PPI, monitors 90–110.",
+    "ppi": "Screen PPI",
+    "card": "Bank card width (85.6 mm)",
+    "invalid": "Enter a PPI between 50 and 800."
+  },
+  "snapshot": {
+    "name": "Camera photo",
+    "description": "Take a photo with the camera and download a PNG. Nothing is uploaded.",
+    "hint": "Open the camera, then capture. You can stop the camera afterwards.",
+    "open": "Open camera",
+    "shot": "Capture",
+    "needCam": "Open the camera first.",
+    "unsupported": "This browser cannot use the camera.",
+    "denied": "Camera permission was denied.",
+    "close": "Close camera"
+  },
+  "cert": {
+    "name": "Certificate viewer",
+    "description": "Read the subject, issuer, and dates of a certificate, and convert PEM or CER.",
+    "hint": "Paste PEM text or choose a .pem / .cer file. Parsing stays on this device.",
+    "placeholder": "-----BEGIN CERTIFICATE-----",
+    "subject": "Subject",
+    "issuer": "Issuer",
+    "serial": "Serial",
+    "from": "Not before",
+    "to": "Not after",
+    "der": "Download CER",
+    "invalid": "This is not a readable certificate.",
+    "choose": "Choose certificate file"
+  },
+  "docx": {
+    "name": "Word to text",
+    "description": "Extract text from a .docx file, then copy it or make a plain PDF.",
+    "hint": "Only .docx is supported. Fonts and images are not kept. The file stays on this device. Save older .doc files as .docx first.",
+    "txt": "Download text",
+    "pdf": "Download plain PDF",
+    "needDocx": "Choose a .docx file.",
+    "tooLarge": "Keep files under 8 MB.",
+    "bad": "Could not read this document.",
+    "choose": "Choose .docx file"
+  },
+  "hitokoto": {
+    "name": "Hitokoto",
+    "description": "A random sentence from the public Hitokoto API.",
+    "hint": "Calls the public hitokoto.cn API. No key required.",
+    "load": "Get one",
+    "again": "Another one",
+    "failed": "Could not load. Try again later."
+  },
+  "onthisday": {
+    "name": "On this day",
+    "description": "See events that happened on a date. Entries come from Wikipedia.",
+    "hint": "Pick a date to load a few entries and open the original pages. Text is CC BY-SA and is not written by this site.",
+    "date": "Date",
+    "load": "Look up",
+    "source": "Source",
+    "credit": "Content from Wikipedia",
+    "empty": "No entries came back for this date.",
+    "failed": "Wikipedia could not be reached. Try again later.",
+    "invalid": "Choose a valid date."
+  },
+  "kuaidi": {
+    "name": "Express ID Guess",
+    "description": "Guess likely carriers from tracking-number patterns. No live tracking.",
+    "placeholder": "Paste a tracking number, e.g. SF1234567890123",
+    "hint": "Local pattern matching only — nothing is queried online.",
+    "note": "Guidance only: numeric IDs can collide across carriers. No tracking API and no paid data.",
+    "number": "Tracking No.",
+    "carrier": "Likely carrier",
+    "alt": "Alt",
+    "unknown": "Could not confidently identify — check the number or the carrier site",
+    "invalid": "Enter an 8–32 character alphanumeric tracking number.",
+    "sf": "SF Express",
+    "ems": "China Post EMS",
+    "jd": "JD Logistics",
+    "yt": "YTO Express",
+    "zt": "ZTO Express",
+    "sto": "STO Express",
+    "yd": "Yunda Express",
+    "jt": "J&T Express",
+    "deppon": "Deppon",
+    "best": "Best Express",
+    "cainiao": "Cainiao / label ID",
+    "conf": {
+      "high": "likely",
+      "medium": "possible",
+      "low": "uncertain"
+    }
   }
 }
