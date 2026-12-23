@@ -65,10 +65,11 @@ haoyang-toolbox/
 │   ├── locales/              # 三语语言包：zh-CN / zh-TW / en-US × common / tools / docs（MIT）
 │   ├── text-tools/           # 去重、统计、替换、大小写/命名/行处理、提取、折行、标点、简繁、拼音、Markdown（MIT）
 │   ├── file-tools/           # JSON、Base64/URL、diff、正则、哈希、时间戳、随机密码、UUID/ULID、进制/字节、颜色、AES/HMAC/TOTP（MIT）
-│   ├── image-tools/          # 图片判断、字节格式化、缩放计算、格式上限（MIT）
+│   ├── image-tools/          # 图片判断、字节格式化、缩放计算、二维码矩阵、Wi-Fi 载荷、证件照、马赛克、切图 / 拼接布局（MIT）
 │   ├── culture-tools/        # 公历农历、干支、生肖、节气（MIT，tyme4ts）
 │   ├── dev-tools/            # JSON 转 TS、CSV↔JSON、Markdown 表格、JWT、YAML、SQL、Cron（MIT）
-│   └── net-tools/            # IPv4/网段计算、CIDR 展开、随机 MAC/端口、Basic 认证头（MIT）
+│   ├── net-tools/            # IPv4/网段计算、CIDR 展开、随机 MAC/端口、Basic 认证头（MIT）
+│   └── pdf-tools/            # PDF 合并、拆页、旋转、页码、水印、加密、图片 / 文字转 PDF（MIT，@cantoo/pdf-lib）
 ├── scripts/
 │   ├── check-i18n.mjs        # 三语一致性与工具目录对齐检查
 │   └── gen-brand-icon.py     # 仅用标准库生成 1024px 品牌图标源图
