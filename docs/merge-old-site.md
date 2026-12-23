@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -222,13 +222,52 @@
 - 无头 Chrome 真实交互验收 **14/14 通过**：首页 69 张卡片（66 可用 + 3 规划）、二维码生成 PNG（533px）、Wi-Fi 载荷与二维码、上传刚生成的二维码识别回原链接、条形码 SVG（44 段）、EAN-13 合法 / 非法输入、水印预览、EXIF 解析或空提示、九宫格 9 张、两张图拼接、长图 3 → 4 张、打码连续两次、证件照 295×413。
 - 体积：首页主包 254.8 KB（gzip 89.9 KB）；按需分包：`QrTool` 2.2 KB、`WifiQrTool` 3.6 KB、`WatermarkTool` 4.1 KB、`BarcodeTool` 65.8 KB（gzip 12.5 KB）、`QrScanTool` 132.3 KB（gzip 48.7 KB）。
 
+## 3.5 批次 4b-2 · PDF 工具（v0.7.0 开发中，已完成 10 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 新增能力 |
+|---|---|---|---|
+| `pdfmerge` | pdfmerge | 文件与开发 | 最多 10 份 PDF 合并（`mergePdfs`），显示合并后页数；示例可一键生成两份示例合并 |
+| `pdfsplit` | pdfsplit | 文件与开发 | 按起止页拆出范围（`splitPdf`），加载后自动显示总页数并默认全选 |
+| `imgtopdf` | imgtopdf | 文件与开发 | 最多 12 张 JPG / PNG（其他格式先经 Canvas 转 JPG）每张一页 A4（`imagesToPdf`），留 36pt 边距等比居中 |
+| `pdfimg` | pdfimg | 文件与开发 | pdf.js 渲染指定页为 PNG（最长边上限 3600px，最多 40 页），改页码点“转换”重渲染 |
+| `pdfturn` | pdfturn | 文件与开发 | 整份 PDF 旋转 90 / 180 / 270°（`rotatePdf`），可连续旋转并归一化角度 |
+| `pdfmark` | pdfmark | 文件与开发 | 文字画成 1200×1200 斜向透明 PNG（支持中文），再以 8–60% 透明度铺在每页中央（`stampPngOnPdf`） |
+| `pdfpass` | pdfpass | 文件与开发 | 设置打开密码（`encryptPdf`，用户密码 = 所有者密码），校验非空与两次一致 |
+| `txtpdf` | txtpdf | 文件与开发 | 文字按 A4（1191×1684 画布）逐字折行分页后嵌入 PDF（`wrapLines` + `pngPagesToA4Pdf`），最多 40 页 |
+| `pdftxt` | pdftxt | 文件与开发 | pdf.js `getTextContent` 抽取文字，按 y 聚行、按 x 排序（`itemsToText`），可复制 / 下载 TXT |
+| `pdfpage` | pdfpage | 文件与开发 | 每页加页码（`stampPageNumbers`）：底部居中 / 右下 / 顶部居中、可选“当前页 / 总页数”、起始页码 1–9999 |
+
+代码结构变化：
+
+- 新增包 `packages/pdf-tools`（`@haoyang/pdf-tools`，MIT）：`mergePdfs`、`pdfPageCount`、`splitPdf`、`imagesToPdf`、`makeSamplePdf`、`stampPageNumbers`、`rotatePdf`、`stampPngOnPdf`、`pngPagesToA4Pdf`、`encryptPdf`、`wrapLines`、`itemsToText`，以及 `index.test.ts` 8 个用例（示例生成、合并/拆页/非法范围、旋转归一化、页码、加密后 pdf-lib 拒绝普通打开、图片 / 整页 PDF、折行、文本聚行）。
+- Web 端新增 `pdfRuntime.ts`：pdf.js worker 通过 `pdfjs-dist/build/pdf.worker.min.mjs?url` 由 Vite 打包为静态资源；提供 `renderPdfPage`、`extractPdfText`、`blobToPdfImage`、`stampTextPng`、`textToPngPages`、`pdfFileBlob`、`isPdfError`。
+- 新增依赖：`@cantoo/pdf-lib@2.11.1`（MIT，pdf-lib 维护分支，支持加密）、`pdfjs-dist@6.5.438`（Apache-2.0，仅渲染与文字提取用，动态 import 按需加载）。
+- `catalog.ts` 由 69 项增至 **79 项：76 个可用 + 3 个规划中**；文件与开发 25 → 35 个。
+- 三语：从旧站词典迁移 10 个工具，`common.tool.actions` 新增 `working`（处理中…）；zh-CN 文案 621 → **695 条**。
+- 测试：123 → **131 个**。
+
+与旧站实现的有意差异：
+
+- 旧站“PDF 加密”单独依赖 `@cantoo/pdf-lib`、其余工具依赖 `pdf-lib`；本仓库统一使用 `@cantoo/pdf-lib`（API 兼容且支持加密），只保留一份 PDF 库。
+- 旧站 worker 通过 postinstall 复制到 `public/pdf.worker.min.mjs`；本仓库改用 Vite `?url` 导入，构建产物带内容哈希，GitHub Pages 子路径下也能正确加载。
+- 旧站示例水印文字是 `VOMCOM`、示例电话 `138 0000 0000` 等品牌占位，本仓库改为 `HAOYANG` / `Haoyang Toolbox`。
+- 页数上限（40 页）与单文件 20MB 限制与旧站一致。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 695 条 / 79 工具、typecheck、131 tests、Web 构建。
+- 无头 Chrome 真实交互验收 **11/11 通过**：首页 79 张卡片（76 可用 + 3 规划）、合并示例得 2 页、上传 3 页 PDF 拆 2–3 页、PDF 转图片第 1 页后再渲染第 2 页、旋转 90°、加水印、加密（两次不一致报错 → 一致成功）、文字转 PDF、提取文字含 “Haoyang Toolbox sample page 1 / Page number 3 of 3”、加页码、PNG 转 PDF。
+- 体积：首页主包 266.0 KB（gzip 92.9 KB）；PDF 按需分包：`pdfRuntime` 572 KB（pdf.js 主库）、`pdf` 444 KB（@cantoo/pdf-lib）、`pdf.worker.min` 1.27 MB（仅打开 PDF 工具时加载）；10 个 PDF 工具组件各 2.6–4.0 KB。
+
+剩余（批次 5 起）：生活计算 / 财税 / 农历扩展（loan、tax、compound、社保公积金、almanac、jieqi、ganzhi、workday 等）、联网查询类（部分本地校验可纯前端：idcard、bankcard、usci、plate、isbn、vin、ean、imei、fapiao、adcode、hanzi、hotline、macoui、areacode、zip 等）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask）、趣味类（22 个），以及目录 / admin / pay 不并入。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
 |---|---|---|
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器与 `findrep` 留待后续 |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
-| 4 · 图片 / PDF / 媒体（进行中） | 图片 8 个（3.3）+ 媒体 11 个（3.4）已完成；剩余 PDF 系列（pdfmerge、pdfsplit、imgtopdf、pdfimg、pdfpage、pdfturn、pdfmark、pdfpass、pdftxt、txtpdf）、textimg、payqr | PDF 系列需 `pdf-lib`、`pdfjs-dist`（MIT / Apache-2.0）；payqr 需服务端短链，暂不并入 |
+| 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
 | 5 · 生活计算 / 财税 / 农历扩展 | loan、tax、compound、gjj、shebao、almanac、jieqi、ganzhi、workday、holiday 计算类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、holiday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网” |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
@@ -244,5 +283,6 @@
 - 批次 3 无新增第三方依赖（AES / HMAC / TOTP 基于 WebCrypto，`packages/net-tools` 为纯 TS 实现）。
 - 批次 4a（图片 8 个工具）无新增第三方依赖（使用浏览器 Canvas 2D 原生能力）。
 - 批次 4b-1 新增 `uqr@0.1.3`（MIT）、`jsqr@1.4.0`（Apache-2.0）、`jsbarcode@3.12.3`（MIT）、`exifr@7.1.3`（MIT），已登记到 `docs/licensing.md`。
+- 批次 4b-2 新增 `@cantoo/pdf-lib@2.11.1`（MIT）与 `pdfjs-dist@6.5.438`（Apache-2.0），均按需加载；已登记到 `docs/licensing.md`。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

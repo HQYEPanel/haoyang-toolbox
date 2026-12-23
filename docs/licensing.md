@@ -45,6 +45,8 @@
 | `jsqr` 1.4.0 | apps/web（运行时） | Apache-2.0 | 二维码识别（解码 Canvas 像素）；仅二维码识别工具按需加载 |
 | `jsbarcode` 3.12.3 | apps/web（运行时） | MIT | 一维条形码 SVG 渲染；仅条形码工具按需加载 |
 | `exifr` 7.1.3 | apps/web（运行时） | MIT | 图片 EXIF 解析；仅 EXIF 工具按需加载 |
+| `@cantoo/pdf-lib` 2.11.1 | pdf-tools（运行时） | MIT | PDF 读写、合并 / 拆页 / 旋转 / 水印 / 加密（pdf-lib 维护分支）；仅 PDF 工具按需加载 |
+| `pdfjs-dist` 6.5.438 | apps/web（运行时） | Apache-2.0 | PDF 页面渲染与文字提取；仅 PDF 转图片 / PDF 提取文字按需加载，worker 单独打包 |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
 - 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。

@@ -683,5 +683,98 @@
     "square": "方證 51×51 毫米",
     "tooLarge": "圖片不能超過 8MB。",
     "invalid": "請選擇有效的尺寸和 DPI。"
+  },
+  "pdfmerge": {
+    "name": "PDF 合併",
+    "description": "把最多 10 個 PDF 合成一個，檔案不會上傳。",
+    "hint": "一次最多 10 個，單個不超過 20MB。處理只在本機完成。加密的 PDF 打不開。",
+    "tooLarge": "單個 PDF 不能超過 20MB。",
+    "encrypted": "這個 PDF 已加密，本工具打不開。",
+    "pages": "共 {n} 頁",
+    "sampleA": "示例 A",
+    "sampleB": "示例 B"
+  },
+  "pdfsplit": {
+    "name": "PDF 拆頁",
+    "description": "按頁碼範圍拆出一段，另存為一個 PDF。",
+    "hint": "先選檔案，再填寫起止頁。處理只在本機完成。",
+    "from": "起始頁",
+    "to": "結束頁",
+    "apply": "按範圍拆",
+    "invalid": "頁碼範圍不正確。",
+    "total": "共 {n} 頁"
+  },
+  "imgtopdf": {
+    "name": "圖片轉 PDF",
+    "description": "把 JPG / PNG 排進 A4 頁面，產生一個 PDF。",
+    "hint": "一次最多 12 張。處理只在本機完成。",
+    "tooLarge": "單張圖片不能超過 20MB。",
+    "sample": "示例圖"
+  },
+  "pdfimg": {
+    "name": "PDF 轉圖片",
+    "description": "把 PDF 的某一頁匯出成 PNG，檔案不會上傳。",
+    "hint": "一次最多 40 頁的檔案。處理只在本機完成。",
+    "page": "頁碼",
+    "tooMany": "頁數太多，請用不超過 40 頁的 PDF。"
+  },
+  "pdfturn": {
+    "name": "PDF 旋轉",
+    "description": "整份 PDF 旋轉 90、180 或 270 度。檔案不會上傳。",
+    "hint": "選一份 PDF，選角度後點旋轉。已加密的檔案打不開。",
+    "angle": "角度",
+    "apply": "旋轉"
+  },
+  "pdfmark": {
+    "name": "PDF 浮水印",
+    "description": "給 PDF 加上斜向文字浮水印，支援中文。檔案不會上傳。",
+    "hint": "浮水印會鋪在每一頁中間。已加密的檔案打不開。",
+    "text": "浮水印文字",
+    "opacity": "深淺",
+    "apply": "加浮水印",
+    "sample": "內部資料"
+  },
+  "pdfpass": {
+    "name": "PDF 加密",
+    "description": "給 PDF 設開啟密碼。檔案不會上傳。",
+    "hint": "開啟時需要輸入這個密碼。請自己記住，本站不會保存。",
+    "password": "開啟密碼",
+    "confirm": "再輸入一次",
+    "mismatch": "兩次密碼不一致。",
+    "empty": "請填寫密碼。",
+    "apply": "加密",
+    "samplePass": "示例密碼是 1234。"
+  },
+  "txtpdf": {
+    "name": "文字轉 PDF",
+    "description": "把一段文字做成簡單的 A4 PDF，支援中文。內容不會上傳。",
+    "hint": "適合短文、備忘。太長會提示分頁過多。",
+    "placeholder": "在這裡貼上要做成 PDF 的文字",
+    "sample": "這是一份示例。\n支援中文、換行和較長段落。",
+    "empty": "請先填寫文字。",
+    "make": "做成 PDF"
+  },
+  "pdftxt": {
+    "name": "PDF 提取文字",
+    "description": "把 PDF 裡的文字抽出來，檔案留在本機，不會上傳。",
+    "hint": "適合可複製的文字版 PDF。掃描件通常抽不出字。一次最多 40 頁。",
+    "tooLarge": "PDF 不能超過 20MB。",
+    "tooMany": "頁數太多，請用不超過 40 頁的 PDF。",
+    "empty": "沒有抽到文字。可能是掃描件，或文字是畫上去的。",
+    "encrypted": "這個 PDF 有開啟密碼，請先解密。",
+    "pages": "共 {n} 頁"
+  },
+  "pdfpage": {
+    "name": "PDF 加頁碼",
+    "description": "給 PDF 每頁加上頁碼，檔案留在本機，不會上傳。",
+    "hint": "頁碼用數字，可顯示「目前頁 / 總頁數」。一次最多 40 頁。已加密的請先解密。",
+    "position": "位置",
+    "bottom": "底部置中",
+    "bottomRight": "右下角",
+    "top": "頂部置中",
+    "withTotal": "同時顯示總頁數",
+    "start": "起始頁碼",
+    "tooLarge": "PDF 不能超過 20MB。",
+    "tooMany": "頁數太多，請用不超過 40 頁的 PDF。"
   }
 }

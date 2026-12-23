@@ -683,5 +683,98 @@
     "square": "方证 51×51 毫米",
     "tooLarge": "图片不能超过 8MB。",
     "invalid": "请选择有效的尺寸和 DPI。"
+  },
+  "pdfmerge": {
+    "name": "PDF 合并",
+    "description": "把最多 10 个 PDF 合成一个，文件不会上传。",
+    "hint": "一次最多 10 个，单个不超过 20MB。处理只在本机完成。加密的 PDF 打不开。",
+    "tooLarge": "单个 PDF 不能超过 20MB。",
+    "encrypted": "这个 PDF 已加密，本工具打不开。",
+    "pages": "共 {n} 页",
+    "sampleA": "示例 A",
+    "sampleB": "示例 B"
+  },
+  "pdfsplit": {
+    "name": "PDF 拆页",
+    "description": "按页码范围拆出一段，另存为一个 PDF。",
+    "hint": "先选文件，再填写起止页。处理只在本机完成。",
+    "from": "起始页",
+    "to": "结束页",
+    "apply": "按范围拆",
+    "invalid": "页码范围不正确。",
+    "total": "共 {n} 页"
+  },
+  "imgtopdf": {
+    "name": "图片转 PDF",
+    "description": "把 JPG / PNG 排进 A4 页面，生成一个 PDF。",
+    "hint": "一次最多 12 张。处理只在本机完成。",
+    "tooLarge": "单张图片不能超过 20MB。",
+    "sample": "示例图"
+  },
+  "pdfimg": {
+    "name": "PDF 转图片",
+    "description": "把 PDF 的某一页导出成 PNG，文件不会上传。",
+    "hint": "一次最多 40 页的文件。处理只在本机完成。",
+    "page": "页码",
+    "tooMany": "页数太多，请用不超过 40 页的 PDF。"
+  },
+  "pdfturn": {
+    "name": "PDF 旋转",
+    "description": "整份 PDF 旋转 90、180 或 270 度。文件不会上传。",
+    "hint": "选一份 PDF，选角度后点旋转。已加密的文件打不开。",
+    "angle": "角度",
+    "apply": "旋转"
+  },
+  "pdfmark": {
+    "name": "PDF 水印",
+    "description": "给 PDF 加上斜向文字水印，支持中文。文件不会上传。",
+    "hint": "水印会铺在每一页中间。已加密的文件打不开。",
+    "text": "水印文字",
+    "opacity": "深浅",
+    "apply": "加水印",
+    "sample": "内部资料"
+  },
+  "pdfpass": {
+    "name": "PDF 加密",
+    "description": "给 PDF 设打开密码。文件不会上传。",
+    "hint": "打开时需要输入这个密码。请自己记住，本站不会保存。",
+    "password": "打开密码",
+    "confirm": "再输一次",
+    "mismatch": "两次密码不一致。",
+    "empty": "请填写密码。",
+    "apply": "加密",
+    "samplePass": "示例密码是 1234。"
+  },
+  "txtpdf": {
+    "name": "文字转 PDF",
+    "description": "把一段文字做成简单的 A4 PDF，支持中文。内容不会上传。",
+    "hint": "适合短文、备忘。太长会提示分页过多。",
+    "placeholder": "在这里粘贴要做成 PDF 的文字",
+    "sample": "这是一份示例。\n支持中文、换行和较长段落。",
+    "empty": "请先填写文字。",
+    "make": "做成 PDF"
+  },
+  "pdftxt": {
+    "name": "PDF 提取文字",
+    "description": "把 PDF 里的文字抽出来，文件留在本机，不会上传。",
+    "hint": "适合可复制的文字版 PDF。扫描件通常抽不出字。一次最多 40 页。",
+    "tooLarge": "PDF 不能超过 20MB。",
+    "tooMany": "页数太多，请用不超过 40 页的 PDF。",
+    "empty": "没有抽到文字。可能是扫描件，或文字是画上去的。",
+    "encrypted": "这个 PDF 有打开密码，请先解密。",
+    "pages": "共 {n} 页"
+  },
+  "pdfpage": {
+    "name": "PDF 加页码",
+    "description": "给 PDF 每页加上页码，文件留在本机，不会上传。",
+    "hint": "页码用数字，可显示「当前页 / 总页数」。一次最多 40 页。已加密的请先解密。",
+    "position": "位置",
+    "bottom": "底部居中",
+    "bottomRight": "右下角",
+    "top": "顶部居中",
+    "withTotal": "同时显示总页数",
+    "start": "起始页码",
+    "tooLarge": "PDF 不能超过 20MB。",
+    "tooMany": "页数太多，请用不超过 40 页的 PDF。"
   }
 }

@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 4b-2 · PDF 工具（10 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 10 个 PDF 工具：PDF 合并、PDF 拆页、图片转 PDF、PDF 转图片、PDF 旋转、PDF 水印、PDF 加密、文字转 PDF、PDF 提取文字、PDF 加页码。
+- 新增包 `@haoyang/pdf-tools`（MIT，`@cantoo/pdf-lib`）：合并 / 拆页 / 旋转 / 页码 / 水印 / 加密 / 图片转 PDF / 文字页转 PDF / 折行与文本聚行，附 8 个单元测试；Web 端新增 `pdfRuntime.ts`（pdf.js 渲染与文本提取，worker 通过 `?url` 打包）。
+- 新增依赖：`@cantoo/pdf-lib@2.11.1`（MIT）、`pdfjs-dist@6.5.438`（Apache-2.0），均按需加载；已登记到 `docs/licensing.md`。
+- 工具目录 79 项（76 可用 + 3 规划中）；文件与开发板块 25 → 35 个；三语词条脚本迁移（zh-CN 621 → 695 条，新增 `common.tool.actions.working`）。
+- 单元测试 123 → 131 个；无头 Chrome 交互验收 11/11 通过（含真实 3 页 PDF 的拆页、转图、旋转、水印、加密、加页码、提取文字）。
+- 更新 `docs/merge-old-site.md`（新增 3.5 批次 4b-2）、`docs/legacy-tools-inventory.md`（282 个中已并 70 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+
 ### 新增：合并旧工具站批次 4b-1 · 媒体工具（11 个工具）
 
 - 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 11 个媒体工具：二维码生成、Wi-Fi 二维码、二维码识别、条形码生成、图片水印、图片 EXIF、九宫格切图、图片拼接、长图切割、图片打码、证件照尺寸。

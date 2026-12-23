@@ -683,5 +683,98 @@
     "square": "Square 51×51 mm",
     "tooLarge": "The image cannot be larger than 8MB.",
     "invalid": "Choose a valid size and DPI."
+  },
+  "pdfmerge": {
+    "name": "Merge PDFs",
+    "description": "Combine up to 10 PDFs into one. Files are not uploaded.",
+    "hint": "Up to 10 files, 20MB each. Processing stays on this device. Encrypted PDFs cannot be opened.",
+    "tooLarge": "Each PDF cannot exceed 20MB.",
+    "encrypted": "This PDF is encrypted and cannot be opened here.",
+    "pages": "{n} pages",
+    "sampleA": "Sample A",
+    "sampleB": "Sample B"
+  },
+  "pdfsplit": {
+    "name": "Split PDF",
+    "description": "Keep a page range and save it as a new PDF.",
+    "hint": "Choose a file, then set the first and last page. Processing stays on this device.",
+    "from": "From page",
+    "to": "To page",
+    "apply": "Split range",
+    "invalid": "That page range is not valid.",
+    "total": "{n} pages total"
+  },
+  "imgtopdf": {
+    "name": "Images to PDF",
+    "description": "Place JPG / PNG images on A4 pages and make one PDF.",
+    "hint": "Up to 12 images. Processing stays on this device.",
+    "tooLarge": "Each image cannot exceed 20MB.",
+    "sample": "Sample image"
+  },
+  "pdfimg": {
+    "name": "PDF to image",
+    "description": "Export one PDF page as a PNG. Files are not uploaded.",
+    "hint": "PDFs with more than 40 pages are not accepted. Processing stays on this device.",
+    "page": "Page",
+    "tooMany": "Too many pages. Please use a PDF with 40 pages or fewer."
+  },
+  "pdfturn": {
+    "name": "Rotate PDF",
+    "description": "Rotate a whole PDF by 90, 180, or 270 degrees. Nothing is uploaded.",
+    "hint": "Pick a PDF, choose an angle, then rotate. Encrypted files cannot be opened.",
+    "angle": "Angle",
+    "apply": "Rotate"
+  },
+  "pdfmark": {
+    "name": "PDF watermark",
+    "description": "Add a diagonal text watermark to a PDF, including Chinese. Nothing is uploaded.",
+    "hint": "The watermark is placed in the middle of every page. Encrypted files cannot be opened.",
+    "text": "Watermark text",
+    "opacity": "Opacity",
+    "apply": "Add watermark",
+    "sample": "Internal use"
+  },
+  "pdfpass": {
+    "name": "PDF password",
+    "description": "Set an open password on a PDF. Nothing is uploaded.",
+    "hint": "You will need this password to open the file. Remember it yourself; it is not saved here.",
+    "password": "Open password",
+    "confirm": "Type it again",
+    "mismatch": "The two passwords do not match.",
+    "empty": "Please enter a password.",
+    "apply": "Encrypt",
+    "samplePass": "The sample password is 1234."
+  },
+  "txtpdf": {
+    "name": "Text to PDF",
+    "description": "Turn a piece of text into a simple A4 PDF, including Chinese. Nothing is uploaded.",
+    "hint": "Good for short notes. Very long text may exceed the page limit.",
+    "placeholder": "Paste the text you want in the PDF",
+    "sample": "This is a sample.\nChinese, line breaks, and longer paragraphs are supported.",
+    "empty": "Please enter some text first.",
+    "make": "Make PDF"
+  },
+  "pdftxt": {
+    "name": "PDF text extract",
+    "description": "Pull text out of a PDF. The file stays on this device.",
+    "hint": "Works on selectable text PDFs. Scans usually have nothing to extract. Up to 40 pages.",
+    "tooLarge": "The PDF cannot be larger than 20MB.",
+    "tooMany": "Too many pages. Please use a PDF with at most 40 pages.",
+    "empty": "No text found. It may be a scan, or the letters are drawn as images.",
+    "encrypted": "This PDF has an open password. Unlock it first.",
+    "pages": "{n} pages"
+  },
+  "pdfpage": {
+    "name": "PDF page numbers",
+    "description": "Stamp a page number on every PDF page. The file stays on this device.",
+    "hint": "Numbers only. You can also show “current / total”. Up to 40 pages. Unlock password-protected files first.",
+    "position": "Position",
+    "bottom": "Bottom center",
+    "bottomRight": "Bottom right",
+    "top": "Top center",
+    "withTotal": "Show total pages",
+    "start": "Starting number",
+    "tooLarge": "The PDF cannot be larger than 20MB.",
+    "tooMany": "Too many pages. Please use a PDF with at most 40 pages."
   }
 }

@@ -66,7 +66,8 @@
       "format": "格式化",
       "reset": "重設",
       "choose": "選擇圖片",
-      "rechoose": "更換圖片"
+      "rechoose": "更換圖片",
+      "working": "處理中…"
     },
     "badImage": "無法讀取這張圖片。"
   },
