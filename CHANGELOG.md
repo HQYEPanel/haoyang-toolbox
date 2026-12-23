@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 10 · 实用小工具、链接、时间与补遗（15 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 15 个工具：凯撒密码、词频统计、数字缩写、随机令牌、邮件链接、去掉追踪参数、电子名片、安全链接还原、本机概况、配色方案、距某天还有多久、经纬度 / 度分秒、经济补偿金、番茄钟、UTM 推广链接。
+- 旧站 `findrep`（查找替换）与现有 `text-replace` 重复，不单独并入并在清单中标记「已覆盖」。
+- `text-tools` 增 `toNumeronym` / `wordFreq` / `caesarShift`；`file-tools` 增 `randomToken`、`colorHarmony`、`link.ts`、`vcard.ts`；`seo-tools` 增 `buildUtm`；`life-tools` 增 `coord.ts`、`buqi.ts`、`untilParts`、`formatCountdown`；新增 24 个单元测试。
+- 工具目录 145 项 → 160 项（157 可用 + 3 规划中）；文本处理 26 → 29、文件与开发 40 → 46、图片处理 24 → 25、生活计算 45 → 49、SEO 与运营 1 → 2；三语词条脚本迁移（zh-CN 1549 → 1683 条）。
+- 单元测试 211 → 235 个；无头 Chrome 交互验收 16/16 通过。
+- 更新 `docs/merge-old-site.md`（新增 3.11 批次 10）、`docs/legacy-tools-inventory.md`（已并 151 / 待迁 130 / 已覆盖 1）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+
 ### 新增：合并旧工具站批次 9 · 实用小工具、文本与 SEO 标签（16 个工具）
 
 - 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 16 个工具：占位假文、网址别名、罗马数字、电话拼读、文本与二进制、文件类型 MIME、邮箱规范化、文本打码、还要多久、名单转换、按键码、浏览器标识、网页分享标签、字符码位、宽高比、去掉网页标签。

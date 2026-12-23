@@ -305,3 +305,39 @@ export function etaCalc(total: number, done: number, minutes: number, now = Date
   const etaMinutes = remaining / rate;
   return { remaining, percent, rate, etaMinutes, finish: new Date(now + etaMinutes * 60_000) };
 }
+
+/* ---------- 距某天还有多久 ---------- */
+
+export interface UntilParts {
+  past: boolean;
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+}
+
+/** 计算 from → to 的时间差并拆成天 / 时 / 分 / 秒；to 早于 from 时 past = true。 */
+export function untilParts(from: Date, to: Date): UntilParts {
+  const diff = +to - +from;
+  const past = diff < 0;
+  const abs = Math.abs(diff);
+  return {
+    past,
+    days: Math.floor(abs / 86_400_000),
+    hours: Math.floor((abs % 86_400_000) / 3_600_000),
+    minutes: Math.floor((abs % 3_600_000) / 60_000),
+    seconds: Math.floor((abs % 60_000) / 1000),
+  };
+}
+
+/* ---------- 倒计时格式化 ---------- */
+
+/** 毫秒 → `mm:ss`（不足 1 小时）或 `h:mm:ss`；向上取整秒、负数归零。 */
+export function formatCountdown(ms: number): string {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const seconds = total % 60;
+  const minutes = Math.floor(total / 60) % 60;
+  const hours = Math.floor(total / 3600);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return hours > 0 ? `${hours}:${pad(minutes)}:${pad(seconds)}` : `${pad(minutes)}:${pad(seconds)}`;
+}

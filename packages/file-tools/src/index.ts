@@ -98,3 +98,7 @@ export {
 } from "./crypto";
 export { binaryToText, textToBinary } from "./encoding";
 export { lookupMime, MIME_ROWS, type MimeRow } from "./mime";
+export { colorHarmony, hslToHex, type ColorHarmony } from "./color";
+export { buildMailto, decodeSafelink, stripTracking } from "./link";
+export { randomToken, type TokenKind } from "./generate";
+export { buildVcard } from "./vcard";

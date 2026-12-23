@@ -55,3 +55,53 @@ export function rgbToHsl(r: number, g: number, b: number): { h: number; s: numbe
   else h = (nr - ng) / d + 4;
   return { h: h * 60, s, l };
 }
+
+function hueToRgb(p: number, q: number, t: number): number {
+  let tt = t;
+  if (tt < 0) tt += 1;
+  if (tt > 1) tt -= 1;
+  if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+  if (tt < 1 / 2) return q;
+  if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+  return p;
+}
+
+/** HSL（h 度、s / l 为 0–1）→ #rrggbb。 */
+export function hslToHex(h: number, s: number, l: number): string {
+  const hh = ((h % 360) + 360) % 360;
+  if (s === 0) {
+    const v = clampByte(l * 255);
+    return rgbToHex(v, v, v);
+  }
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+  const p = 2 * l - q;
+  const hk = hh / 360;
+  return rgbToHex(
+    clampByte(hueToRgb(p, q, hk + 1 / 3) * 255),
+    clampByte(hueToRgb(p, q, hk) * 255),
+    clampByte(hueToRgb(p, q, hk - 1 / 3) * 255),
+  );
+}
+
+export interface ColorHarmony {
+  base: string;
+  complementary: string;
+  analogous: [string, string];
+  triadic: [string, string];
+  split: [string, string];
+}
+
+/** 由主色计算互补色、邻近色（±30°）、三角配色（±120°）与分裂互补（±150°）；非法 HEX 抛 "invalid"。 */
+export function colorHarmony(hex: string): ColorHarmony {
+  const rgb = parseHexColor(hex);
+  if (!rgb) throw new Error("invalid");
+  const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+  const at = (delta: number) => hslToHex(hsl.h + delta, hsl.s, hsl.l);
+  return {
+    base: rgb.hex,
+    complementary: at(180),
+    analogous: [at(-30), at(30)],
+    triadic: [at(120), at(240)],
+    split: [at(150), at(210)],
+  };
+}

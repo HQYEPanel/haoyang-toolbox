@@ -8,7 +8,7 @@
 
 永久免费、源码公开的实用工具平台。以「昊炀解说」为内容与个人品牌，以「昊炀开源工具箱」为长期产品：**Web + Windows + macOS、简体中文 / 繁體中文 / English、本地处理优先**。
 
-> 当前状态：M1 基础架构 + 旧工具站批次 1（v0.2.0）、批次 2（v0.3.0）、批次 3（v0.4.0）、批次 4a（v0.5.0）、批次 4b-1（v0.6.0）、批次 4b-2（v0.7.0）、批次 5（v0.8.0）、批次 6（v0.9.0）、批次 7、批次 8 与批次 9（v0.10.0 开发中）。**142 个可用工具**、3 个规划中工具卡片，三语、单元测试、CI、许可证与文档齐全。
+> 当前状态：M1 基础架构 + 旧工具站批次 1（v0.2.0）、批次 2（v0.3.0）、批次 3（v0.4.0）、批次 4a（v0.5.0）、批次 4b-1（v0.6.0）、批次 4b-2（v0.7.0）、批次 5（v0.8.0）、批次 6（v0.9.0）、批次 7、批次 8、批次 9 与批次 10（v0.10.0 开发中）。**157 个可用工具**、3 个规划中工具卡片，三语、单元测试、CI、许可证与文档齐全。
 
 ## 当前状态
 
@@ -16,12 +16,12 @@
 |---|---|
 | Monorepo（pnpm workspace） | ✅ `apps/web`、`apps/desktop`、`packages/*`（12 个公共包） |
 | 前端与共享逻辑 | ✅ Vue 3.5 + TypeScript 5.9 + Vite 8，公共包为纯 TS |
-| 三语框架 | ✅ zh-CN / zh-TW / en-US（zh-CN 1549 条文案）；`pnpm check:i18n` 校验键集合、禁用字符与工具目录对齐 |
-| 可用工具 | ✅ **142 个**（见下表） |
+| 三语框架 | ✅ zh-CN / zh-TW / en-US（zh-CN 1683 条文案）；`pnpm check:i18n` 校验键集合、禁用字符与工具目录对齐 |
+| 可用工具 | ✅ **157 个**（见下表） |
 | 规划中工具卡片 | ✅ 3 个（文件批量改名、URL 状态检测、字幕格式转换） |
-| 单元测试 | ✅ **211 个用例**（vitest），覆盖 core / text-tools / file-tools / image-tools / culture-tools / dev-tools / net-tools / pdf-tools / life-tools / seo-tools |
+| 单元测试 | ✅ **235 个用例**（vitest），覆盖 core / text-tools / file-tools / image-tools / culture-tools / dev-tools / net-tools / pdf-tools / life-tools / seo-tools |
 | Web 构建 | ✅ `pnpm verify` 全绿（i18n 检查 + 类型检查 + 测试 + 构建） |
-| 旧工具站合并 | ✅ 批次 1（13 个）+ 批次 2（14 个）+ 批次 3（14 个）+ 批次 4a（8 个）+ 批次 4b-1（11 个）+ 批次 4b-2（10 个）+ 批次 5（15 个）+ 批次 6（8 个）+ 批次 7（15 个）+ 批次 8（12 个）+ 批次 9（16 个）共 136 个工具已从 `E:\Cursor\public-api-tools` 源码级移植，见 `docs/merge-old-site.md` 与 `docs/legacy-tools-inventory.md`（282 个旧工具中已并 136 个） |
+| 旧工具站合并 | ✅ 批次 1（13 个）+ 批次 2（14 个）+ 批次 3（14 个）+ 批次 4a（8 个）+ 批次 4b-1（11 个）+ 批次 4b-2（10 个）+ 批次 5（15 个）+ 批次 6（8 个）+ 批次 7（15 个）+ 批次 8（12 个）+ 批次 9（16 个）+ 批次 10（15 个）共 151 个工具已从 `E:\Cursor\public-api-tools` 源码级移植，见 `docs/merge-old-site.md` 与 `docs/legacy-tools-inventory.md`（282 个旧工具中已并 151 个） |
 | Tauri 2 桌面壳 | ✅ 配置、Rust 入口、最小权限 capabilities、全套平台图标；已通过 GitHub Actions（`windows-latest`）首次编译，产出 `haoyang-toolbox.exe`（约 8.9 MB）、MSI 与 NSIS 安装包（v0.1.0，见 Desktop Build 工作流）；本机无 Rust 工具链，本地构建仍需安装 Rust |
 | 许可证与社区文件 | ✅ AGPL-3.0 / GPL-3.0 / MIT / CC BY-SA 4.0 全文，CONTRIBUTING / SECURITY / CODE_OF_CONDUCT，GitHub Actions CI |
 | 后续工具包 | ⏳ `ai-tools`、`media-tools` 在对应里程碑创建（`seo-tools` 已于 v0.10.0 随「网页分享标签」创建） |
@@ -54,7 +54,7 @@ haoyang-toolbox/
 │   ├── web/                  # Web 端（Vue 3 + TS + Vite；hash 路由，可部署到任意静态托管）
 │   │   └── src/
 │   │       ├── views/        # HomeView / ToolView / AboutView
-│   │       ├── tools/        # catalog（工具目录）、components（id→组件映射）、142 个工具组件、imageRuntime、useImageTool、qrRuntime、pdfRuntime
+│   │       ├── tools/        # catalog（工具目录）、components（id→组件映射）、157 个工具组件、imageRuntime、useImageTool、qrRuntime、pdfRuntime
 │   │       ├── i18n.ts       # vue-i18n 初始化、语言检测与切换
 │   │       └── router.ts
 │   └── desktop/              # Tauri 2 桌面壳（加载 apps/web 构建产物）
@@ -63,15 +63,15 @@ haoyang-toolbox/
 │   ├── core/                 # 工具元信息、ToolRegistry、公共类型（MIT）
 │   ├── ui/                   # 设计系统 styles.css + ToolCard / CopyButton / LocaleSwitcher（MIT）
 │   ├── locales/              # 三语语言包：zh-CN / zh-TW / en-US × common / tools / docs（MIT）
-│   ├── text-tools/           # 去重、统计、替换、大小写/命名/行处理、提取、折行、标点、简繁、拼音、Markdown、占位假文、网址别名、罗马数字、电话拼读、打码、去标签、码位（MIT）
-│   ├── file-tools/           # JSON、Base64/URL、diff、正则、哈希、时间戳、随机密码、UUID/ULID、进制/字节、文本↔二进制、MIME 类型表、颜色、AES/HMAC/TOTP（MIT）
+│   ├── text-tools/           # 去重、统计、替换、大小写/命名/行处理、提取、折行、标点、简繁、拼音、Markdown、占位假文、网址别名、罗马数字、电话拼读、打码、去标签、码位、凯撒密码、词频、数字缩写（MIT）
+│   ├── file-tools/           # JSON、Base64/URL、diff、正则、哈希、时间戳、随机密码、UUID/ULID、随机令牌、进制/字节、文本↔二进制、MIME 类型表、颜色 / 配色方案、邮件 / 追踪参数 / 安全链接、vCard、AES/HMAC/TOTP（MIT）
 │   ├── image-tools/          # 图片判断、字节格式化、缩放计算、宽高比、二维码矩阵、Wi-Fi 载荷、证件照、马赛克、切图 / 拼接布局（MIT）
 │   ├── culture-tools/        # 公历农历、干支纪年、生肖、二十四节气（MIT，tyme4ts）
 │   ├── dev-tools/            # JSON 转 TS、CSV↔JSON、Markdown 表格、名单转换、JWT、YAML、SQL、Cron、User-Agent 解析（MIT）
 │   ├── net-tools/            # IPv4/网段计算、CIDR 展开、随机 MAC/端口、Basic 认证头（MIT）
 │   ├── pdf-tools/            # PDF 合并、拆页、旋转、页码、水印、加密、图片 / 文字转 PDF（MIT，@cantoo/pdf-lib）
-│   ├── life-tools/           # 生活计算（BMI、房贷、复利、配速、PPI、财税社保、GPA、鞋码、饮水、睡眠、步数、日期、周数、时区、千分位、单价、预计完成时间）+ 本地校验 + 个税（MIT，无依赖）
-│   └── seo-tools/            # 网页分享标签：description / Open Graph / Twitter Card（MIT，无依赖）
+│   ├── life-tools/           # 生活计算（BMI、房贷、复利、配速、PPI、财税社保、GPA、鞋码、饮水、睡眠、步数、日期、周数、时区、千分位、单价、预计完成时间、经纬度度分秒、经济补偿金、倒计时格式化）+ 本地校验 + 个税（MIT，无依赖）
+│   └── seo-tools/            # 网页分享标签（description / Open Graph / Twitter Card）与 UTM 推广链接（MIT，无依赖）
 ├── scripts/
 │   ├── check-i18n.mjs        # 三语一致性与工具目录对齐检查
 │   └── gen-brand-icon.py     # 仅用标准库生成 1024px 品牌图标源图
@@ -81,16 +81,16 @@ haoyang-toolbox/
 └── .github/workflows/ci.yml  # pnpm verify
 ```
 
-## 可用工具（142 个）
+## 可用工具（157 个）
 
 | 板块 | 可用工具 | 规划中 |
 |---|---|---|
-| 文本处理（26） | 文本去重、字数统计、批量替换、文本比较、正则测试、大小写转换、命名转换、文本行处理、提取邮箱和网址、按宽度折行、中英标点、表格转 Markdown、Markdown 预览、简繁转换、汉字转拼音、人民币大写、全角半角、中文数字、占位假文、网址别名、罗马数字、电话拼读、邮箱规范化、文本打码、字符码位、去掉网页标签 | 文本排版清理（PRD 待排期） |
-| 图片处理（24） | 图片转 Base64、图片压缩、图片格式转换、颜色工具（HEX/RGB/HSL）、图片信息、图片翻转、图片旋转、图片缩放、图片裁剪、图片加边、图片圆角、图片滤镜、二维码生成、Wi-Fi 二维码、二维码识别、条形码生成、图片水印、图片 EXIF、九宫格切图、图片拼接、长图切割、图片打码、证件照尺寸、宽高比 | 图片转 PDF 等 PDF 系列（批次 4b-2） |
-| 文件与开发（40） | JSON 格式化、JSON 转 TypeScript、CSV 与 JSON、JWT 查看、YAML 转换、SQL 格式化、Cron 表达式、Base64 / URL 编解码、Unix 时间戳、字符串哈希、随机密码、UUID 生成、进制转换、字节换算、AES 加解密、HMAC 签名、ULID 生成、动态口令、IP 数字转换、网段计算、IP 范围转网段、IPv6 本地网段、MAC 地址、随机端口、Basic 认证头、PDF 合并、PDF 拆页、图片转 PDF、PDF 转图片、PDF 旋转、PDF 水印、PDF 加密、文字转 PDF、PDF 提取文字、PDF 加页码、文本与二进制、文件类型 MIME、名单转换、按键码、浏览器标识 | 文件批量改名 |
-| 生活计算（45） | BMI 计算、体脂估算、基础代谢、标准体重、腰臀比、单位换算、百分比 / 折扣、年龄计算、房贷计算、复利计算、小费、AA 分账、配速计算、阅读时间、屏幕 PPI、身份证校验、银行卡校验、统一社会信用代码、车牌校验、ISBN 校验、车架号校验、个税试算、增值税、公积金粗算、五险缴存粗算、成绩 GPA、鞋码对照、饮水建议、睡眠周期、步数换算、日期计算、今年第几周、时区转换、数字千分位、单价比较、节假日年历、工作日计算、市制/公制换算、日历事件、世界时钟、北京时间校时、三包 / 七日无理由时效、儿童免疫规划时间表、尾号限行说明、预计完成时间 | 更多财税 / 生活计算（PRD 待排期） |
+| 文本处理（29） | 文本去重、字数统计、批量替换、文本比较、正则测试、大小写转换、命名转换、文本行处理、提取邮箱和网址、按宽度折行、中英标点、表格转 Markdown、Markdown 预览、简繁转换、汉字转拼音、人民币大写、全角半角、中文数字、占位假文、网址别名、罗马数字、电话拼读、邮箱规范化、文本打码、字符码位、去掉网页标签、凯撒密码、词频统计、数字缩写 | 文本排版清理（PRD 待排期） |
+| 图片处理（25） | 图片转 Base64、图片压缩、图片格式转换、颜色工具（HEX/RGB/HSL）、图片信息、图片翻转、图片旋转、图片缩放、图片裁剪、图片加边、图片圆角、图片滤镜、二维码生成、Wi-Fi 二维码、二维码识别、条形码生成、图片水印、图片 EXIF、九宫格切图、图片拼接、长图切割、图片打码、证件照尺寸、宽高比、配色方案 | 图片转 PDF 等 PDF 系列（批次 4b-2） |
+| 文件与开发（46） | JSON 格式化、JSON 转 TypeScript、CSV 与 JSON、JWT 查看、YAML 转换、SQL 格式化、Cron 表达式、Base64 / URL 编解码、Unix 时间戳、字符串哈希、随机密码、UUID 生成、进制转换、字节换算、AES 加解密、HMAC 签名、ULID 生成、动态口令、IP 数字转换、网段计算、IP 范围转网段、IPv6 本地网段、MAC 地址、随机端口、Basic 认证头、PDF 合并、PDF 拆页、图片转 PDF、PDF 转图片、PDF 旋转、PDF 水印、PDF 加密、文字转 PDF、PDF 提取文字、PDF 加页码、文本与二进制、文件类型 MIME、名单转换、按键码、浏览器标识、随机令牌、邮件链接、去掉追踪参数、电子名片、安全链接还原、本机概况 | 文件批量改名 |
+| 生活计算（49） | BMI 计算、体脂估算、基础代谢、标准体重、腰臀比、单位换算、百分比 / 折扣、年龄计算、房贷计算、复利计算、小费、AA 分账、配速计算、阅读时间、屏幕 PPI、身份证校验、银行卡校验、统一社会信用代码、车牌校验、ISBN 校验、车架号校验、个税试算、增值税、公积金粗算、五险缴存粗算、成绩 GPA、鞋码对照、饮水建议、睡眠周期、步数换算、日期计算、今年第几周、时区转换、数字千分位、单价比较、节假日年历、工作日计算、市制/公制换算、日历事件、世界时钟、北京时间校时、三包 / 七日无理由时效、儿童免疫规划时间表、尾号限行说明、预计完成时间、距某天还有多久、经纬度 / 度分秒、经济补偿金、番茄钟 | 更多财税 / 生活计算（PRD 待排期） |
 | 传统文化（6） | 公历农历互转（干支 / 生肖 / 节气）、二十四节气、干支纪年、生肖年份、万年历、星座生肖 | — |
-| SEO 与运营（1） | 网页分享标签（Meta / Open Graph / Twitter Card） | URL 状态检测 |
+| SEO 与运营（2） | 网页分享标签（Meta / Open Graph / Twitter Card）、UTM 推广链接 | URL 状态检测 |
 | 自媒体创作 | — | 字幕格式转换 |
 
 - 第一批 20 个工具规划与验收标准：`docs/prd/batch-1-tools.md`。
@@ -128,7 +128,7 @@ haoyang-toolbox/
 
 ## 与旧资料的关系
 
-- `E:\Cursor\public-api-tools`（旧 Next.js 工具站，282 个工具，MIT）：**批次 1（13 个，v0.2.0）、批次 2（14 个，v0.3.0）、批次 3（14 个，v0.4.0）、批次 4a（8 个，v0.5.0）、批次 4b-1（11 个，v0.6.0）、批次 4b-2（10 个，v0.7.0）、批次 5（15 个，v0.8.0）、批次 6（8 个，v0.9.0）、批次 7（15 个）、批次 8（12 个）与批次 9（16 个，v0.10.0 开发中）已源码级并入**，共 136 个；其余按批次继续迁移，见 `docs/merge-old-site.md`。旧站本身保持原样，未做修改。
+- `E:\Cursor\public-api-tools`（旧 Next.js 工具站，282 个工具，MIT）：**批次 1（13 个，v0.2.0）、批次 2（14 个，v0.3.0）、批次 3（14 个，v0.4.0）、批次 4a（8 个，v0.5.0）、批次 4b-1（11 个，v0.6.0）、批次 4b-2（10 个，v0.7.0）、批次 5（15 个，v0.8.0）、批次 6（8 个，v0.9.0）、批次 7（15 个）、批次 8（12 个）、批次 9（16 个）与批次 10（15 个，v0.10.0 开发中）已源码级并入**，共 151 个；其余按批次继续迁移，见 `docs/merge-old-site.md`。旧站本身保持原样，未做修改。
 - `D:\360极速浏览器X下载\我爱工具网源码`（ThinkPHP 5.1 工具站，163 个模板、153 个工具链接）：许可不明且为 PHP 服务端架构，**不合并源码**，仅作功能对照参考，详见 `docs/other-sources-review.md`。
 - `cms-collect-publisher/`（Python 采集/发布骨架）与 `opencmsbox/PLAN.md`（在工作区 `E:\.workbuddy\2026-12-23-08-20-38\`）是更早的预研与原型，**不并入**本 TypeScript monorepo；采集、发布、网站管理等重桌面能力将在档案的「Windows / macOS 桌面工具」阶段另行评估。
 - 本仓库的规格以《昊炀开源工具箱_项目对话整理档案.md》第 15 节为准：Vue 3 + TypeScript + Vite + Tauri 2 + Rust，第一阶段尽量无后端。
@@ -138,7 +138,7 @@ haoyang-toolbox/
 | 档案阶段 | 本仓库现状 |
 |---|---|
 | 第 1 个月：架构、UI、国际化、仓库规范 | ✅ 已完成（桌面壳已由 GitHub Actions Windows 构建验证；本地构建需装 Rust） |
-| 第 2 个月：首批约 20 个基础工具 | 🚧 142 个已上线（含旧站并入 136 个），3 个规划中 |
+| 第 2 个月：首批约 20 个基础工具 | 🚧 157 个已上线（含旧站并入 151 个），3 个规划中 |
 | 第 3 个月：Windows / macOS 桌面端 | ⏳ 壳已就位，待接本地文件能力与打包签名 |
 | 第 4–5 个月：SEO / AI / 自媒体 / 传统文化 | ⏳ 传统文化与 SEO 分享标签已上线；AI / 自媒体目录已预留分类 |
 | 第 6 个月：测试、签名、发布 1.0 | ⏳ 待办 |

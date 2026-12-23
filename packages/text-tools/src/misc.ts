@@ -239,3 +239,62 @@ export function inspectChars(text: string): CharCodeRow[] {
       };
     });
 }
+
+/* ---------- 数字缩写（numeronym） ---------- */
+
+/** 长词缩成首尾字母 + 中间字数（internationalization → i18n）；长度 < 4 的英文词与中文词保持原样。 */
+export function toNumeronym(input: string): string {
+  return input.replace(/[A-Za-z]+|[\u4e00-\u9fff]+/g, (word) => {
+    if (word.length < 4) return word;
+    return `${word[0]}${word.length - 2}${word[word.length - 1]}`;
+  });
+}
+
+/* ---------- 词频统计 ---------- */
+
+export interface WordFreqRow {
+  word: string;
+  count: number;
+}
+
+export interface WordFreqStats {
+  rows: WordFreqRow[];
+  /** 英文 / 数字词数量（按词计） */
+  latinCount: number;
+  /** 汉字数量（按字计） */
+  cjkCount: number;
+  /** 估算阅读分钟数（英文 200 词/分、汉字 300 字/分，向上取整，至少 1） */
+  minutes: number;
+}
+
+/** 统计英文词（不区分大小写）与单个汉字的出现次数，按次数降序、同次数按字典序，最多 80 行。 */
+export function wordFreq(text: string, limit = 30): WordFreqStats {
+  const counts = new Map<string, number>();
+  const bump = (word: string) => counts.set(word, (counts.get(word) ?? 0) + 1);
+  const latin = text.match(/[A-Za-z0-9]+(?:'[A-Za-z]+)?/g) ?? [];
+  for (const word of latin) bump(word.toLowerCase());
+  const cjk = text.match(/[\u3400-\u9fff]/g) ?? [];
+  for (const ch of cjk) bump(ch);
+  const rows = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, Math.min(80, Math.max(1, Math.round(limit))))
+    .map(([word, count]) => ({ word, count }));
+  const minutes = latin.length + cjk.length === 0 ? 0 : Math.max(1, Math.ceil(latin.length / 200 + cjk.length / 300));
+  return { rows, latinCount: latin.length, cjkCount: cjk.length, minutes };
+}
+
+/* ---------- 凯撒密码 ---------- */
+
+/** 仅平移 A–Z / a–z 字母（shift 自动模 26，13 即 ROT13），其他字符保持原样。 */
+export function caesarShift(text: string, shift: number): string {
+  const raw = Number.isFinite(shift) ? Math.round(shift) : 0;
+  const s = ((raw % 26) + 26) % 26;
+  return [...text]
+    .map((ch) => {
+      const code = ch.codePointAt(0) ?? 0;
+      if (code >= 65 && code <= 90) return String.fromCharCode(((code - 65 + s) % 26) + 65);
+      if (code >= 97 && code <= 122) return String.fromCharCode(((code - 97 + s) % 26) + 97);
+      return ch;
+    })
+    .join("");
+}

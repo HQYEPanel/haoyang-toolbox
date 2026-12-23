@@ -1787,5 +1787,169 @@
   "htmlstrip": {
     "name": "去掉網頁標籤",
     "description": "把網頁片段裡的標籤去掉，只留下可讀文字。"
+  },
+  "caesar": {
+    "name": "凱撒密碼",
+    "description": "把英文字母按固定位數平移，常用來做 ROT13。",
+    "hint": "只移動 A–Z 字母，中文和數字保持原樣。平移 13 就是 ROT13。",
+    "shift": "平移位數"
+  },
+  "wordfreq": {
+    "name": "詞頻統計",
+    "description": "統計一段文字裡哪些詞或字出現得最多，並估算閱讀時間。",
+    "latin": "英文詞",
+    "cjk": "漢字",
+    "minutes": "大約閱讀",
+    "about": "約 {n} 分鐘",
+    "word": "詞 / 字",
+    "count": "次數",
+    "empty": "輸入文字後即可看到詞頻。"
+  },
+  "numeronym": {
+    "name": "數字縮寫",
+    "description": "把較長的詞縮成 i18n 這種首尾字母加中間字數。",
+    "placeholder": "輸入英文單字或中文詞語"
+  },
+  "token": {
+    "name": "隨機權杖",
+    "description": "產生十六進位、網址可用或字母數字的隨機字串，適合當介面權杖。",
+    "hint": "這是隨機字串，不是登入密碼。需要密碼請用「隨機密碼」。",
+    "kind": "格式",
+    "hex": "十六進位",
+    "base64url": "網址可用 Base64",
+    "alnum": "字母和數字",
+    "length": "長度",
+    "count": "數量"
+  },
+  "mailto": {
+    "name": "郵件連結",
+    "description": "產生可打開系統信箱的 mailto 連結，可帶主題和正文。",
+    "to": "收件人",
+    "subject": "主題",
+    "body": "正文",
+    "empty": "請填寫收件人。",
+    "sampleSubject": "你好",
+    "sampleBody": "這是一封在瀏覽器裡產生的郵件草稿。"
+  },
+  "untrack": {
+    "name": "去掉追蹤參數",
+    "description": "從網址裡去掉 utm、點擊編號等常見追蹤參數。",
+    "placeholder": "貼上帶追蹤參數的網址",
+    "invalid": "請輸入有效網址。"
+  },
+  "vcard": {
+    "name": "姓名",
+    "description": "把姓名、電話和信箱編成 vCard 文字，可複製或下載。",
+    "hint": "只產生名片檔，不會去查號或上傳。電話請填你自己要分享的號碼。",
+    "org": "公司 / 組織",
+    "tel": "電話（選填）",
+    "email": "信箱",
+    "url": "網址",
+    "empty": "請填寫姓名。"
+  },
+  "safelink": {
+    "name": "安全連結還原",
+    "description": "從 Outlook 安全連結裡取出原來的網址。",
+    "placeholder": "貼上 safelinks.protection.outlook.com 的連結",
+    "invalid": "沒有找到原來的網址，請確認這是 Outlook 安全連結。"
+  },
+  "device": {
+    "name": "本機概況",
+    "description": "查看這台裝置的螢幕、語言和瀏覽器資訊，不上傳到伺服器。",
+    "hint": "以下資訊來自你的瀏覽器，只會顯示在這一頁。",
+    "reading": "正在讀取…",
+    "browser": "瀏覽器",
+    "os": "系統",
+    "language": "語言",
+    "timezone": "時區",
+    "screen": "螢幕",
+    "viewport": "視窗",
+    "dpr": "像素比",
+    "cores": "邏輯核心",
+    "memory": "記憶體",
+    "touch": "觸控點",
+    "cookies": "Cookie",
+    "online": "連線"
+  },
+  "palette": {
+    "name": "配色方案",
+    "description": "從一個顏色算出互補色、鄰近色和三角配色。",
+    "color": "主色",
+    "base": "主色",
+    "complementary": "互補",
+    "analogous": "鄰近",
+    "triadic": "三角",
+    "split": "分裂互補",
+    "invalid": "請輸入有效的 HEX 顏色，例如 #2aa88f。"
+  },
+  "until": {
+    "name": "距某天還有多久",
+    "description": "看看離某個日期時間還有幾天幾小時，或已經過去多久。",
+    "when": "目標時間",
+    "status": "狀態",
+    "future": "還沒到",
+    "past": "已經過去",
+    "days": "天",
+    "hours": "小時",
+    "minutes": "分鐘",
+    "seconds": "秒",
+    "invalid": "請選擇有效的日期時間。",
+    "reading": "正在讀取…"
+  },
+  "coord": {
+    "name": "經緯度 / 度分秒",
+    "description": "十進制度與度分秒互相轉換，純本地計算。",
+    "hint": "支援十進位或度分秒格式。",
+    "note": "緯度 ±90，經度 ±180。",
+    "decimal": "十進位座標",
+    "toDms": "轉為度分秒",
+    "toDecimal": "轉為十進位",
+    "latDms": "緯度 DMS",
+    "lngDms": "經度 DMS",
+    "lat": "緯度",
+    "lng": "經度",
+    "result": "結果",
+    "invalid": "十進位座標無效",
+    "invalidDms": "度分秒格式無效"
+  },
+  "buqi": {
+    "name": "經濟補償金",
+    "description": "按勞動合同法常見口徑估算經濟補償：工作年限 N 或辭退情形 N+1。",
+    "hint": "填寫工作年限（可用小數，如 5.5 年）與月工資；可切換 N / N+1，並可打開高收入封頂簡化開關。",
+    "note": "本頁為公開法律規則的簡化估算，非法律意見；違法解除的 2N、醫療期、競業限制等情形未覆蓋。具體案件請諮詢專業人士或以裁決為準。",
+    "modeN": "經濟補償 N",
+    "modeN1": "N+1（代通知金示意）",
+    "years": "工作年限（年）",
+    "wage": "月工資（元）",
+    "capToggle": "啟用高收入封頂簡化（年限≤12；工資≤3×社平）",
+    "socialAvg": "當地社平工資（元/月）",
+    "capNote": "高收入勞動者經濟補償年限最高不超過十二年，月工資高於社平三倍的按三倍支付——各地社平公布口徑不同，請自行填寫。",
+    "nMonths": "折算 N（月）",
+    "multiplier": "補償月數",
+    "wageUsed": "計算用月工資",
+    "compensation": "經濟補償（估）",
+    "capsApplied": "封頂情況",
+    "cappedYears": "年限已封頂 12 年",
+    "cappedWage": "工資已按 3×社平封頂",
+    "noCap": "未觸發封頂",
+    "invalid": "請填寫有效的年限與工資。"
+  },
+  "pomodoro": {
+    "name": "番茄鐘",
+    "description": "25 分鐘專注、5 分鐘休息，四個番茄後休息更久。",
+    "hint": "專注 25 分鐘，短休息 5 分鐘。每完成四個番茄，長休息 15 分鐘。到點會響一聲。",
+    "phase": "當前階段",
+    "work": "專注",
+    "short": "短休息",
+    "long": "長休息",
+    "done": "已完成番茄",
+    "start": "開始",
+    "pause": "暫停"
+  },
+  "utm": {
+    "name": "推廣連結",
+    "description": "給網址加上來源、媒介和活動名稱，方便統計點擊從哪來。",
+    "url": "原始網址",
+    "invalid": "請輸入有效網址。"
   }
 }

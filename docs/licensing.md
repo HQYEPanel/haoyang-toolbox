@@ -53,6 +53,7 @@
 | 批次 7（v0.10.0）财税、干支生肖与生活工具 | life-tools / culture-tools / apps/web | — | 纯 TypeScript 实现，无新增第三方依赖 |
 | 批次 8（v0.10.0）农历扩展、日期与中文小工具 | culture-tools / life-tools / apps/web | — | 无新增第三方依赖；万年历复用已有 `tyme4ts`，免疫规划示意表 `yimiao-data.json` 与节假日安排为旧站自有静态数据（MIT） |
 | 批次 9（v0.10.0）实用小工具、文本与 SEO 标签 | text-tools / file-tools / dev-tools / image-tools / life-tools / seo-tools / apps/web | — | 无新增第三方依赖（`slugify` 复用已有 `pinyin-pro`）；`seo-tools` 为新公共包，纯 TypeScript |
+| 批次 10（v0.10.0）实用小工具、链接、时间与补遗 | text-tools / file-tools / seo-tools / life-tools / apps/web | — | 无新增第三方依赖（纯 TypeScript；`randomToken` 使用浏览器 WebCrypto，`colorHarmony` 复用既有颜色换算） |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
 - 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。

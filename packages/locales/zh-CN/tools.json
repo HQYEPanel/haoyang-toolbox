@@ -1787,5 +1787,169 @@
   "htmlstrip": {
     "name": "去掉网页标签",
     "description": "把网页片段里的标签去掉，只留下可读文字。"
+  },
+  "caesar": {
+    "name": "凯撒密码",
+    "description": "把英文字母按固定位数平移，常用来做 ROT13。",
+    "hint": "只移动 A–Z 字母，中文和数字保持原样。平移 13 就是 ROT13。",
+    "shift": "平移位数"
+  },
+  "wordfreq": {
+    "name": "词频统计",
+    "description": "统计一段文字里哪些词或字出现得最多，并估算阅读时间。",
+    "latin": "英文词",
+    "cjk": "汉字",
+    "minutes": "大约阅读",
+    "about": "约 {n} 分钟",
+    "word": "词 / 字",
+    "count": "次数",
+    "empty": "输入文字后即可看到词频。"
+  },
+  "numeronym": {
+    "name": "数字缩写",
+    "description": "把较长的词缩成 i18n 这种首尾字母加中间字数。",
+    "placeholder": "输入英文单词或中文词语"
+  },
+  "token": {
+    "name": "随机令牌",
+    "description": "生成十六进制、网址可用或字母数字的随机字符串，适合当接口令牌。",
+    "hint": "这是随机字符串，不是登录密码。需要密码请用「随机密码」。",
+    "kind": "格式",
+    "hex": "十六进制",
+    "base64url": "网址可用 Base64",
+    "alnum": "字母和数字",
+    "length": "长度",
+    "count": "数量"
+  },
+  "mailto": {
+    "name": "邮件链接",
+    "description": "生成可打开系统邮箱的 mailto 链接，可带主题和正文。",
+    "to": "收件人",
+    "subject": "主题",
+    "body": "正文",
+    "empty": "请填写收件人。",
+    "sampleSubject": "你好",
+    "sampleBody": "这是一封在浏览器里生成的邮件草稿。"
+  },
+  "untrack": {
+    "name": "去掉追踪参数",
+    "description": "从网址里去掉 utm、点击编号等常见追踪参数。",
+    "placeholder": "粘贴带追踪参数的网址",
+    "invalid": "请输入有效网址。"
+  },
+  "vcard": {
+    "name": "姓名",
+    "description": "把姓名、电话和邮箱编成 vCard 文本，可复制或下载。",
+    "hint": "只生成名片文件，不会去查号或上传。电话请填你自己要分享的号码。",
+    "org": "公司 / 组织",
+    "tel": "电话（选填）",
+    "email": "邮箱",
+    "url": "网址",
+    "empty": "请填写姓名。"
+  },
+  "safelink": {
+    "name": "安全链接还原",
+    "description": "从 Outlook 安全链接里取出原来的网址。",
+    "placeholder": "粘贴 safelinks.protection.outlook.com 的链接",
+    "invalid": "没有找到原来的网址，请确认这是 Outlook 安全链接。"
+  },
+  "device": {
+    "name": "本机概况",
+    "description": "查看这台设备的屏幕、语言和浏览器信息，不上传到服务器。",
+    "hint": "以下信息来自你的浏览器，只会显示在这一页。",
+    "reading": "正在读取…",
+    "browser": "浏览器",
+    "os": "系统",
+    "language": "语言",
+    "timezone": "时区",
+    "screen": "屏幕",
+    "viewport": "窗口",
+    "dpr": "像素比",
+    "cores": "逻辑核心",
+    "memory": "内存",
+    "touch": "触控点",
+    "cookies": "Cookie",
+    "online": "联网"
+  },
+  "palette": {
+    "name": "配色方案",
+    "description": "从一个颜色算出互补色、邻近色和三角配色。",
+    "color": "主色",
+    "base": "主色",
+    "complementary": "互补",
+    "analogous": "邻近",
+    "triadic": "三角",
+    "split": "分裂互补",
+    "invalid": "请输入有效的 HEX 颜色，例如 #2aa88f。"
+  },
+  "until": {
+    "name": "距某天还有多久",
+    "description": "看看离某个日期时间还有几天几小时，或已经过去多久。",
+    "when": "目标时间",
+    "status": "状态",
+    "future": "还没到",
+    "past": "已经过去",
+    "days": "天",
+    "hours": "小时",
+    "minutes": "分钟",
+    "seconds": "秒",
+    "invalid": "请选择有效的日期时间。",
+    "reading": "正在读取…"
+  },
+  "coord": {
+    "name": "经纬度 / 度分秒",
+    "description": "十进制度与度分秒互相转换，纯本地计算。",
+    "hint": "支持 39.9042, 116.4074 或 39°54'15\"N 形式。",
+    "note": "半球可用 N/S/E/W；纬度 ±90，经度 ±180。",
+    "decimal": "十进制坐标",
+    "toDms": "转为度分秒",
+    "toDecimal": "转为十进制",
+    "latDms": "纬度 DMS",
+    "lngDms": "经度 DMS",
+    "lat": "纬度",
+    "lng": "经度",
+    "result": "结果",
+    "invalid": "十进制坐标无效",
+    "invalidDms": "度分秒格式无效"
+  },
+  "buqi": {
+    "name": "经济补偿金",
+    "description": "按劳动合同法常见口径估算经济补偿：工作年限 N 或辞退情形 N+1。",
+    "hint": "填写工作年限（可用小数，如 5.5 年）与月工资；可切换 N / N+1，并可打开高收入封顶简化开关。",
+    "note": "本页为公开法律规则的简化估算，非法律意见；违法解除的 2N、医疗期、竞业限制等情形未覆盖。具体案件请咨询专业人士或以裁决为准。",
+    "modeN": "经济补偿 N",
+    "modeN1": "N+1（代通知金示意）",
+    "years": "工作年限（年）",
+    "wage": "月工资（元）",
+    "capToggle": "启用高收入封顶简化（年限≤12；工资≤3×社平）",
+    "socialAvg": "当地社平工资（元/月）",
+    "capNote": "高收入劳动者经济补偿年限最高不超过十二年，月工资高于社平三倍的按三倍支付——各地社平公布口径不同，请自行填写。",
+    "nMonths": "折算 N（月）",
+    "multiplier": "补偿月数",
+    "wageUsed": "计算用月工资",
+    "compensation": "经济补偿（估）",
+    "capsApplied": "封顶情况",
+    "cappedYears": "年限已封顶 12 年",
+    "cappedWage": "工资已按 3×社平封顶",
+    "noCap": "未触发封顶",
+    "invalid": "请填写有效的年限与工资。"
+  },
+  "pomodoro": {
+    "name": "番茄钟",
+    "description": "25 分钟专注、5 分钟休息，四个番茄后休息更久。",
+    "hint": "专注 25 分钟，短休息 5 分钟。每完成四个番茄，长休息 15 分钟。到点会响一声。",
+    "phase": "当前阶段",
+    "work": "专注",
+    "short": "短休息",
+    "long": "长休息",
+    "done": "已完成番茄",
+    "start": "开始",
+    "pause": "暂停"
+  },
+  "utm": {
+    "name": "推广链接",
+    "description": "给网址加上来源、媒介和活动名称，方便统计点击从哪来。",
+    "url": "原始网址",
+    "invalid": "请输入有效网址。"
   }
 }

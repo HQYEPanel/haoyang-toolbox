@@ -129,3 +129,4 @@ export {
   type CharCodeRow,
   type NormalizedEmail,
 } from "./misc";
+export { caesarShift, toNumeronym, wordFreq, type WordFreqRow, type WordFreqStats } from "./misc";

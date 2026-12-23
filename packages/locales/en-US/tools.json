@@ -1787,5 +1787,169 @@
   "htmlstrip": {
     "name": "Strip HTML",
     "description": "Remove tags from an HTML snippet and keep the readable text."
+  },
+  "caesar": {
+    "name": "Caesar cipher",
+    "description": "Shift English letters by a fixed amount. Shift 13 is ROT13.",
+    "hint": "Only A–Z letters move. Chinese and digits stay as they are. Shift 13 is ROT13.",
+    "shift": "Shift"
+  },
+  "wordfreq": {
+    "name": "Word frequency",
+    "description": "See which words or characters appear most, and estimate reading time.",
+    "latin": "Latin words",
+    "cjk": "CJK characters",
+    "minutes": "Reading time",
+    "about": "About {n} min",
+    "word": "Word / char",
+    "count": "Count",
+    "empty": "Type text to see frequencies."
+  },
+  "numeronym": {
+    "name": "Numeronym",
+    "description": "Shorten long words like internationalization to i18n.",
+    "placeholder": "Type English or Chinese words"
+  },
+  "token": {
+    "name": "Random tokens",
+    "description": "Generate hex, URL-safe, or alphanumeric strings for API tokens.",
+    "hint": "These are random strings, not login passwords. Use Password generator for those.",
+    "kind": "Format",
+    "hex": "Hexadecimal",
+    "base64url": "URL-safe Base64",
+    "alnum": "Letters and digits",
+    "length": "Length",
+    "count": "Count"
+  },
+  "mailto": {
+    "name": "Mail links",
+    "description": "Build a mailto link with subject and body that opens the system mail app.",
+    "to": "To",
+    "subject": "Subject",
+    "body": "Body",
+    "empty": "Enter a recipient.",
+    "sampleSubject": "Hello",
+    "sampleBody": "This is a draft composed in your browser."
+  },
+  "untrack": {
+    "name": "Strip tracking",
+    "description": "Remove utm tags, click IDs, and other common tracking parameters from a URL.",
+    "placeholder": "Paste a URL with tracking parameters",
+    "invalid": "Enter a valid URL."
+  },
+  "vcard": {
+    "name": "Name",
+    "description": "Turn a name, phone, and email into vCard text you can copy or download.",
+    "hint": "This only builds a contact file. Nothing is looked up or uploaded. Enter a number you want to share.",
+    "org": "Organization",
+    "tel": "Phone (optional)",
+    "email": "Email",
+    "url": "URL",
+    "empty": "Enter a name."
+  },
+  "safelink": {
+    "name": "Safe Link decode",
+    "description": "Recover the original URL from an Outlook Safe Link.",
+    "placeholder": "Paste a safelinks.protection.outlook.com URL",
+    "invalid": "No original URL found. Check that this is an Outlook Safe Link."
+  },
+  "device": {
+    "name": "This device",
+    "description": "Screen, language, and browser details for this device. Nothing is uploaded.",
+    "hint": "This comes from your browser and stays on this page.",
+    "reading": "Reading…",
+    "browser": "Browser",
+    "os": "OS",
+    "language": "Language",
+    "timezone": "Time zone",
+    "screen": "Screen",
+    "viewport": "Window",
+    "dpr": "Pixel ratio",
+    "cores": "Logical cores",
+    "memory": "Memory",
+    "touch": "Touch points",
+    "cookies": "Cookies",
+    "online": "Online"
+  },
+  "palette": {
+    "name": "Color palette",
+    "description": "Build complementary, analogous, and triadic colors from one hex value.",
+    "color": "Base color",
+    "base": "Base",
+    "complementary": "Complement",
+    "analogous": "Analogous",
+    "triadic": "Triadic",
+    "split": "Split complement",
+    "invalid": "Enter a valid HEX color such as #2aa88f."
+  },
+  "until": {
+    "name": "Time until",
+    "description": "See how many days and hours remain until a date, or how long ago it was.",
+    "when": "Target time",
+    "status": "Status",
+    "future": "Upcoming",
+    "past": "Already past",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "invalid": "Pick a valid date and time.",
+    "reading": "Reading…"
+  },
+  "coord": {
+    "name": "Lat/Lng ↔ DMS",
+    "description": "Convert decimal degrees and degrees-minutes-seconds locally.",
+    "hint": "Accepts 39.9042, 116.4074 or DMS text.",
+    "note": "Latitude ±90, longitude ±180.",
+    "decimal": "Decimal pair",
+    "toDms": "To DMS",
+    "toDecimal": "To decimal",
+    "latDms": "Latitude DMS",
+    "lngDms": "Longitude DMS",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "result": "Result",
+    "invalid": "Invalid decimal coordinates",
+    "invalidDms": "Invalid DMS"
+  },
+  "buqi": {
+    "name": "Severance compensation",
+    "description": "Rough Labor-Contract-Law economic compensation: N months of wage, or N+1 for a notice-pay sketch.",
+    "hint": "Enter years of service (decimals OK, e.g. 5.5) and monthly wage; switch N / N+1 and optionally enable a simplified high-income cap.",
+    "note": "Simplified public-rule estimate — not legal advice. Unlawful-termination 2N, medical leave, non-competes, and other cases are out of scope. Seek professionals or rely on a ruling for real cases.",
+    "modeN": "Compensation N",
+    "modeN1": "N+1 (notice-pay sketch)",
+    "years": "Years of service",
+    "wage": "Monthly wage (CNY)",
+    "capToggle": "Enable high-income caps (years ≤ 12; wage ≤ 3× local average)",
+    "socialAvg": "Local average social wage (CNY/month)",
+    "capNote": "For high earners, compensation years are often capped at 12 and the monthly wage at 3× the local average — enter your city’s published average yourself.",
+    "nMonths": "N (months)",
+    "multiplier": "Pay months",
+    "wageUsed": "Wage used",
+    "compensation": "Compensation (est.)",
+    "capsApplied": "Caps",
+    "cappedYears": "Years capped at 12",
+    "cappedWage": "Wage capped at 3× average",
+    "noCap": "No cap triggered",
+    "invalid": "Enter valid years and wage."
+  },
+  "pomodoro": {
+    "name": "Pomodoro timer",
+    "description": "Focus for 25 minutes, rest for 5. After four pomodoros, take a longer break.",
+    "hint": "25 minutes of focus and a 5-minute break. After four pomodoros, rest 15 minutes. A beep plays when time is up.",
+    "phase": "Phase",
+    "work": "Focus",
+    "short": "Short break",
+    "long": "Long break",
+    "done": "Pomodoros done",
+    "start": "Start",
+    "pause": "Pause"
+  },
+  "utm": {
+    "name": "Campaign links",
+    "description": "Add source, medium, and campaign names to a URL so you can see where clicks came from.",
+    "url": "Original URL",
+    "invalid": "Enter a valid URL."
   }
 }

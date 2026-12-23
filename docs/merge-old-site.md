@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7、批次 8 与批次 9 对应 **v0.10.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7、批次 8、批次 9 与批次 10 对应 **v0.10.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -482,14 +482,65 @@
 
 剩余（146 个）：财税其余（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、pp 等）、农历扩展剩余（lunar 旧版、buqi 经济补偿金等）、更多生活（coord、odds、unit 扩展等）、实用小工具（findrep、token、palette、wordfreq、until、safelink、device、utm、mailto、untrack、vcard、pomodoro 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余 13 个、趣味类 21 个；目录 / admin / pay 不并入。
 
+## 3.11 批次 10 · 实用小工具、链接、时间与补遗（v0.10.0 开发中，已完成 15 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
+|---|---|---|---|
+| `caesar` | caesar | 文本处理 | 凯撒密码：A–Z 字母按 0–25 平移（ROT13 一键），中文、数字与符号不动 |
+| `wordfreq` | wordfreq | 文本处理 | 词频统计：英文词（不分大小写）与单字汉字计数，按次数降序、同频字典序，最多 80 行；按 200 词/分与 300 字/分估算阅读时间 |
+| `numeronym` | numeronym | 文本处理 | 数字缩写：≥4 字母的词缩成首尾 + 中间字数（internationalization → i18n），中文词与短词原样保留 |
+| `token` | token | 文件与开发 | 随机令牌：hex / base64url / alnum 三种格式，长度 8–64（核心夹取 4–128）、1–20 条批量生成（`crypto.getRandomValues`） |
+| `mailto` | mailto | 文件与开发 | 邮件链接：收件人 + Cc / Bcc / 主题 / 正文生成 `mailto:`，空格按 `%20` 编码 |
+| `untrack` | untrack | 文件与开发 | 去掉追踪参数：删除 utm_*、fbclid、gclid、msclkid、mc_eid、spm 等，保留业务参数与锚点 |
+| `vcard` | vcard | 文件与开发 | 电子名片：vCard 3.0（CRLF、转义 `\ , ;` 与换行），可复制或下载 `contact.vcf` |
+| `safelink` | safelink | 文件与开发 | 安全链接还原：从 Outlook safelinks 的 `url` / `u` / `q` 参数逐层解码（最多 3 层），只接受 http(s) |
+| `device` | device | 文件与开发 | 本机概况：浏览器 / 系统 / 语言 / 时区 / 屏幕 / 窗口 / 像素比 / 核心数 / 内存 / 触控点 / Cookie / 联网状态（仅本页显示） |
+| `palette` | palette | 图片处理 | 配色方案：主色 → 互补、邻近 ±30°、三角 ±120°、分裂互补 ±150°，8 个色块 + 行文本一键复制 |
+| `until` | until | 生活计算 | 距某天还有多久：每秒刷新，显示还没到 / 已经过去与天 / 时 / 分 / 秒 |
+| `coord` | coord | 生活计算 | 经纬度 ↔ 度分秒：`39.9042, 116.4074` 与 `39°54'15.12"N` 互转，纬度 ±90、经度 ±180，秒进位 |
+| `buqi` | buqi | 生活计算 | 经济补偿金：工作年限折算 N（整年 + 余下 ≥6 月计 1 月、<6 月计 0.5 月），N / N+1，可开高收入封顶（年限 ≤12、工资 ≤3× 社平） |
+| `pomodoro` | pomodoro | 生活计算 | 番茄钟：25 分钟专注 / 5 分钟短休息 / 每 4 个番茄 15 分钟长休息，rAF 计时、暂停 / 重置、到点 WebAudio 双响 |
+| `utm` | utm | SEO 与运营 | UTM 推广链接：设置 / 更新 / 清除 utm_source、medium、campaign、term、content，保留原参数、锚点并补全协议 |
+
+**未单独并入**：旧站 `findrep`（查找替换）与本仓库 v0.1.0 已有的 `text-replace`（批量替换：正则 / 忽略大小写 / 计数）功能重复，不另建工具；`docs/legacy-tools-inventory.md` 中标记为「已覆盖 → `text-replace`」。
+
+代码结构变化：
+
+- `packages/text-tools` 的 `misc.ts` 新增 `toNumeronym`、`wordFreq`（`WordFreqRow` / `WordFreqStats`）、`caesarShift`。
+- `packages/file-tools`：`generate.ts` 新增 `randomToken` / `TokenKind`；`color.ts` 新增 `hslToHex`、`colorHarmony` / `ColorHarmony`；新增 `link.ts`（`buildMailto`、`stripTracking`、`decodeSafelink`）与 `vcard.ts`（`buildVcard`）。
+- `packages/seo-tools` 新增 `utm.ts`（`buildUtm` / `UtmFields`）。
+- `packages/life-tools` 新增 `coord.ts`（`decimalToDms`、`dmsToDecimal`、`formatDms`、`parseDmsText`、`parsePair`）与 `buqi.ts`（`serviceToN`、`calcBuqi`），`misc.ts` 新增 `untilParts`、`formatCountdown`。
+- 新增 4 个测试文件共 24 个用例：text-tools 4、file-tools 8、seo-tools 3、life-tools 9。
+- `catalog.ts` 由 145 项增至 **160 项：157 个可用 + 3 个规划中**；文本处理 26 → 29、文件与开发 40 → 46、图片处理 24 → 25、生活计算 45 → 49、SEO 与运营 1 → 2。
+- 三语：迁移 15 个工具，补 `pomodoro.start/pause`、`mailto.sampleSubject/sampleBody`；zh-CN 文案 1549 → **1683 条**。
+- 测试：211 → **235 个**。
+
+与旧站实现的有意差异：
+
+- `pomodoro` 不再借用旧站 `timer` 工具按钮文案，新增 `pomodoro.start` / `pomodoro.pause`；逻辑改为 Vue 组合式实现，卸载时取消动画帧并关闭 WebAudio。
+- `token` 的 base64url 直接用 URL 安全字母表编码随机字节（不再经 `btoa` 再替换），输出等价且不依赖 `btoa`。
+- `mailto`、`vcard`、`palette` 等默认示例去掉 VOMCOM 品牌；`vcard` 下载复用统一 `triggerDownload`。
+- `device` 在 `onMounted` 采集一次快照、用 `computed` 生成文案，切换语言后标签即时跟随（旧站仅在挂载时按当时语言生成）。
+- `palette` 颜色选择器与 HEX 输入联动，非法 HEX 时隐藏色板并提示（旧站保留上一次色板）。
+- `coord` 出错时同时清空主结果（旧站保留上一次结果），避免旧值误导。
+- `findrep` 未迁移（由现有 `text-replace` 覆盖）。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 1683 条 / 160 工具、typecheck、235 tests、Web 构建。
+- 无头 Chrome 真实交互验收 **16/16 通过**：首页 160 张卡片（157 可用 + 3 规划）；凯撒 ROT13 默认 `Uryyb UNBLNAT 2026`、平移 1 `abc→bcd`、ROT13 按钮 `abc→nop`；词频 `go go stop 中文字` → 3 / 3 / 约 1 分钟与 `go:2`；数字缩写 `i18n l10n` 与 `h5g 中文词 H3o, W3d!`；随机令牌 5×32 hex / 2×16 base64url / 3×8 alnum；邮件链接默认参数与 `mailto:a@b.com?cc=c%40d.com&subject=Test&body=Hi`、空收件人报错；去追踪默认 `?page=2`、纯 utm → `https://example.com/`、非法网址报错；vCard 8 行、空姓名报错、`张三` + 电话且无 ORG；安全链接默认 `https://example.com/zh-CN`、缺 url 报错、嵌套编码 `https://example.org/a`；本机概况 12 行（Chrome / Windows 10 / 11 / 是 / 800 × 600）；配色 8 色块、红色 → `#00ffff` / `#00ff00` / `#0000ff` / `#007fff`、非法 HEX 报错；距某天还有多久未来 2 天 3 小时与过去 1 天 5 小时；经纬度 `39°54'15.12"N` / `116°24'26.64"E` ↔ `31.23, 121.47` 与两类非法报错；经济补偿金 6/6/¥12000.00/¥72000.00、N+1 ¥84000.00、封顶 12/¥30000.00/¥360000.00、负数年限报错；番茄钟 25:00 → 24:59 → 暂停保持 → 清空复位；UTM 默认 3 参数、更新 / 清除与空网址报错。
+- 体积：首页主包 373.3 KB（gzip 140.5 KB）；15 个新工具组件 1.4–4.4 KB。
+
+剩余（130 个待迁移，另 2 个不单独并入：`findrep` 已覆盖、`payqr` 需服务端短链）：财税与劳动（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、gouzhishui、tqhk、nianjia、yanglao、jingye、jiaqi、shiyongqi、lunar 旧版等）、更多生活计算（houseshare、blood、heartrate、powerbill、parcel、shift、parking、lease、trip、acsize、tile、recipe、paint、curtain、wallpaper、wind、dew、heat、goal、luggage、due、kin、gas 等）、实用小工具（timer、stopwatch、emoji、typing、reaction、wheel、gradient、favicon、metro、noise、draw、sign、morse、piano、speech、lucky、hitokoto、ascii 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask、punycode 等）、趣味类 21 个；目录 / admin / pay 不并入。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
 |---|---|---|
-| ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器与 `findrep` 留待后续 |
+| ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器留待后续（`findrep` 已由现有 `text-replace` 覆盖，见 3.11） |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）已完成；剩余财税、更多生活计算与剩余小工具 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）已完成；剩余财税、更多生活计算、剩余小工具与趣味类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网”；`holiday` 已在批次 8 改为内置 2025 / 2026 静态数据 |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
@@ -510,5 +561,6 @@
 - 批次 7（财税、干支生肖与生活计算 15 个）无新增第三方依赖（纯 TypeScript 实现）。
 - 批次 8（农历扩展、日期与中文小工具 12 个）无新增第三方依赖：万年历复用既有 `tyme4ts`；免疫规划示意表 `yimiao-data.json` 与节假日安排均为旧站自有静态数据（MIT）。
 - 批次 9（实用小工具、文本与 SEO 标签 16 个）无新增第三方依赖：`slugify` 复用既有 `pinyin-pro`；新增第 12 个公共包 `packages/seo-tools`（MIT，纯 TS）。
+- 批次 10（实用小工具、链接、时间与补遗 15 个）无新增第三方依赖（纯 TypeScript；`randomToken` 使用浏览器 WebCrypto，`colorHarmony` 复用既有颜色换算）。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

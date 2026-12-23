@@ -77,3 +77,45 @@ export function createUlid(now = Date.now()): string {
   if (bits) rand += ULID_ALPHA[(acc << (5 - bits)) & 31];
   return timePart + rand.slice(0, 16);
 }
+
+/* ---------- 随机令牌 ---------- */
+
+export type TokenKind = "hex" | "base64url" | "alnum";
+
+const TOKEN_ALNUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+const TOKEN_B64URL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+
+/**
+ * 生成随机令牌字符串（长度夹取 4–128）：
+ * hex 为小写十六进制；base64url 为 URL 安全 Base64（无 = 填充）；alnum 为大小写字母 + 数字。
+ */
+export function randomToken(length: number, kind: TokenKind): string {
+  const n = Math.min(128, Math.max(4, Math.round(Number.isFinite(length) ? length : 32)));
+  if (kind === "hex") {
+    const bytes = new Uint8Array(Math.ceil(n / 2));
+    crypto.getRandomValues(bytes);
+    return [...bytes]
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("")
+      .slice(0, n);
+  }
+  if (kind === "base64url") {
+    const bytes = new Uint8Array(n);
+    crypto.getRandomValues(bytes);
+    let out = "";
+    for (let i = 0; i < bytes.length; i += 3) {
+      const b0 = bytes[i];
+      const b1 = bytes[i + 1];
+      const b2 = bytes[i + 2];
+      out += TOKEN_B64URL[b0 >> 2];
+      if (i + 1 < bytes.length) out += TOKEN_B64URL[((b0 & 3) << 4) | (b1 >> 4)];
+      if (i + 2 < bytes.length) {
+        out += TOKEN_B64URL[((b1 & 15) << 2) | (b2 >> 6)] + TOKEN_B64URL[b2 & 63];
+      }
+    }
+    return out.slice(0, n);
+  }
+  const bytes = new Uint8Array(n);
+  crypto.getRandomValues(bytes);
+  return [...bytes].map((byte) => TOKEN_ALNUM[byte % TOKEN_ALNUM.length]).join("");
+}
