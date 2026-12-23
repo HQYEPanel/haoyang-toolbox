@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7、批次 8、批次 9、批次 10、批次 11 与批次 12 对应 **v0.10.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7、批次 8、批次 9、批次 10、批次 11、批次 12 与批次 13 对应 **v0.10.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -628,6 +628,51 @@
 
 剩余（95 个待迁移，另 2 个已覆盖：`findrep` → `text-replace`、`leave` → `nianjia`；`payqr` 需服务端短链）：更多生活计算（curtain、wallpaper、onerm、stats、splitpct、luggage、due、kin、heartrate、worktime、cash、papersize、fontsize、ruler、fuel、jiaqi、contrast、passcheck、wordcount、calc、symbols、gradient 等）、实用小工具（timer、stopwatch、emoji、typing、reaction、wheel、favicon、metro、noise、draw、sign、ascii、piano、speech、morse、lucky、hitokoto、article、randcolor、randnum、textimg、idbg、svgph、lunar 旧版、cert、docx 等）、联网查询类 26+（需桌面端或本地服务）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask、punycode 等）、趣味类。目录 / admin / pay 不并入。
 
+## 3.14 批次 13 · 生活小工具、纸张与文本统计（v0.10.0 开发中，已完成 16 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
+|---|---|---|---|
+| `curtain` | curtain | 生活计算 | 窗帘布：窗宽 × 褶皱倍数 ÷ 布宽（向上取整）得幅数，每幅按帘长 + 0.2 米做边 |
+| `wallpaper` | wallpaper | 生活计算 | 壁纸用量：2 × (长 + 宽) × 层高，按每卷 10 米 × 0.53 米与损耗向上取整 |
+| `onerm` | onerm | 生活计算 | 一次最大力量：1–20 次 → Epley 与 Brzycki 估算（1 次即重量本身） |
+| `stats` | stats | 生活计算 | 数字统计：从文本抽出数字（含负号 / 小数）→ 个数、合计、平均、中位数、最小、最大 |
+| `splitpct` | splitpct | 生活计算 | 按份分钱：总金额按 3:2:1 等 2–12 个正数份数分配，显示「第 N 份 (份数)」 |
+| `luggage` | luggage | 生活计算 | 行李额：免费额、实重、超重单价 → 超重公斤与估算费用 |
+| `due` | due | 生活计算 | 预产期：末次月经 + 280 天，已孕周数 / 天数与距预产期天数（未来日期报错） |
+| `heartrate` | heartrate | 生活计算 | 心率区间：220 − 年龄，五区 50–100%；填安静心率改用 Karvonen 储备心率 |
+| `worktime` | worktime | 生活计算 | 工时统计：上班 / 下班（跨夜自动 +24h）− 休息分钟 → 每天、多天合计与超 8 小时加班 |
+| `cash` | cash | 生活计算 | 钞票拆分：按分计算，100 / 50 / 20 / 10 / 5 / 1 / 0.5 / 0.1 面额张数与合计张数 |
+| `papersize` | papersize | 生活计算 | 纸张尺寸：A0–A6、B4 / B5、Letter / Legal 预设或自定义，毫米 / 英寸 / DPI 像素 |
+| `jiaqi` | jiaqi | 生活计算 | 法定假期天数：7 类假别国标天数 + 详情说明 + 2–3 个省份延长示例（静态数据） |
+| `fuel` | fuel | 生活计算 | 油费花费：单程 / 往返里程 × 油耗 × 油价，附 5 地区 × 4 油品参考价可一键填入 |
+| `wordcount` | wordcount | 生活计算 | 字数统计：字符、不含空白、按空白分词、行数、汉字数 |
+| `contrast` | contrast | 生活计算 | 颜色对比度：WCAG 相对亮度对比度与 AA / AA 大号字 / AAA / AAA 大号字通过情况 + 预览 |
+| `passcheck` | passcheck | 生活计算 | 密码强度：长度 / 字符种类（0–4 分，五档）+ 字符池 log2 熵（bit） |
+
+代码结构变化：
+
+- `packages/life-tools` 新增 `life-misc.ts`：`curtainNeed`、`wallpaperNeed`、`oneRepMax`、`numberStats`、`splitByParts`、`luggageFee`、`dueFromLmp`、`calcHeartRate`、`calcWorktime`、`splitCash`、`paperPixels` / `PAPER_SIZES`、`JIAQI_ITEMS` / `getJiaqi`、`calcFuelTrip` / `FUEL_REF_PRICES`、`wordCount`、`contrastRatio` / `wcagLabel`、`passwordStrength`。
+- 新增 `packages/life-tools/src/batch13.test.ts` 共 16 个用例；`index.ts` 导出新增 16 个函数与常量 / 类型。
+- `catalog.ts` 由 194 项增至 **210 项：207 个可用 + 3 个规划中**；生活计算 83 → 99。
+- 三语：迁移 16 个工具的旧词条；`fuel` 的 `region.*` 与 `region`（地区标签）冲突，合并脚本将其重命名为 `regionNames.*`，组件同步使用；zh-CN 文案 2164 → **2378 条**。
+- 测试：270 → **286 个**。
+
+与旧站实现的有意差异：
+
+- `wordcount` 的统计逻辑移入 `life-misc.ts` 的 `wordCount()`，组件只保留文本框与展示；`cash` 通过 `splitCash` 返回面额行，按「面额 元 / 张数」展示。
+- `due` 在每次计算时读取当前日期；`heartrate` 安静心率留空按 0 处理；`papersize` 修改宽高后自动切到「自定义」规格。
+- `contrast` 颜色输入非法时保留上次色块仅做错误提示，颜色选择器与文本框双向同步，规范化 3 位 HEX。
+- `fuel` 参考价按钮使用 `regionNames.*` 标签；`jiaqi` 无省份示例时显示「地方常有延长」提示。
+- 再次统一输入读取为 `String(v ?? "").trim()`，避免 `type=number` 与 `.trim()` 冲突。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 2378 条 / 210 工具、typecheck、286 tests、Web 构建。
+- 无头 Chrome 真实交互验收 **17/17 通过**：首页 210 张卡片（207 可用 + 3 规划）；窗帘 2 幅 / 5.60 与窗宽 0.1 报错；壁纸 40.50 / 9 与层高 1 报错；1RM 76.0 / 74.5 与 21 次报错；数字统计两段输入与 abc 报错；按份分钱 1500 / 1000 / 500 与标签「第 1 (3)」、份数不足报错；行李 3.5 / 700.00、不超重 0.0 / 0.00、负单价报错；预产期 2026-10-08 / 50 周 + 6 天 / 已过 76 天（按运行日动态计算）与空日期报错；心率 190 与五区、安静心率 60 → 125–138…177–190、年龄 9 报错；工时 8.00/8.00/0.00、跨夜 7.50/37.50/0.00、加班 11.00/22.00/6.00 与非法时间报错；钞票 186.7 → 9 张与面额行、金额 0 报错；纸张 A4@300 → 2480×3508、DPI 96 → 794×1123、宽 0 报错；假期婚假 3 天、产假 98 天 + 北京/广东/上海示例、年假 noNational；油费 300/7.5/8 → 22.50 / ¥180.00 / ¥0.60、往返 45.00 / ¥360.00、92 号参考价 7.50 → ¥168.75、0/0 报错；字数 0 与 18/15/4/2/5；对比度 18.88 : 1 全通过、#777777 → 4.48 : 1 未通过/通过/未通过/未通过、非法颜色报错；密码强度空态提示、abc → 很弱 / 14 bits / 1、Abcdefgh1234! → 很强 / 85 bits / 4。
+- 体积：首页主包 470.4 KB（gzip 176.1 KB）；16 个新工具组件 1.2–4.0 KB；共享块 life-misc 5.9 KB。
+
+剩余（79 个待迁移，另 2 个已覆盖：`findrep` → `text-replace`、`leave` → `nianjia`；`payqr` 需服务端短链）：联网与查询类 26+（weather、ip、fx、dog、cat、bingpic、whois、dns、http、icp、phone、zip、areacode、macoui、pubdns、iptoolbox、ean、imei、onthisday、kuaidi、travelid、hotline、chengyu、fapiao、adcode、hanzi 等）、实用小工具（img64、symbols、calc、svgph、lunar 旧版、textimg、idbg、gradient、favicon、sign、eyedrop、fontsize、ruler、snapshot、shift、paint、cert、docx 等）、开发辅助（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask、punycode 等）、趣味类（stopwatch、timer、emoji、typing、reaction、wheel、metro、noise、draw、article、ascii、piano、speech、morse、lucky、hitokoto、record、randcolor、randnum 等）。目录 / admin / pay 不并入。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
@@ -635,7 +680,7 @@
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器留待后续（`findrep` 已由现有 `text-replace` 覆盖，见 3.11） |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）已完成；剩余更多生活计算、剩余小工具与趣味类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）已完成；剩余剩余小工具、开发辅助与趣味类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网”；`holiday` 已在批次 8 改为内置 2025 / 2026 静态数据 |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
@@ -659,5 +704,6 @@
 - 批次 10（实用小工具、链接、时间与补遗 15 个）无新增第三方依赖（纯 TypeScript；`randomToken` 使用浏览器 WebCrypto，`colorHarmony` 复用既有颜色换算）。
 - 批次 11（财税劳动、贷款储蓄与法律估算 18 个）无新增第三方依赖（纯 TypeScript 数学估算）。
 - 批次 12（生活杂项估算 16 个）无新增第三方依赖（纯 TypeScript 数学估算）。
+- 批次 13（生活小工具、纸张与文本统计 16 个）无新增第三方依赖（纯 TypeScript）。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

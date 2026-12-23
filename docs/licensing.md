@@ -56,6 +56,7 @@
 | 批次 10（v0.10.0）实用小工具、链接、时间与补遗 | text-tools / file-tools / seo-tools / life-tools / apps/web | — | 无新增第三方依赖（纯 TypeScript；`randomToken` 使用浏览器 WebCrypto，`colorHarmony` 复用既有颜色换算） |
 | 批次 11（v0.10.0）财税劳动、贷款储蓄与法律估算 | life-tools / apps/web | — | 无新增第三方依赖（纯 TypeScript 数学估算） |
 | 批次 12（v0.10.0）生活杂项估算 | life-tools / apps/web | — | 无新增第三方依赖（纯 TypeScript 数学估算） |
+| 批次 13（v0.10.0）生活小工具、纸张与文本统计 | life-tools / apps/web | — | 无新增第三方依赖（纯 TypeScript） |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
 - 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。

@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 13 · 生活小工具、纸张与文本统计（16 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 16 个工具：窗帘布、壁纸用量、一次最大力量、数字统计、按份分钱、行李额、预产期、心率区间、工时统计、钞票拆分、纸张尺寸、法定假期天数、油费花费、字数统计、颜色对比度、密码强度。
+- `life-tools` 新增 `life-misc.ts`（curtainNeed / wallpaperNeed / oneRepMax / numberStats / splitByParts / luggageFee / dueFromLmp / calcHeartRate / calcWorktime / splitCash / paperPixels / JIAQI_ITEMS / calcFuelTrip / wordCount / contrastRatio / passwordStrength）；新增 16 个单元测试。
+- 工具目录 194 项 → 210 项（207 可用 + 3 规划中）；生活计算 83 → 99；三语词条脚本迁移（zh-CN 2164 → 2378 条，`fuel` 地区名改用 `regionNames.*` 避免键冲突）。
+- 单元测试 270 → 286 个；无头 Chrome 交互验收 17/17 通过。
+- 更新 `docs/merge-old-site.md`（新增 3.14 批次 13）、`docs/legacy-tools-inventory.md`（已并 201 / 待迁 79 / 已覆盖 2）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+
 ### 新增：合并旧工具站批次 12 · 生活杂项估算（16 个工具）
 
 - 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 16 个工具：合租分摊、血型遗传、排卵期、油耗计算、阶梯电费、快递体积重、租房费用、出行油费、停车费、空调匹数、瓷砖用量、食谱缩放、体感温度、风寒指数、露点温度、存款目标。
