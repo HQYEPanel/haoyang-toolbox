@@ -1658,5 +1658,134 @@
       "langfang": "廊坊部分區域曾有尾號或區域限行；請以當地交管為準。",
       "chengdu": "成都更多見重大活動或階段性措施，未必有全年固定本地尾號表；表中配對僅作對照示意。"
     }
+  },
+  "lorem": {
+    "name": "佔位假文",
+    "description": "產生 Lorem ipsum 段落，用來填版式。",
+    "count": "段落數"
+  },
+  "slugify": {
+    "name": "網址別名",
+    "description": "把標題轉成網址可用的短名字，中文會先轉拼音。",
+    "placeholder": "輸入標題或一句話"
+  },
+  "roman": {
+    "name": "羅馬數字",
+    "description": "阿拉伯數字與羅馬數字互相轉換，範圍 1–3999。",
+    "input": "數字或羅馬數字",
+    "range": "請輸入 1 到 3999 的整數",
+    "invalid": "羅馬數字無效"
+  },
+  "nato": {
+    "name": "電話拼讀",
+    "description": "把字母和數字轉成電話裡常用的拼讀詞，避免聽錯。",
+    "placeholder": "輸入姓名、航班號或編號"
+  },
+  "binary": {
+    "name": "文字與二進位",
+    "description": "把文字轉成 0 和 1，或把二進位還原成文字。",
+    "invalid": "二進位長度必須是 8 的倍數，且編碼有效。",
+    "encode": "文字 → 二進位",
+    "decode": "二進位 → 文字"
+  },
+  "mime": {
+    "name": "檔案類型",
+    "description": "按副檔名或類型名查找常見檔案的 MIME 類型。",
+    "placeholder": "副檔名或類型，例如 png、json",
+    "empty": "沒有匹配的常見類型。",
+    "ext": "副檔名",
+    "type": "MIME 類型"
+  },
+  "emailnorm": {
+    "name": "信箱正規化",
+    "description": "去掉大小寫差異；Gmail 還會忽略點和加號標籤。",
+    "placeholder": "信箱地址",
+    "invalid": "請輸入有效信箱。",
+    "local": "使用者名稱",
+    "domain": "網域",
+    "tag": "加號標籤",
+    "canonical": "正規化地址",
+    "hint": "Gmail / Googlemail 會忽略使用者名稱裡的點和 + 後面的標籤。其他信箱通常只統一小寫。"
+  },
+  "obfuscate": {
+    "name": "文字打碼",
+    "description": "把姓名、號碼或信箱中間字換成星號，方便截圖分享。",
+    "placeholder": "輸入要打碼的文字"
+  },
+  "eta": {
+    "name": "還要多久",
+    "description": "按已經完成的數量和用時，估算還要多久做完。",
+    "total": "總量",
+    "done": "已完成",
+    "minutes": "已用分鐘",
+    "remaining": "剩餘",
+    "percent": "進度",
+    "finish": "預計完成",
+    "rate": "速度",
+    "leftTime": "剩餘時間",
+    "invalid": "請輸入有效數字：總量大於 0，已完成不能超過總量，已用時間要大於 0。",
+    "needProgress": "還沒有進度，無法估算",
+    "minutesLeft": "約 {n} 分鐘",
+    "perMinute": "{n} / 分鐘"
+  },
+  "listconv": {
+    "name": "名單轉換",
+    "description": "把一行一個、逗號分隔或 JSON 陣列轉成另一種名單格式。",
+    "mode": "輸出格式",
+    "json": "JSON 陣列",
+    "csv": "CSV",
+    "sql": "SQL 列表",
+    "lines": "一行一項",
+    "placeholder": "每行一項，或用逗號分開",
+    "invalid": "名單無法解析。"
+  },
+  "keycode": {
+    "name": "按鍵碼",
+    "description": "按下鍵盤上的鍵，查看名稱和編碼。",
+    "hint": "打開本頁後按任意鍵",
+    "yes": "是",
+    "no": "否",
+    "repeat": "連按"
+  },
+  "useragent": {
+    "name": "瀏覽器識別",
+    "description": "從 User-Agent 裡看出瀏覽器、系統和裝置類型。",
+    "input": "User-Agent",
+    "mine": "填入本機",
+    "browser": "瀏覽器",
+    "os": "系統",
+    "device": "裝置"
+  },
+  "meta": {
+    "name": "網頁分享標籤",
+    "description": "摘要",
+    "pageTitle": "標題",
+    "url": "網址",
+    "image": "預覽圖（可留空）",
+    "site": "站名",
+    "sampleTitle": "頁面標題",
+    "sampleDescription": "用一句話說明頁面內容，會顯示在搜尋結果和分享卡片裡。"
+  },
+  "codepoint": {
+    "name": "字元碼位",
+    "description": "查看每個字元的 Unicode 編號和 UTF-8 編碼。",
+    "input": "文字",
+    "char": "字元",
+    "dec": "十進位",
+    "empty": "輸入文字後即可看到碼位。"
+  },
+  "aspect": {
+    "name": "寬高比",
+    "description": "依比例算出寬度或高度，或把像素尺寸化成最簡比。",
+    "preset": "常用比例",
+    "width": "寬度",
+    "height": "高度",
+    "ratio": "最簡比",
+    "decimal": "小數",
+    "invalid": "寬度和高度都要大於 0。"
+  },
+  "htmlstrip": {
+    "name": "去掉網頁標籤",
+    "description": "把網頁片段裡的標籤去掉，只留下可讀文字。"
   }
 }

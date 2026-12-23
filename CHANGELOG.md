@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 9 · 实用小工具、文本与 SEO 标签（16 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 16 个工具：占位假文、网址别名、罗马数字、电话拼读、文本与二进制、文件类型 MIME、邮箱规范化、文本打码、还要多久、名单转换、按键码、浏览器标识、网页分享标签、字符码位、宽高比、去掉网页标签。
+- 新增第 12 个公共包 `@haoyang/seo-tools`（MIT，无依赖）；`text-tools` 增 `misc.ts`，`file-tools` 增 `mime.ts` 与二进制函数，`dev-tools` 增 `list.ts` / `useragent.ts`，`life-tools` 增 `etaCalc`，`image-tools` 增宽高比函数；新增 23 个单元测试。
+- 工具目录 129 项 → 145 项（142 可用 + 3 规划中）；文本处理 18 → 26、文件与开发 35 → 40、图片处理 23 → 24、生活计算 44 → 45、SEO 与运营 0 → 1；三语词条脚本迁移（zh-CN 1452 → 1549 条）。
+- 单元测试 188 → 211 个；无头 Chrome 交互验收 17/17 通过（含真实键盘按键与 Shift 修饰键事件）。
+- 更新 `docs/merge-old-site.md`（新增 3.10 批次 9）、`docs/legacy-tools-inventory.md`（282 个中已并 136 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`、`docs/architecture.md`。
+
 ### 新增：合并旧工具站批次 8 · 农历扩展、日期工具与中文小工具（12 个工具）
 
 - 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 12 个工具：万年历、节假日年历、工作日计算、中文数字、市制 / 公制换算、星座生肖、日历事件（.ics）、世界时钟、北京时间 / 校时、三包 / 七日无理由时效、儿童免疫规划时间表、尾号限行说明。

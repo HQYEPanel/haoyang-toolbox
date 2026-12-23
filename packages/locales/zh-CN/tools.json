@@ -1658,5 +1658,134 @@
       "langfang": "廊坊部分区域曾有尾号或区域限行；请以当地交管为准。",
       "chengdu": "成都更多见重大活动或阶段性措施，未必有全年固定本地尾号表；表中配对仅作对照示意。"
     }
+  },
+  "lorem": {
+    "name": "占位假文",
+    "description": "生成 Lorem ipsum 段落，用来填版式。",
+    "count": "段落数"
+  },
+  "slugify": {
+    "name": "网址别名",
+    "description": "把标题转成网址可用的短名字，中文会先转拼音。",
+    "placeholder": "输入标题或一句话"
+  },
+  "roman": {
+    "name": "罗马数字",
+    "description": "阿拉伯数字与罗马数字互相转换，范围 1–3999。",
+    "input": "数字或罗马数字",
+    "range": "请输入 1 到 3999 的整数",
+    "invalid": "罗马数字无效"
+  },
+  "nato": {
+    "name": "电话拼读",
+    "description": "把字母和数字转成电话里常用的拼读词，避免听错。",
+    "placeholder": "输入姓名、航班号或编号"
+  },
+  "binary": {
+    "name": "文本与二进制",
+    "description": "把文字转成 0 和 1，或把二进制还原成文字。",
+    "invalid": "二进制长度必须是 8 的倍数，且编码有效。",
+    "encode": "文本 → 二进制",
+    "decode": "二进制 → 文本"
+  },
+  "mime": {
+    "name": "文件类型",
+    "description": "按扩展名或类型名查找常见文件的 MIME 类型。",
+    "placeholder": "扩展名或类型，例如 png、json",
+    "empty": "没有匹配的常见类型。",
+    "ext": "扩展名",
+    "type": "MIME 类型"
+  },
+  "emailnorm": {
+    "name": "邮箱规范化",
+    "description": "去掉大小写差异；Gmail 还会忽略点和加号标签。",
+    "placeholder": "邮箱地址",
+    "invalid": "请输入有效邮箱。",
+    "local": "用户名",
+    "domain": "域名",
+    "tag": "加号标签",
+    "canonical": "规范化地址",
+    "hint": "Gmail / Googlemail 会忽略用户名里的点和 + 后面的标签。其他邮箱通常只统一小写。"
+  },
+  "obfuscate": {
+    "name": "文本打码",
+    "description": "把姓名、号码或邮箱中间字换成星号，方便截图分享。",
+    "placeholder": "输入要打码的文字"
+  },
+  "eta": {
+    "name": "还要多久",
+    "description": "按已经完成的数量和用时，估算还要多久做完。",
+    "total": "总量",
+    "done": "已完成",
+    "minutes": "已用分钟",
+    "remaining": "剩余",
+    "percent": "进度",
+    "finish": "预计完成",
+    "rate": "速度",
+    "leftTime": "剩余时间",
+    "invalid": "请输入有效数字：总量大于 0，已完成不能超过总量，已用时间要大于 0。",
+    "needProgress": "还没有进度，无法估算",
+    "minutesLeft": "约 {n} 分钟",
+    "perMinute": "{n} / 分钟"
+  },
+  "listconv": {
+    "name": "名单转换",
+    "description": "把一行一个、逗号分隔或 JSON 数组转成另一种名单格式。",
+    "mode": "输出格式",
+    "json": "JSON 数组",
+    "csv": "CSV",
+    "sql": "SQL 列表",
+    "lines": "一行一项",
+    "placeholder": "每行一项，或用逗号分开",
+    "invalid": "名单无法解析。"
+  },
+  "keycode": {
+    "name": "按键码",
+    "description": "按下键盘上的键，查看名称和编码。",
+    "hint": "打开本页后按任意键",
+    "yes": "是",
+    "no": "否",
+    "repeat": "连按"
+  },
+  "useragent": {
+    "name": "浏览器标识",
+    "description": "从 User-Agent 里看出浏览器、系统和设备类型。",
+    "input": "User-Agent",
+    "mine": "填入本机",
+    "browser": "浏览器",
+    "os": "系统",
+    "device": "设备"
+  },
+  "meta": {
+    "name": "网页分享标签",
+    "description": "摘要",
+    "pageTitle": "标题",
+    "url": "网址",
+    "image": "预览图（可留空）",
+    "site": "站点名",
+    "sampleTitle": "页面标题",
+    "sampleDescription": "用一句话说明页面内容，会显示在搜索结果和分享卡片里。"
+  },
+  "codepoint": {
+    "name": "字符码位",
+    "description": "查看每个字符的 Unicode 编号和 UTF-8 编码。",
+    "input": "文字",
+    "char": "字符",
+    "dec": "十进制",
+    "empty": "输入文字后即可看到码位。"
+  },
+  "aspect": {
+    "name": "宽高比",
+    "description": "按比例算出宽度或高度，或把像素尺寸化成最简比。",
+    "preset": "常用比例",
+    "width": "宽度",
+    "height": "高度",
+    "ratio": "最简比",
+    "decimal": "小数",
+    "invalid": "宽度和高度都要大于 0。"
+  },
+  "htmlstrip": {
+    "name": "去掉网页标签",
+    "description": "把网页片段里的标签去掉，只留下可读文字。"
   }
 }

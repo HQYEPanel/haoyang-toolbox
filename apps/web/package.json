@@ -22,6 +22,7 @@
     "@haoyang/locales": "workspace:*",
     "@haoyang/net-tools": "workspace:*",
     "@haoyang/pdf-tools": "workspace:*",
+    "@haoyang/seo-tools": "workspace:*",
     "@haoyang/text-tools": "workspace:*",
     "@haoyang/ui": "workspace:*",
     "exifr": "^7.1.3",

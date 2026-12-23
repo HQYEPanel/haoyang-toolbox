@@ -411,3 +411,4 @@ export {
   type ShoeSystem,
 } from "./misc";
 export { buildIcs, formatDateTimeLocal, parseDateTimeLocal, type IcsFields } from "./ics";
+export { etaCalc, type EtaResult } from "./misc";

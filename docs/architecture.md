@@ -15,7 +15,7 @@
 | 壳 / 入口 | `apps/web`、`apps/desktop` | 页面、路由、语言切换、Tauri 窗口与打包配置 |
 | 设计系统与通用组件 | `packages/ui` | CSS 变量与全部 `.hy-*` 样式；`ToolCard`、`CopyButton`、`LocaleSwitcher` |
 | 工具目录与注册 | `apps/web/src/tools/catalog.ts`、`components.ts` | 元信息（分类、状态、标签、搜索词）+ id→组件懒加载 |
-| 工具算法库 | `packages/core`、`packages/text-tools`、`file-tools`、`image-tools`、`culture-tools`、`dev-tools`、`net-tools`（v0.4.0 起；后续 `seo-tools`、`ai-tools`、`media-tools`） | 纯函数：输入 → 输出 / 统计 / 结构化错误；每个库都有 vitest 单测 |
+| 工具算法库 | `packages/core`、`packages/text-tools`、`file-tools`、`image-tools`、`culture-tools`、`dev-tools`、`net-tools`、`life-tools`、`pdf-tools`、`seo-tools`（v0.10.0 起；后续 `ai-tools`、`media-tools`） | 纯函数：输入 → 输出 / 统计 / 结构化错误；每个库都有 vitest 单测 |
 | 语言包 | `packages/locales` | 三语 JSON（common / tools / docs）与统一导出；无逻辑 |
 | 工具链 | `scripts/`、`.github/workflows/ci.yml` | i18n 检查、图标生成、CI 校验 |
 

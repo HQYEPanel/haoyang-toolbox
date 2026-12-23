@@ -56,3 +56,28 @@ export function convertBytes(amount: number, unit: ByteUnit): Record<ByteUnit, n
   });
   return out;
 }
+
+/* ---------- 文本 ↔ 二进制 ---------- */
+
+/** 文本（UTF-8）→ 每字节 8 位二进制，空格分隔。 */
+export function textToBinary(input: string): string {
+  return [...new TextEncoder().encode(input)]
+    .map((byte) => byte.toString(2).padStart(8, "0"))
+    .join(" ");
+}
+
+/** 二进制串（忽略非 0/1 字符）→ UTF-8 文本；位数不是 8 的倍数或字节无效时抛 "invalid"。 */
+export function binaryToText(input: string): string {
+  const bits = input.replace(/[^01]/g, "");
+  if (!bits) return "";
+  if (bits.length % 8 !== 0) throw new Error("invalid");
+  const bytes = new Uint8Array(bits.length / 8);
+  for (let i = 0; i < bytes.length; i += 1) {
+    bytes[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2);
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    throw new Error("invalid");
+  }
+}

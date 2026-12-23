@@ -96,3 +96,5 @@ export {
   totpUri,
   type HmacAlgorithm,
 } from "./crypto";
+export { binaryToText, textToBinary } from "./encoding";
+export { lookupMime, MIME_ROWS, type MimeRow } from "./mime";

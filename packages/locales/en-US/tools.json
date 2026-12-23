@@ -1658,5 +1658,134 @@
       "langfang": "Langfang has had zone or tail limits in some areas—check local traffic police.",
       "chengdu": "Chengdu more often uses event or temporary measures; the table is a comparison sketch only."
     }
+  },
+  "lorem": {
+    "name": "Lorem ipsum",
+    "description": "Generate placeholder paragraphs for layouts.",
+    "count": "Paragraphs"
+  },
+  "slugify": {
+    "name": "URL slug",
+    "description": "Turn a title into a URL-safe slug. Chinese is converted to pinyin first.",
+    "placeholder": "Type a title or sentence"
+  },
+  "roman": {
+    "name": "Roman numerals",
+    "description": "Convert between Arabic and Roman numerals, 1–3999.",
+    "input": "Number or Roman numeral",
+    "range": "Enter an integer from 1 to 3999",
+    "invalid": "Invalid Roman numeral"
+  },
+  "nato": {
+    "name": "NATO spelling",
+    "description": "Spell letters and digits with the NATO alphabet so they are not misheard on a call.",
+    "placeholder": "Type a name, flight number, or code"
+  },
+  "binary": {
+    "name": "Text to binary",
+    "description": "Turn text into 0s and 1s, or decode binary back to text.",
+    "invalid": "Binary length must be a multiple of 8, and the encoding must be valid.",
+    "encode": "Text → binary",
+    "decode": "Binary → text"
+  },
+  "mime": {
+    "name": "File types",
+    "description": "Look up common MIME types by extension or type name.",
+    "placeholder": "Extension or type, e.g. png, json",
+    "empty": "No matching common types.",
+    "ext": "Extension",
+    "type": "MIME type"
+  },
+  "emailnorm": {
+    "name": "Email canonical",
+    "description": "Normalize case. For Gmail, dots and plus tags are ignored.",
+    "placeholder": "Email address",
+    "invalid": "Enter a valid email.",
+    "local": "Local part",
+    "domain": "Domain",
+    "tag": "Plus tag",
+    "canonical": "Canonical address",
+    "hint": "Gmail / Googlemail ignore dots in the username and anything after +. Other providers usually only fold case."
+  },
+  "obfuscate": {
+    "name": "Redact text",
+    "description": "Replace the middle of names, numbers, or emails with stars for screenshots.",
+    "placeholder": "Text to redact"
+  },
+  "eta": {
+    "name": "Time remaining",
+    "description": "Estimate how long is left from work done so far and time spent.",
+    "total": "Total",
+    "done": "Done",
+    "minutes": "Minutes spent",
+    "remaining": "Remaining",
+    "percent": "Progress",
+    "finish": "ETA",
+    "rate": "Rate",
+    "leftTime": "Time left",
+    "invalid": "Enter valid numbers: total > 0, done cannot exceed total, minutes spent must be > 0.",
+    "needProgress": "No progress yet, cannot estimate",
+    "minutesLeft": "About {n} min",
+    "perMinute": "{n} / min"
+  },
+  "listconv": {
+    "name": "List convert",
+    "description": "Turn line lists, comma lists, or JSON arrays into another list format.",
+    "mode": "Output format",
+    "json": "JSON array",
+    "csv": "CSV",
+    "sql": "SQL list",
+    "lines": "One per line",
+    "placeholder": "One item per line, or separate with commas",
+    "invalid": "Could not parse this list."
+  },
+  "keycode": {
+    "name": "Key codes",
+    "description": "Press a key to see its name and codes.",
+    "hint": "Press any key on this page",
+    "yes": "Yes",
+    "no": "No",
+    "repeat": "Repeat"
+  },
+  "useragent": {
+    "name": "User-Agent",
+    "description": "Read the browser, OS, and device type from a User-Agent string.",
+    "input": "User-Agent",
+    "mine": "Use this browser",
+    "browser": "Browser",
+    "os": "OS",
+    "device": "Device"
+  },
+  "meta": {
+    "name": "Share tags",
+    "description": "Description",
+    "pageTitle": "Title",
+    "url": "URL",
+    "image": "Preview image (optional)",
+    "site": "Site name",
+    "sampleTitle": "Page title",
+    "sampleDescription": "Describe the page in one sentence for search results and share cards."
+  },
+  "codepoint": {
+    "name": "Character codes",
+    "description": "See each character’s Unicode value and UTF-8 bytes.",
+    "input": "Text",
+    "char": "Char",
+    "dec": "Decimal",
+    "empty": "Type text to see code points."
+  },
+  "aspect": {
+    "name": "Aspect ratio",
+    "description": "Scale width or height to a ratio, or reduce pixel sizes to simplest form.",
+    "preset": "Common ratios",
+    "width": "Width",
+    "height": "Height",
+    "ratio": "Simplest ratio",
+    "decimal": "Decimal",
+    "invalid": "Width and height must be greater than 0."
+  },
+  "htmlstrip": {
+    "name": "Strip HTML",
+    "description": "Remove tags from an HTML snippet and keep the readable text."
   }
 }

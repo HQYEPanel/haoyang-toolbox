@@ -116,3 +116,16 @@ export { extractFromText, type ExtractedLinks } from "./extract";
 export { wrapText } from "./wrap";
 export { punctToEnglish, punctToChinese } from "./punct";
 export { renderMarkdown } from "./markdown";
+export {
+  fromRoman,
+  inspectChars,
+  loremText,
+  normalizeEmail,
+  obfuscateText,
+  stripHtml,
+  toNato,
+  toRoman,
+  toSlug,
+  type CharCodeRow,
+  type NormalizedEmail,
+} from "./misc";

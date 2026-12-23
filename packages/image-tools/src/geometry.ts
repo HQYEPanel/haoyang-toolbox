@@ -43,3 +43,39 @@ export function imageAspect(width: number, height: number): ImageAspect {
   const g = gcd(w, h);
   return { width: w, height: h, mp: (w * h) / 1_000_000, ratio: `${w / g}:${h / g}` };
 }
+
+/* ---------- 画面宽高比 ---------- */
+
+export const ASPECT_PRESETS = [
+  { id: "16-9", w: 16, h: 9 },
+  { id: "4-3", w: 4, h: 3 },
+  { id: "1-1", w: 1, h: 1 },
+  { id: "9-16", w: 9, h: 16 },
+  { id: "21-9", w: 21, h: 9 },
+] as const;
+
+export interface AspectInfo {
+  /** 最简整数比，如 1920×1080 → "16:9" */
+  ratio: string;
+  /** 宽 ÷ 高 */
+  decimal: number;
+}
+
+/** 像素宽高 → 最简比与小数；宽高必须大于 0，否则抛 "invalid"。 */
+export function aspectFromSize(width: number, height: number): AspectInfo {
+  if (!Number.isFinite(width) || !Number.isFinite(height) || !(width > 0) || !(height > 0)) throw new Error("invalid");
+  const w = Math.round(width);
+  const h = Math.round(height);
+  if (w < 1 || h < 1) throw new Error("invalid");
+  const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+  const g = gcd(w, h);
+  return { ratio: `${w / g}:${h / g}`, decimal: w / h };
+}
+
+/** 已知宽度按 rw:rh 比值求高度（四舍五入）；非法输入抛 "invalid"。 */
+export function sizeFromAspect(width: number, rw: number, rh: number): number {
+  if (!Number.isFinite(width) || !Number.isFinite(rw) || !Number.isFinite(rh) || !(width > 0) || !(rw > 0) || !(rh > 0)) {
+    throw new Error("invalid");
+  }
+  return Math.round((width * rh) / rw);
+}

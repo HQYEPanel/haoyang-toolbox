@@ -280,3 +280,28 @@ export function convertTimeZone(wall: string, fromZone: string, toZone: string) 
   const date = wallTimeToDate(wall, fromZone);
   return { instant: date.toISOString(), from: formatInZone(date, fromZone), to: formatInZone(date, toZone) };
 }
+
+/* ---------- 预计完成时间 ---------- */
+
+export interface EtaResult {
+  remaining: number;
+  /** 进度百分比 0–100 */
+  percent: number;
+  /** 每分钟完成量 */
+  rate: number;
+  /** 预计还需分钟数；尚无进度时为 null */
+  etaMinutes: number | null;
+  finish: Date | null;
+}
+
+/** 按总量、已完成与已用分钟估算剩余量与完成时刻；已完成为 0 时只返回剩余量。 */
+export function etaCalc(total: number, done: number, minutes: number, now = Date.now()): EtaResult {
+  if (!Number.isFinite(total) || !Number.isFinite(done) || !Number.isFinite(minutes)) throw new Error("invalid");
+  if (total <= 0 || done < 0 || done > total || minutes <= 0) throw new Error("invalid");
+  const remaining = total - done;
+  const percent = (done / total) * 100;
+  if (done === 0) return { remaining, percent, rate: 0, etaMinutes: null, finish: null };
+  const rate = done / minutes;
+  const etaMinutes = remaining / rate;
+  return { remaining, percent, rate, etaMinutes, finish: new Date(now + etaMinutes * 60_000) };
+}

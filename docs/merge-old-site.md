@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 与批次 8 对应 **v0.10.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7、批次 8 与批次 9 对应 **v0.10.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -428,6 +428,60 @@
 
 剩余（162 个）：财税其余（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、pp 等）、农历扩展剩余（lunar 旧版、buqi 经济补偿金等）、更多生活（coord、odds、unit 扩展等）、实用小工具（lorem、slugify、roman、contrast、nato、binary、mime、emailnorm、obfuscate、eta、listconv、keycode、useragent、meta、safelink、codepoint、device、utm、findrep、token、palette、aspect、htmlstrip、wordfreq、until、mailto、untrack、vcard、pomodoro 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余 13 个、趣味类 21 个；目录 / admin / pay 不并入。
 
+## 3.10 批次 9 · 实用小工具、文本与 SEO 标签（v0.10.0 开发中，已完成 16 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
+|---|---|---|---|
+| `lorem` | lorem | 文本处理 | 占位假文：1–8 段（核心上限 12）Lorem ipsum，每段 3 句，空行分隔 |
+| `slugify` | slugify | 文本处理 | 网址别名：中文先转无调拼音，去重音、小写、非字母数字折叠为 `-`，最长 180 |
+| `roman` | roman | 文本处理 | 罗马数字 ↔ 整数（1–3999）；拒绝 `IIII` 这类非规范写法并区分范围 / 非法两类错误 |
+| `nato` | nato | 文本处理 | 电话拼读：字母 / 数字转 NATO 音标词（Alfa、Bravo…Zero…Nine），空白显示为 `/` |
+| `binary` | binary | 文件与开发 | 文本 ↔ 二进制：UTF-8 每字节 8 位，解码校验长度（8 的倍数）与严格 UTF-8 |
+| `mime` | mime | 文件与开发 | 文件类型：54 条常见扩展名 ↔ MIME 表，支持按扩展名（`png` / `.png`）或类型（`image/`）查找，最多 24 条 |
+| `emailnorm` | emailnorm | 文本处理 | 邮箱规范化：小写化；Gmail / Googlemail 去点、去 `+` 标签并统一为 `gmail.com` |
+| `obfuscate` | obfuscate | 文本处理 | 文本打码：字母 / 数字 / 汉字连续串保留首尾、中间换 `*`（1 字 → `*`，2 字 → 首字 `*`） |
+| `eta` | eta | 生活计算 | 还要多久：按总量 / 已完成 / 已用分钟算进度、速度、剩余时间与预计完成时刻；0 进度只提示无法估算 |
+| `listconv` | listconv | 文件与开发 | 名单转换：逐行 / 逗号 / JSON 数组 → JSON 数组、CSV、SQL 元组、逐行（CSV / SQL 转义） |
+| `keycode` | keycode | 文件与开发 | 按键码：捕获 `keydown` 显示 `key` / `code` / `keyCode` / `location` / 修饰键与连按 |
+| `useragent` | useragent | 文件与开发 | 浏览器标识：规则解析浏览器与版本、系统（Windows / iOS / Android / macOS…）、设备类型 |
+| `meta` | meta | SEO 与运营 | 网页分享标签：title / description / og:* / twitter:card，属性值转义，空字段跳过 |
+| `codepoint` | codepoint | 文本处理 | 字符码位：按码点列出字符（空白可见化）、`U+XXXX`、十进制与 UTF-8 十六进制字节，最多 200 个 |
+| `aspect` | aspect | 图片处理 | 宽高比：最简比 + 小数，5 个预设比例联动高度，按宽度等比换算 |
+| `htmlstrip` | htmlstrip | 文本处理 | 去掉网页标签：移除 script / style 与标签、解码常见实体（含十进制 / 十六进制）、压缩空白 |
+
+代码结构变化：
+
+- 新增第 12 个公共包 `packages/seo-tools`（`@haoyang/seo-tools`，MIT，无第三方依赖）：`buildMetaTags`。
+- `packages/text-tools` 新增 `misc.ts`：`loremText`、`toSlug`（复用 `pinyin-pro`）、`toRoman` / `fromRoman`、`toNato`、`normalizeEmail`、`obfuscateText`、`stripHtml`、`inspectChars`。
+- `packages/file-tools` 在 `encoding.ts` 新增 `textToBinary` / `binaryToText`，并新增 `mime.ts`（`MIME_ROWS` 54 条、`lookupMime`）。
+- `packages/dev-tools` 新增 `list.ts`（`parseList` / `formatList`）与 `useragent.ts`（`parseUserAgent`）。
+- `packages/life-tools` 的 `misc.ts` 新增 `etaCalc`；`packages/image-tools` 的 `geometry.ts` 新增 `ASPECT_PRESETS`、`aspectFromSize`、`sizeFromAspect`。
+- 新增 6 个测试文件共 23 个用例：text-tools 8、file-tools 3、dev-tools 5、life-tools 2、image-tools 2、seo-tools 3。
+- `catalog.ts` 由 129 项增至 **145 项：142 个可用 + 3 个规划中**；文本处理 18 → 26，文件与开发 35 → 40，图片处理 23 → 24，生活计算 44 → 45，SEO 与运营 0 → 1（首个可用 SEO 工具）。
+- 三语：迁移 16 个工具，补 `binary.encode/decode`、`mime.ext/type`、`meta.sampleTitle/sampleDescription`；zh-CN 文案 1452 → **1549 条**。
+- 测试：188 → **211 个**。
+
+与旧站实现的有意差异：
+
+- `slugify` 沿用 `pinyin-pro` 拼音算法与旧站默认示例「汉字转拼音 Hello World!」，行为一致。
+- `binary` 解码把 `TextDecoder(fatal: true)` 的异常统一包装为 `invalid`，空输入或只含非 0/1 字符仍返回空串。
+- `roman` 的 `fromRoman` 增加 1–3999 范围校验，`MMMM` 等越界写法同样拒绝。
+- `mime` 完整保留旧站 54 条静态表与匹配逻辑（去前导 `*`、扩展名自动补点、空查询 12 条、最多 24 条）。
+- `meta` 独立成 `seo-tools` 包；属性转义在旧站 `&` / `"` / `<` 基础上补 `>`。
+- `keycode` 在组件卸载时移除 `keydown` 监听，切页后不再拦截按键。
+- `eta` 的 `etaCalc` 增加可选 `now` 参数便于测试；组件把空输入按非法处理。
+- `aspect` 的预设与换算逻辑从旧站组件移入 `image-tools` 包，`aspectFromSize` 对四舍五入后为 0 的尺寸同样报错。
+- `obfuscate` 保持旧站「单字 `*`、两字首字 `*`」规则，而非简单的首尾保留。
+- 踩坑：`EtaTool` 里 `Date.toLocaleString(locale)` 用了 `useI18n()` 的 `locale`（Ref），vue-tsc 报 TS2769，改为 `locale.value`。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 1549 条 / 145 工具、typecheck、211 tests、Web 构建。
+- 无头 Chrome 真实交互验收 **17/17 通过**：首页 145 张卡片（142 可用 + 3 规划）；占位假文滑块 2 → 4 段；网址别名 `han-zi-zhuan-pin-yin-hello-world` / `ni-hao-2026`；罗马数字 2026 → MMXXVI、MCMXCIV → 1994、4000 与 IIII 报错；拼读 `Alfa One / Bravo ?`；二进制 `Hi` ↔ `01001000 01101001` 与奇数位报错；MIME `json` → `.json`、`image/` 9 条均为 `image/*`、`zzz` 空态；邮箱规范化 `adalovelace@gmail.com` 与 `user.name@example.com`；打码 `张* 1*********0 a*a@e*****e.c*m`；还要多久 65 / 35.0% / 0.88 每分钟 / 约 75 分钟、0 进度与 0 总量；名单 JSON / CSV / SQL 与非法 JSON 报错；按键码真实键入 `a` → `KeyA · 65` 与 Shift+A；UA 本机 Chrome / Windows 与 iPhone UA → Safari 17.5 / iOS 17.5 / Mobile；分享标签转义与 `summary_large_image`；码位 `中` → `U+4E2D` / 20013 / `e4 b8 ad`；宽高比 16:9 / 1.7778、4:3 → 1440、1280 → 960、32:25、0 报错；去标签 `欢迎来到 昊炀开源工具箱。 打开网站` 与实体 / script。
+- 体积：首页主包 355.9 KB（gzip 133.7 KB）；16 个新工具组件 1.3–3.7 KB；`seo-tools` 随 `meta` 工具按需加载。
+
+剩余（146 个）：财税其余（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、pp 等）、农历扩展剩余（lunar 旧版、buqi 经济补偿金等）、更多生活（coord、odds、unit 扩展等）、实用小工具（findrep、token、palette、wordfreq、until、safelink、device、utm、mailto、untrack、vcard、pomodoro 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余 13 个、趣味类 21 个；目录 / admin / pay 不并入。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
@@ -435,7 +489,7 @@
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器与 `findrep` 留待后续 |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）已完成；剩余财税、日期 / 时区、更多生活计算与实用小工具 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）已完成；剩余财税、更多生活计算与剩余小工具 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网”；`holiday` 已在批次 8 改为内置 2025 / 2026 静态数据 |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
@@ -455,5 +509,6 @@
 - 批次 6（校验与节气 8 个）无新增第三方依赖；身份证地区表 `idcard-regions.json` 来自旧站（数据源 GB/T 2260，MIT `gb-t-2260`），已登记到 `docs/licensing.md`。
 - 批次 7（财税、干支生肖与生活计算 15 个）无新增第三方依赖（纯 TypeScript 实现）。
 - 批次 8（农历扩展、日期与中文小工具 12 个）无新增第三方依赖：万年历复用既有 `tyme4ts`；免疫规划示意表 `yimiao-data.json` 与节假日安排均为旧站自有静态数据（MIT）。
+- 批次 9（实用小工具、文本与 SEO 标签 16 个）无新增第三方依赖：`slugify` 复用既有 `pinyin-pro`；新增第 12 个公共包 `packages/seo-tools`（MIT，纯 TS）。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。
