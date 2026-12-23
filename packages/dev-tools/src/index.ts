@@ -13,3 +13,7 @@ export {
 export { nextCronDates } from "./cron";
 export { formatList, parseList, type ListMode } from "./list";
 export { parseUserAgent, type UaInfo } from "./useragent";
+export { evalMath } from "./math-eval";
+export { formatXml, jsonToXml, xmlToJson } from "./xml";
+export { diffJson, type JsonDiffKind, type JsonDiffRow } from "./json-diff";
+export { buildCron, CRON_PRESETS, type CronGenFields, type CronGenOptions, type CronPreset } from "./cron-gen";

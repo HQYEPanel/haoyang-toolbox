@@ -596,3 +596,17 @@ export {
   type WorktimeInput,
   type WorktimeResult,
 } from "./life-misc";
+export {
+  easeOutCubic,
+  fillBrown,
+  fillPink,
+  fillWhite,
+  formatStopwatch,
+  NOISE_KINDS,
+  splitNameLines,
+  typingScore,
+  WHEEL_COLORS,
+  wheelIndex,
+  type NoiseKind,
+  type TypingScore,
+} from "./life-fun";

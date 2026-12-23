@@ -130,3 +130,7 @@ export {
   type NormalizedEmail,
 } from "./misc";
 export { caesarShift, toNumeronym, wordFreq, type WordFreqRow, type WordFreqStats } from "./misc";
+export { EMOJI_ITEMS, filterEmoji, type EmojiItem } from "./emoji";
+export { decodeMorse, encodeMorse } from "./morse";
+export { renderBanner } from "./ascii";
+export { generateArticle, type ArticleLocale } from "./article";

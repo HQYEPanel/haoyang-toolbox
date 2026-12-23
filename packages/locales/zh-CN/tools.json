@@ -2842,5 +2842,183 @@
     "draw": "抽一项",
     "empty": "请先写至少一行选项",
     "sample": "看电影\n出去走走\n在家休息\n点一份外卖"
+  },
+  "calc": {
+    "name": "计算器",
+    "description": "在浏览器里做加减乘除和常用函数，不上传任何内容。",
+    "expr": "算式",
+    "invalid": "算式无效，请检查括号和运算符。",
+    "divZero": "不能除以零",
+    "fns": "可用 sqrt、abs、sin、cos、tan、ln、log、pi、e，以及 + - * / % ^。"
+  },
+  "symbols": {
+    "name": "特殊符号",
+    "description": "常用特殊符号，点击即可复制。",
+    "hint": "点符号即追加到结果并复制单个符号，结果可继续编辑。"
+  },
+  "morse": {
+    "name": "摩斯电码",
+    "description": "把英文和数字转成摩斯电码，也可以反解，并可试听。",
+    "placeholder": "HELLO / .... . .-.. .-.. ---",
+    "play": "试听",
+    "empty": "没有可转换的字符。摩斯电码只覆盖英文、数字和常用标点。",
+    "encode": "编码",
+    "decode": "解码"
+  },
+  "emoji": {
+    "name": "表情符号",
+    "description": "按名称搜索常用表情，点一下即可复制。",
+    "search": "搜索",
+    "placeholder": "笑、爱心、ok、coffee…",
+    "hint": "点表情即可复制到剪贴板。",
+    "empty": "没有匹配的表情。"
+  },
+  "gradient": {
+    "name": "渐变色",
+    "description": "选两个颜色和角度，复制 CSS 或下载图片。",
+    "hint": "预览会跟着颜色和角度变。处理只在本机完成。",
+    "from": "起始色",
+    "to": "结束色",
+    "angle": "角度"
+  },
+  "svgph": {
+    "name": "SVG 占位图",
+    "description": "按尺寸生成占位图，可复制 SVG 代码。",
+    "width": "宽度",
+    "height": "高度",
+    "bg": "背景色",
+    "fg": "文字色",
+    "text": "文字（可留空）"
+  },
+  "textimg": {
+    "name": "文字转图片",
+    "description": "把一段文字画成图片，方便转发。",
+    "hint": "图片在本机用 Canvas 生成，长文本自动换行。"
+  },
+  "noise": {
+    "name": "背景噪声",
+    "description": "在本机生成白噪声、雨声或风扇声，不下载音频。",
+    "hint": "声音在浏览器里现算，没有远程音频文件。",
+    "kind": "声音",
+    "volume": "音量",
+    "white": "白噪声",
+    "pink": "粉噪声",
+    "brown": "棕噪声",
+    "rain": "雨声",
+    "fan": "风扇",
+    "start": "开始",
+    "stop": "停止"
+  },
+  "typing": {
+    "name": "打字测速",
+    "description": "对照一段文字输入，看每分钟字数和准确率。",
+    "hint": "对照上面的文字输入。尽量一次打完，中途改前面的字也会算进准确率。",
+    "passage": "常用工具点开就能用：查天气、换汇率、压缩图片、合并 PDF。练习打字时请按原文输入，不要急着回头改已经打过的字，看自己一分钟能打多少、准不准。",
+    "placeholder": "从这里开始打上面的文字",
+    "cpm": "每分钟字数",
+    "wpm": "每分钟词数",
+    "acc": "准确率",
+    "done": "打完了"
+  },
+  "crongen": {
+    "name": "Cron 生成",
+    "description": "用日常说法生成 Cron 表达式，并预览接下来几次执行时间。",
+    "hint": "生成五段 Cron。若要核对已有表达式，请用「Cron 表达式」。",
+    "preset": "频率",
+    "min": "每分钟",
+    "min5": "每 5 分钟",
+    "hourly": "每小时的第几分",
+    "daily": "每天某时",
+    "weekdays": "工作日某时",
+    "weekly": "每周某天某时",
+    "monthly": "每月某日某时",
+    "hour": "小时",
+    "minute": "分钟",
+    "weekday": "星期",
+    "monthDay": "几号",
+    "invalid": "无法预览执行时间。"
+  },
+  "xml": {
+    "name": "XML 转换",
+    "description": "整理 XML，或与 JSON 互相转换。",
+    "mode": "操作",
+    "format": "整理 XML",
+    "toJson": "XML 转 JSON",
+    "fromJson": "JSON 转 XML",
+    "invalid": "内容无法解析，请检查标记或 JSON。"
+  },
+  "jsondiff": {
+    "name": "JSON 对比",
+    "description": "比较两段 JSON，标出增加、删除和改动的字段。",
+    "left": "左侧",
+    "right": "右侧",
+    "same": "两边内容相同。",
+    "added": "新增",
+    "removed": "删除",
+    "changed": "改动",
+    "invalid": "请输入有效的 JSON。"
+  },
+  "filehash": {
+    "name": "文件",
+    "description": "在浏览器里计算本地文件的 MD5 和 SHA 摘要。",
+    "tooLarge": "文件过大，请选择 20MB 以内的文件",
+    "hint": "文件不会上传，哈希在本地计算。",
+    "size": "大小",
+    "choose": "选择文件"
+  },
+  "ascii": {
+    "name": "ASCII 字",
+    "description": "把英文字母和数字画成横幅，也可转成全角字符。",
+    "placeholder": "HELLO / 2026",
+    "hash": "井号",
+    "block": "方块",
+    "fullwidth": "全角",
+    "hint": "横幅字体支持 A–Z、0–9 和常用标点。中文请看全角结果。"
+  },
+  "article": {
+    "name": "文章生成器",
+    "description": "围绕一个主题生成可读的填充段落，适合占位，不当作正式文章。",
+    "topic": "主题",
+    "placeholder": "例如：产品上线、本地生活、开源协作",
+    "defaultTopic": "把事情做完",
+    "paragraphs": "段落数",
+    "hint": "句子是本地模板随机组合，用来占位，不是观点或事实。"
+  },
+  "reaction": {
+    "name": "反应时间",
+    "description": "变绿再点，测手速。提前点会算失败。",
+    "hint": "点一下开始等待，颜色变绿再点。会记下最近五次的平均。",
+    "ready": "点这里开始",
+    "wait": "等一等…",
+    "go": "点！",
+    "early": "点早了，再来一次",
+    "ms": "{n} 毫秒",
+    "avg": "最近 5 次平均 {n} 毫秒"
+  },
+  "wheel": {
+    "name": "转盘抽签",
+    "description": "写一列名字，转盘停在谁身上就选谁。",
+    "hint": "每行一个名字，至少两行。和随机抽签不同，这里会转一圈再停。",
+    "sample": "苹果\n香蕉\n橙子\n葡萄\n西瓜",
+    "spin": "转一次",
+    "spinning": "转动中…",
+    "need": "请至少写两行。"
+  },
+  "stopwatch": {
+    "name": "秒表",
+    "description": "在浏览器里计时，可暂停和记圈。",
+    "start": "开始",
+    "pause": "暂停",
+    "lap": "记一圈",
+    "hint": "点开始计时，可暂停、记圈（保留最近 20 次）或清空。"
+  },
+  "timer": {
+    "name": "倒计时",
+    "description": "设好分钟和秒数，到点会响一声。",
+    "minutes": "分钟",
+    "seconds": "秒",
+    "start": "开始",
+    "pause": "暂停",
+    "done": "时间到。"
   }
 }

@@ -2842,5 +2842,183 @@
     "draw": "Draw one",
     "empty": "Add at least one option first",
     "sample": "Watch a movie\nGo for a walk\nStay home\nOrder food"
+  },
+  "calc": {
+    "name": "Calculator",
+    "description": "Add, subtract, multiply, divide, and common functions in the browser. Nothing is uploaded.",
+    "expr": "Expression",
+    "invalid": "Invalid expression. Check parentheses and operators.",
+    "divZero": "Cannot divide by zero",
+    "fns": "You can use sqrt, abs, sin, cos, tan, ln, log, pi, e, and + - * / % ^."
+  },
+  "symbols": {
+    "name": "Special symbols",
+    "description": "Common symbols. Click to copy.",
+    "hint": "Tap a symbol to append and copy it; you can keep editing the result."
+  },
+  "morse": {
+    "name": "Morse code",
+    "description": "Encode English and digits to Morse, decode them back, and play the beeps.",
+    "placeholder": "HELLO / .... . .-.. .-.. ---",
+    "play": "Play",
+    "empty": "Nothing to convert. Morse covers English letters, digits, and common punctuation.",
+    "encode": "Encode",
+    "decode": "Decode"
+  },
+  "emoji": {
+    "name": "Emoji",
+    "description": "Search common emoji and copy one with a tap.",
+    "search": "Search",
+    "placeholder": "smile, heart, ok, coffee…",
+    "hint": "Tap an emoji to copy it.",
+    "empty": "No matching emoji."
+  },
+  "gradient": {
+    "name": "Gradient",
+    "description": "Pick two colors and an angle, then copy CSS or download an image.",
+    "hint": "The preview follows the colors and angle. Processing stays on this device.",
+    "from": "Start color",
+    "to": "End color",
+    "angle": "Angle"
+  },
+  "svgph": {
+    "name": "SVG placeholder",
+    "description": "Make a placeholder image by size and copy the SVG.",
+    "width": "Width",
+    "height": "Height",
+    "bg": "Background",
+    "fg": "Text color",
+    "text": "Label (optional)"
+  },
+  "textimg": {
+    "name": "Text to image",
+    "description": "Turn a short note into a PNG you can share.",
+    "hint": "Drawn locally on a canvas; long text wraps automatically."
+  },
+  "noise": {
+    "name": "Background noise",
+    "description": "Generate white noise, rain, or a fan on this device. No audio files are downloaded.",
+    "hint": "Sound is generated in the browser. There are no remote audio files.",
+    "kind": "Sound",
+    "volume": "Volume",
+    "white": "White noise",
+    "pink": "Pink noise",
+    "brown": "Brown noise",
+    "rain": "Rain",
+    "fan": "Fan",
+    "start": "Start",
+    "stop": "Stop"
+  },
+  "typing": {
+    "name": "Typing speed",
+    "description": "Type a passage to see characters per minute and accuracy.",
+    "hint": "Type the text above. Going back to fix earlier letters still counts toward accuracy.",
+    "passage": "Open a page and use the tools right away: check the weather, convert currency, compress a photo, or merge PDFs. Type this passage as written, and try not to rush back to fix earlier mistakes until you finish.",
+    "placeholder": "Start typing the passage here",
+    "cpm": "Characters / min",
+    "wpm": "Words / min",
+    "acc": "Accuracy",
+    "done": "Finished"
+  },
+  "crongen": {
+    "name": "Cron builder",
+    "description": "Build a Cron expression from everyday options and preview the next runs.",
+    "hint": "This writes a five-field Cron. Use Cron expression to check one you already have.",
+    "preset": "Frequency",
+    "min": "Every minute",
+    "min5": "Every 5 minutes",
+    "hourly": "Hourly at minute",
+    "daily": "Daily at a time",
+    "weekdays": "Weekdays at a time",
+    "weekly": "Weekly on a day",
+    "monthly": "Monthly on a day",
+    "hour": "Hour",
+    "minute": "Minute",
+    "weekday": "Weekday",
+    "monthDay": "Day of month",
+    "invalid": "Could not preview run times."
+  },
+  "xml": {
+    "name": "XML convert",
+    "description": "Pretty-print XML, or convert between XML and JSON.",
+    "mode": "Action",
+    "format": "Format XML",
+    "toJson": "XML to JSON",
+    "fromJson": "JSON to XML",
+    "invalid": "Could not parse this input. Check the markup or JSON."
+  },
+  "jsondiff": {
+    "name": "JSON diff",
+    "description": "Compare two JSON values and highlight added, removed, and changed fields.",
+    "left": "Left",
+    "right": "Right",
+    "same": "Both sides are the same.",
+    "added": "Added",
+    "removed": "Removed",
+    "changed": "Changed",
+    "invalid": "Enter valid JSON."
+  },
+  "filehash": {
+    "name": "File",
+    "description": "Compute MD5 and SHA digests of a local file in your browser.",
+    "tooLarge": "File is too large. Choose a file under 20MB.",
+    "hint": "The file stays on your device. Hashes are computed locally.",
+    "size": "Size",
+    "choose": "Choose file"
+  },
+  "ascii": {
+    "name": "ASCII banner",
+    "description": "Draw letters and digits as a banner, or convert them to fullwidth characters.",
+    "placeholder": "HELLO / 2026",
+    "hash": "Hash",
+    "block": "Block",
+    "fullwidth": "Fullwidth",
+    "hint": "The banner font covers A–Z, 0–9, and common punctuation. CJK text shows in the fullwidth line."
+  },
+  "article": {
+    "name": "Article filler",
+    "description": "Generate readable placeholder paragraphs around a topic. Not a real essay.",
+    "topic": "Topic",
+    "placeholder": "e.g. launch day, local life, open source",
+    "defaultTopic": "getting it done",
+    "paragraphs": "Paragraphs",
+    "hint": "Sentences are shuffled local templates for placeholder text, not facts or advice."
+  },
+  "reaction": {
+    "name": "Reaction time",
+    "description": "Tap when it turns green. Tapping too early counts as a miss.",
+    "hint": "Tap to start waiting, then tap again when it turns green. The last five times are averaged.",
+    "ready": "Tap to start",
+    "wait": "Wait…",
+    "go": "Tap!",
+    "early": "Too soon — try again",
+    "ms": "{n} ms",
+    "avg": "Average of last 5: {n} ms"
+  },
+  "wheel": {
+    "name": "Spin the wheel",
+    "description": "Add names, spin the wheel, and see who it lands on.",
+    "hint": "One name per line, at least two. Unlike a quick draw, this wheel spins before it stops.",
+    "sample": "Apple\nBanana\nOrange\nGrape\nWatermelon",
+    "spin": "Spin",
+    "spinning": "Spinning…",
+    "need": "Please enter at least two lines."
+  },
+  "stopwatch": {
+    "name": "Stopwatch",
+    "description": "Time in the browser, with pause and laps.",
+    "start": "Start",
+    "pause": "Pause",
+    "lap": "Lap",
+    "hint": "Press start to time, with pause, laps (last 20), and clear."
+  },
+  "timer": {
+    "name": "Countdown",
+    "description": "Set minutes and seconds. A short beep plays when time is up.",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "start": "Start",
+    "pause": "Pause",
+    "done": "Time's up."
   }
 }

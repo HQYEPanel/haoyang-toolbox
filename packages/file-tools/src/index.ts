@@ -60,7 +60,7 @@ export function runCodec(input: string, mode: CodecMode): CodecResult {
 }
 
 export { diffLines, testRegex, type DiffLine, type DiffLineType, type RegexHit } from "./text-ops";
-export { hashText, type HashResult } from "./hash";
+export { hashBytes, hashText, type HashResult } from "./hash";
 export {
   dateToUnixSeconds,
   parseLocalInputValue,

@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 至批次 14 对应 **v0.10.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 至批次 15 对应 **v0.10.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -702,14 +702,64 @@
 
 剩余 71 个：开发辅助（calc、xml、jsondiff、crongen、morse、symbols、emoji、filehash 等），图片 / 画布（svgph、gradient、favicon、textimg、idbg、sign、draw、ruler、eyedrop、snapshot、record），音频 / 互动（stopwatch、timer、typing、reaction、wheel、metro、noise、piano、speech、ascii、article），本地数据查询（areacode、zip、phone、macoui、pubdns、iptoolbox、hotline、chengyu、hanzi、adcode、fapiao、ean、imei、travelid、kuaidi 识别、cert、docx），联网 26+（桌面端 / 本地服务）；`img64`/`lunar`/`decode`/`base64`/`json`/`payqr` 待对照去重或标注已覆盖 / 不并入。
 
+## 3.16 批次 15 · 计算器、编码与互动小工具（v0.10.0 开发中，已完成 19 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
+|---|---|---|---|
+| `calc` | calc | 生活计算 | 计算器：四则运算、括号、乘方、`%` 与 sqrt/abs/sin/cos/tan/ln/log/floor/ceil/round，附屏幕键盘；除以零单独提示 |
+| `symbols` | symbols | 文本处理 | 特殊符号：8 组静态符号（标点 / 数学 / 箭头 / 星号 / 制表 / 货币 / 标点 / 杂项），点击追加并复制单个符号 |
+| `morse` | morse | 文本处理 | 摩斯电码：英文 A–Z、数字与常用标点编解码，可 WebAudio 试听节奏 |
+| `emoji` | emoji | 文本处理 | 表情符号：72 个静态表情 + 中英文关键词搜索，点击即复制 |
+| `ascii` | ascii | 文本处理 | ASCII 字：5×7 点阵横幅（# 或 █ 填充，每 12 字折段）+ 全角转换（复用 `toFullWidth`） |
+| `article` | article | 文本处理 | 文章生成器：本地模板按语言拼 1–8 段占位文章（zh-TW 自动简转繁），非事实或观点 |
+| `xml` | xml | 文件与开发 | XML 转换：缩进整理、XML→JSON（DOMParser）、JSON→XML（`@attr` / `#text`）；非法输入统一报错 |
+| `jsondiff` | jsondiff | 文件与开发 | JSON 对比：按路径逐项列出 added / removed / changed，数组按索引比较，最多 200 行 |
+| `crongen` | crongen | 文件与开发 | Cron 生成：7 种频率预设 → 五段 Cron，并复用 `nextCronDates` 预览接下来 5 次执行时间 |
+| `filehash` | filehash | 文件与开发 | 文件哈希：本地文件（≤20MB）计算 MD5（纯 TS）+ SHA-1/256/512（WebCrypto），不上传 |
+| `gradient` | gradient | 图片处理 | 渐变色：起止色 + 0–360° 角度 → CSS 预览与文案、Canvas 下载 1200×630 PNG |
+| `svgph` | svgph | 图片处理 | SVG 占位图：宽高 16–2000、背景 / 文字色、标签转义，输出自包含 `<svg>` 文本与预览 |
+| `textimg` | textimg | 图片处理 | 文字转图片：Canvas 720 宽按像素折行，自适应高度 PNG 预览与下载 |
+| `noise` | noise | 生活计算 | 背景噪声：白 / 粉 / 棕噪声与雨声（带通）/ 风扇（低通）滤波，WebAudio 循环播放与音量调节 |
+| `typing` | typing | 生活计算 | 打字测速：对照原文实时统计 CPM / WPM / 准确率，完成后锁定输入 |
+| `reaction` | reaction | 生活计算 | 反应时间：变绿再点、提前点算失败，记录最近 5 次平均（毫秒） |
+| `wheel` | wheel | 生活计算 | 转盘抽签：Canvas 扇区 + 3.2 秒缓出动画，按最终角度反算中奖扇区；少于两行提示 |
+| `stopwatch` | stopwatch | 生活计算 | 秒表：requestAnimationFrame 计时、暂停、记圈（保留最近 20 次）与清空 |
+| `timer` | timer | 生活计算 | 倒计时：分 / 秒输入、暂停 / 继续 / 清空，到点 WebAudio 双响并显示“时间到” |
+
+代码结构变化：
+
+- `dev-tools` 新增 `math-eval.ts`（evalMath）、`xml.ts`（formatXml / jsonToXml / xmlToJson）、`json-diff.ts`（diffJson）、`cron-gen.ts`（buildCron / CRON_PRESETS）。
+- `text-tools` 新增 `emoji.ts`（72 条静态表情 + filterEmoji）、`morse.ts`、`ascii.ts`（renderBanner）、`article.ts`（generateArticle，复用 `convertZh`）。
+- `file-tools` 的 `hash.ts` 抽出 `hashBytes(Uint8Array)`，`hashText` 复用同一实现。
+- `image-tools` 新增 `gradient.ts`（gradientCss / gradientPoints）、`svg.ts`（svgPlaceholder）、`text-wrap.ts`（wrapByMeasure）。
+- `life-tools` 新增 `life-fun.ts`（NOISE_KINDS / fillWhite / fillPink / fillBrown / typingScore / splitNameLines / wheelIndex / easeOutCubic / WHEEL_COLORS / formatStopwatch）。
+- 新增 5 个测试文件 29 个用例（测试总数 293 → 322）；19 个 Vue 组件手写（含 Canvas / WebAudio / rAF）。
+- `catalog.ts` 218 → **237 项：234 可用 + 3 规划中**；文本处理 29 → 34、图片处理 25 → 28、文件与开发 51 → 55、生活计算 103 → 110。
+- 三语迁移 19 个工具（zh-CN 2440 → 2580 条）；新增 `noise.start/stop`、`morse.encode/decode`、`filehash.choose`、`textimg.hint`、`symbols.hint`、`timer.done`、`stopwatch.hint`，旧文案中的 VOMCOM 占位改为 HELLO / HAOYANG。
+
+与旧站差异：
+
+- `calc` 键盘原站点阵由 `startsWith` 判定改为换行安全写法；`noise` 不再 `await ctx.resume()`（避免无用户手势时按钮不切换），改为状态先置并异步恢复。
+- `morse` / `symbols` / `emoji` 复制改为 `navigator.clipboard` + `execCommand` 兜底；`textimg` 直接通过 data URL 预览与下载。
+- `filehash` 复用新仓库 `hashBytes`（MD5 纯 TS + WebCrypto SHA），文件选择按钮使用隐藏 input 以适配统一样式。
+- `typing` 使用组合式 `useI18n` 的 locale 切换自动重置；`crongen` 的星期名复用 `tools.weeknum.dow0..6`。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 2580 条 / 237 工具、typecheck、322 tests、Web 构建。
+- 无头 Chrome E2E **20/20 通过**：首页 237 卡（234 可用 + 3 规划）；计算器 84 / 12 / 除零 / 键盘 7×8=56；符号追加 ©±；摩斯 HELLO ↔ 电码与空错误；表情“笑”→4 个；ASCII 方块填充与全角；文章 3 段与 2 段；XML 三种模式与非法报错；JSON diff 改动 + 新增；Cron 生成 0 9 * * * / weekly 0 8 * * 1 / min 隐藏小时；文件哈希 abc.txt 的 MD5/SHA-1/SHA-256 向量；渐变 135° 与回退色；SVG 320×180 与转义；文字转图片 720×320；噪声开始 / 停止切换；打字测速 100% 与完成；反应提前点与 79ms 记录；转盘转动与获奖；秒表暂停冻结与清零；倒计时 1 秒到点。
+- 体积：首页主包 495.8 KB（gzip 185.9 KB）；19 个新组件 1.8–5.9 KB（Article 5.9、Calc 5.1、Emoji 4.8）；共享 `life-fun` 块 1.3 KB；无新增第三方依赖。
+
+剩余 52 个：联网 / 查询 33（weather、ip、fx、dog、cat、bingpic、whois、dns、http、icp、phone、zip、areacode、macoui、pubdns、iptoolbox、ean、imei、onthisday、kuaidi、travelid、hotline、chengyu、fapiao、adcode、hanzi 等，需桌面端 / 本地服务或静态数据），画布 / 图片（img64、idbg、favicon、draw、sign、eyedrop、ruler、snapshot、shift、paint），音频 / 趣味（piano、speech、hitokoto、metro、record），开发辅助与其他（decode、base64、json、js、css、html、lunar、kin、cert、docx、payqr）；`payqr` 需服务端短链暂不并入，`decode`/`base64`/`json`/`img64`/`lunar` 待对照去重。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
 |---|---|---|
-| ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器留待后续（`findrep` 已由现有 `text-replace` 覆盖，见 3.11） |
+| ~~2 · 开发辅助~~ ✅ 已完成 16 个 | 见 3.1、3.16 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`、`crongen`、`xml`（`findrep` 已由现有 `text-replace` 覆盖，见 3.11） |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）+ 字号权限、脱敏与随机小工具 8 个（3.15）已完成；剩余开发辅助、画布 / 音频 / 互动、本地数据与联网类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）+ 字号权限、脱敏与随机小工具 8 个（3.15）+ 计算器、编码与互动小工具 19 个（3.16）已完成；剩余联网 / 查询、画布 / 音频 / 趣味与少量开发辅助 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网”；`holiday` 已在批次 8 改为内置 2025 / 2026 静态数据 |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
@@ -735,5 +785,6 @@
 - 批次 12（生活杂项估算 16 个）无新增第三方依赖（纯 TypeScript 数学估算）。
 - 批次 13（生活小工具、纸张与文本统计 16 个）无新增第三方依赖（纯 TypeScript）。
 - 批次 14（字号权限、脱敏与随机小工具 8 个）无新增第三方依赖（纯 TypeScript / WebCrypto）。
+- 批次 15（计算器、编码与互动小工具 19 个）无新增第三方依赖（纯 TypeScript / Canvas / WebAudio / WebCrypto；`emoji` 与 `symbols` 为旧站静态数据，MIT）。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

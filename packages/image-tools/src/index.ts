@@ -63,3 +63,6 @@ export {
   type QrMatrix,
   type WifiAuth,
 } from "./media";
+export { gradientCss, gradientPoints, type GradientPoints } from "./gradient";
+export { svgPlaceholder } from "./svg";
+export { wrapByMeasure } from "./text-wrap";

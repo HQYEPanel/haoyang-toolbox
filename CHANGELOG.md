@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 15 · 计算器、编码与互动小工具（19 个工具）
+
+- 从旧工具站继续源码级移植 19 个工具：计算器、特殊符号、摩斯电码、表情符号、ASCII 字、文章生成器、XML 转换、JSON 对比、Cron 生成、文件哈希、渐变色、SVG 占位图、文字转图片、背景噪声、打字测速、反应时间、转盘抽签、秒表、倒计时。
+- `dev-tools` 新增 `math-eval.ts` / `xml.ts` / `json-diff.ts` / `cron-gen.ts`；`text-tools` 新增 `emoji.ts` / `morse.ts` / `ascii.ts` / `article.ts`；`file-tools` 的 `hash.ts` 抽出 `hashBytes`；`image-tools` 新增 `gradient.ts` / `svg.ts` / `text-wrap.ts`；`life-tools` 新增 `life-fun.ts`。
+- 新增 5 个测试文件 29 个用例（测试总数 322）；工具目录 218 → 237 项（234 可用 + 3 规划中）；文本处理 29 → 34、图片处理 25 → 28、文件与开发 51 → 55、生活计算 103 → 110；zh-CN 文案 2440 → 2580 条。
+- 无头 Chrome 交互验收 20/20 通过；更新 inventory（已并 228 / 待迁 52 / 已覆盖 2）、merge-old-site（新增 3.16）、README、docs/i18n.md、docs/licensing.md。
+
 ### 新增：合并旧工具站批次 14 · 字号权限、脱敏与随机小工具（8 个工具）
 
 - 从旧工具站继续源码级移植 8 个工具：字号换算、文本脱敏、文件权限、网址拆解、域名 Punycode、随机颜色、随机数、随机抽签。
