@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 至批次 17 对应 **v0.10.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 至批次 18 对应 **v0.10.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -848,6 +848,43 @@
 
 剩余 12 个：`weather`、`ip`、`fx`、`dog`、`cat`、`bingpic`、`whois`、`dns`、`http`、`icp`、`pubdns`、`iptoolbox`（均需第三方接口 / 服务端代理 / 非浏览器协议，留待桌面端或可选本地服务）；`payqr` 需服务端短链，不并入。
 
+## 3.19 批次 18 · 在线查询与公开 API（v0.10.0 开发中，已完成 9 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
+|---|---|---|---|
+| `weather` | weather | 生活计算 | 天气预报：定位（浏览器 geolocation + BigDataCloud 反查）或搜索城市（Open-Meteo Geocoding 多候选切换），当前天气 + 6 项指标 + 24 小时 + 7 天温度区间，数据来自 Open-Meteo |
+| `ip` | ip | 文件与开发 | IP 归属：GeoJS 查询任意 IP / 本机，GeoJS · ipify · ipify IPv6 · SeeIP 四来源并排，Cloudflare STUN 收集 WebRTC 候选地址，本地 Canvas 摘要 + 9 项浏览器概况 |
+| `fx` | fx | 生活计算 | 汇率换算：12 个常用币种、金额校验、互换、金额 → `rate` → 结果四位小数、牌价日期与货币对行，数据来自 jsDelivr currency-api |
+| `dog` | dog | 生活计算 | 随机狗图：dog.ceo 随机图片，可重复抽取、加载失败提示 |
+| `cat` | cat | 生活计算 | 猫咪冷知识：catfact.ninja 随机英文冷知识，可再来一条、失败提示 |
+| `whois` | whois | 文件与开发 | Whois 查询：按 IANA RDAP bootstrap 匹配注册局（域名 / IPv4），回退 `rdap.org`，输出名称、注册商、状态、NS、注册 / 到期 / 更新与 DNSSEC；只做 IP 字面量内网校验 |
+| `dns` | dns | 文件与开发 | DNS 查询：AliDNS → Cloudflare → Google DoH（JSON）三级回退，支持 A / AAAA / CNAME / MX / TXT / NS / SOA / CAA / PTR，输出 `name  ttl  data` |
+| `pubdns` | pubdns | 文件与开发 | 公共 DNS 列表：16 家静态 IPv4 / IPv6 地址，逐条复制 IPv4 列表 |
+| `iptoolbox` | iptoolbox | 文件与开发 | IP 工具箱：IP 归属、IP 数字转换、网段计算、IP 范围转网段、IPv6 本地网段 5 个入口（router-link） |
+
+代码结构变化：
+
+- `net-tools` 新增 `weather.ts`（weatherIcon / weatherTheme / weatherLabelKey / windArrow）、`dns.ts`（DNS_TYPES / dohEndpoints / parseDohJson / formatDnsRecords）、`rdap.ts`（parseRdap / matchDnsBase / matchIpv4Base / ipv4InCidr / isPrivateIpLiteral 等）、`pubdns.ts`（PUB_DNS 16 条）、`ip-info.ts`（IP_SOURCES / classifyIp / IP_TOOLBOX_SLUGS）。
+- `life-tools` 新增 `fx.ts`（FX_CODES / parseFxRate）；`fx` 的 fetch 失败与币种对缺失分别给出明确错误。
+- 新增 2 个测试文件 12 个用例（net 9 / life 3，测试总数 366 → 378）；9 个 Vue 组件手写；无新增第三方依赖。
+- `catalog.ts` 272 → **281 项：278 可用 + 3 规划中**；文件与开发 61 → 66、生活计算 129 → 133。
+- 三语迁移 9 个工具（zh-CN 2946 → 3097 条）；`whois` 旧文案中用于「名称」行的键与工具标题键冲突，标题保留在 `name`、行标签改名 `labelName`；为 `whois` / `dns` 补充 `query`、`missing`、`invalid`、`private`、`notfound`、`upstream`、`type`、`failed` 错误文案。
+
+与旧站差异：
+
+- 旧站 `whois` / `dns` / `ip` / `fx` / `weather` / `dog` / `cat` / `onthisday` / `hitokoto` 多数已由浏览器直连公开接口或服务端代理；本批 `whois`、`dns` 从 `/api/*` 服务端路由改为浏览器直连（IANA RDAP bootstrap、RDAP 注册局、AliDNS / Cloudflare / Google DoH 均返回 CORS 头；原 `/api/dns` 的 doh.pub 因无 CORS 头被移除），`whois` 不再做 DNS 解析级内网主机判断（仅校验 IP 字面量），`dns` 域名校验与 `punycode` 复用 `file-tools` 的 `domainToAscii`。
+- 旧站 `weather` 的定位、候选切换、24 小时与 7 天渲染全部保留，默认城市文案与 `dataSource` 说明不变。
+- 旧站 `ip` 的 WebRTC STUN 与本地指纹保留，Canvas 文本去掉 VOMCOM；`ip` 的四来源逐个失败显示「这个来源暂时不可用」。
+- `http`（任意站点状态码与响应头）、`icp`（跨域读取站点首页 HTML 抓取备案号）、`bingpic`（Bing HPImageArchive 不返回 CORS 头）受同源策略 / CORS 限制，纯静态站点无法实现，标记 **未并入（需服务端代理）**；`payqr` 仍需服务端短链，保持未并入。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 3097 条 / 281 工具、typecheck、378 tests、Web 构建。
+- 无头 Chrome E2E **13/13 通过**（E2E 用 fetch / geolocation 桩验证逻辑，不依赖外网稳定性）：首页 281 卡（278 可用 + 3 规划）；天气自动定位失败后回退北京（北京 → 23°C 晴 · 体感 22°C · clear 主题 · 湿度 56% / 风 12 km/h E / 紫外线 5 / 降水 0.2 mm / 日出 07:20 / 日落 17:00 · 24 小时 · 7 天 / 今天），搜 Tokyo 得东京 + 大阪两候选并切换到大阪，未知城市与定位拒绝提示；IP 四来源（1.2.3.4 / 1.2.3.4 / 2400:3200::1 / 5.6.7.8）、本机 7 行、指纹 9 行与 Canvas 摘要，查询 8.8.8.8 得美国加州山景城 6 行，WebRTC 区域落定（列表或空提示）；汇率 100 USD → 712.3400 CNY、互换 CNY → USD 14.0400、币种对不可用 / 金额 0 / 离线三类错误；狗图 URL 与 alt、失败提示；猫冷知识文本与失败提示；Whois example.com 8 行（含 DNSSEC）、8.8.8.8 8 行、404 / 内网 / 非法 / 空四类错误；DNS A 两条、MX 一条、AliDNS 503 时回退 Cloudflare、NXDOMAIN 空记录，以及全部失败 / localhost / 非法 / 空提示；公共 DNS 16 卡 16 复制按钮（Google / Cloudflare IPv4+IPv6）；IP 工具箱 5 个链接文案与 href，点击跳到 `#/tools/ip`。
+- 体积：首页主包 558.2 KB（gzip 209.1 KB）；9 个新组件 1.0–10.9 KB（Weather 10.9、Ip 6.6、Whois 4.1、Fx 3.6、Dns 3.4）；共享 `rdap` 块 2.0 KB、`ip-info` 块 0.6 KB。
+
+剩余 0 个待迁移：`http`、`icp`、`bingpic` 需服务端代理、`payqr` 需服务端短链，共 4 个未并入；`base64` / `json` / `img64` / `lunar` / `findrep` / `leave` 等 6 个由现有工具覆盖。旧站 282 个工具已全部有明确归属。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
@@ -855,8 +892,8 @@
 | ~~2 · 开发辅助~~ ✅ 已完成 24 个 | 见 3.1、3.16、3.17 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`、`crongen`、`xml`、`decode`、`js`、`css`、`html`、`macoui`、`hanzi`、`kin`（`findrep` 由 `text-replace`、`base64` 由 `codec`、`json` 由 `json-format` 覆盖） |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）+ 字号权限、脱敏与随机小工具 8 个（3.15）+ 计算器、编码与互动小工具 19 个（3.16）+ 编码格式、本地查询与图片小工具 21 个（3.17）已完成；画布 / 音频 / 互动 / 证书 / Word 14 个（3.18）已完成；剩余联网 / 查询 12 个 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
-| 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网”；`holiday` 已在批次 8 改为内置 2025 / 2026 静态数据；`onthisday`、`hitokoto` 已在批次 17 改为浏览器直连公开且允许 CORS 的接口并保留失败提示，`kuaidi` 为纯本地规则 |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）+ 字号权限、脱敏与随机小工具 8 个（3.15）+ 计算器、编码与互动小工具 19 个（3.16）+ 编码格式、本地查询与图片小工具 21 个（3.17）+ 画布 / 音频 / 互动 / 证书 / Word 14 个（3.18）+ 在线查询与公开 API 9 个（3.19）已完成；剩余需服务端 3 个（http、icp、bingpic） | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 6 · 需要执行环境改造（剩余 3 个） | http、icp、bingpic | `http` 需服务端读取任意站点状态码与响应头、`icp` 需跨域读取站点首页 HTML 抓取备案号、`bingpic` 的 Bing 壁纸接口不返回 CORS 头，纯静态站点无法直连；whois（RDAP）、dns（DoH）、weather（Open-Meteo）、ip（GeoJS 多源）、fx（currency-api）、dog、cat、onthisday、hitokoto 已在 3.14–3.19 改为浏览器直连公开且允许 CORS 的接口并保留降级提示 |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
 每批流程：读旧 `lib` 与组件 → 纯函数进对应 `packages/*` 并补测试 → 组件改写为 Vue（复用 `.hy-*` 类与 `@haoyang/ui`）→ 脚本迁移旧三语键 → `pnpm verify` → 无头 Chrome 交互/截图验收 → 更新 `docs/legacy-tools-inventory.md` 与本文件。
@@ -884,5 +921,6 @@
 - 批次 15（计算器、编码与互动小工具 19 个）无新增第三方依赖（纯 TypeScript / Canvas / WebAudio / WebCrypto；`emoji` 与 `symbols` 为旧站静态数据，MIT）。
 - 批次 16 新增 `relationship.js@1.2.9`（MIT，亲戚称呼）；其余为纯 TypeScript / Canvas；静态数据 `areacode-data.json`、`postal-data.json`、`chengyu-data.json`、`hotline-data.json`、`mac-oui-data.json` 均来自旧站（MIT，来源注释见各模块文件头），已登记 `docs/licensing.md`。
 - 批次 17（画布 / 音频互动、证书与 Word 14 个）无新增第三方依赖：WebAudio / Canvas / MediaRecorder / getUserMedia / SpeechSynthesis / DecompressionStream 均为浏览器原生能力，`cert`（ASN.1）与 `docx`（zip 解析）为纯 TypeScript，无新增静态数据文件。
+- 批次 18（在线查询与公开 API 9 个）无新增第三方依赖；运行时直连公开且允许 CORS 的接口：Open-Meteo（预报 / 地理编码）、BigDataCloud（逆地理）、GeoJS / ipify / SeeIP、jsDelivr currency-api、dog.ceo、catfact.ninja、IANA RDAP bootstrap、RDAP 注册局、AliDNS / Cloudflare / Google DoH、Wikimedia REST（onthisday，批次 17）；`http`、`icp`、`bingpic` 需服务端代理未并入。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

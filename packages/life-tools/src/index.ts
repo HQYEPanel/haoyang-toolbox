@@ -638,3 +638,4 @@ export {
   type ExpressIdResult,
 } from "./express";
 export { pxPerMm } from "./plans";
+export { FX_CODES, parseFxRate, type FxQuote } from "./fx";

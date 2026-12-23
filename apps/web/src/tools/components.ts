@@ -271,4 +271,13 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   cert: defineAsyncComponent(() => import("./CertTool.vue")),
   docx: defineAsyncComponent(() => import("./DocxTool.vue")),
   onthisday: defineAsyncComponent(() => import("./OnThisDayTool.vue")),
+  weather: defineAsyncComponent(() => import("./WeatherTool.vue")),
+  fx: defineAsyncComponent(() => import("./FxTool.vue")),
+  dog: defineAsyncComponent(() => import("./DogTool.vue")),
+  cat: defineAsyncComponent(() => import("./CatTool.vue")),
+  ip: defineAsyncComponent(() => import("./IpTool.vue")),
+  whois: defineAsyncComponent(() => import("./WhoisTool.vue")),
+  dns: defineAsyncComponent(() => import("./DnsTool.vue")),
+  pubdns: defineAsyncComponent(() => import("./PubDnsTool.vue")),
+  iptoolbox: defineAsyncComponent(() => import("./IpToolboxTool.vue")),
 };
