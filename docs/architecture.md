@@ -45,7 +45,7 @@
 - `capabilities/default.json` 只包含 `core:default`；后续新增能力按最小权限逐项添加。
 - CSP：`default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'`（`data:`/`blob:` 用于图片预览）。
 - 图标：`assets/brand/icon-1024.png`（由 `scripts/gen-brand-icon.py` 生成）→ `pnpm desktop:icon` → `src-tauri/icons/*`。
-- 尚未验证：本机没有 Rust 工具链，`pnpm desktop:dev/build` 需在安装 Rust 的机器上首次编译确认。
+- 已验证：GitHub Actions `Desktop Build`（`windows-latest`）首次编译成功，产出 exe / MSI / NSIS；本机未装 Rust，`pnpm desktop:dev/build` 需在安装 Rust 的机器上执行，或手动触发该工作流。
 
 ## 6. 后续演进
 

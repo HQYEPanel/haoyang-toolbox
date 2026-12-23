@@ -2,6 +2,18 @@
 
 本项目遵循语义化版本（SemVer）。每个版本记录用户可见的变化。
 
+## [Unreleased]
+
+### 新增
+
+- GitHub 仓库与自动化：CI（i18n 检查 + 类型检查 + 单测 + Web 构建）、Web 自动部署到 GitHub Pages（<https://hqyepanel.github.io/haoyang-toolbox/>）、手动触发的 Windows 桌面构建工作流（Tauri 2，上传 exe / MSI / NSIS 构建产物）。
+- Issue 模板（Bug / 功能建议）、Pull Request 模板；README 增加 CI、Deploy、License 徽章与在线地址。
+
+### 修正
+
+- Tauri 2 桌面壳在 GitHub Actions `windows-latest` 上首次编译通过（v0.1.0：`haoyang-toolbox.exe` 约 8.9 MB、MSI、NSIS 安装包）。
+- CI 三个 Action 升级到支持 Node 24 的版本（checkout@v7、setup-node@v7、pnpm/action-setup@v6），消除 GitHub Actions 的 Node 20 弃用警告。
+
 ## [0.2.0] - 2026-12-23
 
 ### 新增：合并旧工具站第一批（13 个工具）

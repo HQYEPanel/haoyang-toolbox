@@ -5,7 +5,7 @@
 ## 当前状态
 
 - 配置、Rust 入口、最小权限 capabilities 已就绪，图标由 `pnpm desktop:icon` 生成。
-- **尚未在本机构建**：需要 Rust 工具链与平台构建依赖（见下）。在装有 Rust 的机器上执行 `pnpm desktop:dev` 完成首次编译验证。
+- **已验证**：通过 GitHub Actions `Desktop Build` 工作流（`windows-latest`，Rust stable）首次编译成功，产出 `haoyang-toolbox.exe`、MSI 与 NSIS 安装包（v0.1.0）。本机未装 Rust，本地构建需安装 Rust 工具链与平台构建依赖（见下），或直接手动触发该工作流下载构建产物。
 
 ## 环境要求
 

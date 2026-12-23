@@ -22,7 +22,7 @@
 | 单元测试 | ✅ **56 个用例**（vitest），覆盖 core / text-tools / file-tools / image-tools / culture-tools |
 | Web 构建 | ✅ `pnpm verify` 全绿（i18n 检查 + 类型检查 + 测试 + 构建） |
 | 旧工具站合并 | ✅ 第一批 13 个工具已从 `E:\Cursor\public-api-tools` 源码级移植，见 `docs/merge-old-site.md` 与 `docs/legacy-tools-inventory.md`（282 个旧工具中已并 13 个） |
-| Tauri 2 桌面壳 | ⚠️ 配置、Rust 入口、最小权限 capabilities、全套平台图标已生成；**本机没有 Rust 工具链，尚未编译验证** |
+| Tauri 2 桌面壳 | ✅ 配置、Rust 入口、最小权限 capabilities、全套平台图标；已通过 GitHub Actions（`windows-latest`）首次编译，产出 `haoyang-toolbox.exe`（约 8.9 MB）、MSI 与 NSIS 安装包（v0.1.0，见 Desktop Build 工作流）；本机无 Rust 工具链，本地构建仍需安装 Rust |
 | 许可证与社区文件 | ✅ AGPL-3.0 / GPL-3.0 / MIT / CC BY-SA 4.0 全文，CONTRIBUTING / SECURITY / CODE_OF_CONDUCT，GitHub Actions CI |
 | 后续工具包 | ⏳ `seo-tools`、`ai-tools`、`media-tools` 在对应里程碑创建 |
 
@@ -129,7 +129,7 @@ haoyang-toolbox/
 
 | 档案阶段 | 本仓库现状 |
 |---|---|
-| 第 1 个月：架构、UI、国际化、仓库规范 | ✅ 已完成（待 Rust 环境编译验证桌面壳） |
+| 第 1 个月：架构、UI、国际化、仓库规范 | ✅ 已完成（桌面壳已由 GitHub Actions Windows 构建验证；本地构建需装 Rust） |
 | 第 2 个月：首批约 20 个基础工具 | 🚧 19 个已上线（含旧站并入 13 个），3 个规划中，PRD 中另有 6 项待排期 |
 | 第 3 个月：Windows / macOS 桌面端 | ⏳ 壳已就位，待接本地文件能力与打包签名 |
 | 第 4–5 个月：SEO / AI / 自媒体 / 传统文化 | ⏳ 传统文化已上线公历农历；其余目录已预留分类 |
