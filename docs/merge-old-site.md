@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -106,12 +106,53 @@
 - 无头 Chrome 交互验收 **16/16 通过**：首页 36 张卡片（33 可用 + 3 规划）、搜索 `markdown` 命中 2 个、大小写、命名、行处理、提取邮箱/网址、折行、标点、表格转 Markdown、Markdown 预览（含 `<script>` 被转义且不生成 script 节点）、JSON 转 TS、CSV→JSON、JWT 解析（`HS256` 与 `exp` 时间）、YAML→JSON、SQL 格式化、Cron 10 条执行时间与非法表达式报错。
 - 体积：首页主包 221.3 KB（gzip 79.7 KB，较上批 +5 KB，来自目录与三语文案）；新增 dev 工具共享按需分包约 420.8 KB（gzip 122.7 KB，含 js-yaml / sql-formatter / cron-parser），只在打开这些工具时加载；其余新工具分包各 1–4.4 KB。
 
+## 3.2 批次 3（v0.4.0，已完成 14 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 新增能力 |
+|---|---|---|---|
+| `hex` | hex | 文件与开发 | 二 / 八 / 十 / 十六进制互转，BigInt 任意精度，支持 `0x/0b/0o` 前缀、负数与下划线（`file-tools.convertRadix`） |
+| `bytes` | bytes | 文件与开发 | B / KB / MB / GB / TB / PB 换算（1024 进制）（`convertBytes`） |
+| `rgb` | rgb | 图片处理 | HEX ↔ RGB ↔ HSL、取色器、24 色色板（`parseHexColor` / `rgbToHex` / `rgbToHsl`） |
+| `aes` | aes | 文件与开发 | AES-256-GCM 加解密，PBKDF2-SHA256（12 万次）派生密钥，Base64(盐 + IV + 密文)（`aesEncrypt` / `aesDecrypt`） |
+| `hmac` | hmac | 文件与开发 | HMAC-SHA-1 / SHA-256 / SHA-512 十六进制签名（`hmacHex`，RFC 4231 向量验证） |
+| `ulid` | ulid | 文件与开发 | 26 位 Crockford Base32 ULID，1–50 个（`createUlid`） |
+| `otp` | otp | 文件与开发 | TOTP 6 位动态口令、剩余秒数、随机 Base32 密钥、otpauth 链接（`totpCode` / `totpRemain` / `totpUri` / `randomTotpSecret`，RFC 6238 向量验证） |
+| `ipnum` | ipnum | 文件与开发 | IPv4 ↔ 十进制整数（`net-tools.parseIpv4` / `formatIpv4`） |
+| `subnet` | subnet | 文件与开发 | CIDR 或点分掩码：网段、广播、掩码、通配、主机范围与数量；支持 /0 /31 /32 与 `ip/255.255.255.0`（`parseSubnet`） |
+| `iprange` | iprange | 文件与开发 | 起止 IPv4 展开为尽量少的 CIDR（最多 64 条）（`expandIpv4Range`） |
+| `ipv6ula` | ipv6ula | 文件与开发 | RFC 4193 `fd00::/8` 下随机 /48（`randomIpv6Ula`） |
+| `macgen` | macgen | 文件与开发 | 5 个本地管理、单播的随机 MAC（`randomMac`） |
+| `randport` | randport | 文件与开发 | 随机端口：临时 / 用户 / 全部范围，去重升序（`randomPorts`） |
+| `basicauth` | basicauth | 文件与开发 | HTTP Basic 认证令牌与请求头，支持 UTF-8（`basicAuthHeader`） |
+
+代码结构变化：
+
+- `packages/file-tools` 新增 `encoding.ts`、`color.ts`、`crypto.ts`，`generate.ts` 追加 `createUlid`。
+- 新包 `packages/net-tools`（`@haoyang/net-tools`，MIT）：`ipv4.ts`、`random.ts`；无第三方依赖（AES / HMAC / TOTP 使用浏览器标准 WebCrypto）。
+- Web 端新增 14 个 Vue 组件；`catalog.ts` 由 36 项增至 **50 项：47 个可用 + 3 个规划中**。
+- 三语：从旧站词典迁移 14 个工具，补少量 `inputPlaceholder` / `output` / `failed` / `toNum` / `toIp` / `amount` / `unit` / `copy` 键；zh-CN 文案 358 → **453 条**。
+- 样式：`packages/ui/src/styles.css` 新增 `.hy-swatches` / `.hy-swatch` 色板样式。
+- 测试：84 → **111 个**（新增 file-tools 14 个 + net-tools 13 个）。
+
+与旧站实现的有意差异：
+
+- `parseSubnet` 额外接受 `ip/255.255.255.0` 形式；
+- `randomPorts` 使用拒绝采样避免取模偏差；
+- TOTP 认证器链接使用自有品牌 `HaoyangToolbox`（旧站写 VOMCOM）；
+- AES 密码错误 / 密文过短给出统一失败提示；`ipnum` 按钮改为明确的 `IPv4 → 数字` / `数字 → IPv4`。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 453 条 / 50 工具、typecheck、111 tests、Web 构建。
+- 无头 Chrome 交互验收 **16/16 通过**：首页 50 张卡片（47 可用 + 3 规划）、搜索 IPv6、进制换算与非法输入、2 GB 字节换算、#ff0000 颜色转换、AES 加密→解密回环与缺密码提示、HMAC 与 `node:crypto` 一致、5 个合法 ULID、TOTP 6 位口令 + otpauth + 更换密钥、IP 双向转换、子网 /24 与非法输入、CIDR 展开 4 段与倒序报错、ULA 重新生成、MAC 合法性、端口范围、Basic ASCII / UTF-8 头。
+- 体积：首页主包 233.1 KB（gzip 83.6 KB，较上批 +3.9 KB，来自目录与三语文案）；新工具分包均 1–4 KB，无新增重型依赖。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
 |---|---|---|
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器与 `findrep` 留待后续 |
-| 3 · 编码 / 网络计算 | aes、hmac、otp、ulid、bytes、hex、rgb、ipnum、iprange、subnet、ipv6ula、macgen、randport… | 纯本地计算，可与现有 `codec` 合并成“编码与网络”专区 |
+| ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体 | imgresize、imgcrop、imgfilter、imgflip、imgjoin、imggrid、exif、watermark、pdf* 系列、qrscan、barcode、wifiqr | 需 `pdf-lib`、`pdfjs-dist`、`jsbarcode`、`jsqr`、`exifr`、`uqr`（均为宽松许可）；PDF 体积较大按需加载 |
 | 5 · 生活计算 / 财税 / 农历扩展 | loan、tax、compound、gjj、shebao、almanac、jieqi、ganzhi、workday、holiday 计算类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、holiday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网” |
@@ -125,5 +166,6 @@
 - `zh-maps/s2t.json`、`t2s.json` 源自 OpenCC（Apache-2.0），文件内已保留出处注释。
 - 新增依赖：`pinyin-pro@3.29.5`（MIT）、`tyme4ts@1.5.7`（MIT），已登记到 `docs/licensing.md`。
 - 批次 2 新增依赖：`js-yaml@5.6.1`、`sql-formatter@15.10.1`、`cron-parser@5.11.0`（均 MIT），传递依赖 `luxon` / `nearley` / `moo` / `commander` / `argparse` / `railroad-diagrams` 已登记到 `docs/licensing.md`。
+- 批次 3 无新增第三方依赖（AES / HMAC / TOTP 基于 WebCrypto，`packages/net-tools` 为纯 TS 实现）。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

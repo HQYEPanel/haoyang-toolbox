@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 3（14 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 14 个工具：进制转换、字节换算、颜色工具、AES 加解密、HMAC 签名、ULID 生成、动态口令（TOTP）、IP 数字转换、网段计算、IP 范围转网段、IPv6 本地网段、MAC 地址、随机端口、Basic 认证头。
+- 新包 `@haoyang/net-tools`（MIT）；`file-tools` 增补 encoding / color / crypto / createUlid。AES / HMAC / TOTP 基于浏览器 WebCrypto，无新增第三方依赖。
+- Web 端新增 14 个工具组件与 `.hy-swatches` 色板样式；工具目录 50 项（47 可用 + 3 规划中）；三语词条脚本迁移（zh-CN 358 → 453 条）。
+- 单元测试 84 → 111 个；无头 Chrome 交互验收 16 项通过（含 RFC 4231 / 6238 标准向量、AES 回环、子网 / CIDR 边界、UTF-8 Basic 头）。
+- 更新 `docs/merge-old-site.md`（新增 3.2 批次 3）、`docs/legacy-tools-inventory.md`（282 个中已并 41 个）、`README.md`、`docs/licensing.md`、`docs/i18n.md`、`docs/architecture.md`。
+
 ### 新增：合并旧工具站批次 2（14 个工具）
 
 - 从旧工具站 `E://Cursor//public-api-tools` 继续源码级移植 14 个工具：
@@ -21,6 +29,7 @@
 
 ### 修正
 
+- 字节换算组件兼容 `type="number"` 输入（Vue 会把值转成数字），修复输入数值后崩溃的问题。
 - Tauri 2 桌面壳在 GitHub Actions `windows-latest` 上首次编译通过（v0.1.0：`haoyang-toolbox.exe` 约 8.9 MB、MSI、NSIS 安装包）。
 - CI 三个 Action 升级到支持 Node 24 的版本（checkout@v7、setup-node@v7、pnpm/action-setup@v6），消除 GitHub Actions 的 Node 20 弃用警告。
 

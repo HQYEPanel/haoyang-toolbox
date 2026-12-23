@@ -68,9 +68,31 @@ export {
   unixToDate,
 } from "./timestamp";
 export {
+  createUlid,
   generatePassword,
   generateUuids,
   PASSWORD_SETS,
   type PasswordCharset,
   type PasswordOptions,
 } from "./generate";
+export {
+  convertBytes,
+  convertRadix,
+  BYTE_UNITS,
+  type ByteUnit,
+  type Radix,
+  type RadixValues,
+} from "./encoding";
+export { parseHexColor, rgbToHex, rgbToHsl, type HexColor, type Rgb } from "./color";
+export {
+  aesDecrypt,
+  aesEncrypt,
+  decodeBase32,
+  encodeBase32,
+  hmacHex,
+  randomTotpSecret,
+  totpCode,
+  totpRemain,
+  totpUri,
+  type HmacAlgorithm,
+} from "./crypto";

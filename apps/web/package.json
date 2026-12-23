@@ -18,6 +18,7 @@
     "@haoyang/file-tools": "workspace:*",
     "@haoyang/image-tools": "workspace:*",
     "@haoyang/locales": "workspace:*",
+    "@haoyang/net-tools": "workspace:*",
     "@haoyang/text-tools": "workspace:*",
     "@haoyang/ui": "workspace:*",
     "vue": "^3.5.48",

@@ -358,5 +358,128 @@
     "invalid": "Cron 運算式無效",
     "hint": "常用五段式，例如 0 9 * * 1-5 表示工作日上午 9 點。依你電腦時區計算。",
     "placeholder": "0 9 * * 1-5"
+  },
+  "hex": {
+    "name": "進位轉換",
+    "description": "二進位、八進位、十進位、十六進位互轉。",
+    "bin": "二進位",
+    "oct": "八進位",
+    "dec": "十進位",
+    "hex": "十六進位",
+    "invalid": "請輸入有效數字"
+  },
+  "bytes": {
+    "name": "位元組換算",
+    "description": "B / KB / MB / GB / TB 互相換算。",
+    "amount": "數值",
+    "unit": "單位"
+  },
+  "rgb": {
+    "name": "顏色工具",
+    "description": "HEX、RGB、HSL 互轉，並提供常用色板。",
+    "hex": "HEX",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "picker": "取色"
+  },
+  "aes": {
+    "name": "AES 加解密",
+    "description": "用密碼派生金鑰，在瀏覽器裡做 AES-256-GCM 加解密。",
+    "password": "密碼",
+    "encrypt": "加密",
+    "decrypt": "解密",
+    "needPassword": "請輸入密碼",
+    "failed": "加解密失敗，請檢查密碼和密文",
+    "hint": "密文為 Base64，內含鹽和 IV。請自行保管密碼。",
+    "inputPlaceholder": "加密時貼上明文，解密時貼上密文…"
+  },
+  "hmac": {
+    "name": "HMAC 簽章",
+    "description": "用金鑰給文字做 HMAC，全程在瀏覽器裡計算。",
+    "algo": "演算法",
+    "key": "金鑰",
+    "message": "內容",
+    "output": "簽章結果（十六進位）",
+    "failed": "簽章計算失敗"
+  },
+  "ulid": {
+    "name": "ULID 產生",
+    "description": "產生帶時間順序的 ULID，可當短唯一編號。",
+    "count": "數量"
+  },
+  "otp": {
+    "name": "動態口令",
+    "description": "按時間產生 6 位一次性口令，金鑰只留在你的瀏覽器裡。",
+    "secret": "金鑰（Base32）",
+    "newSecret": "換一組金鑰",
+    "remain": "還剩 {n} 秒",
+    "uri": "認證器連結",
+    "invalid": "金鑰無效，請使用 Base32 字元。",
+    "hint": "這是本機計算的時間口令，不會上傳金鑰。不要把真實帳戶金鑰貼到不可信的網站。"
+  },
+  "ipnum": {
+    "name": "IP 數字轉換",
+    "description": "IPv4 位址與十進位數字互轉。",
+    "ip": "IPv4",
+    "number": "數字",
+    "invalid": "不是有效的 IPv4 或數字",
+    "toNum": "IPv4 → 數字",
+    "toIp": "數字 → IPv4"
+  },
+  "subnet": {
+    "name": "網段計算",
+    "description": "根據 IP 和遮罩算出網段、廣播位址和可用主機。",
+    "input": "位址",
+    "placeholder": "192.168.1.10/24 或 192.168.1.10 255.255.255.0",
+    "invalid": "請輸入有效的 IPv4 和遮罩。",
+    "ip": "位址",
+    "network": "網路位址",
+    "broadcast": "廣播位址",
+    "mask": "子網路遮罩",
+    "wildcard": "萬用遮罩",
+    "cidr": "網段",
+    "first": "首個主機",
+    "last": "末個主機",
+    "hosts": "可用主機數",
+    "prefix": "前綴長度"
+  },
+  "iprange": {
+    "name": "IP 範圍轉網段",
+    "description": "把一段起迄 IPv4 位址展開成盡量少的網段。",
+    "from": "起始位址",
+    "to": "結束位址",
+    "invalid": "請輸入有效的 IPv4 位址。",
+    "order": "起始位址不能晚於結束位址。"
+  },
+  "ipv6ula": {
+    "name": "IPv6 本機網段",
+    "description": "產生一段僅供內網使用的 IPv6 位址前綴。",
+    "hint": "依 RFC 4193 產生 fd00::/8 下的隨機 /48 網段。",
+    "prefix": "網段",
+    "network": "網路位址",
+    "first": "示例位址",
+    "copy": "複製網段"
+  },
+  "macgen": {
+    "name": "MAC 位址",
+    "description": "產生本機管理的隨機 MAC 位址，不查詢廠商庫。",
+    "hint": "產生的是隨機本機位址，不是某張真實網卡的編號。"
+  },
+  "randport": {
+    "name": "隨機連接埠",
+    "description": "隨機給出一組連接埠號碼，方便本機開發。",
+    "range": "範圍",
+    "ephemeral": "暫用連接埠 49152–65535",
+    "user": "使用者連接埠 1024–49151",
+    "all": "全部 1–65535",
+    "count": "數量"
+  },
+  "basicauth": {
+    "name": "Basic 認證頭",
+    "description": "把使用者名稱和密碼編成 HTTP Basic 認證頭，計算只在瀏覽器裡完成。",
+    "user": "使用者名稱",
+    "password": "密碼",
+    "header": "請求頭",
+    "value": "Authorization"
   }
 }

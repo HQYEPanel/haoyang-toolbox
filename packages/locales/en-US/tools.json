@@ -358,5 +358,128 @@
     "invalid": "Invalid cron expression",
     "hint": "Use a 5-field cron, e.g. 0 9 * * 1-5 for 9:00 on weekdays. Times use your computer’s time zone.",
     "placeholder": "0 9 * * 1-5"
+  },
+  "hex": {
+    "name": "Base converter",
+    "description": "Convert among binary, octal, decimal, and hex.",
+    "bin": "Binary",
+    "oct": "Octal",
+    "dec": "Decimal",
+    "hex": "Hex",
+    "invalid": "Enter a valid number"
+  },
+  "bytes": {
+    "name": "Byte calculator",
+    "description": "Convert among B, KB, MB, GB, and TB.",
+    "amount": "Amount",
+    "unit": "Unit"
+  },
+  "rgb": {
+    "name": "Color tools",
+    "description": "Convert HEX, RGB, and HSL, with a color palette.",
+    "hex": "HEX",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "picker": "Picker"
+  },
+  "aes": {
+    "name": "AES encrypt / decrypt",
+    "description": "Password-based AES-256-GCM in your browser.",
+    "password": "Password",
+    "encrypt": "Encrypt",
+    "decrypt": "Decrypt",
+    "needPassword": "Enter a password",
+    "failed": "Could not encrypt or decrypt. Check the password and ciphertext.",
+    "hint": "Ciphertext is Base64 and includes the salt and IV. Keep the password safe.",
+    "inputPlaceholder": "Paste plaintext to encrypt or ciphertext to decrypt…"
+  },
+  "hmac": {
+    "name": "HMAC",
+    "description": "Sign text with a key using HMAC. Computed in the browser.",
+    "algo": "Algorithm",
+    "key": "Key",
+    "message": "Message",
+    "output": "Signature (hex)",
+    "failed": "Signing failed"
+  },
+  "ulid": {
+    "name": "ULID generator",
+    "description": "Generate time-ordered ULIDs as short unique IDs.",
+    "count": "Count"
+  },
+  "otp": {
+    "name": "One-time passcode",
+    "description": "Generate a 6-digit time-based code. The secret stays in your browser.",
+    "secret": "Secret (Base32)",
+    "newSecret": "New secret",
+    "remain": "{n} s left",
+    "uri": "Authenticator link",
+    "invalid": "Invalid secret. Use Base32 characters.",
+    "hint": "The code is computed locally and the secret is not uploaded. Do not paste a real account secret on a site you do not trust."
+  },
+  "ipnum": {
+    "name": "IP number converter",
+    "description": "Convert IPv4 addresses to decimal numbers and back.",
+    "ip": "IPv4",
+    "number": "Number",
+    "invalid": "Not a valid IPv4 address or number",
+    "toNum": "IPv4 → number",
+    "toIp": "Number → IPv4"
+  },
+  "subnet": {
+    "name": "Subnet calculator",
+    "description": "From an IP and mask, get the network, broadcast, and usable hosts.",
+    "input": "Address",
+    "placeholder": "192.168.1.10/24 or 192.168.1.10 255.255.255.0",
+    "invalid": "Enter a valid IPv4 address and mask.",
+    "ip": "Address",
+    "network": "Network",
+    "broadcast": "Broadcast",
+    "mask": "Subnet mask",
+    "wildcard": "Wildcard mask",
+    "cidr": "CIDR",
+    "first": "First host",
+    "last": "Last host",
+    "hosts": "Usable hosts",
+    "prefix": "Prefix length"
+  },
+  "iprange": {
+    "name": "IP range to CIDR",
+    "description": "Expand a start–end IPv4 range into as few CIDR blocks as possible.",
+    "from": "Start address",
+    "to": "End address",
+    "invalid": "Enter valid IPv4 addresses.",
+    "order": "Start address cannot be after the end address."
+  },
+  "ipv6ula": {
+    "name": "IPv6 unique local",
+    "description": "Generate an IPv6 prefix for private networks.",
+    "hint": "RFC 4193 random /48 under fd00::/8.",
+    "prefix": "Prefix",
+    "network": "Network",
+    "first": "Example address",
+    "copy": "Copy prefix"
+  },
+  "macgen": {
+    "name": "MAC addresses",
+    "description": "Generate random locally administered MAC addresses. No vendor lookup.",
+    "hint": "These are random local addresses, not a real network card ID."
+  },
+  "randport": {
+    "name": "Random ports",
+    "description": "Pick random port numbers for local development.",
+    "range": "Range",
+    "ephemeral": "Ephemeral 49152–65535",
+    "user": "User ports 1024–49151",
+    "all": "All 1–65535",
+    "count": "Count"
+  },
+  "basicauth": {
+    "name": "Basic auth header",
+    "description": "Turn a username and password into an HTTP Basic header. Computed in the browser.",
+    "user": "Username",
+    "password": "Password",
+    "header": "Header",
+    "value": "Authorization"
   }
 }

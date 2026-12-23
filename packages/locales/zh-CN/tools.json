@@ -358,5 +358,128 @@
     "invalid": "Cron 表达式无效",
     "hint": "常用五段式，例如 0 9 * * 1-5 表示工作日上午 9 点。按你电脑时区计算。",
     "placeholder": "0 9 * * 1-5"
+  },
+  "hex": {
+    "name": "进制转换",
+    "description": "二进制、八进制、十进制、十六进制互转。",
+    "bin": "二进制",
+    "oct": "八进制",
+    "dec": "十进制",
+    "hex": "十六进制",
+    "invalid": "请输入有效数字"
+  },
+  "bytes": {
+    "name": "字节换算",
+    "description": "B / KB / MB / GB / TB 互相换算。",
+    "amount": "数值",
+    "unit": "单位"
+  },
+  "rgb": {
+    "name": "颜色工具",
+    "description": "HEX、RGB、HSL 互转，并提供常用色板。",
+    "hex": "HEX",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "picker": "取色"
+  },
+  "aes": {
+    "name": "AES 加解密",
+    "description": "用密码派生密钥，在浏览器里做 AES-256-GCM 加解密。",
+    "password": "密码",
+    "encrypt": "加密",
+    "decrypt": "解密",
+    "needPassword": "请输入密码",
+    "failed": "加解密失败，请检查密码和密文",
+    "hint": "密文为 Base64，内含盐和 IV。请自行保管密码。",
+    "inputPlaceholder": "加密时粘贴明文，解密时粘贴密文…"
+  },
+  "hmac": {
+    "name": "HMAC 签名",
+    "description": "用密钥给文本做 HMAC，全程在浏览器里计算。",
+    "algo": "算法",
+    "key": "密钥",
+    "message": "内容",
+    "output": "签名结果（十六进制）",
+    "failed": "签名计算失败"
+  },
+  "ulid": {
+    "name": "ULID 生成",
+    "description": "生成带时间顺序的 ULID，可当短唯一编号。",
+    "count": "数量"
+  },
+  "otp": {
+    "name": "动态口令",
+    "description": "按时间生成 6 位一次性口令，密钥只留在你的浏览器里。",
+    "secret": "密钥（Base32）",
+    "newSecret": "换一组密钥",
+    "remain": "还剩 {n} 秒",
+    "uri": "认证器链接",
+    "invalid": "密钥无效，请使用 Base32 字符。",
+    "hint": "这是本地计算的时间口令，不会上传密钥。不要把真实账户密钥贴到不可信的网站。"
+  },
+  "ipnum": {
+    "name": "IP 数字转换",
+    "description": "IPv4 地址与十进制数字互转。",
+    "ip": "IPv4",
+    "number": "数字",
+    "invalid": "不是有效的 IPv4 或数字",
+    "toNum": "IPv4 → 数字",
+    "toIp": "数字 → IPv4"
+  },
+  "subnet": {
+    "name": "网段计算",
+    "description": "根据 IP 和掩码算出网段、广播地址和可用主机。",
+    "input": "地址",
+    "placeholder": "192.168.1.10/24 或 192.168.1.10 255.255.255.0",
+    "invalid": "请输入有效的 IPv4 和掩码。",
+    "ip": "地址",
+    "network": "网络地址",
+    "broadcast": "广播地址",
+    "mask": "子网掩码",
+    "wildcard": "通配掩码",
+    "cidr": "网段",
+    "first": "首个主机",
+    "last": "末个主机",
+    "hosts": "可用主机数",
+    "prefix": "前缀长度"
+  },
+  "iprange": {
+    "name": "IP 范围转网段",
+    "description": "把一段起止 IPv4 地址展开成尽量少的网段。",
+    "from": "起始地址",
+    "to": "结束地址",
+    "invalid": "请输入有效的 IPv4 地址。",
+    "order": "起始地址不能晚于结束地址。"
+  },
+  "ipv6ula": {
+    "name": "IPv6 本地网段",
+    "description": "生成一段仅供内网使用的 IPv6 地址前缀。",
+    "hint": "按 RFC 4193 生成 fd00::/8 下的随机 /48 网段。",
+    "prefix": "网段",
+    "network": "网络地址",
+    "first": "示例地址",
+    "copy": "复制网段"
+  },
+  "macgen": {
+    "name": "MAC 地址",
+    "description": "生成本机管理的随机 MAC 地址，不查询厂商库。",
+    "hint": "生成的是随机本地地址，不是某台真实网卡的编号。"
+  },
+  "randport": {
+    "name": "随机端口",
+    "description": "随机给出一组端口号，方便本地开发。",
+    "range": "范围",
+    "ephemeral": "临时端口 49152–65535",
+    "user": "用户端口 1024–49151",
+    "all": "全部 1–65535",
+    "count": "数量"
+  },
+  "basicauth": {
+    "name": "Basic 认证头",
+    "description": "把用户名和密码编成 HTTP Basic 认证头，计算只在浏览器里完成。",
+    "user": "用户名",
+    "password": "密码",
+    "header": "请求头",
+    "value": "Authorization"
   }
 }

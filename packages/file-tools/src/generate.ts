@@ -50,3 +50,30 @@ export function generateUuids(count: number): string[] {
   const n = Math.min(50, Math.max(1, Math.trunc(Number.isFinite(count) ? count : 1)));
   return Array.from({ length: n }, () => crypto.randomUUID());
 }
+
+const ULID_ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+
+/** 生成 26 位 Crockford Base32 ULID：前 10 位为毫秒时间戳，后 16 位为随机数。 */
+export function createUlid(now = Date.now()): string {
+  let time = Math.trunc(now);
+  let timePart = "";
+  for (let i = 0; i < 10; i += 1) {
+    timePart = ULID_ALPHA[time % 32] + timePart;
+    time = Math.floor(time / 32);
+  }
+  const bytes = new Uint8Array(10);
+  crypto.getRandomValues(bytes);
+  let rand = "";
+  let acc = 0;
+  let bits = 0;
+  for (const byte of bytes) {
+    acc = (acc << 8) | byte;
+    bits += 8;
+    while (bits >= 5) {
+      bits -= 5;
+      rand += ULID_ALPHA[(acc >> bits) & 31];
+    }
+  }
+  if (bits) rand += ULID_ALPHA[(acc << (5 - bits)) & 31];
+  return timePart + rand.slice(0, 16);
+}
