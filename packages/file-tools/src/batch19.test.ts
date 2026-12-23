@@ -5,6 +5,7 @@ import {
   clockToMs,
   convertSubtitle,
   crc32,
+  decodeSubtitleBytes,
   detectSubtitleFormat,
   formatAss,
   formatAssTime,
@@ -125,6 +126,8 @@ describe("zipStore / crc32", () => {
     expect(empty.length).toBe(22);
     expect(new DataView(empty.buffer).getUint32(0, true)).toBe(0x06054b50);
     expect(() => zipStore(Array.from({ length: 65536 }, (_, i) => ({ name: `${i}.txt`, data: new Uint8Array(0) })))).toThrow();
+    expect(() => zipStore([{ name: "", data: new Uint8Array(0) }])).toThrow();
+    expect(() => zipStore([{ name: "/", data: new Uint8Array(0) }])).toThrow();
   });
 });
 
@@ -188,6 +191,12 @@ describe("rename-plan", () => {
     expect(planRename(["a.txt"], opts({ step: Number.NaN })).error).toBe("number");
     expect(planRename(["a.txt"], opts({ template: "{ext}" })).error).toBe("template");
   });
+
+  it("rejects non-integer numbering inputs", () => {
+    expect(planRename(["a.txt"], opts({ start: 0.5 })).error).toBe("number");
+    expect(planRename(["a.txt"], opts({ step: 1.2 })).error).toBe("number");
+    expect(planRename(["a.txt"], opts({ pad: 1.5 })).error).toBe("number");
+  });
 });
 
 describe("subtitle parsing", () => {
@@ -230,6 +239,13 @@ describe("subtitle parsing", () => {
     const bad = parseVtt("WEBVTT\n\n00:00:01.000 --> broken\ntext\n");
     expect(bad.cues).toEqual([]);
     expect(bad.warnings).toBe(1);
+    // 缺少空行或带头部元数据时不应吞掉首条字幕
+    const tight = parseVtt("WEBVTT\n00:00:01.000 --> 00:00:02.000\nHi\n");
+    expect(tight.cues).toEqual([{ start: 1000, end: 2000, text: "Hi" }]);
+    expect(tight.warnings).toBe(0);
+    const withHeader = parseVtt("WEBVTT - title\nKind: captions\n\n00:00:01.000 --> 00:00:02.000\nHi\n");
+    expect(withHeader.cues).toHaveLength(1);
+    expect(withHeader.warnings).toBe(0);
   });
 
   it("parses ASS events by the Format column and cleans override tags", () => {
@@ -276,6 +292,21 @@ describe("subtitle formatting and conversion", () => {
     expect(assText).toContain("Dialogue: 0,0:00:01.00,0:00:04.00,Default,,0,0,0,,第一行\\N第二行");
     expect(assText).toContain("Dialogue: 0,0:00:05.50,0:00:07.00,Default,,0,0,0,,Hello");
     expect(parseAss(assText).cues).toEqual(cues);
+
+    expect(formatVtt([])).toBe("WEBVTT\n");
+    expect(formatAss([]).startsWith("[Script Info]")).toBe(true);
+    expect(formatAss([]).includes("Dialogue:")).toBe(false);
+    expect(formatAss([]).endsWith("Effect, Text\n")).toBe(true);
+  });
+
+  it("decodes subtitle bytes from UTF-8, GBK and UTF-16 BOM", () => {
+    const encoder = new TextEncoder();
+    expect(decodeSubtitleBytes(encoder.encode("你好 SRT"))).toBe("你好 SRT");
+    expect(decodeSubtitleBytes(new Uint8Array([0xc4, 0xe3, 0xba, 0xc3]))).toBe("你好");
+    expect(decodeSubtitleBytes(new Uint8Array([0xff, 0xfe, 0x48, 0x00, 0x69, 0x00]))).toBe("Hi");
+    expect(decodeSubtitleBytes(new Uint8Array([0xfe, 0xff, 0x00, 0x48, 0x00, 0x69]))).toBe("Hi");
+    expect(decodeSubtitleBytes(new Uint8Array([0xef, 0xbb, 0xbf, 0x41]))).toBe("A");
+    expect(decodeSubtitleBytes(new Uint8Array(0))).toBe("");
   });
 
   it("shifts cues and clamps at zero", () => {

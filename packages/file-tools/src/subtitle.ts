@@ -54,6 +54,28 @@ function normalizeLines(input: string): string[] {
   return input.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").split("\n");
 }
 
+/**
+ * 解码字幕文件字节：识别 UTF-16 LE / BE 的 BOM，优先严格 UTF-8，
+ * 失败时按 GB18030 解码（兼容中文站点常见的 GBK / GB2312 字幕），最后退回宽松 UTF-8。
+ */
+export function decodeSubtitleBytes(bytes: Uint8Array): string {
+  if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
+    return new TextDecoder("utf-16le").decode(bytes.subarray(2));
+  }
+  if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+    return new TextDecoder("utf-16be").decode(bytes.subarray(2));
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    try {
+      return new TextDecoder("gb18030").decode(bytes);
+    } catch {
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+  }
+}
+
 const CLOCK_RE = /^(?:(\d+):)?(\d{1,2}):(\d{1,2})(?:[.,](\d{1,3}))?$/;
 
 /** 解析 `HH:MM:SS,mmm` / `HH:MM:SS.mmm` / `MM:SS.mmm` 为毫秒；非法返回 null */
@@ -142,7 +164,9 @@ export function parseVtt(input: string): SubtitleParseResult {
   let i = 0;
   while (i < lines.length && lines[i].trim() === "") i += 1;
   if (i < lines.length && /^WEBVTT/i.test(lines[i].trim())) {
-    while (i < lines.length && lines[i].trim() !== "") i += 1;
+    i += 1;
+    // 跳过头部元数据直到空行或时间行；缺少空行时也不会把首条字幕当成头部吞掉
+    while (i < lines.length && lines[i].trim() !== "" && !lines[i].includes("-->")) i += 1;
   }
   while (i < lines.length) {
     while (i < lines.length && lines[i].trim() === "") i += 1;
@@ -284,6 +308,7 @@ export function formatSrt(cues: SubtitleCue[]): string {
 }
 
 export function formatVtt(cues: SubtitleCue[]): string {
+  if (cues.length === 0) return "WEBVTT\n";
   const blocks = cues.map((cue) => `${formatVttTime(cue.start)} --> ${formatVttTime(cue.end)}\n${cue.text}`);
   return `WEBVTT\n\n${blocks.join("\n\n")}\n`;
 }
@@ -303,6 +328,7 @@ Style: Default,Microsoft YaHei,64,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text`;
 
 export function formatAss(cues: SubtitleCue[]): string {
+  if (cues.length === 0) return `${ASS_HEADER}\n`;
   const events = cues.map((cue) => {
     const text = cue.text.replace(/\r?\n/g, "\\N");
     return `Dialogue: 0,${formatAssTime(cue.start)},${formatAssTime(cue.end)},Default,,0,0,0,,${text}`;

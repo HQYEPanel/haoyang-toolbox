@@ -145,6 +145,7 @@ export {
 export {
   clockToMs,
   convertSubtitle,
+  decodeSubtitleBytes,
   detectSubtitleFormat,
   formatAss,
   formatAssTime,

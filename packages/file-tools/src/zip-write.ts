@@ -45,7 +45,7 @@ export function zipStore(entries: ZipEntry[], mtime: Date = new Date()): Uint8Ar
 
   const prepared = entries.map((entry) => {
     const name = encoder.encode(entry.name.replace(/\\/g, "/").replace(/^\/+/, ""));
-    if (name.length > 0xffff) throw new Error("zip-name");
+    if (name.length === 0 || name.length > 0xffff) throw new Error("zip-name");
     if (entry.data.length > 0xfffffffe) throw new Error("zip-size");
     return { name, data: entry.data, crc: crc32(entry.data), offset: 0 };
   });

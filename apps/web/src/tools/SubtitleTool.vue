@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { CopyButton } from "@haoyang/ui";
 import {
   convertSubtitle,
+  decodeSubtitleBytes,
   detectSubtitleFormat,
   formatSrtTime,
   subtitleStats,
@@ -39,6 +40,11 @@ const offsetText = ref("");
 const error = ref("");
 
 const detected = computed(() => detectSubtitleFormat(text.value));
+
+// 用户手动改动字幕内容后，清掉上一次文件上传留下的错误提示
+watch(text, () => {
+  if (error.value) error.value = "";
+});
 
 const state = computed(() => {
   if (!text.value.trim()) return { error: "" as const, result: null };
@@ -84,7 +90,7 @@ async function onFile(event: Event): Promise<void> {
     return;
   }
   try {
-    text.value = await file.text();
+    text.value = decodeSubtitleBytes(new Uint8Array(await file.arrayBuffer()));
     from.value = "auto";
   } catch {
     error.value = t("tools.subtitle-convert.readFailed");

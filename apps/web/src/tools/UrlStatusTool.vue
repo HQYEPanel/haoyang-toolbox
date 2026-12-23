@@ -24,7 +24,6 @@ const rows = ref<ProbeRow[]>([]);
 const running = ref(false);
 const error = ref("");
 const info = ref("");
-const stopped = ref(false);
 
 let runId = 0;
 const controllers = new Set<AbortController>();
@@ -86,6 +85,14 @@ const csvText = computed(() => {
   });
 });
 
+function discardBody(res: Response): void {
+  const body = res.body;
+  if (!body) return;
+  void body.cancel().catch(() => {
+    /* 响应体已锁定或不可取消时忽略 */
+  });
+}
+
 async function probeUrl(url: string, signal: AbortSignal): Promise<ProbeRow> {
   const started = performance.now();
   const elapsed = (): number => Math.max(0, Math.round(performance.now() - started));
@@ -95,11 +102,7 @@ async function probeUrl(url: string, signal: AbortSignal): Promise<ProbeRow> {
   };
   try {
     const res = await fetch(url, { method: "GET", mode: "cors", redirect: "follow", cache: "no-store", signal });
-    try {
-      void res.body?.cancel();
-    } catch {
-      /* 响应体可能不可取消，忽略 */
-    }
+    discardBody(res);
     const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
     return {
       url,
@@ -115,11 +118,7 @@ async function probeUrl(url: string, signal: AbortSignal): Promise<ProbeRow> {
     if (signal.aborted) return aborted();
     try {
       const res = await fetch(url, { method: "GET", mode: "no-cors", redirect: "follow", cache: "no-store", signal });
-      try {
-        void res.body?.cancel();
-      } catch {
-        /* 忽略 */
-      }
+      discardBody(res);
       return { url, kind: "opaque", status: 0, statusText: "", finalUrl: "", type: "", ms: elapsed(), error: "" };
     } catch {
       if (signal.aborted) return aborted();
@@ -141,7 +140,6 @@ async function start(): Promise<void> {
   if (running.value) return;
   error.value = "";
   info.value = "";
-  stopped.value = false;
   rows.value = [];
 
   const timeoutSec = Number(String(timeoutText.value ?? "").trim());
@@ -169,7 +167,6 @@ async function start(): Promise<void> {
   }));
   rows.value = list;
   running.value = true;
-  stopped.value = false;
   const token = runId + 1;
   runId = token;
   const timeoutMs = timeoutSec * 1000;
@@ -206,7 +203,6 @@ function stop(): void {
   for (const controller of controllers) controller.abort("cancelled");
   controllers.clear();
   running.value = false;
-  stopped.value = true;
   info.value = t("tools.url-status.stopped", { count: rows.value.filter((row) => row.kind === "pending").length });
 }
 
@@ -216,7 +212,6 @@ function clearAll(): void {
   rows.value = [];
   error.value = "";
   info.value = "";
-  stopped.value = false;
 }
 
 function fillSample(): void {

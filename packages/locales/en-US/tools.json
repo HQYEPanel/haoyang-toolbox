@@ -167,7 +167,7 @@
     "checking": "Checking…",
     "stop": "Stop",
     "progress": "Checking {done}/{total} (up to 4 at a time)…",
-    "note": "Browser same-origin rules apply: when a site allows cross-origin requests (CORS) you get the exact status code and content type; otherwise only reachability is detected (shown as cross-origin limited). Use a server-side proxy if you need full headers from any site.",
+    "note": "Browser same-origin rules apply: when a site allows cross-origin requests (CORS) you get the exact status code and content type; otherwise only reachability is detected (shown as cross-origin limited). Use a server-side proxy if you need full headers from any site. This page is served over HTTPS, so browsers block requests to http:// URLs (mixed content) and those rows show as unreachable.",
     "summary": "{total} total: OK {ok} · redirect {redirect} · 4xx {client} · 5xx {server} · cross-origin limited {blocked} · unreachable {failed} · timeout {timeout}",
     "copyCsv": "Copy CSV",
     "downloadCsv": "Download CSV",

@@ -117,7 +117,7 @@ export function renameOne(original: string, index: number, options: RenameOption
 /** 为整批文件生成改名方案：校验正则 / 数值，重名自动追加 -2、-3（不区分大小写） */
 export function planRename(names: string[], options: RenameOptions): RenamePlan {
   const fail = (error: RenameError): RenamePlan => ({ rows: [], error, changedCount: 0 });
-  if (!Number.isFinite(options.start) || !Number.isFinite(options.step) || !Number.isFinite(options.pad)) {
+  if (!Number.isInteger(options.start) || !Number.isInteger(options.step) || !Number.isInteger(options.pad)) {
     return fail("number");
   }
   if (options.pad < 0 || options.pad > 10) return fail("number");

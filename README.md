@@ -19,7 +19,7 @@
 | 三语框架 | ✅ zh-CN / zh-TW / en-US（zh-CN 3200 条文案）；`pnpm check:i18n` 校验键集合、禁用字符与工具目录对齐 |
 | 可用工具 | ✅ **281 个**（见下表） |
 | 规划中工具卡片 | ✅ 0 个（原 3 个规划工具「文件批量改名」「URL 状态检测」「字幕格式转换」已在 v0.11.0 全部上线） |
-| 单元测试 | ✅ **401 个用例**（vitest），覆盖 core / text-tools / file-tools / image-tools / culture-tools / dev-tools / net-tools / pdf-tools / life-tools / seo-tools |
+| 单元测试 | ✅ **403 个用例**（vitest），覆盖 core / text-tools / file-tools / image-tools / culture-tools / dev-tools / net-tools / pdf-tools / life-tools / seo-tools |
 | Web 构建 | ✅ `pnpm verify` 全绿（i18n 检查 + 类型检查 + 测试 + 构建） |
 | 旧工具站合并 | ✅ 批次 1（13 个）+ 批次 2（14 个）+ 批次 3（14 个）+ 批次 4a（8 个）+ 批次 4b-1（11 个）+ 批次 4b-2（10 个）+ 批次 5（15 个）+ 批次 6（8 个）+ 批次 7（15 个）+ 批次 8（12 个）+ 批次 9（16 个）+ 批次 10（15 个）+ 批次 11（18 个）+ 批次 12（16 个）+ 批次 13（16 个）+ 批次 14（8 个）+ 批次 15（19 个）+ 批次 16（21 个）+ 批次 17（14 个）+ 批次 18（9 个）共 272 个工具已从 `E:\Cursor\public-api-tools` 源码级移植，见 `docs/merge-old-site.md` 与 `docs/legacy-tools-inventory.md`（282 个旧工具中已并 272 个、6 个由现有工具覆盖、4 个未并入：`payqr` 需服务端短链，`http` / `icp` / `bingpic` 需服务端代理） |
 | Tauri 2 桌面壳 | ✅ 配置、Rust 入口、最小权限 capabilities、全套平台图标；已通过 GitHub Actions（`windows-latest`）首次编译，产出 `haoyang-toolbox.exe`（约 8.9 MB）、MSI 与 NSIS 安装包（v0.1.0，见 Desktop Build 工作流）；本机无 Rust 工具链，本地构建仍需安装 Rust |
