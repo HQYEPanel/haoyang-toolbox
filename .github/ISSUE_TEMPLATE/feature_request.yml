@@ -1,0 +1,44 @@
+name: 功能建议
+description: 建议新工具、改进已有工具或提出文档需求
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题
+      description: 描述使用场景，而不只是具体实现方式
+      placeholder: 例如：我经常需要把一个目录下的多张图片统一转成 WebP……
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的做法
+      placeholder: 工具名称、输入输出、是否需要批量、是否希望纯本地处理
+  - type: dropdown
+    id: category
+    attributes:
+      label: 所属板块
+      options:
+        - 文本处理
+        - 图片处理
+        - 文件与开发辅助
+        - SEO 与网站运营
+        - AI 辅助
+        - 自媒体创作
+        - 传统文化
+        - 桌面专业工具
+        - 网站界面 / 体验
+        - 文档 / 其他
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: 确认
+      options:
+        - label: 这个建议可以在本地处理完成，不依赖私有后端或付费接口
+          required: false
+        - label: 我愿意参与实现或提供测试样例
+          required: false

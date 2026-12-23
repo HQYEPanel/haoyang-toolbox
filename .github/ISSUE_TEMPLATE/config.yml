@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题（私下报告）
+    url: https://github.com/HQYEPanel/haoyang-toolbox/security/advisories/new
+    about: 请勿在公开 Issue 中披露漏洞细节，使用 GitHub 私密漏洞报告。
+  - name: 参与贡献指南
+    url: https://github.com/HQYEPanel/haoyang-toolbox/blob/main/CONTRIBUTING.md
+    about: 新增或修改工具前请先阅读贡献流程与代码规范。

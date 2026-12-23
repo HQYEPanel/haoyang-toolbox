@@ -1,0 +1,58 @@
+name: Bug 报告
+description: 报告工具或网页的异常行为
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先在 Issue 列表里搜索是否已有相同问题。
+        如果是安全问题，请不要公开提交，按 `SECURITY.md` 中的方式私下联系。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 使用平台
+      options:
+        - Web 端（浏览器）
+        - Windows 桌面端
+        - macOS 桌面端
+        - 本地开发 / 命令行
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: 涉及工具
+      placeholder: 例如：JSON 格式化 / 公历农历互转 / 首页搜索
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 实际发生了什么
+      description: 请描述步骤、输入内容和看到的结果
+      placeholder: |
+        1. 打开……
+        2. 输入……
+        3. 实际得到……，期望得到……
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望的结果
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 提交号
+      placeholder: 例如：0.2.0 或 20f6ce3
+  - type: input
+    id: environment
+    attributes:
+      label: 浏览器或系统版本
+      placeholder: 例如：Chrome 131 / Windows 11 23H2
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图或补充信息（可选）
+      description: 可直接粘贴截图；请勿粘贴任何真实密钥或隐私数据

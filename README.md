@@ -1,5 +1,11 @@
 # 昊炀开源工具箱 · HAOYANG OPEN SOURCE TOOLBOX
 
+[![CI](https://github.com/HQYEPanel/haoyang-toolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/HQYEPanel/haoyang-toolbox/actions/workflows/ci.yml)
+[![Deploy Web](https://github.com/HQYEPanel/haoyang-toolbox/actions/workflows/deploy.yml/badge.svg)](https://github.com/HQYEPanel/haoyang-toolbox/actions/workflows/deploy.yml)
+[![License](https://img.shields.io/badge/license-AGPL--3.0%20%2F%20GPL--3.0%20%2F%20MIT-blue.svg)](#许可与品牌)
+
+**在线使用：<https://hqyepanel.github.io/haoyang-toolbox/>**
+
 永久免费、源码公开的实用工具平台。以「昊炀解说」为内容与个人品牌，以「昊炀开源工具箱」为长期产品：**Web + Windows + macOS、简体中文 / 繁體中文 / English、本地处理优先**。
 
 > 当前版本 **0.2.0**：M1 基础架构 + 第一批旧工具站合并。19 个可用工具、3 个规划中工具卡片，三语、单元测试、CI、许可证与文档齐全。
