@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -261,6 +261,48 @@
 
 剩余（批次 5 起）：生活计算 / 财税 / 农历扩展（loan、tax、compound、社保公积金、almanac、jieqi、ganzhi、workday 等）、联网查询类（部分本地校验可纯前端：idcard、bankcard、usci、plate、isbn、vin、ean、imei、fapiao、adcode、hanzi、hotline、macoui、areacode、zip 等）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask）、趣味类（22 个），以及目录 / admin / pay 不并入。
 
+## 3.6 批次 5 · 生活计算（v0.8.0 开发中，已完成 15 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 公式 |
+|---|---|---|---|
+| `bmi` | bmi | 生活计算 | 身高体重 → BMI 与 WHO 成人分档（偏瘦 / 正常 / 超重 / 肥胖） |
+| `bodyfat` | bodyfat | 生活计算 | 美国海军围度公式（男：腰、颈；女：加臀围），范围 1–75% |
+| `tdee` | tdee | 生活计算 | Mifflin-St Jeor 基础代谢 × 5 档活动系数，给出维持 / 减脂 −500 / 增肌 +300 千卡 |
+| `ideal` | ideal | 生活计算 | Broca 公式（男 0.9 / 女 0.85）+ BMI 18.5–24（中国）与 24.9（WHO）对应体重 |
+| `whr` | whr | 生活计算 | 腰围 / 臀围与分档（男 0.9 / 1.0，女 0.8 / 0.85） |
+| `unit` | unit | 生活计算 | 长度 8 种、重量 6 种、温度 3 种、面积 5 种单位互转，按类别联动下拉 |
+| `percent` | percent | 生活计算 | 四种模式：a% 的 b、加价、打折、a 占 b 的百分比 |
+| `age` | age | 生活计算 | 周岁 / 月 / 日、总天数、下一个生日（2 月 29 日按平年 2 月 28 日）与剩余天数 |
+| `loan` | loan | 生活计算 | 等额本息 / 等额本金：首月、末月、利息合计、还款总额、期数 |
+| `compound` | compound | 生活计算 | 复利 + 每期定投，年 / 季 / 月计息，给出到期本息、投入合计、收益、期数 |
+| `tip` | tip | 生活计算 | 账单 × 小费比例，按人数均分 |
+| `splitbill` | splitbill | 生活计算 | 以分为单位均分，余数人数多付 1 分并提示 |
+| `pace` | pace | 生活计算 | 距离 / 用时 / 配速三选一求解，配速支持 `5:00` 或 `5` |
+| `readtime` | readtime | 生活计算 | 中文 400 字/分、英文 200 词/分；朗读中文 200、英文 130；不足 1 分钟显示秒 |
+| `ppi` | ppi | 生活计算 | √(宽² + 高²) / 对角线英寸，附百万像素与化简宽高比，四个常见设备预设 |
+
+代码结构变化：
+
+- 新增包 `packages/life-tools`（`@haoyang/life-tools`，MIT，无第三方依赖）：`convertUnit` / `unitsFor`、`calcBmi`、`bodyFatNavy`、`calcTdee` / `TDEE_ACTIVITY`、`idealWeight`、`waistHip`、`calcPercent`、`ageParts` / `nextBirthday` / `parseIsoDate` / `formatIsoDate`、`calcLoan`、`calcCompound`、`calcTip`、`splitBill`、`calcPace` / `parsePace` / `formatPace`、`estimateReadTime`、`calcPpi`；`index.test.ts` 16 个用例。
+- **新增工具分类 `life`（生活计算）**：`packages/core` 的 `ToolCategory` 增加 `life`，`common.json` 三语补 `categories.life`（生活计算 / 生活計算 / Everyday），`CATEGORY_ORDER` 放在「文件与开发」之后。
+- Web 端新增 15 个组件；`catalog.ts` 由 79 项增至 **94 项：91 个可用 + 3 个规划中**；生活计算 15 个。
+- 三语：从旧站词典迁移 15 个工具，`unit` 的 `cat.*` / `u.*` 点号键展开为嵌套对象；zh-CN 文案 695 → **904 条**。
+- 测试：131 → **147 个**。
+
+与旧站实现的有意差异：
+
+- 单位换算切换类别时自动重置「从 / 到」为单位列表前两项（旧站组件同样处理）；
+- 金额与结果按两位小数展示，比例保留两位；输入校验沿用旧站上下限；
+- 全部为纯前端计算，无任何联网与第三方依赖；健康 / 金融结果均标注“仅供参考”。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 904 条 / 94 工具、typecheck、147 tests、Web 构建。
+- 无头 Chrome 真实交互验收 **16/16 通过**：首页 94 张卡片（91 可用 + 3 规划）、BMI 22.5 → 21.2、体脂 16.9%、基础代谢 1649 / 2556 千卡、标准体重 63.0 kg、腰臀比 0.75 较低、1 km → 1000 米与 100 ℃ → 212 ℉、百分比 30 与 25%、年龄页字段齐全、房贷等额本息 5307.xx 与等额本金 6861.11 / 2789.xx、复利 162889.46、小费 10.00 / 110.00、AA 33.33 与分币 33.34、配速 5:00、阅读时间约 1 秒、PPI 141.2（24″ → 91.8）。
+- 体积：首页主包 286.5 KB（gzip 约 97 KB，随目录与文案增长）；15 个工具组件各 1.7–3 KB，无新增依赖。
+
+剩余（批次 6 起）：财税 / 社保公积金（tax、vat、gjj、shebao、taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu 等，公式需逐项复核）、农历扩展（jieqi、ganzhi、shengxiao、lunar、almanac、holiday、workday、buqi、xianxing）、联网查询类（部分本地校验可纯前端：idcard、bankcard、usci、plate、isbn、vin、ean、imei、fapiao、adcode、hanzi、hotline、macoui、areacode、zip 等）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask）、趣味类（22 个）、更多生活工具（datecalc、weeknum、timezone、water、sleep、steps、gpa、shoesize、unitprice、numfmt 等）；目录 / admin / pay 不并入。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
@@ -268,7 +310,7 @@
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器与 `findrep` 留待后续 |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展 | loan、tax、compound、gjj、shebao、almanac、jieqi、ganzhi、workday、holiday 计算类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个已完成（见 3.6）；剩余财税 / 社保公积金、农历扩展、日期 / 时区、更多生活计算 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、holiday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网” |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
@@ -284,5 +326,6 @@
 - 批次 4a（图片 8 个工具）无新增第三方依赖（使用浏览器 Canvas 2D 原生能力）。
 - 批次 4b-1 新增 `uqr@0.1.3`（MIT）、`jsqr@1.4.0`（Apache-2.0）、`jsbarcode@3.12.3`（MIT）、`exifr@7.1.3`（MIT），已登记到 `docs/licensing.md`。
 - 批次 4b-2 新增 `@cantoo/pdf-lib@2.11.1`（MIT）与 `pdfjs-dist@6.5.438`（Apache-2.0），均按需加载；已登记到 `docs/licensing.md`。
+- 批次 5（生活计算 15 个）无新增第三方依赖（纯 TypeScript 实现）。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

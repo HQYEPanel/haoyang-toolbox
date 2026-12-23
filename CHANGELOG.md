@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 5 · 生活计算（15 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 15 个生活计算工具：BMI、体脂估算、基础代谢、标准体重、腰臀比、单位换算、百分比 / 折扣、年龄计算、房贷计算、复利计算、小费、AA 分账、配速计算、阅读时间、屏幕 PPI。
+- 新增包 `@haoyang/life-tools`（MIT，无第三方依赖），附 16 个单元测试；新增工具分类 `life`（生活计算 / 生活計算 / Everyday）。
+- 工具目录 94 项（91 可用 + 3 规划中）；新增「生活计算」板块 15 个；三语词条脚本迁移（zh-CN 695 → 904 条，`unit` 的点号键展开为嵌套对象）。
+- 单元测试 131 → 147 个；无头 Chrome 交互验收 16/16 通过。
+- 更新 `docs/merge-old-site.md`（新增 3.6 批次 5）、`docs/legacy-tools-inventory.md`（282 个中已并 85 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+
 ### 新增：合并旧工具站批次 4b-2 · PDF 工具（10 个工具）
 
 - 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 10 个 PDF 工具：PDF 合并、PDF 拆页、图片转 PDF、PDF 转图片、PDF 旋转、PDF 水印、PDF 加密、文字转 PDF、PDF 提取文字、PDF 加页码。

@@ -4,6 +4,7 @@ export type ToolCategory =
   | "text"
   | "image"
   | "file"
+  | "life"
   | "seo"
   | "ai"
   | "media"
