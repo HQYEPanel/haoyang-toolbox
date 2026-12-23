@@ -1,0 +1,19 @@
+# License overview / 许可证说明
+
+昊炀开源工具箱（HAOYANG OPEN SOURCE TOOLBOX）按组件采用不同许可证，完整文本见 `LICENSES/` 目录。
+The project uses different licenses per component. Full texts live in `LICENSES/`.
+
+| 组件 / Component | 许可证 / License | 全文 / Full text |
+|---|---|---|
+| `apps/web`（Web 网页端与未来的在线服务） | AGPL-3.0-only | `LICENSES/AGPL-3.0.txt` |
+| `apps/desktop`（Tauri 桌面端） | GPL-3.0-only | `LICENSES/GPL-3.0.txt` |
+| `packages/*`（公共核心、工具库、UI、语言包） | MIT | `LICENSES/MIT.txt` |
+| `docs/`、教程与文档 | CC BY-SA 4.0 | `LICENSES/CC-BY-SA-4.0.txt` |
+| 名称「昊炀」「昊炀解说」「昊炀开源工具箱」、Logo 与品牌素材 | 独立保留，不随代码许可证授权 | — |
+
+说明：
+
+- 各包的 `package.json` 中 `license` 字段与上表一致；向仓库提交贡献即表示同意按对应组件的许可证发布，详见 `CONTRIBUTING.md`。
+- MIT 许可的公共包可以被 AGPL-3.0 / GPL-3.0 应用直接使用，二者兼容。
+- 第三方依赖、字体与图标的许可证清单在首次对外发布前补充到 `docs/licensing.md`；新增依赖时请同步登记。
+- 本文件不是法律意见；正式发布前请按档案第 9 节完成许可证与依赖兼容性审查。

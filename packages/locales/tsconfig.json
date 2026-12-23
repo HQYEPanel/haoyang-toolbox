@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": ["src/**/*.ts", "zh-CN/*.json", "zh-TW/*.json", "en-US/*.json"]
+}

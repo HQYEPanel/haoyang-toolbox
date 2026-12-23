@@ -1,0 +1,32 @@
+{
+  "name": "@haoyang/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "昊炀开源工具箱 Web 端（Vue 3 + TypeScript + Vite）",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@haoyang/core": "workspace:*",
+    "@haoyang/culture-tools": "workspace:*",
+    "@haoyang/file-tools": "workspace:*",
+    "@haoyang/image-tools": "workspace:*",
+    "@haoyang/locales": "workspace:*",
+    "@haoyang/text-tools": "workspace:*",
+    "@haoyang/ui": "workspace:*",
+    "vue": "^3.5.48",
+    "vue-i18n": "^11.5.3",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "5.9.3",
+    "vite": "^8.4.5",
+    "vue-tsc": "^3.4.4"
+  }
+}

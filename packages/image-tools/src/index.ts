@@ -1,0 +1,40 @@
+export interface ImageFileInfo {
+  name: string;
+  size: number;
+  type: string;
+}
+
+export const IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "gif", "webp", "bmp", "svg", "avif", "ico"] as const;
+
+export function isImageFile(file: { type: string; name: string }): boolean {
+  if (file.type.startsWith("image/")) return true;
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  return (IMAGE_EXTENSIONS as readonly string[]).includes(ext);
+}
+
+export function formatBytes(bytes: number, fractionDigits = 1): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
+  const units = ["B", "KB", "MB", "GB", "TB"] as const;
+  let value = bytes;
+  let index = 0;
+  while (value >= 1024 && index < units.length - 1) {
+    value /= 1024;
+    index += 1;
+  }
+  return `${value.toFixed(index === 0 ? 0 : fractionDigits)} ${units[index]}`;
+}
+
+/** 根据 MIME 或扩展名生成可读的图片类型标签 */
+export function imageTypeLabel(file: { type: string; name: string }): string {
+  if (file.type.startsWith("image/")) return file.type.slice("image/".length).toUpperCase();
+  const dot = file.name.lastIndexOf(".");
+  const ext = dot > 0 ? file.name.slice(dot + 1) : "";
+  return ext ? ext.toUpperCase() : "IMAGE";
+}
+
+export {
+  calcScaledSize,
+  formatToExtension,
+  IMAGE_LIMITS,
+  type ConvertFormat,
+} from "./geometry";

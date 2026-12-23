@@ -1,0 +1,112 @@
+export interface DedupeOptions {
+  /** 忽略空行（默认 true） */
+  ignoreEmpty?: boolean;
+  /** 比较前去掉首尾空格（输出也使用去掉后的内容） */
+  trim?: boolean;
+  /** 忽略大小写 */
+  ignoreCase?: boolean;
+}
+
+export interface DedupeResult {
+  text: string;
+  total: number;
+  kept: number;
+  removed: number;
+}
+
+export function dedupeLines(input: string, options: DedupeOptions = {}): DedupeResult {
+  const { ignoreEmpty = true, trim = false, ignoreCase = false } = options;
+  const lines = input.length === 0 ? [] : input.split(/\r?\n/);
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of lines) {
+    const line = trim ? raw.trim() : raw;
+    if (ignoreEmpty && line.trim() === "") continue;
+    const key = ignoreCase ? line.toLowerCase() : line;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(line);
+  }
+  return {
+    text: out.join("\n"),
+    total: lines.length,
+    kept: out.length,
+    removed: lines.length - out.length,
+  };
+}
+
+export interface TextStats {
+  /** 总字符数（按 Unicode 码点计） */
+  chars: number;
+  /** 不含空白字符的字符数 */
+  charsNoSpace: number;
+  /** 中文字符数 */
+  chinese: number;
+  /** 英文/数字词数 */
+  words: number;
+  lines: number;
+  paragraphs: number;
+}
+
+const CHINESE_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g;
+const LATIN_WORD_RE = /[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g;
+
+export function countText(input: string): TextStats {
+  const chars = [...input].length;
+  const charsNoSpace = [...input.replace(/\s/g, "")].length;
+  const chinese = input.match(CHINESE_RE)?.length ?? 0;
+  const words = input.match(LATIN_WORD_RE)?.length ?? 0;
+  const lines = input.length === 0 ? 0 : input.split(/\r?\n/).length;
+  const trimmed = input.trim();
+  const paragraphs = trimmed === "" ? 0 : trimmed.split(/\n\s*\n+/).length;
+  return { chars, charsNoSpace, chinese, words, lines, paragraphs };
+}
+
+export interface ReplaceOptions {
+  find: string;
+  replace: string;
+  useRegex?: boolean;
+  ignoreCase?: boolean;
+}
+
+export interface ReplaceResult {
+  text: string;
+  count: number;
+  error: string;
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+export function replaceText(input: string, options: ReplaceOptions): ReplaceResult {
+  const { find, replace, useRegex = false, ignoreCase = false } = options;
+  if (find === "") return { text: input, count: 0, error: "" };
+
+  if (useRegex) {
+    let re: RegExp;
+    try {
+      re = new RegExp(find, ignoreCase ? "gi" : "g");
+    } catch (error) {
+      return { text: input, count: 0, error: errorMessage(error) };
+    }
+    const count = input.match(re)?.length ?? 0;
+    if (count === 0) return { text: input, count: 0, error: "" };
+    return { text: input.replace(re, replace), count, error: "" };
+  }
+
+  if (!ignoreCase) {
+    const parts = input.split(find);
+    return { text: parts.join(replace), count: parts.length - 1, error: "" };
+  }
+
+  const escaped = find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(escaped, "gi");
+  const count = input.match(re)?.length ?? 0;
+  return { text: count === 0 ? input : input.replace(re, () => replace), count, error: "" };
+}
+
+export { convertZh, type ZhDirection } from "./zh";
+export { toFullWidth, toHalfWidth } from "./width";
+export { toRmbUpper } from "./rmb";
+export { toPinyin, type PinyinTone } from "./pinyin";

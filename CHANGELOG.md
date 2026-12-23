@@ -1,0 +1,46 @@
+# 更新日志（CHANGELOG）
+
+本项目遵循语义化版本（SemVer）。每个版本记录用户可见的变化。
+
+## [0.2.0] - 2026-12-23
+
+### 新增：合并旧工具站第一批（13 个工具）
+
+- 从本机旧 Next.js 工具站 `E:\Cursor\public-api-tools`（282 个工具）源码级移植第一批工具：
+  - 文本：文本比较、正则测试、简繁转换、汉字转拼音、人民币大写、全角半角
+  - 图片：图片压缩、图片格式转换
+  - 文件与开发：Unix 时间戳、字符串哈希（MD5/SHA-1/SHA-256/SHA-512）、随机密码、UUID 生成
+  - 传统文化：公历农历互转（干支 / 生肖 / 节气 / 闰月）
+- 新包 `@haoyang/culture-tools`（tyme4ts）；`text-tools` 增补简繁、全半角、人民币大写、拼音（pinyin-pro、OpenCC 字符表）；`file-tools` 增补 diff、正则、MD5/SHA、时间戳、密码、UUID；`image-tools` 增补缩放计算与大小上限。
+- Web 端新增 13 个工具组件与 `imageRuntime.ts`；工具目录 22 项（19 可用 + 3 规划中）；三语词条复用旧站词典映射（zh-CN 233 条文案）。
+- 新增文档：`docs/merge-old-site.md`（合并取舍与批次计划）、`docs/legacy-tools-inventory.md`（282 个旧工具逐项状态）。
+- 测试 26 → 56 个；无头 Chrome 交互验收 11 项通过。
+
+### 修正
+
+- 修复纵向面板内 `.hy-field` 被 flex 拉伸导致的输入框与结果之间大段空白（新增 `.hy-field--plain` 修饰类）。
+- 新增 `.hy-options` 内的 `.hy-range`、`.hy-diff`（增删行高亮）、`.hy-result`、`.hy-kv`、`.hy-hits`、`.hy-code` 等样式。
+
+## [0.1.0] - 2026-12-23
+
+### 新增
+
+- **基础架构（M1）**：pnpm workspace monorepo，`apps/web`（Vue 3 + TypeScript + Vite）、`apps/desktop`（Tauri 2 壳）、`packages/{core,ui,locales,text-tools,file-tools,image-tools}`。
+- **Web 工作台**：首页（搜索、分类筛选、可用/规划中工具卡片）、工具页、关于开源页；hash 路由，可部署到任意静态托管并供桌面端加载。
+- **首批 6 个本地工具**：文本去重、字数统计、批量替换、JSON 格式化、Base64 / URL 编解码、图片转 Base64。
+- **三语框架**：简体中文、繁體中文、English 三套语言包（`common` / `tools` / `docs`）；首次按浏览器语言检测，可手动切换并记忆；`pnpm check:i18n` 校验键一致、禁用字符与工具目录对齐。
+- **规划中工具卡片（8 个）**：文本比较、正则测试、图片压缩、图片格式转换、文件批量改名、URL 状态检测、字幕格式转换、公历农历转换。
+- **桌面壳**：Tauri 2 配置、Rust 入口、`core:default` 最小权限 capabilities、全套平台图标（由品牌源图生成）；**尚未在 Rust 环境编译验证**。
+- **品牌与静态资源**：`assets/brand/icon-1024.png`、favicon（svg / 32 / 128）、PWA manifest、`robots.txt`、Open Graph 与 `noscript` 说明。
+- **工程化**：Vitest 单测（26 个用例）、`pnpm verify` 校验链、GitHub Actions CI、EditorConfig、Git 忽略规则、许可证全文（AGPL-3.0 / GPL-3.0 / MIT / CC BY-SA 4.0）与依赖清单、贡献指南、安全策略、行为准则、首批 20 个工具 PRD。
+
+### 修正（同日审计）
+
+- `package.json` 的 Node 版本要求改为 `>=22.12.0`，与 Vite 8 / Vitest 5 一致。
+- 工具输入 / 输出文本域补充 `aria-label`，编解码模式的标签改为“编码 / 解码方式”。
+- 复制按钮在非安全上下文增加 `execCommand` 回退，并补充读屏状态播报。
+- 图片转 Base64 重置文件输入框，修复同一文件 / 选错文件后无法再次选择的问题。
+- 工具页增加错误边界：单个工具异常时降级提示，不再影响整页。
+- `tauri.conf.json` 增加 `devCsp`，允许开发服务器 WebSocket 热更新连接。
+- 中英文描述与 `og:` 元信息随语言切换同步更新。
+- `check-i18n` 增加工具目录重复 id、非法分类/状态与缺失标签的检查。

@@ -1,0 +1,23 @@
+{
+  "about": {
+    "title": "關於昊炀開源工具箱",
+    "lead": "昊炀開源工具箱是「昊炀解說」出品的開源實用工具平台：全部功能永久免費、原始碼公開，資料優先在本機處理。",
+    "p1": "這裡會持續上線文字處理、圖片處理、檔案與開發輔助、SEO 與網站營運、AI 輔助、自媒體創作、傳統文化與桌面效率工具。",
+    "p2": "第一階段的工具全部在瀏覽器本機執行，不需要註冊登入，也不會上傳你的文字、圖片或檔案。",
+    "principlesTitle": "專案原則",
+    "principle1Title": "永久免費",
+    "principle1Body": "不設付費會員，不把核心功能放進付費牆。",
+    "principle2Title": "真正開源",
+    "principle2Body": "公開可建置、可執行的原始碼，並附明確授權條款。",
+    "principle3Title": "隱私優先",
+    "principle3Body": "能在瀏覽器或本機處理的資料，絕不上傳伺服器。",
+    "principle4Title": "獨立開發",
+    "principle4Body": "參考公開的功能需求，獨立設計與實作，不照搬受保護的實作或素材。",
+    "licenseTitle": "開源授權條款",
+    "licenseBody": "Web 端與線上服務採用 AGPL-3.0；桌面端應用程式採用 GPL-3.0；可獨立重用的公共庫採用 MIT；文件與教學採用 CC BY-SA 4.0。名稱、Logo 與商標權利獨立保留。",
+    "roadmapTitle": "路線圖",
+    "roadmapBody": "先用網頁工具完成第一批基礎工具，再發布 Windows 與 macOS 桌面端，隨後擴充 SEO、AI、自媒體與傳統文化工具，目標在約六個月內發布 1.0。",
+    "contactTitle": "參與共建",
+    "contactBody": "發現問題或有工具建議，歡迎在程式碼倉庫提交 Issue 或 Pull Request；原始碼、授權條款與貢獻指南都在倉庫根目錄。"
+  }
+}

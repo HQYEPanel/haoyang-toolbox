@@ -1,0 +1,19 @@
+[package]
+name = "haoyang-toolbox"
+version = "0.1.0"
+description = "Haoyang Open Source Toolbox desktop app"
+authors = ["Haoyang Open Source Toolbox contributors"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "haoyang_toolbox_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

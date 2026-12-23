@@ -1,0 +1,73 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import { RouterLink, RouterView, useRoute } from "vue-router";
+import { useI18n } from "vue-i18n";
+import { LOCALE_NATIVE_LABELS } from "@haoyang/locales";
+import { LocaleSwitcher } from "@haoyang/ui";
+import { currentLocale, setLocale, SUPPORTED_LOCALES, type SupportedLocale } from "./i18n";
+
+const { t } = useI18n();
+const route = useRoute();
+
+const locale = computed({
+  get: () => currentLocale.value,
+  set: (value: string) => setLocale(value as SupportedLocale),
+});
+
+const localeOptions = SUPPORTED_LOCALES.map((code) => ({
+  value: code,
+  label: LOCALE_NATIVE_LABELS[code],
+}));
+</script>
+
+<template>
+  <div class="hy-shell">
+    <header class="hy-header">
+      <div class="hy-container hy-header__inner">
+        <RouterLink class="hy-brand" to="/" :aria-label="t('common.app.name')">
+          <span class="hy-brand__mark" aria-hidden="true">昊</span>
+          <span class="hy-brand__text">
+            <span class="hy-brand__name">{{ t("common.app.name") }}</span>
+            <span class="hy-brand__en">{{ t("common.app.englishName") }}</span>
+          </span>
+        </RouterLink>
+
+        <nav class="hy-nav" :aria-label="t('common.app.name')">
+          <RouterLink class="hy-nav__link" :class="{ 'is-active': route.name === 'home' }" to="/">
+            {{ t("common.nav.home") }}
+          </RouterLink>
+          <RouterLink
+            class="hy-nav__link"
+            :class="{ 'is-active': route.name === 'about' }"
+            to="/about"
+          >
+            {{ t("common.nav.about") }}
+          </RouterLink>
+        </nav>
+
+        <LocaleSwitcher
+          v-model="locale"
+          :options="localeOptions"
+          :label="t('common.locale.label')"
+        />
+      </div>
+    </header>
+
+    <main class="hy-container">
+      <RouterView />
+    </main>
+
+    <footer class="hy-footer">
+      <div class="hy-container hy-footer__inner">
+        <div class="hy-footer__row">
+          <span>{{ t("common.footer.license") }}</span>
+          <span>{{ t("common.footer.note") }}</span>
+        </div>
+        <div class="hy-footer__row">
+          <span>{{ t("common.footer.rights") }}</span>
+          <span>{{ t("common.app.tagline") }}</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</template>

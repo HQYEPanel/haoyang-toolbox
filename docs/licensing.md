@@ -1,0 +1,49 @@
+# 许可证与第三方依赖清单
+
+## 1. 本项目各组件的许可证
+
+| 组件 | 许可证 | 全文 |
+|---|---|---|
+| `apps/web`（Web 端与未来在线服务） | AGPL-3.0-only | `LICENSES/AGPL-3.0.txt` |
+| `apps/desktop`（Tauri 桌面端） | GPL-3.0-only | `LICENSES/GPL-3.0.txt` |
+| `packages/core`、`packages/ui`、`packages/locales`、`packages/text-tools`、`packages/file-tools`、`packages/image-tools` 及后续公共工具包 | MIT | `LICENSES/MIT.txt` |
+| `docs/`、教程与文档 | CC BY-SA 4.0 | `LICENSES/CC-BY-SA-4.0.txt` |
+| 名称「昊炀」「昊炀解说」「昊炀开源工具箱」、Logo、图标 | 独立保留的品牌权利，不随代码许可证授权 | — |
+
+兼容性说明：MIT 公共包被 AGPL-3.0 / GPL-3.0 应用引用是单向兼容的（MIT 允许被更强 copyleft 的工程使用）。桌面端 GPL-3.0 与 Web 端 AGPL-3.0 各自独立分发；不要将 AGPL 代码复制进 GPL 桌面端而不遵守 AGPL 的网络提供者条款。
+
+贡献者提交 PR 即表示同意其贡献按所修改组件的许可证发布；详见 `CONTRIBUTING.md`。
+
+## 2. 当前直接依赖（0.2.0）
+
+| 依赖 | 使用位置 | 许可证 | 备注 |
+|---|---|---|---|
+| `vue` 3.5 | web、ui | MIT | |
+| `vue-router` 4.6 | web | MIT | |
+| `vue-i18n` 11.5 | web | MIT | |
+| `vite` 8.4 | web（构建） | MIT | |
+| `@vitejs/plugin-vue` 6.1 | web（构建） | MIT | |
+| `typescript` 5.9 | 类型检查 | Apache-2.0 | |
+| `vue-tsc` 3.4 | 类型检查 | MIT | |
+| `vitest` 5.1 | 测试 | MIT | |
+| `@tauri-apps/cli` 2.13 | desktop（构建） | MIT OR Apache-2.0 | 仅开发期 |
+| `tauri` 2.x（Cargo） | desktop | MIT OR Apache-2.0 | 首次编译时由 Cargo 锁定具体版本 |
+| `tauri-build` 2.x（Cargo） | desktop | MIT OR Apache-2.0 | |
+| `serde` / `serde_json` 1.x（Cargo） | desktop | MIT OR Apache-2.0 | |
+| `pinyin-pro` 3.29 | text-tools（运行时） | MIT | 汉字转拼音；随工具按需加载 |
+| `tyme4ts` 1.5 | culture-tools（运行时） | MIT | 公历农历 / 干支 / 节气；随工具按需加载 |
+| OpenCC 字符映射（`zh-maps/s2t.json`、`t2s.json`） | text-tools | Apache-2.0 | 约 10 万字节，来源注释保留在 `zh.ts` 文件头 |
+| 旧工具站 `public-api-tools` 移植的代码与三语词条 | text-tools / file-tools / image-tools / culture-tools / apps/web | MIT | 本项目自有旧仓库（`LICENSE` 署名 public-apis），映射见 `docs/merge-old-site.md` |
+| `pnpm` 11 | 包管理 | MIT | 仅开发期 |
+
+- 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
+- 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。
+- 传递依赖（transitive dependencies）的完整清单尚未逐项登记，首次对外发布前必须用 `pnpm licenses list`（或 license-checker）导出并复核。
+
+## 3. 发布前必须完成的事项
+
+- [ ] 导出前端与 Tauri 的完整传递依赖清单并复核许可证。
+- [ ] 生成 `NOTICE`（如适用），在安装包/关于页提供开源许可入口。
+- [ ] 确认 `Cargo.lock` 与 `pnpm-lock.yaml` 一并提交，使用 `--frozen-lockfile` 构建。
+- [ ] 检查品牌名与英文名「HAOYANG OPEN SOURCE TOOLBOX」的在先商标检索结果（此项与代码许可无关，另行处理）。
+- [ ] 涉及联网、采集、AI 功能前，逐项补充隐私说明与数据处理边界文档。

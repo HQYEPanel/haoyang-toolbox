@@ -1,0 +1,23 @@
+{
+  "about": {
+    "title": "About Haoyang Open Source Toolbox",
+    "lead": "Haoyang Open Source Toolbox is an open-source utility platform by Haoyang Commentary: every feature is free forever, the source is public, and data is processed on your device first.",
+    "p1": "It will keep growing with text tools, image tools, file and developer helpers, SEO and site operations, AI assistance, creator tools, traditional culture tools and desktop productivity utilities.",
+    "p2": "All tools in the first phase run locally in your browser. No sign-up, no login, and your text, images and files are never uploaded.",
+    "principlesTitle": "Principles",
+    "principle1Title": "Free forever",
+    "principle1Body": "No paid membership, and no core feature locked behind a paywall.",
+    "principle2Title": "Truly open source",
+    "principle2Body": "Source code that anyone can build and run, released under explicit licenses.",
+    "principle3Title": "Privacy first",
+    "principle3Body": "If data can be processed in your browser or on your machine, it never goes to a server.",
+    "principle4Title": "Independent development",
+    "principle4Body": "We study public feature requirements and design our own implementation, without copying protected code or assets.",
+    "licenseTitle": "Licenses",
+    "licenseBody": "The web app and online services use AGPL-3.0; desktop apps use GPL-3.0; reusable shared libraries use MIT; documentation and tutorials use CC BY-SA 4.0. Names, logos and trademarks are reserved separately.",
+    "roadmapTitle": "Roadmap",
+    "roadmapBody": "First ship the initial browser tools, then release the Windows and macOS desktop apps, followed by SEO, AI, creator and traditional culture tools. The goal is a 1.0 release in about six months.",
+    "contactTitle": "Get involved",
+    "contactBody": "Found a bug or have an idea for a tool? Open an Issue or Pull Request in the repository. Source code, licenses and contribution guides live at the repository root."
+  }
+}

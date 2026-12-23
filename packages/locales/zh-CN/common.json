@@ -1,0 +1,76 @@
+{
+  "app": {
+    "name": "昊炀开源工具箱",
+    "englishName": "HAOYANG OPEN SOURCE TOOLBOX",
+    "tagline": "永久免费、源码公开的实用工具平台",
+    "description": "文本、图片、JSON、编码等实用工具，能在浏览器本地完成的就不上传服务器。"
+  },
+  "badges": {
+    "free": "永久免费",
+    "openSource": "源码公开",
+    "localFirst": "本地处理优先"
+  },
+  "nav": {
+    "home": "首页",
+    "about": "关于开源"
+  },
+  "categories": {
+    "all": "全部",
+    "text": "文本处理",
+    "image": "图片处理",
+    "file": "文件与开发",
+    "seo": "SEO 与运营",
+    "ai": "AI 辅助",
+    "media": "自媒体创作",
+    "culture": "传统文化",
+    "desktop": "桌面工具"
+  },
+  "status": {
+    "stable": "可用",
+    "beta": "测试版",
+    "planned": "规划中"
+  },
+  "home": {
+    "heroEyebrow": "HAOYANG OPEN SOURCE TOOLBOX",
+    "heroTitle": "让实用工具自由流动",
+    "heroSubtitle": "无需安装、打开即用的本地工具集。能在浏览器完成的处理，就不上传服务器。",
+    "searchPlaceholder": "搜索工具，例如：去重、JSON、图片…",
+    "searchAria": "搜索工具",
+    "toolCount": "已有 {count} 个工具可用",
+    "matchedCount": "匹配到 {count} 个工具",
+    "empty": "没有找到匹配的工具，换个关键词试试。",
+    "clearSearch": "清除筛选",
+    "activeTitle": "可用工具",
+    "plannedTitle": "规划中的工具",
+    "plannedSubtitle": "按路线图逐步补齐，欢迎到仓库提建议。"
+  },
+  "tool": {
+    "back": "返回全部工具",
+    "privacy": "数据只在本机浏览器中处理，不会上传到服务器。",
+    "input": "输入",
+    "output": "输出",
+    "error": "处理出错：{message}",
+    "notFound": "工具不存在或尚未上线。",
+    "notFoundBack": "回到首页",
+    "crashed": "工具运行出错了，请刷新页面后重试。",
+    "actions": {
+      "copy": "复制结果",
+      "copied": "已复制",
+      "clear": "清空",
+      "sample": "填入示例",
+      "copyFailed": "复制失败，请手动复制",
+      "convert": "转换",
+      "generate": "生成",
+      "download": "下载",
+      "now": "当前时间"
+    }
+  },
+  "footer": {
+    "license": "Web 端 AGPL-3.0 · 桌面端 GPL-3.0 · 公共库 MIT",
+    "note": "永久免费，不设付费墙；欢迎参与开源共建。",
+    "rights": "昊炀开源工具箱 · 昊炀解说"
+  },
+  "locale": {
+    "label": "切换语言"
+  }
+}

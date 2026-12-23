@@ -1,0 +1,76 @@
+{
+  "app": {
+    "name": "Haoyang Open Source Toolbox",
+    "englishName": "HAOYANG OPEN SOURCE TOOLBOX",
+    "tagline": "Free forever, open-source everyday tools",
+    "description": "Practical tools for text, images, JSON and encoding. When a task can run in your browser, it never touches a server."
+  },
+  "badges": {
+    "free": "Free forever",
+    "openSource": "Open source",
+    "localFirst": "Local-first"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About"
+  },
+  "categories": {
+    "all": "All",
+    "text": "Text",
+    "image": "Images",
+    "file": "Files & Dev",
+    "seo": "SEO & Ops",
+    "ai": "AI Assist",
+    "media": "Creator Tools",
+    "culture": "Culture",
+    "desktop": "Desktop"
+  },
+  "status": {
+    "stable": "Available",
+    "beta": "Beta",
+    "planned": "Planned"
+  },
+  "home": {
+    "heroEyebrow": "HAOYANG OPEN SOURCE TOOLBOX",
+    "heroTitle": "Useful tools, free for everyone",
+    "heroSubtitle": "A local-first toolbox that works right in your browser. If it can run on your device, it never leaves your device.",
+    "searchPlaceholder": "Search tools, e.g. dedupe, JSON, image…",
+    "searchAria": "Search tools",
+    "toolCount": "{count} tools available",
+    "matchedCount": "{count} tools matched",
+    "empty": "No matching tools. Try another keyword.",
+    "clearSearch": "Clear filters",
+    "activeTitle": "Available tools",
+    "plannedTitle": "Planned tools",
+    "plannedSubtitle": "Built step by step along the roadmap. Suggestions are welcome in the repository."
+  },
+  "tool": {
+    "back": "Back to all tools",
+    "privacy": "Everything is processed locally in your browser and never uploaded to a server.",
+    "input": "Input",
+    "output": "Output",
+    "error": "Something went wrong: {message}",
+    "notFound": "This tool does not exist or is not available yet.",
+    "notFoundBack": "Back to home",
+    "crashed": "This tool ran into an error. Please refresh the page and try again.",
+    "actions": {
+      "copy": "Copy result",
+      "copied": "Copied",
+      "clear": "Clear",
+      "sample": "Load sample",
+      "copyFailed": "Copy failed, please copy manually",
+      "convert": "Convert",
+      "generate": "Generate",
+      "download": "Download",
+      "now": "Now"
+    }
+  },
+  "footer": {
+    "license": "Web: AGPL-3.0 · Desktop: GPL-3.0 · Shared libraries: MIT",
+    "note": "Free forever, no paywalls. Join us in building it in the open.",
+    "rights": "Haoyang Open Source Toolbox · Haoyang Commentary"
+  },
+  "locale": {
+    "label": "Switch language"
+  }
+}

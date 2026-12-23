@@ -1,0 +1,134 @@
+# 昊炀开源工具箱 · HAOYANG OPEN SOURCE TOOLBOX
+
+永久免费、源码公开的实用工具平台。以「昊炀解说」为内容与个人品牌，以「昊炀开源工具箱」为长期产品：**Web + Windows + macOS、简体中文 / 繁體中文 / English、本地处理优先**。
+
+> 当前版本 **0.2.0**：M1 基础架构 + 第一批旧工具站合并。19 个可用工具、3 个规划中工具卡片，三语、单元测试、CI、许可证与文档齐全。
+
+## 当前状态
+
+| 项 | 状态 |
+|---|---|
+| Monorepo（pnpm workspace） | ✅ `apps/web`、`apps/desktop`、`packages/*`（7 个公共包） |
+| 前端与共享逻辑 | ✅ Vue 3.5 + TypeScript 5.9 + Vite 8，公共包为纯 TS |
+| 三语框架 | ✅ zh-CN / zh-TW / en-US（zh-CN 233 条文案）；`pnpm check:i18n` 校验键集合、禁用字符与工具目录对齐 |
+| 可用工具 | ✅ **19 个**（见下表） |
+| 规划中工具卡片 | ✅ 3 个（文件批量改名、URL 状态检测、字幕格式转换） |
+| 单元测试 | ✅ **56 个用例**（vitest），覆盖 core / text-tools / file-tools / image-tools / culture-tools |
+| Web 构建 | ✅ `pnpm verify` 全绿（i18n 检查 + 类型检查 + 测试 + 构建） |
+| 旧工具站合并 | ✅ 第一批 13 个工具已从 `E:\Cursor\public-api-tools` 源码级移植，见 `docs/merge-old-site.md` 与 `docs/legacy-tools-inventory.md`（282 个旧工具中已并 13 个） |
+| Tauri 2 桌面壳 | ⚠️ 配置、Rust 入口、最小权限 capabilities、全套平台图标已生成；**本机没有 Rust 工具链，尚未编译验证** |
+| 许可证与社区文件 | ✅ AGPL-3.0 / GPL-3.0 / MIT / CC BY-SA 4.0 全文，CONTRIBUTING / SECURITY / CODE_OF_CONDUCT，GitHub Actions CI |
+| 后续工具包 | ⏳ `seo-tools`、`ai-tools`、`media-tools` 在对应里程碑创建 |
+
+## 快速开始
+
+环境：Node.js ≥ 22.12（Vite 8 / Vitest 5 的要求；本机 22.23.4）、pnpm 10+（仓库锁定 pnpm 11.2.2）。
+
+```bash
+pnpm install
+pnpm dev          # 启动 Web 开发服务 http://localhost:5173
+pnpm verify       # 三语检查 + 类型检查 + 单元测试 + Web 构建
+pnpm build        # 仅构建 Web 到 apps/web/dist
+pnpm preview      # 预览构建产物
+```
+
+桌面端需要另外安装 Rust stable（≥ 1.77.2）与平台依赖（Windows：MSVC Build Tools + WebView2；macOS：Xcode Command Line Tools）：
+
+```bash
+pnpm desktop:icon   # 已执行过；修改 assets/brand/icon-1024.png 后重新生成图标
+pnpm desktop:dev    # Tauri 窗口 + Vite 开发服务
+pnpm desktop:build  # 打包安装包
+```
+
+## 目录结构
+
+```text
+haoyang-toolbox/
+├── apps/
+│   ├── web/                  # Web 端（Vue 3 + TS + Vite；hash 路由，可部署到任意静态托管）
+│   │   └── src/
+│   │       ├── views/        # HomeView / ToolView / AboutView
+│   │       ├── tools/        # catalog（工具目录）、components（id→组件映射）、19 个工具组件、imageRuntime
+│   │       ├── i18n.ts       # vue-i18n 初始化、语言检测与切换
+│   │       └── router.ts
+│   └── desktop/              # Tauri 2 桌面壳（加载 apps/web 构建产物）
+│       └── src-tauri/        # Cargo.toml / tauri.conf.json / capabilities / icons
+├── packages/
+│   ├── core/                 # 工具元信息、ToolRegistry、公共类型（MIT）
+│   ├── ui/                   # 设计系统 styles.css + ToolCard / CopyButton / LocaleSwitcher（MIT）
+│   ├── locales/              # 三语语言包：zh-CN / zh-TW / en-US × common / tools / docs（MIT）
+│   ├── text-tools/           # 去重、字数统计、批量替换、简繁转换、全半角、人民币大写、拼音（MIT）
+│   ├── file-tools/           # JSON、Base64/URL、diff、正则、哈希、时间戳、随机密码、UUID（MIT）
+│   ├── image-tools/          # 图片判断、字节格式化、缩放计算、格式上限（MIT）
+│   └── culture-tools/        # 公历农历、干支、生肖、节气（MIT，tyme4ts）
+├── scripts/
+│   ├── check-i18n.mjs        # 三语一致性与工具目录对齐检查
+│   └── gen-brand-icon.py     # 仅用标准库生成 1024px 品牌图标源图
+├── assets/brand/             # 品牌图标源图
+├── docs/                     # 架构、i18n、许可证、合并说明、旧工具清单、首批工具 PRD
+├── LICENSES/                 # 各许可证全文
+└── .github/workflows/ci.yml  # pnpm verify
+```
+
+## 可用工具（19 个）
+
+| 板块 | 可用工具 | 规划中 |
+|---|---|---|
+| 文本处理（9） | 文本去重、字数统计、批量替换、文本比较、正则测试、简繁转换、汉字转拼音、人民币大写、全角半角 | 文本排版清理、文本排序与随机（PRD 待排期） |
+| 图片处理（3） | 图片转 Base64、图片压缩、图片格式转换 | 图片尺寸调整、图片加水印（PRD 待排期） |
+| 文件与开发（6） | JSON 格式化、Base64 / URL 编解码、Unix 时间戳、字符串哈希、随机密码、UUID 生成 | 文件批量改名 |
+| 传统文化（1） | 公历农历互转（干支 / 生肖 / 节气） | — |
+| SEO 与运营 | — | URL 状态检测 |
+| 自媒体创作 | — | 字幕格式转换 |
+
+- 第一批 20 个工具规划与验收标准：`docs/prd/batch-1-tools.md`。
+- 旧工具站合并的取舍、已并入清单与后续批次：`docs/merge-old-site.md`；282 个旧工具逐项状态：`docs/legacy-tools-inventory.md`。
+
+## 新增一个工具（五步）
+
+1. 在对应 `packages/<board>-tools/src/` 写纯函数并配 `*.test.ts`（不依赖 DOM）。
+2. 在 `apps/web/src/tools/catalog.ts` 登记 `ToolMeta`（id、分类、状态、标签、搜索关键词）。
+3. 在三语 `tools.json` 中补齐 `tools.<id>.name` / `description` 及工具内文案（键集合必须一致）。
+4. 在 `apps/web/src/tools/` 写 Vue 组件（复用 `@haoyang/ui` 与 `.hy-*` 样式），并注册到 `components.ts`。
+5. `pnpm verify`，全绿后提交。
+
+旧站工具的填空式流程（含文案迁移）见 `docs/merge-old-site.md` 第 4 节。
+
+## 三语与本地化
+
+- 首发语言：`zh-CN`（默认）、`zh-TW`、`en-US`；首次访问按浏览器语言检测，结果存入 `localStorage("hy-locale")`。
+- 繁体中文使用台湾用语习惯（檔案、貼上、複製、搜尋、正規表達式…），不是简单字形转换。
+- 工具的处理逻辑与数据结构不随语言变化；注意“简繁转换”工具本身是字符级转换（非地区用词转换）。
+- 细节见 `docs/i18n.md`。
+
+## 许可与品牌
+
+| 组件 | 许可证 |
+|---|---|
+| `apps/web`（Web 与未来在线服务） | AGPL-3.0-only |
+| `apps/desktop`（桌面端） | GPL-3.0-only |
+| `packages/*`（公共库） | MIT |
+| `docs/` 与教程 | CC BY-SA 4.0 |
+| 名称「昊炀」「昊炀解说」「昊炀开源工具箱」、Logo 与品牌素材 | 独立保留 |
+
+详见 `LICENSE`、`LICENSES/`、`docs/licensing.md`。
+
+## 与旧资料的关系
+
+- `E:\Cursor\public-api-tools`（旧 Next.js 工具站，282 个工具，MIT）：**第一批 13 个工具已源码级并入**（v0.2.0）；其余按批次继续迁移，见 `docs/merge-old-site.md`。旧站本身保持原样，未做修改。
+- `cms-collect-publisher/`（Python 采集/发布骨架）与 `opencmsbox/PLAN.md`（在工作区 `E:\.workbuddy\2026-12-23-08-20-38\`）是更早的预研与原型，**不并入**本 TypeScript monorepo；采集、发布、网站管理等重桌面能力将在档案的「Windows / macOS 桌面工具」阶段另行评估。
+- 本仓库的规格以《昊炀开源工具箱_项目对话整理档案.md》第 15 节为准：Vue 3 + TypeScript + Vite + Tauri 2 + Rust，第一阶段尽量无后端。
+
+## 路线图对照
+
+| 档案阶段 | 本仓库现状 |
+|---|---|
+| 第 1 个月：架构、UI、国际化、仓库规范 | ✅ 已完成（待 Rust 环境编译验证桌面壳） |
+| 第 2 个月：首批约 20 个基础工具 | 🚧 19 个已上线（含旧站并入 13 个），3 个规划中，PRD 中另有 6 项待排期 |
+| 第 3 个月：Windows / macOS 桌面端 | ⏳ 壳已就位，待接本地文件能力与打包签名 |
+| 第 4–5 个月：SEO / AI / 自媒体 / 传统文化 | ⏳ 传统文化已上线公历农历；其余目录已预留分类 |
+| 第 6 个月：测试、签名、发布 1.0 | ⏳ 待办 |
+
+## 参与共建
+
+欢迎 Issue / Pull Request。提交前请阅读 `CONTRIBUTING.md` 并运行 `pnpm verify`；安全问题请按 `SECURITY.md` 私下报告。

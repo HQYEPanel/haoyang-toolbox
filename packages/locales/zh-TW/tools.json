@@ -1,0 +1,210 @@
+{
+  "text-dedupe": {
+    "name": "文字去重",
+    "description": "依行移除重複內容，支援忽略空行、前後空白與大小寫，並統計移除的行數。",
+    "placeholder": "每行一筆內容，貼上或輸入需要去重的文字…",
+    "sample": "昊炀開源工具箱\n讓實用工具自由流動\n昊炀開源工具箱\nJSON 格式化\n讓實用工具自由流動\n\nJSON 格式化",
+    "options": {
+      "ignoreEmpty": "忽略空行",
+      "trim": "忽略前後空白",
+      "ignoreCase": "忽略大小寫"
+    },
+    "stats": "共 {total} 行，保留 {kept} 行，移除 {removed} 行"
+  },
+  "text-count": {
+    "name": "字數統計",
+    "description": "即時統計字元數、中文字元、英文單字、行數與段落數，寫文案和標題時很方便。",
+    "placeholder": "貼上或輸入需要統計的文字…",
+    "sample": "昊炀開源工具箱，讓實用工具自由流動。\nFree tools for everyone, built in the open.",
+    "chars": "總字元數",
+    "charsNoSpace": "不含空白字元",
+    "chinese": "中文字元",
+    "words": "英文/數字詞",
+    "lines": "行數",
+    "paragraphs": "段落數"
+  },
+  "text-replace": {
+    "name": "批次取代",
+    "description": "批次尋找與取代文字，支援正規表達式與忽略大小寫，並顯示取代次數。",
+    "find": "尋找內容",
+    "replace": "取代為",
+    "findPlaceholder": "要尋找的文字或正規表達式",
+    "replacePlaceholder": "取代後的內容，留空表示刪除",
+    "useRegex": "使用正規表達式",
+    "ignoreCase": "忽略大小寫",
+    "placeholder": "貼上需要取代的文字…",
+    "sample": "昊炀開源工具箱提供免費的工具，昊炀開源工具箱堅持開源。",
+    "count": "共取代 {count} 處"
+  },
+  "json-format": {
+    "name": "JSON 格式化",
+    "description": "驗證 JSON 並格式化或壓縮輸出，出錯時給出解析錯誤原因。",
+    "pretty": "格式化",
+    "minify": "壓縮",
+    "placeholder": "貼上 JSON 內容…",
+    "outputPlaceholder": "格式化結果會顯示在這裡"
+  },
+  "codec": {
+    "name": "Base64 / URL 編解碼",
+    "description": "UTF-8 安全的 Base64 編碼解碼，以及 URL 編碼解碼。",
+    "modeLabel": "編碼 / 解碼方式",
+    "modes": {
+      "b64Encode": "Base64 編碼",
+      "b64Decode": "Base64 解碼",
+      "urlEncode": "URL 編碼",
+      "urlDecode": "URL 解碼"
+    },
+    "placeholder": "輸入需要編碼或解碼的文字…",
+    "sample": "昊炀開源工具箱 · Hello 2026",
+    "outputPlaceholder": "編碼或解碼結果會顯示在這裡"
+  },
+  "image-base64": {
+    "name": "圖片轉 Base64",
+    "description": "選擇本機圖片，即時產生 Data URL（Base64），可複製用於嵌入網頁或樣式。",
+    "choose": "選擇圖片",
+    "rechoose": "更換圖片",
+    "empty": "尚未選擇圖片。支援 PNG、JPG、GIF、WebP、SVG、AVIF 等常見格式。",
+    "invalid": "請選擇圖片檔案。",
+    "readError": "讀取圖片失敗，請重試。",
+    "fileInfo": "{name} · {type} · {size}",
+    "preview": "預覽",
+    "outputLabel": "Data URL"
+  },
+  "text-compare": {
+    "name": "文本對比",
+    "description": "並排比較兩段文字，標出增加和刪除的行。",
+    "left": "原文",
+    "right": "對比",
+    "sampleLeft": "alpha\nbeta\ngamma",
+    "sampleRight": "alpha\nbeta2\ngamma\ndelta"
+  },
+  "regex-tester": {
+    "name": "正則測試",
+    "description": "輸入正則和文字，查看匹配結果和擷取組。",
+    "pattern": "正則運算式",
+    "flags": "旗標",
+    "test": "測試",
+    "invalid": "正則運算式無效",
+    "count": "{count} 處匹配"
+  },
+  "image-compress": {
+    "name": "圖片壓縮",
+    "description": "在瀏覽器裡縮小圖片體積，可選 JPEG 或 WebP。",
+    "quality": "品質 0.1–1",
+    "maxWidth": "最大邊長",
+    "format": "輸出格式",
+    "tooLarge": "圖片不能超過 20MB",
+    "hint": "選擇圖片後依目前品質和邊長壓縮，檔案不會上傳。",
+    "info": "原 {from} → {to}，{width}×{height}",
+    "choose": "選擇圖片",
+    "rechoose": "更換圖片",
+    "preview": "壓縮後預覽",
+    "invalid": "請選擇圖片檔案。",
+    "failed": "壓縮失敗，請換一張圖片重試。"
+  },
+  "image-convert": {
+    "name": "圖片格式轉換",
+    "description": "在瀏覽器裡把圖片轉成 JPEG、PNG 或 WebP，檔案不會上傳。",
+    "hint": "選擇圖片後可改格式和清晰度，處理只在本機完成。",
+    "format": "格式",
+    "quality": "清晰度",
+    "tooLarge": "圖片不能超過 8MB。",
+    "choose": "選擇圖片",
+    "rechoose": "更換圖片",
+    "preview": "轉換後預覽",
+    "invalid": "請選擇圖片檔案。",
+    "failed": "轉換失敗，請換一張圖片重試。"
+  },
+  "file-rename": {
+    "name": "檔案批次改名",
+    "description": "批次加入前後綴、取代與編號（規劃中）。"
+  },
+  "url-status": {
+    "name": "URL 狀態偵測",
+    "description": "批次偵測連結狀態碼與回應時間（規劃中）。"
+  },
+  "subtitle-convert": {
+    "name": "字幕格式轉換",
+    "description": "SRT 與 VTT 字幕互轉與時間軸校正（規劃中）。"
+  },
+  "lunar-convert": {
+    "name": "公曆農曆互轉",
+    "description": "公曆與農曆雙向換算，含干支、生肖與節氣。",
+    "hint": "基於 tyme4ts 本地庫，與萬年曆同源。",
+    "note": "閏月請勾選「閏月」。",
+    "solarToLunar": "公曆 → 農曆",
+    "lunarToSolar": "農曆 → 公曆",
+    "solar": "公曆",
+    "lunar": "農曆",
+    "ganzhi": "干支",
+    "shengXiao": "生肖",
+    "jieQi": "節氣",
+    "full": "農曆全文",
+    "year": "年",
+    "month": "月",
+    "day": "日",
+    "leap": "閏",
+    "leapMonth": "閏月",
+    "invalid": "日期無效或超出範圍。",
+    "missing": "該農曆日不存在。"
+  },
+  "timestamp": {
+    "name": "Unix 時間戳",
+    "description": "時間戳與日期時間互相轉換。",
+    "seconds": "秒",
+    "millis": "毫秒",
+    "local": "本地時間",
+    "utc": "UTC",
+    "invalid": "時間格式無效"
+  },
+  "hash": {
+    "name": "字串雜湊",
+    "description": "計算文字的 MD5、SHA-1、SHA-256 和 SHA-512 摘要。",
+    "placeholder": "輸入需要計算雜湊的文字…"
+  },
+  "zhconvert": {
+    "name": "簡繁轉換",
+    "description": "簡體與繁體中文逐字轉換。",
+    "toTrad": "轉為繁體",
+    "toSimp": "轉為簡體",
+    "sample": "簡繁轉換測試：漢字、軟體、開源、伺服器。"
+  },
+  "pinyin": {
+    "name": "漢字轉拼音",
+    "description": "把漢字轉成拼音，可選聲調符號、數字聲調或無聲調。",
+    "placeholder": "輸入要轉換的漢字",
+    "mark": "聲調符號",
+    "num": "數字聲調",
+    "none": "無聲調",
+    "toneLabel": "聲調形式"
+  },
+  "rmb": {
+    "name": "人民幣大寫",
+    "description": "把金額轉成發票常用的中文大寫。",
+    "amount": "金額",
+    "invalid": "請輸入有效金額，例如 1234.56",
+    "tooBig": "金額過大，請控制在 12 位整數以內"
+  },
+  "width": {
+    "name": "全形半形",
+    "description": "ASCII 字元與全形字元互相轉換。",
+    "placeholder": "輸入要轉換的文字",
+    "toFull": "轉全形",
+    "toHalf": "轉半形"
+  },
+  "password": {
+    "name": "隨機密碼",
+    "description": "依長度和字元集產生隨機密碼。",
+    "length": "長度",
+    "lower": "小寫",
+    "upper": "大寫",
+    "number": "數字",
+    "symbol": "符號",
+    "needSet": "請至少選擇一種字元"
+  },
+  "uuid": {
+    "name": "UUID 產生",
+    "description": "產生隨機 UUID v4。",
+    "count": "數量"
+  }
+}

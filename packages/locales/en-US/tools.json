@@ -1,0 +1,210 @@
+{
+  "text-dedupe": {
+    "name": "Text Dedupe",
+    "description": "Remove duplicate lines while keeping the first occurrence. Optionally ignore empty lines, whitespace and letter case, with line statistics.",
+    "placeholder": "One item per line. Paste or type the text to deduplicate…",
+    "sample": "Haoyang Toolbox\nUseful tools for everyone\nHaoyang Toolbox\nJSON Formatter\nUseful tools for everyone\n\nJSON Formatter",
+    "options": {
+      "ignoreEmpty": "Ignore empty lines",
+      "trim": "Trim whitespace",
+      "ignoreCase": "Ignore case"
+    },
+    "stats": "{total} lines in total, {kept} kept, {removed} removed"
+  },
+  "text-count": {
+    "name": "Word Count",
+    "description": "Count characters, Chinese characters, words, lines and paragraphs in real time. Handy for titles and copywriting.",
+    "placeholder": "Paste or type the text to count…",
+    "sample": "Haoyang Open Source Toolbox — useful tools, free for everyone.\nFree tools for everyone, built in the open.",
+    "chars": "Characters",
+    "charsNoSpace": "No whitespace",
+    "chinese": "Chinese chars",
+    "words": "Latin words",
+    "lines": "Lines",
+    "paragraphs": "Paragraphs"
+  },
+  "text-replace": {
+    "name": "Batch Replace",
+    "description": "Find and replace text in batch, with regular expressions and case-insensitive matching, and a replacement counter.",
+    "find": "Find",
+    "replace": "Replace with",
+    "findPlaceholder": "Text or regular expression to find",
+    "replacePlaceholder": "Replacement text; leave empty to remove matches",
+    "useRegex": "Use regular expression",
+    "ignoreCase": "Ignore case",
+    "placeholder": "Paste the text to replace…",
+    "sample": "Haoyang Toolbox provides free tools, and Haoyang Toolbox stays open source.",
+    "count": "{count} replacements made"
+  },
+  "json-format": {
+    "name": "JSON Formatter",
+    "description": "Validate JSON and output it pretty-printed or minified, with a clear parse error when it is invalid.",
+    "pretty": "Pretty",
+    "minify": "Minify",
+    "placeholder": "Paste JSON here…",
+    "outputPlaceholder": "Formatted output appears here"
+  },
+  "codec": {
+    "name": "Base64 / URL Codec",
+    "description": "UTF-8 safe Base64 encoding and decoding, plus URL encoding and decoding.",
+    "modeLabel": "Encoding / decoding mode",
+    "modes": {
+      "b64Encode": "Base64 encode",
+      "b64Decode": "Base64 decode",
+      "urlEncode": "URL encode",
+      "urlDecode": "URL decode"
+    },
+    "placeholder": "Enter text to encode or decode…",
+    "sample": "Haoyang Open Source Toolbox · Hello 2026",
+    "outputPlaceholder": "Encoded or decoded output appears here"
+  },
+  "image-base64": {
+    "name": "Image to Base64",
+    "description": "Pick a local image and get its Data URL (Base64) instantly, ready to copy into web pages or styles.",
+    "choose": "Choose image",
+    "rechoose": "Change image",
+    "empty": "No image selected yet. Supports PNG, JPG, GIF, WebP, SVG, AVIF and more.",
+    "invalid": "Please choose an image file.",
+    "readError": "Failed to read the image. Please try again.",
+    "fileInfo": "{name} · {type} · {size}",
+    "preview": "Preview",
+    "outputLabel": "Data URL"
+  },
+  "text-compare": {
+    "name": "Text diff",
+    "description": "Compare two texts side by side and highlight added and removed lines.",
+    "left": "Original",
+    "right": "Changed",
+    "sampleLeft": "alpha\nbeta\ngamma",
+    "sampleRight": "alpha\nbeta2\ngamma\ndelta"
+  },
+  "regex-tester": {
+    "name": "Regex tester",
+    "description": "Test a regular expression against text and inspect capture groups.",
+    "pattern": "Pattern",
+    "flags": "Flags",
+    "test": "Test",
+    "invalid": "Invalid regular expression",
+    "count": "{count} matches"
+  },
+  "image-compress": {
+    "name": "Image compress",
+    "description": "Shrink an image in the browser as JPEG or WebP.",
+    "quality": "Quality 0.1–1",
+    "maxWidth": "Max edge",
+    "format": "Output",
+    "tooLarge": "Images must be 20MB or smaller",
+    "hint": "Compression uses the current quality and size. The file stays on your device.",
+    "info": "{from} → {to}, {width}×{height}",
+    "choose": "Choose image",
+    "rechoose": "Change image",
+    "preview": "Compressed preview",
+    "invalid": "Please choose an image file.",
+    "failed": "Compression failed. Please try another image."
+  },
+  "image-convert": {
+    "name": "Image format",
+    "description": "Convert an image to JPEG, PNG, or WebP in the browser. The file is not uploaded.",
+    "hint": "Choose an image, then pick a format and quality. Processing stays on this device.",
+    "format": "Format",
+    "quality": "Quality",
+    "tooLarge": "Images cannot exceed 8MB.",
+    "choose": "Choose image",
+    "rechoose": "Change image",
+    "preview": "Converted preview",
+    "invalid": "Please choose an image file.",
+    "failed": "Conversion failed. Please try another image."
+  },
+  "file-rename": {
+    "name": "Batch File Rename",
+    "description": "Add prefixes and suffixes, replace text and number files in batch (planned)."
+  },
+  "url-status": {
+    "name": "URL Status Checker",
+    "description": "Check status codes and response times for many URLs (planned)."
+  },
+  "subtitle-convert": {
+    "name": "Subtitle Converter",
+    "description": "Convert between SRT and VTT and adjust timelines (planned)."
+  },
+  "lunar-convert": {
+    "name": "Solar ↔ Lunar",
+    "description": "Convert between Gregorian and Chinese lunar calendars.",
+    "hint": "Local tyme4ts conversion, same core as the almanac.",
+    "note": "Check Leap month when needed.",
+    "solarToLunar": "Solar → Lunar",
+    "lunarToSolar": "Lunar → Solar",
+    "solar": "Solar",
+    "lunar": "Lunar",
+    "ganzhi": "Stem-branch",
+    "shengXiao": "Zodiac",
+    "jieQi": "Solar term",
+    "full": "Full lunar text",
+    "year": "Year",
+    "month": "Month",
+    "day": "Day",
+    "leap": "Leap",
+    "leapMonth": "Leap month",
+    "invalid": "Invalid date.",
+    "missing": "That lunar day does not exist."
+  },
+  "timestamp": {
+    "name": "Unix timestamp",
+    "description": "Convert between timestamps and dates.",
+    "seconds": "Seconds",
+    "millis": "Milliseconds",
+    "local": "Local time",
+    "utc": "UTC",
+    "invalid": "Invalid date or timestamp"
+  },
+  "hash": {
+    "name": "String hash",
+    "description": "MD5, SHA-1, SHA-256, and SHA-512 digests of text.",
+    "placeholder": "Enter text to hash…"
+  },
+  "zhconvert": {
+    "name": "Simplified / Traditional",
+    "description": "Convert Chinese characters between scripts.",
+    "toTrad": "To Traditional",
+    "toSimp": "To Simplified",
+    "sample": "Script conversion test: 汉字、软件、开源、服务器。"
+  },
+  "pinyin": {
+    "name": "Pinyin",
+    "description": "Convert Chinese characters to pinyin, with marks, numbers, or no tones.",
+    "placeholder": "Type Chinese characters",
+    "mark": "Tone marks",
+    "num": "Tone numbers",
+    "none": "No tones",
+    "toneLabel": "Tone style"
+  },
+  "rmb": {
+    "name": "RMB uppercase",
+    "description": "Convert an amount into Chinese uppercase used on invoices.",
+    "amount": "Amount",
+    "invalid": "Enter a valid amount, e.g. 1234.56",
+    "tooBig": "Amount is too large. Keep the integer part within 12 digits."
+  },
+  "width": {
+    "name": "Full / half width",
+    "description": "Convert between ASCII and full-width characters.",
+    "placeholder": "Type text to convert",
+    "toFull": "To full width",
+    "toHalf": "To half width"
+  },
+  "password": {
+    "name": "Password generator",
+    "description": "Generate a random password by length and charset.",
+    "length": "Length",
+    "lower": "Lowercase",
+    "upper": "Uppercase",
+    "number": "Numbers",
+    "symbol": "Symbols",
+    "needSet": "Select at least one character set"
+  },
+  "uuid": {
+    "name": "UUID generator",
+    "description": "Generate random UUID v4 values.",
+    "count": "Count"
+  }
+}

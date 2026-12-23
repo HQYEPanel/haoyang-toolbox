@@ -1,0 +1,28 @@
+# 昊炀开源工具箱 · 桌面端（Tauri 2）
+
+桌面端是一个极薄的 Tauri 2 外壳，直接加载 `apps/web` 的构建产物（同一套 Vue 3 + TypeScript 代码与三语语言包）。
+
+## 当前状态
+
+- 配置、Rust 入口、最小权限 capabilities 已就绪，图标由 `pnpm desktop:icon` 生成。
+- **尚未在本机构建**：需要 Rust 工具链与平台构建依赖（见下）。在装有 Rust 的机器上执行 `pnpm desktop:dev` 完成首次编译验证。
+
+## 环境要求
+
+- Node.js ≥ 22.12（Vite 8 / Vitest 5 的要求）、pnpm 10+
+- Rust stable（≥ 1.77.2），Windows 需安装 MSVC Build Tools 与 WebView2 Runtime
+- macOS 需 Xcode Command Line Tools；正式分发另需 Apple Developer ID 签名与公证
+
+## 常用命令（在仓库根目录执行）
+
+```bash
+pnpm desktop:icon     # 从 assets/brand/icon-1024.png 生成全套平台图标到 src-tauri/icons
+pnpm desktop:dev      # 启动 Vite 开发服务 + Tauri 窗口
+pnpm desktop:build    # 打包安装包（Windows: EXE/MSI；macOS: DMG/APP）
+```
+
+## 说明
+
+- `productName` 使用 ASCII 的 `Haoyang Toolbox` 作为可执行文件名和安装目录，窗口标题仍为“昊炀开源工具箱”，避免非 ASCII 二进制名在部分打包链路上出问题。
+- 当前仅授予 `core:default` 权限；后续增加本地文件读写、软件盒子下载等功能时，按最小授权原则在 `capabilities/default.json` 中逐项添加。
+- 许可证：GPL-3.0-only（见仓库根目录 `LICENSES/GPL-3.0.txt`）。

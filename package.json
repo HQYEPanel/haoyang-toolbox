@@ -1,0 +1,28 @@
+{
+  "name": "haoyang-toolbox",
+  "private": true,
+  "version": "0.1.0",
+  "description": "昊炀开源工具箱 — 永久免费、源码公开的实用工具平台（Web + Windows + macOS）",
+  "license": "SEE LICENSE IN LICENSES/",
+  "packageManager": "pnpm@11.2.2",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @haoyang/web dev",
+    "build": "pnpm --filter @haoyang/web build",
+    "preview": "pnpm --filter @haoyang/web preview",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "verify": "pnpm check:i18n && pnpm typecheck && pnpm test && pnpm build",
+    "desktop:dev": "pnpm --filter @haoyang/desktop dev",
+    "desktop:build": "pnpm --filter @haoyang/desktop build",
+    "desktop:icon": "pnpm --filter @haoyang/desktop icon"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

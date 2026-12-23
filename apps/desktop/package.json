@@ -1,0 +1,16 @@
+{
+  "name": "@haoyang/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "昊炀开源工具箱桌面端（Tauri 2 壳，加载 @haoyang/web 构建产物）",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icon": "tauri icon ../../assets/brand/icon-1024.png"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}
