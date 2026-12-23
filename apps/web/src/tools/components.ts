@@ -280,4 +280,7 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   dns: defineAsyncComponent(() => import("./DnsTool.vue")),
   pubdns: defineAsyncComponent(() => import("./PubDnsTool.vue")),
   iptoolbox: defineAsyncComponent(() => import("./IpToolboxTool.vue")),
+  "file-rename": defineAsyncComponent(() => import("./RenameTool.vue")),
+  "url-status": defineAsyncComponent(() => import("./UrlStatusTool.vue")),
+  "subtitle-convert": defineAsyncComponent(() => import("./SubtitleTool.vue")),
 };

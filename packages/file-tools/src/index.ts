@@ -126,3 +126,44 @@ export { DEFAULT_MASK_TYPES, maskText, type MaskTypes } from "./text-mask";
 export { lookupMacVendor, normalizeMac, ouiCount } from "./mac-oui";
 export { derToPem, pemToDer, readCertificate, type CertificateInfo } from "./cert";
 export { docxPlainText, docxXmlToText } from "./docx";
+
+export { crc32, zipStore, type ZipEntry } from "./zip-write";
+export {
+  RENAME_DEFAULTS,
+  applyRenameFind,
+  planRename,
+  renameOne,
+  sanitizeFileName,
+  splitFileName,
+  type NameParts,
+  type RenameCaseMode,
+  type RenameError,
+  type RenameOptions,
+  type RenamePlan,
+  type RenameRow,
+} from "./rename-plan";
+export {
+  clockToMs,
+  convertSubtitle,
+  detectSubtitleFormat,
+  formatAss,
+  formatAssTime,
+  formatSrt,
+  formatSrtTime,
+  formatSubtitle,
+  formatVtt,
+  formatVttTime,
+  parseAss,
+  parseSrt,
+  parseSubtitle,
+  parseVtt,
+  shiftCues,
+  subtitleStats,
+  type SubtitleConvertOptions,
+  type SubtitleConvertResult,
+  type SubtitleCue,
+  type SubtitleError,
+  type SubtitleFormat,
+  type SubtitleParseResult,
+  type SubtitleStats,
+} from "./subtitle";

@@ -63,6 +63,7 @@
 | 批次 16（v0.10.0）编码格式、本地查询与图片小工具 | text-tools / dev-tools / life-tools / file-tools / image-tools / apps/web | `relationship.js` 1.2.9（MIT） | 其余为纯 TypeScript / Canvas；静态数据 `areacode-data.json`、`postal-data.json`、`chengyu-data.json`、`hotline-data.json`、`mac-oui-data.json` 迁自旧站（MIT，来源注释见模块头） |
 | 批次 17（v0.10.0）画布 / 音频互动、证书与 Word | life-tools / file-tools / culture-tools / apps/web | — | 无新增第三方依赖（WebAudio / Canvas / MediaRecorder / getUserMedia / SpeechSynthesis / DecompressionStream 均浏览器原生；`cert` / `docx` 为纯 TypeScript，无新增静态数据） |
 | 批次 18（v0.10.0）在线查询与公开 API | net-tools / life-tools / apps/web | — | 无新增第三方依赖；运行时直连公开且允许 CORS 的接口（Open-Meteo、BigDataCloud、GeoJS、ipify、SeeIP、jsDelivr currency-api、dog.ceo、catfact.ninja、IANA RDAP bootstrap、RDAP 注册局、AliDNS / Cloudflare / Google DoH、Wikimedia REST），失败时给出提示；`http`、`icp`、`bingpic` 需服务端代理未并入 |
+| 批次 19（v0.11.0）规划工具落地（文件批量改名 / URL 状态检测 / 字幕格式转换） | file-tools / seo-tools / apps/web | — | 无新增第三方依赖；ZIP 写入（STORE + CRC-32）、改名模板、字幕解析、URL 规范化与 CSV 均为纯 TypeScript；状态检测只在浏览器内发起请求，不经过任何自有服务器 |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
 - 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。
