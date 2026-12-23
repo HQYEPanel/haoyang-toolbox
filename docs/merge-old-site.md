@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；对应版本 **v0.2.0**
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -64,11 +64,53 @@
 - 农历干支沿用 tyme4ts 口径：年干支以立春为界（例如 2025-01-29 春节当天 `lunarText` 为乙巳年正月初一，而 `getYearSixtyCycle` 仍为甲辰、生肖龙），与旧站展示完全一致；界面保留“月份以历法库为准”的提示。
 - 按需加载体积变大（gzip）：简繁 45.6 KB、农历 73.7 KB、拼音 142.8 KB；仅在打开对应工具时加载，首页主包仍约 74.4 KB（gzip）。
 
+## 3.1 批次 2（v0.3.0，已完成 14 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 新增能力 |
+|---|---|---|---|
+| `text-case` | textcase | 文本 | 整段大小写：全大写 / 全小写 / 单词首字母大写 / 句首大写 / 大小写对调（`text-tools.changeTextCase`） |
+| `name-style` | namestyle | 文本 | camelCase / PascalCase / snake_case / kebab-case / CONSTANT_CASE / Title / lower / upper（`text-tools.convertCase`） |
+| `line-tools` | lines | 文本 | 升序、降序、去重、倒序、去空行、打乱 + 行数 / 非空 / 不重复统计（`transformLines`、`lineStats`） |
+| `text-extract` | extract | 文本 | 从文本提取邮箱与网址并去重（`extractFromText`，最多各 200 条） |
+| `text-wrap` | wrap | 文本 | 按宽度折行（8–200 字，中文按字计，保留空行）（`wrapText`） |
+| `punct-convert` | punct | 文本 | 中英标点互转，直引号成对替换（`punctToEnglish` / `punctToChinese`） |
+| `markdown-table` | mdtable | 文本 | 逗号 / 制表符 / 竖线分隔表格转 Markdown 表格（`dev-tools.textToMarkdownTable`） |
+| `markdown-preview` | markdown | 文本 | 轻量 Markdown 渲染：标题、段落、列表、引用、代码块、行内代码/粗体/斜体/链接；先转义再解析，链接白名单（`text-tools.renderMarkdown`） |
+| `json-to-ts` | json2ts | 文件与开发 | JSON → TypeScript interface：同结构对象合并、数组并集、缺失字段可选、保留字前缀（`dev-tools.jsonToTypeScript`） |
+| `csv-json` | csv | 文件与开发 | CSV ↔ JSON，支持逗号 / 分号 / 制表符与带引号单元格（`csvToJson` / `jsonToCsv`） |
+| `jwt-view` | jwt | 文件与开发 | 解析 JWT 头部 / 载荷与 `alg`、`iat`、`exp`、`nbf`（不校验签名，仅本地解码）（`viewJwt`） |
+| `yaml-convert` | yaml | 文件与开发 | YAML 格式化、YAML → JSON、JSON → YAML（`js-yaml`） |
+| `sql-format` | sql | 文件与开发 | SQL 格式化，六种方言：sql / mysql / postgresql / sqlite / transactsql / mariadb（`sql-formatter`） |
+| `cron-expr` | cron | 文件与开发 | Cron 表达式接下来 10 次执行时间（`cron-parser`，按本机时区，实时计算） |
+
+代码结构变化：
+
+- 新增包 `packages/dev-tools`（`@haoyang/dev-tools`，MIT）：`json-ts.ts`、`tabular.ts`、`jwt.ts`、`data-format.ts`、`cron.ts`；依赖 `js-yaml@5.6.1`、`sql-formatter@15.10.1`、`cron-parser@5.11.0`（均为 MIT）。
+- `packages/text-tools` 新增 `case.ts`、`lines.ts`、`extract.ts`、`wrap.ts`、`punct.ts`、`markdown.ts`。
+- Web 端新增 14 个 Vue 组件；`catalog.ts` 由 22 项增至 **36 项：33 个可用 + 3 个规划中**。
+- 三语：从旧站词典脚本迁移 14 个工具的 `title/summary/*` → `tools.<新id>.*`，新增 `common.tool.actions.format` 与少量 `placeholder/sample/preview/delimiter/dialect` 键；zh-CN 文案 233 → **358 条**。
+- 样式：`packages/ui/src/styles.css` 新增 `.hy-markdown-preview` 与 `.hy-markdown` 排版规则。
+- 测试：56 → **84 个**（新增 16 个文本工具用例 + 12 个 dev-tools 用例）。
+- 文档：新增 `docs/competitive-landscape.md`、`docs/other-sources-review.md`；更新本文件、`docs/legacy-tools-inventory.md`（282 个中已并 27 个）、`README.md`、`CHANGELOG.md`、`docs/licensing.md`、`docs/i18n.md`、`docs/architecture.md`。
+
+与旧站实现的有意差异：
+
+- `punctToChinese` 修复旧站顺序问题：先把 `...` / `--` 转为 `……` / `——` 再逐字符映射（旧站会得到 `。。。`），且不再把英文空格转成全角空格。
+- `text-extract` 的示例文案用 `{at}` 占位（`t(..., { at: "@" })`），躲避 `check-i18n.mjs` 禁止语言包出现 `@` 的规则。
+- `renderMarkdown` 对链接加 `safeHref` 白名单（仅 http(s) / mailto / 锚点），所有属性与文本先 HTML 转义，并给外链加 `rel="noopener noreferrer"`。
+- `json-to-ts` 的示例 JSON 放在组件常量中（JSON 花括号会被 `check-i18n.mjs` 当作未配对占位符）。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 358 条 / 36 工具、typecheck、84 tests、Web 构建。
+- 无头 Chrome 交互验收 **16/16 通过**：首页 36 张卡片（33 可用 + 3 规划）、搜索 `markdown` 命中 2 个、大小写、命名、行处理、提取邮箱/网址、折行、标点、表格转 Markdown、Markdown 预览（含 `<script>` 被转义且不生成 script 节点）、JSON 转 TS、CSV→JSON、JWT 解析（`HS256` 与 `exp` 时间）、YAML→JSON、SQL 格式化、Cron 10 条执行时间与非法表达式报错。
+- 体积：首页主包 221.3 KB（gzip 79.7 KB，较上批 +5 KB，来自目录与三语文案）；新增 dev 工具共享按需分包约 420.8 KB（gzip 122.7 KB，含 js-yaml / sql-formatter / cron-parser），只在打开这些工具时加载；其余新工具分包各 1–4.4 KB。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
 |---|---|---|
-| 2 · 开发辅助 | json2ts、markdown、sql、yaml、cron、cronGen、jwt、csv、lines、namestyle、textcase、extract、findrep、wrap、punct、mdtable | 新增 `sql-formatter`、`js-yaml`、`cron-parser` 等 MIT 依赖；多数为纯函数，可批量移植 |
+| ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器与 `findrep` 留待后续 |
 | 3 · 编码 / 网络计算 | aes、hmac、otp、ulid、bytes、hex、rgb、ipnum、iprange、subnet、ipv6ula、macgen、randport… | 纯本地计算，可与现有 `codec` 合并成“编码与网络”专区 |
 | 4 · 图片 / PDF / 媒体 | imgresize、imgcrop、imgfilter、imgflip、imgjoin、imggrid、exif、watermark、pdf* 系列、qrscan、barcode、wifiqr | 需 `pdf-lib`、`pdfjs-dist`、`jsbarcode`、`jsqr`、`exifr`、`uqr`（均为宽松许可）；PDF 体积较大按需加载 |
 | 5 · 生活计算 / 财税 / 农历扩展 | loan、tax、compound、gjj、shebao、almanac、jieqi、ganzhi、workday、holiday 计算类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
@@ -82,5 +124,6 @@
 - 旧站为本项目自有仓库（MIT），其纯函数、文案与组件设计可并入本仓库（公共包 MIT，Web 端 AGPL-3.0）。
 - `zh-maps/s2t.json`、`t2s.json` 源自 OpenCC（Apache-2.0），文件内已保留出处注释。
 - 新增依赖：`pinyin-pro@3.29.5`（MIT）、`tyme4ts@1.5.7`（MIT），已登记到 `docs/licensing.md`。
+- 批次 2 新增依赖：`js-yaml@5.6.1`、`sql-formatter@15.10.1`、`cron-parser@5.11.0`（均 MIT），传递依赖 `luxon` / `nearley` / `moo` / `commander` / `argparse` / `railroad-diagrams` 已登记到 `docs/licensing.md`。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

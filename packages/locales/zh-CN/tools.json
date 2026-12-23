@@ -206,5 +206,157 @@
     "name": "UUID 生成",
     "description": "生成随机 UUID v4。",
     "count": "数量"
+  },
+  "text-case": {
+    "name": "大小写转换",
+    "description": "把整段文字转成大写、小写、标题或句首大写。",
+    "upper": "全部大写",
+    "lower": "全部小写",
+    "titleCase": "单词首字母大写",
+    "sentence": "句首大写",
+    "invert": "大小写对调",
+    "placeholder": "输入或粘贴需要转换大小写的文本…",
+    "sample": "Hello 昊炀开源工具箱. 让实用工具自由流动!"
+  },
+  "name-style": {
+    "name": "命名转换",
+    "description": "驼峰、下划线、短横线等命名风格互转。",
+    "camel": "camelCase",
+    "pascal": "PascalCase",
+    "snake": "snake_case",
+    "kebab": "kebab-case",
+    "constant": "CONSTANT_CASE",
+    "titleCase": "Title Case",
+    "lower": "lower case",
+    "upper": "UPPER CASE",
+    "placeholder": "输入变量名或短语，如 user profile id…",
+    "sample": "user profile id"
+  },
+  "line-tools": {
+    "name": "文本行处理",
+    "description": "对文本按行排序、去重、倒序或去掉空行。",
+    "sort": "升序",
+    "sortDesc": "降序",
+    "unique": "去重",
+    "reverse": "倒序",
+    "trim": "去掉空行",
+    "shuffle": "打乱",
+    "lineCount": "{count} 行",
+    "nonempty": "{count} 非空",
+    "uniqueCount": "{count} 不重复",
+    "placeholder": "每行一条内容…",
+    "sample": "banana\napple\napple\npear"
+  },
+  "text-extract": {
+    "name": "提取邮箱和网址",
+    "description": "从一段文字里挑出邮箱和网址。只处理你粘贴的内容，不去查任何人的档案。",
+    "hint": "只从本页文字里提取，不会联网查询。",
+    "emails": "邮箱",
+    "urls": "网址",
+    "empty": "没有找到邮箱或网址。",
+    "placeholder": "粘贴包含邮箱或网址的文字…",
+    "sample": "欢迎来信 hello{at}haoyang.example 或访问 https://haoyang.example/tools，也可以看 www.example.com/a。"
+  },
+  "text-wrap": {
+    "name": "按宽度折行",
+    "description": "把一段文字按指定字数折成多行，方便贴到短信或表格。",
+    "width": "每行字数",
+    "placeholder": "输入需要折行的长文本…",
+    "sample": "把一段很长的文字按指定宽度折成多行，中文按字计算，方便贴到短信或表格里。"
+  },
+  "punct-convert": {
+    "name": "中英标点",
+    "description": "在中文标点和英文标点之间转换，方便粘贴到不同文档。",
+    "hint": "引号会按左右成对替换。数字里的小数点也会被换成句号，转换后请看一眼。",
+    "placeholder": "Hello，世界。",
+    "toEn": "换成英文标点",
+    "toCn": "换成中文标点",
+    "sample": "Hello，世界。请问：要去哪儿？"
+  },
+  "markdown-table": {
+    "name": "表格转 Markdown",
+    "description": "把逗号、制表符或竖线分隔的表格转成 Markdown。",
+    "hint": "第一行当表头。Excel 粘过来一般是制表符分隔。",
+    "placeholder": "姓名,城市,备注",
+    "invalid": "请先粘贴至少一行表格。",
+    "sample": "姓名,城市,备注\n张三,上海,示例\n李四,北京,示例"
+  },
+  "markdown-preview": {
+    "name": "Markdown 预览",
+    "description": "把 Markdown 即时渲染成预览。",
+    "placeholder": "输入 Markdown…",
+    "sample": "# 昊炀开源工具箱\n\n**永久免费**、源码公开的实用工具平台。\n\n- 本地处理\n- 三语界面\n- Web 与桌面端\n\n> 让实用工具自由流动。",
+    "preview": "预览"
+  },
+  "json-to-ts": {
+    "name": "JSON 转 TypeScript",
+    "description": "把 JSON 数据结构生成对应的 TypeScript interface / type 定义。",
+    "hint": "粘贴 JSON，点击生成；同结构的对象会合并复用，数组元素取并集，缺失字段标记为可选。",
+    "input": "JSON 输入",
+    "output": "TypeScript 类型",
+    "generate": "生成类型",
+    "invalid": "不是有效的 JSON，请检查后重试。",
+    "tooLarge": "内容过大（上限 200KB）。"
+  },
+  "csv-json": {
+    "name": "CSV 与 JSON",
+    "description": "表格 CSV 与 JSON 互相转换。",
+    "toJson": "CSV → JSON",
+    "toCsv": "JSON → CSV",
+    "comma": "逗号",
+    "semicolon": "分号",
+    "tab": "制表符",
+    "invalid": "无法转换，请检查格式",
+    "placeholder": "粘贴 CSV 或 JSON…",
+    "sample": "name,city\nAda,London\nLin,Taipei",
+    "delimiter": "分隔符"
+  },
+  "jwt-view": {
+    "name": "JWT 查看",
+    "description": "拆开 JWT，查看头部和载荷，不验证签名。",
+    "token": "Token",
+    "decode": "解析",
+    "header": "头部",
+    "payload": "载荷",
+    "alg": "算法",
+    "iat": "签发时间",
+    "exp": "过期时间",
+    "nbf": "生效时间",
+    "invalid": "不是有效的 JWT",
+    "hint": "只在浏览器里解码，不会校验签名，也不能当登录凭证用。",
+    "placeholder": "粘贴 JWT，例如 eyJhbGciOi…",
+    "sample": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAxIiwibmFtZSI6Ikhhb3lhbmciLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTkwMDAwMDAwMH0.Lh9vQ0cJ7g2m0dFq3e5y8xZ1aB4s6t9u"
+  },
+  "yaml-convert": {
+    "name": "YAML 转换",
+    "description": "格式化 YAML，或与 JSON 互相转换。",
+    "toJson": "YAML → JSON",
+    "toYaml": "JSON → YAML",
+    "invalid": "YAML 或 JSON 无效",
+    "placeholder": "粘贴 YAML 或 JSON…",
+    "sample": "name: Haoyang\ntools:\n  - json\n  - yaml"
+  },
+  "sql-format": {
+    "name": "SQL 格式化",
+    "description": "整理 SQL 语句，可选常见数据库方言。",
+    "invalid": "SQL 格式化失败",
+    "sql": "标准 SQL",
+    "mysql": "MySQL",
+    "postgresql": "PostgreSQL",
+    "sqlite": "SQLite",
+    "transactsql": "SQL Server",
+    "mariadb": "MariaDB",
+    "placeholder": "粘贴 SQL 语句…",
+    "sample": "select id, name from users where active = 1 order by id",
+    "dialect": "方言"
+  },
+  "cron-expr": {
+    "name": "Cron 表达式",
+    "description": "查看 Cron 接下来几次会在什么时间执行。",
+    "expr": "Cron 表达式",
+    "next": "查看下次执行",
+    "invalid": "Cron 表达式无效",
+    "hint": "常用五段式，例如 0 9 * * 1-5 表示工作日上午 9 点。按你电脑时区计算。",
+    "placeholder": "0 9 * * 1-5"
   }
 }

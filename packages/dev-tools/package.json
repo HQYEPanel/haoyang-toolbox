@@ -1,0 +1,23 @@
+{
+  "name": "@haoyang/dev-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "cron-parser": "^5.11.0",
+    "js-yaml": "^5.6.1",
+    "sql-formatter": "^15.10.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

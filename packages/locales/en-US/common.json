@@ -62,7 +62,8 @@
       "convert": "Convert",
       "generate": "Generate",
       "download": "Download",
-      "now": "Now"
+      "now": "Now",
+      "format": "Format"
     }
   },
   "footer": {

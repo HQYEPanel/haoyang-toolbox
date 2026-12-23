@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 2（14 个工具）
+
+- 从旧工具站 `E://Cursor//public-api-tools` 继续源码级移植 14 个工具：
+  - 文本：大小写转换、命名转换、文本行处理、提取邮箱和网址、按宽度折行、中英标点、表格转 Markdown、Markdown 预览
+  - 文件与开发：JSON 转 TypeScript、CSV 与 JSON、JWT 查看、YAML 转换、SQL 格式化、Cron 表达式
+- 新包 `@haoyang/dev-tools`（MIT；js-yaml、sql-formatter、cron-parser）；`text-tools` 增补大小写 / 命名 / 行处理 / 提取 / 折行 / 标点 / Markdown 渲染。
+- Web 端新增 14 个工具组件与 `.hy-markdown` 预览样式；工具目录 36 项（33 可用 + 3 规划中）；三语词条脚本迁移（zh-CN 233 → 358 条）。
+- 单元测试 56 → 84 个；无头 Chrome 交互验收 16 项通过（首页 36 张卡片、14 个新工具真实交互、搜索筛选、Markdown XSS 转义等）。
+- 新增文档：`docs/competitive-landscape.md`（同类开源项目与差异定位）、`docs/other-sources-review.md`（我爱工具网源码评审）；更新 `docs/merge-old-site.md`、`docs/legacy-tools-inventory.md`（282 个中已并 27 个）。
+
 ### 新增
 
 - GitHub 仓库与自动化：CI（i18n 检查 + 类型检查 + 单测 + Web 构建）、Web 自动部署到 GitHub Pages（<https://hqyepanel.github.io/haoyang-toolbox/>）、手动触发的 Windows 桌面构建工作流（Tauri 2，上传 exe / MSI / NSIS 构建产物）。

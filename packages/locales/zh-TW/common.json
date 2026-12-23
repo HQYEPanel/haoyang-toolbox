@@ -62,7 +62,8 @@
       "convert": "轉換",
       "generate": "產生",
       "download": "下載",
-      "now": "目前時間"
+      "now": "目前時間",
+      "format": "格式化"
     }
   },
   "footer": {

@@ -206,5 +206,157 @@
     "name": "UUID generator",
     "description": "Generate random UUID v4 values.",
     "count": "Count"
+  },
+  "text-case": {
+    "name": "Change case",
+    "description": "Turn a whole passage into upper case, lower case, title case, or sentence case.",
+    "upper": "UPPER CASE",
+    "lower": "lower case",
+    "titleCase": "Title Case",
+    "sentence": "Sentence case",
+    "invert": "Invert case",
+    "placeholder": "Type or paste text to change case…",
+    "sample": "Hello Haoyang Toolbox. Free tools for everyone!"
+  },
+  "name-style": {
+    "name": "Name case",
+    "description": "Convert between camelCase, snake_case, kebab-case, and more.",
+    "camel": "camelCase",
+    "pascal": "PascalCase",
+    "snake": "snake_case",
+    "kebab": "kebab-case",
+    "constant": "CONSTANT_CASE",
+    "titleCase": "Title Case",
+    "lower": "lower case",
+    "upper": "UPPER CASE",
+    "placeholder": "Enter a variable name or phrase, e.g. user profile id…",
+    "sample": "user profile id"
+  },
+  "line-tools": {
+    "name": "Line tools",
+    "description": "Sort, dedupe, reverse, or strip empty lines.",
+    "sort": "Sort A–Z",
+    "sortDesc": "Sort Z–A",
+    "unique": "Unique",
+    "reverse": "Reverse",
+    "trim": "Drop empty",
+    "shuffle": "Shuffle",
+    "lineCount": "{count} lines",
+    "nonempty": "{count} nonempty",
+    "uniqueCount": "{count} unique",
+    "placeholder": "One item per line…",
+    "sample": "banana\napple\napple\npear"
+  },
+  "text-extract": {
+    "name": "Extract emails and URLs",
+    "description": "Pick emails and URLs out of a block of text. Only the text you paste is used; nothing is looked up.",
+    "hint": "Extraction stays on this page. Nothing is queried online.",
+    "emails": "Emails",
+    "urls": "URLs",
+    "empty": "No emails or URLs found.",
+    "placeholder": "Paste text containing emails or URLs…",
+    "sample": "Write to hello{at}haoyang.example or visit https://haoyang.example/tools, also www.example.com/a."
+  },
+  "text-wrap": {
+    "name": "Wrap text",
+    "description": "Break a passage into lines of a chosen length, useful for SMS or tables.",
+    "width": "Characters per line",
+    "placeholder": "Enter long text to wrap…",
+    "sample": "Wrap a long paragraph at a fixed width so it fits into SMS or a spreadsheet cell."
+  },
+  "punct-convert": {
+    "name": "Punctuation",
+    "description": "Switch punctuation between Chinese and English styles.",
+    "hint": "Quotes are paired left and right. Decimal points may also become full stops — check the result.",
+    "placeholder": "Hello，世界。",
+    "toEn": "To English punctuation",
+    "toCn": "To Chinese punctuation",
+    "sample": "Hello，世界。请问：要去哪儿？"
+  },
+  "markdown-table": {
+    "name": "Markdown table",
+    "description": "Turn comma, tab, or pipe-separated rows into a Markdown table.",
+    "hint": "The first row becomes the header. Excel pastes are usually tab-separated.",
+    "placeholder": "name,city,note",
+    "invalid": "Paste at least one table row first.",
+    "sample": "name,city,note\nAda,London,sample\nLin,Taipei,sample"
+  },
+  "markdown-preview": {
+    "name": "Markdown preview",
+    "description": "Render Markdown as you type.",
+    "placeholder": "Write Markdown…",
+    "sample": "# Haoyang Toolbox\n\n**Free forever**, open source tools for everyone.\n\n- Local-first\n- Three languages\n- Web and desktop\n\n> Let useful tools flow freely.",
+    "preview": "Preview"
+  },
+  "json-to-ts": {
+    "name": "JSON to TypeScript",
+    "description": "Generate TypeScript interface / type definitions from a JSON document.",
+    "hint": "Paste JSON and generate. Objects with the same shape are merged, array elements become unions, and missing keys turn optional.",
+    "input": "JSON input",
+    "output": "TypeScript types",
+    "generate": "Generate",
+    "invalid": "Not valid JSON — please check and try again.",
+    "tooLarge": "Input too large (200KB max)."
+  },
+  "csv-json": {
+    "name": "CSV and JSON",
+    "description": "Convert between CSV tables and JSON.",
+    "toJson": "CSV → JSON",
+    "toCsv": "JSON → CSV",
+    "comma": "Comma",
+    "semicolon": "Semicolon",
+    "tab": "Tab",
+    "invalid": "Could not convert. Check the format.",
+    "placeholder": "Paste CSV or JSON…",
+    "sample": "name,city\nAda,London\nLin,Taipei",
+    "delimiter": "Delimiter"
+  },
+  "jwt-view": {
+    "name": "JWT viewer",
+    "description": "Split a JWT to view header and payload. Signature is not verified.",
+    "token": "Token",
+    "decode": "Decode",
+    "header": "Header",
+    "payload": "Payload",
+    "alg": "Algorithm",
+    "iat": "Issued at",
+    "exp": "Expires",
+    "nbf": "Not before",
+    "invalid": "Not a valid JWT",
+    "hint": "Decoded in the browser only. This does not verify the signature.",
+    "placeholder": "Paste a JWT, e.g. eyJhbGciOi…",
+    "sample": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAxIiwibmFtZSI6Ikhhb3lhbmciLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTkwMDAwMDAwMH0.Lh9vQ0cJ7g2m0dFq3e5y8xZ1aB4s6t9u"
+  },
+  "yaml-convert": {
+    "name": "YAML convert",
+    "description": "Format YAML, or convert between YAML and JSON.",
+    "toJson": "YAML → JSON",
+    "toYaml": "JSON → YAML",
+    "invalid": "Invalid YAML or JSON",
+    "placeholder": "Paste YAML or JSON…",
+    "sample": "name: Haoyang\ntools:\n  - json\n  - yaml"
+  },
+  "sql-format": {
+    "name": "SQL formatter",
+    "description": "Pretty-print SQL, with common database dialects.",
+    "invalid": "Could not format this SQL",
+    "sql": "Standard SQL",
+    "mysql": "MySQL",
+    "postgresql": "PostgreSQL",
+    "sqlite": "SQLite",
+    "transactsql": "SQL Server",
+    "mariadb": "MariaDB",
+    "placeholder": "Paste a SQL statement…",
+    "sample": "select id, name from users where active = 1 order by id",
+    "dialect": "Dialect"
+  },
+  "cron-expr": {
+    "name": "Cron expression",
+    "description": "See the next times a cron expression will run.",
+    "expr": "Cron expression",
+    "next": "Next runs",
+    "invalid": "Invalid cron expression",
+    "hint": "Use a 5-field cron, e.g. 0 9 * * 1-5 for 9:00 on weekdays. Times use your computer’s time zone.",
+    "placeholder": "0 9 * * 1-5"
   }
 }

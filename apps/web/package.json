@@ -14,6 +14,7 @@
   "dependencies": {
     "@haoyang/core": "workspace:*",
     "@haoyang/culture-tools": "workspace:*",
+    "@haoyang/dev-tools": "workspace:*",
     "@haoyang/file-tools": "workspace:*",
     "@haoyang/image-tools": "workspace:*",
     "@haoyang/locales": "workspace:*",

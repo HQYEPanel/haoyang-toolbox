@@ -6,7 +6,7 @@
 |---|---|---|
 | `apps/web`（Web 端与未来在线服务） | AGPL-3.0-only | `LICENSES/AGPL-3.0.txt` |
 | `apps/desktop`（Tauri 桌面端） | GPL-3.0-only | `LICENSES/GPL-3.0.txt` |
-| `packages/core`、`packages/ui`、`packages/locales`、`packages/text-tools`、`packages/file-tools`、`packages/image-tools` 及后续公共工具包 | MIT | `LICENSES/MIT.txt` |
+| `packages/core`、`packages/ui`、`packages/locales`、`packages/text-tools`、`packages/file-tools`、`packages/image-tools`、`packages/culture-tools`、`packages/dev-tools` 及后续公共工具包 | MIT | `LICENSES/MIT.txt` |
 | `docs/`、教程与文档 | CC BY-SA 4.0 | `LICENSES/CC-BY-SA-4.0.txt` |
 | 名称「昊炀」「昊炀解说」「昊炀开源工具箱」、Logo、图标 | 独立保留的品牌权利，不随代码许可证授权 | — |
 
@@ -14,7 +14,7 @@
 
 贡献者提交 PR 即表示同意其贡献按所修改组件的许可证发布；详见 `CONTRIBUTING.md`。
 
-## 2. 当前直接依赖（0.2.0）
+## 2. 当前直接依赖（0.3.0-dev）
 
 | 依赖 | 使用位置 | 许可证 | 备注 |
 |---|---|---|---|
@@ -32,8 +32,12 @@
 | `serde` / `serde_json` 1.x（Cargo） | desktop | MIT OR Apache-2.0 | |
 | `pinyin-pro` 3.29 | text-tools（运行时） | MIT | 汉字转拼音；随工具按需加载 |
 | `tyme4ts` 1.5 | culture-tools（运行时） | MIT | 公历农历 / 干支 / 节气；随工具按需加载 |
+| `js-yaml` 5.6 | dev-tools（运行时） | MIT | YAML 解析与序列化；随工具按需加载 |
+| `sql-formatter` 15.10 | dev-tools（运行时） | MIT | SQL 格式化（六种方言）；随工具按需加载 |
+| `cron-parser` 5.11 | dev-tools（运行时） | MIT | Cron 表达式未来执行时间；随工具按需加载 |
+| 传递依赖：`luxon` 3.7（MIT）、`nearley` 2.20（MIT）、`moo` 0.5（BSD-3-Clause）、`commander` 2.20（MIT）、`argparse` 2.0（Python-2.0）、`railroad-diagrams` 1.0（CC0-1.0） | dev-tools 传递引入 | 均为宽松许可 | 经 `cron-parser` / `sql-formatter` 引入，与 AGPL/GPL/MIT 兼容 |
 | OpenCC 字符映射（`zh-maps/s2t.json`、`t2s.json`） | text-tools | Apache-2.0 | 约 10 万字节，来源注释保留在 `zh.ts` 文件头 |
-| 旧工具站 `public-api-tools` 移植的代码与三语词条 | text-tools / file-tools / image-tools / culture-tools / apps/web | MIT | 本项目自有旧仓库（`LICENSE` 署名 public-apis），映射见 `docs/merge-old-site.md` |
+| 旧工具站 `public-api-tools` 移植的代码与三语词条 | text-tools / file-tools / image-tools / culture-tools / dev-tools / apps/web | MIT | 本项目自有旧仓库（`LICENSE` 署名 public-apis），映射见 `docs/merge-old-site.md` |
 | `pnpm` 11 | 包管理 | MIT | 仅开发期 |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。

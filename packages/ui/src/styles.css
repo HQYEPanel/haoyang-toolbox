@@ -1027,6 +1027,100 @@ a.hy-btn {
   word-break: break-all;
 }
 
+/* ---------- Markdown 预览 ---------- */
+
+.hy-markdown-preview {
+  min-height: 240px;
+  padding: 14px 18px;
+  border: 1px solid var(--hy-border);
+  border-radius: 10px;
+  background: var(--hy-bg);
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.hy-markdown-preview > :first-child {
+  margin-top: 0;
+}
+
+.hy-markdown-preview > :last-child {
+  margin-bottom: 0;
+}
+
+.hy-markdown h1 {
+  margin: 18px 0 10px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.hy-markdown h2 {
+  margin: 18px 0 10px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.hy-markdown h3 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.hy-markdown p {
+  margin: 0 0 12px;
+}
+
+.hy-markdown ul,
+.hy-markdown ol {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+
+.hy-markdown li + li {
+  margin-top: 4px;
+}
+
+.hy-markdown blockquote {
+  margin: 0 0 12px;
+  padding: 4px 0 4px 12px;
+  border-left: 3px solid var(--hy-accent);
+  color: var(--hy-muted);
+}
+
+.hy-markdown pre {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--hy-border);
+  border-radius: 8px;
+  background: var(--hy-surface-2);
+}
+
+.hy-markdown code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--hy-surface-2);
+  font-family: var(--hy-mono);
+  font-size: 12.5px;
+}
+
+.hy-markdown pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.hy-markdown a {
+  color: var(--hy-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hy-markdown hr {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--hy-border);
+}
+
 /* ---------- 响应式 ---------- */
 
 @media (max-width: 640px) {
