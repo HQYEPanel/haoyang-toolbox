@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { calcScaledSize, formatToExtension, IMAGE_LIMITS } from "./index";
+import { calcScaledSize, formatToExtension, imageAspect, IMAGE_LIMITS } from "./index";
 
 describe("calcScaledSize", () => {
   it("scales down keeping aspect ratio", () => {
@@ -29,5 +29,21 @@ describe("format helpers", () => {
   it("exposes size limits in bytes", () => {
     expect(IMAGE_LIMITS.compress).toBe(20 * 1024 * 1024);
     expect(IMAGE_LIMITS.convert).toBe(8 * 1024 * 1024);
+  });
+});
+
+describe("imageAspect", () => {
+  it("simplifies common ratios and computes megapixels", () => {
+    const hd = imageAspect(1920, 1080);
+    expect(hd.ratio).toBe("16:9");
+    expect(hd.mp).toBeCloseTo(2.0736, 4);
+    expect(imageAspect(1024, 768).ratio).toBe("4:3");
+    expect(imageAspect(1024, 1024).ratio).toBe("1:1");
+    expect(imageAspect(1000, 700).ratio).toBe("10:7");
+  });
+
+  it("falls back safely for invalid dimensions", () => {
+    expect(imageAspect(0, 0)).toEqual({ width: 1, height: 1, mp: 0.000001, ratio: "1:1" });
+    expect(imageAspect(-5, 100).ratio).toBe("1:100");
   });
 });

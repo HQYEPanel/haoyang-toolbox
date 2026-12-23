@@ -63,8 +63,12 @@
       "generate": "生成",
       "download": "下载",
       "now": "当前时间",
-      "format": "格式化"
-    }
+      "format": "格式化",
+      "reset": "重置",
+      "choose": "选择图片",
+      "rechoose": "更换图片"
+    },
+    "badImage": "无法读取这张图片。"
   },
   "footer": {
     "license": "Web 端 AGPL-3.0 · 桌面端 GPL-3.0 · 公共库 MIT",

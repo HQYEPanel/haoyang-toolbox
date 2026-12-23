@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -147,13 +147,48 @@
 - 无头 Chrome 交互验收 **16/16 通过**：首页 50 张卡片（47 可用 + 3 规划）、搜索 IPv6、进制换算与非法输入、2 GB 字节换算、#ff0000 颜色转换、AES 加密→解密回环与缺密码提示、HMAC 与 `node:crypto` 一致、5 个合法 ULID、TOTP 6 位口令 + otpauth + 更换密钥、IP 双向转换、子网 /24 与非法输入、CIDR 展开 4 段与倒序报错、ULA 重新生成、MAC 合法性、端口范围、Basic ASCII / UTF-8 头。
 - 体积：首页主包 233.1 KB（gzip 83.6 KB，较上批 +3.9 KB，来自目录与三语文案）；新工具分包均 1–4 KB，无新增重型依赖。
 
+## 3.3 批次 4a · 图片处理（v0.5.0 开发中，已完成 8 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 新增能力 |
+|---|---|---|---|
+| `imginfo` | imginfo | 图片处理 | 文件名、体积、MIME、像素、化简比例（如 16:9）、百万像素（`image-tools.imageAspect`） |
+| `imgflip` | imgflip | 图片处理 | 左右镜像 / 上下翻转，导出 PNG |
+| `imgturn` | imgturn | 图片处理 | 左转 / 右转 90°、水平 / 垂直翻转、灰度（Canvas `getImageData` 亮度公式） |
+| `imgresize` | imgresize | 图片处理 | 宽高输入 + 锁定比例 + 400 / 800 / 1080 / 1920 最长边预设，导出 JPEG 0.92，上限 8000px |
+| `imgcrop` | imgcrop | 图片处理 | X / Y / 宽 / 高数值裁剪 + 比例预设（1:1、4:3、3:4、16:9、9:16）+ 圆形透明 PNG；自动夹取到图片边界 |
+| `imgborder` | imgborder | 图片处理 | 4–80px 纯色边框（取色器），画布向外扩展 |
+| `imground` | imground | 图片处理 | 0–50 圆角比例（按短边换算半径），导出带透明角的 PNG，`roundRect` 不可用时退回 `arcTo` |
+| `imgfilter` | imgfilter | 图片处理 | 亮度 / 对比度 / 饱和度 / 褪色 / 反相 / 色相 六项实时滤镜 + 重置 |
+
+代码结构变化：
+
+- `packages/image-tools` 新增 `imageAspect(width, height)`（比例、百万像素）与 `ImageAspect` 类型。
+- Web 端新增 `useImageTool.ts` 组合式函数（选图、8–20 MB 大小校验、预览、下载、清理），8 个组件共用；`imageRuntime.ts` 保持原有 `loadImageFile` / `canvasToBlob` / `triggerDownload`。
+- `catalog.ts` 由 50 项增至 **58 项：55 个可用 + 3 个规划中**；图片处理 4 → 12 个。
+- 三语：从旧站词典迁移 8 个工具，补 `imgcrop` 的 `x/y/width/height/apply` 与公共按钮 `badImage` / `choose` / `rechoose` / `reset`；zh-CN 文案 453 → **525 条**。
+- 测试：111 → **113 个**（新增 `imageAspect` 2 个用例）。
+
+与旧站实现的有意差异：
+
+- 图片裁剪由“拖拽框选”改为数值输入 + 比例预设 + 圆形勾选（更容易精确控制与键盘操作，也不依赖指针事件）；
+- 图片缩放沿用旧站逻辑，但把输入统一 clamp 到 1–8000 并保证 `number` 输入被安全转换；
+- 新增共用 `useImageTool`，统一错误提示（`common.tool.badImage`）与清理逻辑。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 525 条 / 58 工具、typecheck、113 tests、Web 构建。
+- 无头 Chrome 上传真实 1024×1024 PNG 交互验收 **9/9 通过**：首页 58 张卡片（55 可用 + 3 规划）、图片信息（1024×1024 / 1:1 / 1.05MP）、翻转两个方向预览、旋转 + 灰度、缩放锁定 1024×1024 → 400×400、裁剪 200×100、加边 1072 → 1104、圆角可下载、滤镜亮度 150 后重置回 100。
+- 体积：首页主包 242.1 KB（gzip 86.1 KB，较上批 +2.5 KB）；8 个图片工具分包各 1–3.5 KB，无新增依赖。
+
+剩余（批次 4b，待后续）：PDF 系列（pdfmerge、pdfsplit、imgtopdf、pdfimg、pdfpage、pdfturn、pdfmark、pdfpass、pdftxt、txtpdf）、二维码 / 条码（qr、qrscan、wifiqr、barcode）、EXIF（exif）、水印（watermark）、拼接 / 切图（imgjoin、imggrid、imgsplit）、证件照（idphoto）、打码（imgmosaic）、文字图（textimg）、支付码（payqr）等，需要引入 `pdf-lib`、`pdfjs-dist`、`jsqr`、`jsbarcode`、`exifr` 等宽松许可依赖。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
 |---|---|---|
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器与 `findrep` 留待后续 |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
-| 4 · 图片 / PDF / 媒体 | imgresize、imgcrop、imgfilter、imgflip、imgjoin、imggrid、exif、watermark、pdf* 系列、qrscan、barcode、wifiqr | 需 `pdf-lib`、`pdfjs-dist`、`jsbarcode`、`jsqr`、`exifr`、`uqr`（均为宽松许可）；PDF 体积较大按需加载 |
+| 4 · 图片 / PDF / 媒体（进行中） | 图片 8 个已完成（见 3.3）；剩余 imgjoin、imggrid、imgsplit、idphoto、imgmosaic、exif、watermark、pdf* 系列、qr / qrscan / barcode / wifiqr 等 | 剩余部分需 `pdf-lib`、`pdfjs-dist`、`jsbarcode`、`jsqr`、`exifr`、`uqr`（均为宽松许可）；PDF 体积较大按需加载 |
 | 5 · 生活计算 / 财税 / 农历扩展 | loan、tax、compound、gjj、shebao、almanac、jieqi、ganzhi、workday、holiday 计算类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、holiday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网” |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
@@ -167,5 +202,6 @@
 - 新增依赖：`pinyin-pro@3.29.5`（MIT）、`tyme4ts@1.5.7`（MIT），已登记到 `docs/licensing.md`。
 - 批次 2 新增依赖：`js-yaml@5.6.1`、`sql-formatter@15.10.1`、`cron-parser@5.11.0`（均 MIT），传递依赖 `luxon` / `nearley` / `moo` / `commander` / `argparse` / `railroad-diagrams` 已登记到 `docs/licensing.md`。
 - 批次 3 无新增第三方依赖（AES / HMAC / TOTP 基于 WebCrypto，`packages/net-tools` 为纯 TS 实现）。
+- 批次 4a（图片 8 个工具）无新增第三方依赖（使用浏览器 Canvas 2D 原生能力）。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

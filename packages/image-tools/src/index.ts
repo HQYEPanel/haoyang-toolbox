@@ -35,6 +35,8 @@ export function imageTypeLabel(file: { type: string; name: string }): string {
 export {
   calcScaledSize,
   formatToExtension,
+  imageAspect,
   IMAGE_LIMITS,
   type ConvertFormat,
+  type ImageAspect,
 } from "./geometry";

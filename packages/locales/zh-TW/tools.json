@@ -481,5 +481,89 @@
     "password": "密碼",
     "header": "請求頭",
     "value": "Authorization"
+  },
+  "imginfo": {
+    "name": "檔名",
+    "description": "查看圖片寬高、比例、體積和格式，檔案不會上傳。",
+    "hint": "在本機讀取像素尺寸。超過 8MB 請先壓縮。",
+    "size": "體積",
+    "type": "類型",
+    "px": "像素",
+    "ratio": "比例",
+    "mp": "百萬像素",
+    "tooLarge": "圖片不能超過 8MB。",
+    "bad": "無法讀取這張圖片。"
+  },
+  "imgflip": {
+    "name": "圖片翻轉",
+    "description": "把圖片左右鏡像或上下翻轉，檔案留在本機。",
+    "hint": "選一張圖後選方向即可預覽下載。不會上傳。",
+    "mode": "方向",
+    "h": "左右翻轉",
+    "v": "上下翻轉",
+    "tooLarge": "圖片不能超過 8MB。",
+    "bad": "無法讀取這張圖片。"
+  },
+  "imgturn": {
+    "name": "圖片旋轉",
+    "description": "在瀏覽器裡旋轉、翻轉或轉成灰階，檔案不會上傳。",
+    "hint": "選擇圖片後可旋轉、翻轉或變成黑白，處理只在本機完成。",
+    "left": "向左 90°",
+    "right": "向右 90°",
+    "flipH": "左右翻轉",
+    "flipV": "上下翻轉",
+    "gray": "灰階",
+    "tooLarge": "圖片不能超過 8MB。"
+  },
+  "imgresize": {
+    "name": "圖片縮放",
+    "description": "按像素或最長邊縮放，預設匯出 JPEG。",
+    "hint": "可鎖定比例，或一鍵縮到 400 / 800 / 1080 / 1920。處理只在本機完成。",
+    "tooLarge": "圖片不能超過 20MB。",
+    "width": "寬度",
+    "height": "高度",
+    "lock": "鎖定比例",
+    "apply": "按尺寸縮放"
+  },
+  "imgcrop": {
+    "name": "圖片裁剪",
+    "description": "在瀏覽器裡框選裁剪，可選圓形透明底 PNG。",
+    "hint": "在圖上拖出範圍。處理只在本機完成。",
+    "tooLarge": "圖片不能超過 20MB。",
+    "aspect": "比例",
+    "free": "自由",
+    "circle": "圓形裁剪（透明底 PNG）",
+    "x": "X 位移",
+    "y": "Y 位移",
+    "width": "裁剪寬度",
+    "height": "裁剪高度",
+    "apply": "套用裁剪"
+  },
+  "imgborder": {
+    "name": "圖片加邊",
+    "description": "給圖片加上一圈顏色邊框。圖片不會上傳。",
+    "hint": "調邊框寬度和顏色，預覽後下載。",
+    "width": "邊框寬度",
+    "color": "邊框顏色",
+    "tooLarge": "圖片太大，請換一張不超過 20 MB 的。"
+  },
+  "imground": {
+    "name": "圖片圓角",
+    "description": "給圖片加上圓角，匯出帶透明角的 PNG。",
+    "hint": "處理只在本機完成。圓角越大，四角切得越多。",
+    "radius": "圓角",
+    "tooLarge": "圖片不能超過 8MB。"
+  },
+  "imgfilter": {
+    "name": "圖片濾鏡",
+    "description": "調節亮度、對比度、飽和度，也可做褪色、反相和色相偏移。",
+    "hint": "處理只在本機完成。可隨時點重來恢復預設。",
+    "tooLarge": "圖片不能超過 8MB。",
+    "brightness": "亮度",
+    "contrast": "對比度",
+    "saturate": "飽和度",
+    "sepia": "褪色",
+    "invert": "反相",
+    "hue": "色相"
   }
 }

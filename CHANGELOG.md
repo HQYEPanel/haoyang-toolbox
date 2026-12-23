@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 4a · 图片处理（8 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 8 个图片工具：图片信息、图片翻转、图片旋转、图片缩放、图片裁剪、图片加边、图片圆角、图片滤镜。
+- `packages/image-tools` 新增 `imageAspect`；Web 端新增共用组合式函数 `useImageTool`；8 个组件全部基于浏览器 Canvas 2D，无新增第三方依赖。
+- 工具目录 58 项（55 可用 + 3 规划中）；图片处理板块 4 → 12 个；三语词条脚本迁移（zh-CN 453 → 525 条）；公共按钮新增 `badImage` / `choose` / `rechoose` / `reset`。
+- 单元测试 111 → 113 个；无头 Chrome 上传真实 1024×1024 PNG 交互验收 9 项通过（信息、翻转、旋转+灰度、缩放 400×400、裁剪 200×100、加边 1072→1104、圆角、滤镜重置）。
+- 更新 `docs/merge-old-site.md`（新增 3.3 批次 4a）、`docs/legacy-tools-inventory.md`（282 个中已并 49 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+
 ### 新增：合并旧工具站批次 3（14 个工具）
 
 - 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 14 个工具：进制转换、字节换算、颜色工具、AES 加解密、HMAC 签名、ULID 生成、动态口令（TOTP）、IP 数字转换、网段计算、IP 范围转网段、IPv6 本地网段、MAC 地址、随机端口、Basic 认证头。
@@ -29,6 +37,7 @@
 
 ### 修正
 
+- 修正图片工具按钮文案键误写到 `common.tool` 而不是 `common.tool.actions` 导致显示键名的问题（`choose` / `rechoose`）。
 - 字节换算组件兼容 `type="number"` 输入（Vue 会把值转成数字），修复输入数值后崩溃的问题。
 - Tauri 2 桌面壳在 GitHub Actions `windows-latest` 上首次编译通过（v0.1.0：`haoyang-toolbox.exe` 约 8.9 MB、MSI、NSIS 安装包）。
 - CI 三个 Action 升级到支持 Node 24 的版本（checkout@v7、setup-node@v7、pnpm/action-setup@v6），消除 GitHub Actions 的 Node 20 弃用警告。

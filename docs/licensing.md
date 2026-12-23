@@ -40,6 +40,7 @@
 | 旧工具站 `public-api-tools` 移植的代码与三语词条 | text-tools / file-tools / image-tools / culture-tools / dev-tools / net-tools / apps/web | MIT | 本项目自有旧仓库（`LICENSE` 署名 public-apis），映射见 `docs/merge-old-site.md` |
 | `pnpm` 11 | 包管理 | MIT | 仅开发期 |
 | 批次 3（v0.4.0）工具 | file-tools / net-tools | — | AES / HMAC / TOTP 使用浏览器标准 WebCrypto，无新增第三方依赖 |
+| 批次 4a（v0.5.0）图片工具 | image-tools / apps/web | — | 使用浏览器 Canvas 2D 原生能力，无新增第三方依赖 |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
 - 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。

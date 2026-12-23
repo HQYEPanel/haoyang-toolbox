@@ -481,5 +481,89 @@
     "password": "Password",
     "header": "Header",
     "value": "Authorization"
+  },
+  "imginfo": {
+    "name": "Name",
+    "description": "See width, height, ratio, size, and type. The file stays on this device.",
+    "hint": "Pixel size is read locally. Compress files over 8 MB first.",
+    "size": "Size",
+    "type": "Type",
+    "px": "Pixels",
+    "ratio": "Ratio",
+    "mp": "Megapixels",
+    "tooLarge": "Keep images under 8 MB.",
+    "bad": "Could not read this image."
+  },
+  "imgflip": {
+    "name": "Flip image",
+    "description": "Mirror an image left-right or flip it top-bottom. The file stays here.",
+    "hint": "Pick an image, choose a direction, then download. Nothing is uploaded.",
+    "mode": "Direction",
+    "h": "Flip horizontal",
+    "v": "Flip vertical",
+    "tooLarge": "Keep images under 8 MB.",
+    "bad": "Could not read this image."
+  },
+  "imgturn": {
+    "name": "Rotate image",
+    "description": "Rotate, flip, or convert to grayscale in the browser. The file is not uploaded.",
+    "hint": "Choose an image, then rotate, flip, or make it grayscale. Processing stays on this device.",
+    "left": "Left 90°",
+    "right": "Right 90°",
+    "flipH": "Flip horizontal",
+    "flipV": "Flip vertical",
+    "gray": "Grayscale",
+    "tooLarge": "Images cannot exceed 8MB."
+  },
+  "imgresize": {
+    "name": "Resize image",
+    "description": "Resize by pixels or longest side. Exports JPEG by default.",
+    "hint": "Lock the aspect ratio, or scale the longest side to 400 / 800 / 1080 / 1920. Processing stays on this device.",
+    "tooLarge": "The image cannot exceed 20MB.",
+    "width": "Width",
+    "height": "Height",
+    "lock": "Lock aspect ratio",
+    "apply": "Resize"
+  },
+  "imgcrop": {
+    "name": "Crop image",
+    "description": "Drag a crop box in the browser. Optional round PNG with a transparent background.",
+    "hint": "Drag on the image to choose an area. Processing stays on this device.",
+    "tooLarge": "The image cannot exceed 20MB.",
+    "aspect": "Aspect ratio",
+    "free": "Free",
+    "circle": "Round crop (transparent PNG)",
+    "x": "X offset",
+    "y": "Y offset",
+    "width": "Crop width",
+    "height": "Crop height",
+    "apply": "Apply crop"
+  },
+  "imgborder": {
+    "name": "Image border",
+    "description": "Add a colored border around an image. Nothing is uploaded.",
+    "hint": "Adjust the width and color, then download the preview.",
+    "width": "Border width",
+    "color": "Border color",
+    "tooLarge": "The image is too large. Please use a file under 20 MB."
+  },
+  "imground": {
+    "name": "Rounded corners",
+    "description": "Round the corners of a photo and download a PNG with transparent corners.",
+    "hint": "Processing stays on this device. A larger radius cuts more from each corner.",
+    "radius": "Radius",
+    "tooLarge": "The image cannot be larger than 8MB."
+  },
+  "imgfilter": {
+    "name": "Image filters",
+    "description": "Adjust brightness, contrast, and saturation, or apply fade, invert, and hue shift.",
+    "hint": "Processing stays on this device. Reset restores the defaults.",
+    "tooLarge": "The image cannot be larger than 8MB.",
+    "brightness": "Brightness",
+    "contrast": "Contrast",
+    "saturate": "Saturation",
+    "sepia": "Fade",
+    "invert": "Invert",
+    "hue": "Hue"
   }
 }

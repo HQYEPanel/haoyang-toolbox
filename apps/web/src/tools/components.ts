@@ -49,4 +49,12 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   macgen: defineAsyncComponent(() => import("./MacGenTool.vue")),
   randport: defineAsyncComponent(() => import("./RandPortTool.vue")),
   basicauth: defineAsyncComponent(() => import("./BasicAuthTool.vue")),
+  imginfo: defineAsyncComponent(() => import("./ImgInfoTool.vue")),
+  imgflip: defineAsyncComponent(() => import("./ImgFlipTool.vue")),
+  imgturn: defineAsyncComponent(() => import("./ImgTurnTool.vue")),
+  imgresize: defineAsyncComponent(() => import("./ImgResizeTool.vue")),
+  imgcrop: defineAsyncComponent(() => import("./ImgCropTool.vue")),
+  imgborder: defineAsyncComponent(() => import("./ImgBorderTool.vue")),
+  imground: defineAsyncComponent(() => import("./ImgRoundTool.vue")),
+  imgfilter: defineAsyncComponent(() => import("./ImgFilterTool.vue")),
 };
