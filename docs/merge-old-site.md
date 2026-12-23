@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7、批次 8、批次 9 与批次 10 对应 **v0.10.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7、批次 8、批次 9、批次 10 与批次 11 对应 **v0.10.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -533,6 +533,57 @@
 
 剩余（130 个待迁移，另 2 个不单独并入：`findrep` 已覆盖、`payqr` 需服务端短链）：财税与劳动（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、gouzhishui、tqhk、nianjia、yanglao、jingye、jiaqi、shiyongqi、lunar 旧版等）、更多生活计算（houseshare、blood、heartrate、powerbill、parcel、shift、parking、lease、trip、acsize、tile、recipe、paint、curtain、wallpaper、wind、dew、heat、goal、luggage、due、kin、gas 等）、实用小工具（timer、stopwatch、emoji、typing、reaction、wheel、gradient、favicon、metro、noise、draw、sign、morse、piano、speech、lucky、hitokoto、ascii 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask、punycode 等）、趣味类 21 个；目录 / admin / pay 不并入。
 
+## 3.12 批次 11 · 财税劳动、贷款储蓄与法律估算（v0.10.0 开发中，已完成 18 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
+|---|---|---|---|
+| `taxfull` | taxfull | 生活计算 | 专项附加个税：全年工资 − 6 万基本减除 − 个人社保 − 专项附加（子女 2000 / 婴幼儿 2000 / 学历 400 / 证书 3600 / 大病超 1.5 万最高 8 万 / 住房贷款 1000 或租金 1500·1100·800 / 赡养老人 3000）× 月数，七档累进 |
+| `bonus` | bonus | 生活计算 | 年终奖单独计税：奖金 ÷ 12 找月度档，税额 = 奖金 × 税率 − 速算扣除数；标注 36000 等盲区 |
+| `otpay` | otpay | 生活计算 | 加班费：月薪 ÷ 21.75 ÷ 8，工作日 1.5 倍、休息日 2 倍、法定节假日 3 倍 |
+| `nianjia` | nianjia | 生活计算 | 带薪年假：工龄年数或入职日期（YYYY-MM-DD，按天折算）→ 满 1 年 5 天、满 10 年 10 天、满 20 年 15 天，含剩余天数 |
+| `retire` | retire | 生活计算 | 渐进式退休年龄：2025-01 起每 4 个月延 1 个月（男 / 原 55 岁女，上限 63 / 58）、原 50 岁女每 2 个月延 1 个月（上限 55）；最低缴费年限 2030 年起每年 +6 个月至 20 年 |
+| `wage` | wage | 生活计算 | 时薪月薪：月 / 日 / 时 / 年薪互转，默认 21.75 天 × 8 小时 |
+| `insure` | insure | 生活计算 | 五险一金试算：个人与单位分项比例（默认 8/16、2/8、0.5/0.5、—/0.4、5/5）→ 个人合计、单位合计、税前到手 |
+| `installment` | installment | 生活计算 | 分期付款：每期费率按月本金计费，或一次性手续费均摊；2–36 期，预设 3/6/12/24 |
+| `gouzhishui` | gouzhishui | 生活计算 | 车辆购置税：含税价 ÷ 1.13 或不含税价 × 10%，标注增值税率 13% 与法定税率 10% |
+| `courtfee` | courtfee | 生活计算 | 民事诉讼费：财产案件受理费十档累进，≤1 万固定 50 元，展示完整档位表 |
+| `yinhuashui` | yinhuashui | 生活计算 | 印花税：买卖 / 借款 / 产权转移 / 营业账簿 / 租赁 / 建设 / 技术 / 运输 / 保险 9 个税目税率 |
+| `qishui` | qishui | 生活计算 | 住房契税：首套 ≤90㎡ 1%、90–140㎡ 1.5%、>140㎡ 1.5%；二套 ≤90㎡ 1%、90–140㎡ 2%、>140㎡ 2%，随首套 / 二套切换档位表 |
+| `cunkuan` | cunkuan | 生活计算 | 存款利息：单利与按月复利（`(1 + r/12)^(12 × 年)`），示例年利率 1.5% 可改 |
+| `jingye` | jingye | 生活计算 | 竞业限制补偿：月工资 × 比例（默认示例 30%）× 限制月数 |
+| `yanglao` | yanglao | 生活计算 | 职工养老金粗算：基础 = (社平 + 指数化月均) ÷ 2 × 年限 × 1%，个人账户 = 余额 ÷ 计发月数；40–70 岁计发月数表（表间线性插值）或自定义月数 |
+| `shoufu` | shoufu | 生活计算 | 购房首付与月供：首付比例 → 贷款额，等额本息月供、还款总额与利息 |
+| `tqhk` | tqhk | 生活计算 | 房贷提前还款：按原贷款额与已还期数推剩余本金（或直接填），一次还清 / 月供不变缩短期限（对数求新月数）；月供不足以覆盖利息时报错 |
+| `shiyongqi` | shiyongqi | 生活计算 | 试用期上限：<3 月不得约定、3 月–1 年 1 个月、1–3 年 2 个月、≥3 年 / 无固定期限 6 个月 |
+
+**未单独并入**：旧站 `leave`（年假天数，仅工龄年数）已被本批 `nianjia`（带薪年假计算器，支持工龄与入职日期两种口径）覆盖，不单独建工具；`docs/legacy-tools-inventory.md` 中标记为「已覆盖 → `nianjia`」。
+
+代码结构变化：
+
+- `packages/life-tools` 新增 `tax-extra.ts`：`calcAnnualTax`（`AnnualTaxInput` / `AnnualTaxResult` / `HousingKind` / `HOUSING_MONTHLY`）、`bonusTax`、`calcGouzhishui`（`VEHICLE_VAT_PCT` / `PURCHASE_TAX_PCT`）、`calcYinhuashui`（`YINHUASHUI_ITEMS`）、`calcQishui` / `pickQishuiBand`（`QISHUI_BANDS`）、`calcCourtFee`（`COURT_FEE_BRACKETS`）。
+- `packages/life-tools` 新增 `labor.ts`：`calcOvertime`、`calcWage`、`calcInsure`、`calcInstallment`、`calcNianjia` / `yearsFromHireDate` / `NIANJIA_BRACKETS`、`calcShiyongqi` / `SHIYONGQI_BRACKETS`、`calcRetirement`、`calcJingye` / `JINGYE_DEFAULT_RATIO_PCT`。
+- `packages/life-tools` 新增 `loan-extra.ts`：`calcCunkuan` / `CUNKUAN_EXAMPLE_RATE_PCT`、`calcShoufu`、`calcTqhk`、`calcYanglao` / `payoutMonthsForAge` / `YANGLAO_PAYOUT_MONTHS`。
+- 新增 `packages/life-tools/src/batch11.test.ts` 共 19 个用例；`life-tools` 导出面新增约 50 个函数 / 常量 / 类型。
+- `catalog.ts` 由 160 项增至 **178 项：175 个可用 + 3 个规划中**；生活计算 49 → 67，文本 / 文件 / 图片 / 传统文化 / SEO 数量不变。
+- 三语：迁移 18 个工具的旧词条（脚本展开 `b.*`、`i.*` 嵌套键）；zh-CN 文案 1683 → **1998 条**。
+- 测试：235 → **254 个**。
+
+与旧站实现的有意差异：
+
+- 旧站 `taxfull` / `tqhk` / `yanglao` 等默认示例中的旧品牌字样全部清理；错误提示按新工具结构改为统一的 `.hy-error` 区块。
+- `calcAnnualTax` 在 `special` 合计处做类型化返回（`AnnualTaxResult`），旧站仅返回对象；`bonusTax` 数值与旧站一致（含 36000 盲区临界 3390.10）。
+- `calcTqhk` 显式校验 `mode`；`calcCunkuan` 显式校验 `mode`；`calcQishui` / `pickQishuiBand` 对非法 `home` 抛 `invalid`；`calcAnnualTax` 住房类型用 `housing in HOUSING_MONTHLY` 校验。
+- 所有组件使用 `String(value ?? "").trim()` 读取输入，避免 `type=number` 下 `v-model` 返回数字时调用 `.trim()` 崩溃。
+- `nianjia` 的入职日期直接传给核心函数按当前日期计算，不再由组件预处理；`leave` 未迁移（由 `nianjia` 覆盖）。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 1998 条 / 178 工具、typecheck、254 tests、Web 构建。
+- 无头 Chrome 真实交互验收 **19/19 通过**：首页 178 张卡片（175 可用 + 3 规划）；专项附加个税默认 72000 / 84000 / 5880 / 10% / 210120，自定义 152000 / 78000 / 5280 / 284720；年终奖 36000 → 1080 / 34920 / 3%，144000 → 14190，36001 → 3390.10 / 10%；加班费默认 45.98 / 689.66 / 735.63 / 0 / 1425.29，节假日 2 小时 → 275.86 / 1701.15；年假 5 年 → 5 / 5 / 5，已休 2 → 剩 3，入职 12 年前 → 12 / 10 / 10，未来日期与非法日期报错；退休 1970-01 男 → 2031-05 / 61 岁 4 个月 / 16 个月 / 16 年，1980-01 女 50 → 2032-08 / 52 岁 7 个月 / 16 年 6 个月，1939 报错；时薪月薪 8000 → 8000 / 367.82 / 45.98 / 96000，日薪 100×20 → 2000 / 100 / 12.50 / 24000；五险一金 12000 → 1860 / 3588 / 10140，20000 → 3100 / 5980 / 16900；分期 6000×12×0.6% → 536 / 36 / 432 / 6432，一次性 → 503 / 3 / 36 / 6036，自定义 9 期 → 670.67 / 4.00 / 36.00 / 6036；购置税含税 100000 → 88495.58 / 8849.56，不含税 100000 → 100000 / 10000；诉讼费 100000 → 2300，30000000 → 191800；印花税 sale 100000 → 0.03% / 30，loan → 0.005% / 5；契税首套 89㎡ → 1% / 15000，100㎡ → 1.5% / 22500，二套 100㎡ → 2% / 30000 且档位表切为 1% / 2% / 2%；存款 100000×1.5%×1 → 1500 / 101500，按月复利 → 1510.36 / 101510.36；竞业 15000×30%×24 → 4500 / 108000；养老金默认 → 139 / 2700 / 863.31 / 3563.31，自定义 200 期 → 600 / 3300，55 岁 → 170 / 1750 / 470.59 / 2220.59；首付 300 万 / 30% / 3.5% / 30 年 → 900000 / 2100000 / 9429.94 / 1294778.40 / 3394778.40 / 360；提前还款一次还清 → 4490.45 / 940354.16 / 324 / 514551.64 / 0 / 0 / 514551.64，缩短期限 10 万 → 272 / 381048.24 / 133503.40，月供不足覆盖利息报错；试用期 24 月 → 2 个月，无固定期限 → 6 个月，2 月 → 不得约定；各非法输入均显示对应错误。
+- 体积：首页主包 422.1 KB（gzip 157.2 KB）；18 个新工具组件 1.5–7.4 KB（TaxFull 7.4、Insure 4.8、Tqhk 4.7），共享逻辑块 labor 4.6 / tax-extra 4.2 / loan-extra 3.9 KB。
+
+剩余（111 个待迁移，另 2 个已覆盖：`findrep` → `text-replace`、`leave` → `nianjia`；`payqr` 需服务端短链）：更多生活计算（houseshare、blood、heartrate、powerbill、parcel、shift、parking、lease、trip、acsize、tile、recipe、heat、wind、dew、goal、curtain、wallpaper、onerm、stats、splitpct、luggage、due、kin、ovul、gas、fuel、cash、papersize、fontsize、worktime、jiaqi、contrast、passcheck、wordcount、calc、symbols、gradient）与实用小工具（timer、stopwatch、emoji、typing、reaction、wheel、favicon、metro、noise、draw、sign、ascii、piano、speech、morse、lucky、hitokoto、article、randcolor、randnum、textimg、idbg、svgph、lunar 旧版、cert、docx、payqr 等）、联网查询类 26+（需桌面端或本地服务）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask、punycode 等）、趣味类。目录 / admin / pay 不并入。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
@@ -540,7 +591,7 @@
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器留待后续（`findrep` 已由现有 `text-replace` 覆盖，见 3.11） |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）已完成；剩余财税、更多生活计算、剩余小工具与趣味类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）已完成；剩余更多生活计算、剩余小工具与趣味类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网”；`holiday` 已在批次 8 改为内置 2025 / 2026 静态数据 |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
@@ -562,5 +613,6 @@
 - 批次 8（农历扩展、日期与中文小工具 12 个）无新增第三方依赖：万年历复用既有 `tyme4ts`；免疫规划示意表 `yimiao-data.json` 与节假日安排均为旧站自有静态数据（MIT）。
 - 批次 9（实用小工具、文本与 SEO 标签 16 个）无新增第三方依赖：`slugify` 复用既有 `pinyin-pro`；新增第 12 个公共包 `packages/seo-tools`（MIT，纯 TS）。
 - 批次 10（实用小工具、链接、时间与补遗 15 个）无新增第三方依赖（纯 TypeScript；`randomToken` 使用浏览器 WebCrypto，`colorHarmony` 复用既有颜色换算）。
+- 批次 11（财税劳动、贷款储蓄与法律估算 18 个）无新增第三方依赖（纯 TypeScript 数学估算）。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

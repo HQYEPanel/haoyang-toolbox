@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 11 · 财税劳动、贷款储蓄与法律估算（18 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 18 个工具：专项附加个税、年终奖个税、加班费、带薪年假计算器、退休年龄、时薪月薪、五险一金试算、分期付款、车辆购置税、民事诉讼费估算、印花税、住房契税粗算、存款利息、竞业限制补偿、职工养老金粗算、购房首付与月供、房贷提前还款、试用期上限。
+- 旧站 `leave`（年假天数）由本批 `nianjia`（带薪年假计算器）覆盖，不单独并入并在清单中标记「已覆盖」。
+- `life-tools` 新增 `tax-extra.ts`（calcAnnualTax / bonusTax / calcGouzhishui / calcYinhuashui / calcQishui / calcCourtFee）、`labor.ts`（calcOvertime / calcWage / calcInsure / calcInstallment / calcNianjia / calcShiyongqi / calcRetirement / calcJingye）、`loan-extra.ts`（calcCunkuan / calcShoufu / calcTqhk / calcYanglao / payoutMonthsForAge）；新增 19 个单元测试。
+- 工具目录 160 项 → 178 项（175 可用 + 3 规划中）；生活计算 49 → 67；三语词条脚本迁移（zh-CN 1683 → 1998 条）。
+- 单元测试 235 → 254 个；无头 Chrome 交互验收 19/19 通过。
+- 更新 `docs/merge-old-site.md`（新增 3.12 批次 11）、`docs/legacy-tools-inventory.md`（已并 169 / 待迁 111 / 已覆盖 2）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+
 ### 新增：合并旧工具站批次 10 · 实用小工具、链接、时间与补遗（15 个工具）
 
 - 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 15 个工具：凯撒密码、词频统计、数字缩写、随机令牌、邮件链接、去掉追踪参数、电子名片、安全链接还原、本机概况、配色方案、距某天还有多久、经纬度 / 度分秒、经济补偿金、番茄钟、UTM 推广链接。
