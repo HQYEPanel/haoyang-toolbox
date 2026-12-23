@@ -8,7 +8,7 @@
 
 永久免费、源码公开的实用工具平台。以「昊炀解说」为内容与个人品牌，以「昊炀开源工具箱」为长期产品：**Web + Windows + macOS、简体中文 / 繁體中文 / English、本地处理优先**。
 
-> 当前状态：M1 基础架构 + 旧工具站批次 1（v0.2.0）、批次 2（v0.3.0）、批次 3（v0.4.0）、批次 4a（v0.5.0）、批次 4b-1（v0.6.0）、批次 4b-2（v0.7.0）与批次 5（v0.8.0 开发中）。**91 个可用工具**、3 个规划中工具卡片，三语、单元测试、CI、许可证与文档齐全。
+> 当前状态：M1 基础架构 + 旧工具站批次 1（v0.2.0）、批次 2（v0.3.0）、批次 3（v0.4.0）、批次 4a（v0.5.0）、批次 4b-1（v0.6.0）、批次 4b-2（v0.7.0）、批次 5（v0.8.0）与批次 6（v0.9.0 开发中）。**99 个可用工具**、3 个规划中工具卡片，三语、单元测试、CI、许可证与文档齐全。
 
 ## 当前状态
 
@@ -16,12 +16,12 @@
 |---|---|
 | Monorepo（pnpm workspace） | ✅ `apps/web`、`apps/desktop`、`packages/*`（11 个公共包） |
 | 前端与共享逻辑 | ✅ Vue 3.5 + TypeScript 5.9 + Vite 8，公共包为纯 TS |
-| 三语框架 | ✅ zh-CN / zh-TW / en-US（zh-CN 904 条文案）；`pnpm check:i18n` 校验键集合、禁用字符与工具目录对齐 |
-| 可用工具 | ✅ **91 个**（见下表） |
+| 三语框架 | ✅ zh-CN / zh-TW / en-US（zh-CN 1009 条文案）；`pnpm check:i18n` 校验键集合、禁用字符与工具目录对齐 |
+| 可用工具 | ✅ **99 个**（见下表） |
 | 规划中工具卡片 | ✅ 3 个（文件批量改名、URL 状态检测、字幕格式转换） |
-| 单元测试 | ✅ **147 个用例**（vitest），覆盖 core / text-tools / file-tools / image-tools / culture-tools / dev-tools / net-tools / pdf-tools / life-tools |
+| 单元测试 | ✅ **158 个用例**（vitest），覆盖 core / text-tools / file-tools / image-tools / culture-tools / dev-tools / net-tools / pdf-tools / life-tools |
 | Web 构建 | ✅ `pnpm verify` 全绿（i18n 检查 + 类型检查 + 测试 + 构建） |
-| 旧工具站合并 | ✅ 批次 1（13 个）+ 批次 2（14 个）+ 批次 3（14 个）+ 批次 4a（8 个）+ 批次 4b-1（11 个）+ 批次 4b-2（10 个）+ 批次 5（15 个）共 85 个工具已从 `E:\Cursor\public-api-tools` 源码级移植，见 `docs/merge-old-site.md` 与 `docs/legacy-tools-inventory.md`（282 个旧工具中已并 85 个） |
+| 旧工具站合并 | ✅ 批次 1（13 个）+ 批次 2（14 个）+ 批次 3（14 个）+ 批次 4a（8 个）+ 批次 4b-1（11 个）+ 批次 4b-2（10 个）+ 批次 5（15 个）+ 批次 6（8 个）共 93 个工具已从 `E:\Cursor\public-api-tools` 源码级移植，见 `docs/merge-old-site.md` 与 `docs/legacy-tools-inventory.md`（282 个旧工具中已并 93 个） |
 | Tauri 2 桌面壳 | ✅ 配置、Rust 入口、最小权限 capabilities、全套平台图标；已通过 GitHub Actions（`windows-latest`）首次编译，产出 `haoyang-toolbox.exe`（约 8.9 MB）、MSI 与 NSIS 安装包（v0.1.0，见 Desktop Build 工作流）；本机无 Rust 工具链，本地构建仍需安装 Rust |
 | 许可证与社区文件 | ✅ AGPL-3.0 / GPL-3.0 / MIT / CC BY-SA 4.0 全文，CONTRIBUTING / SECURITY / CODE_OF_CONDUCT，GitHub Actions CI |
 | 后续工具包 | ⏳ `seo-tools`、`ai-tools`、`media-tools` 在对应里程碑创建 |
@@ -54,7 +54,7 @@ haoyang-toolbox/
 │   ├── web/                  # Web 端（Vue 3 + TS + Vite；hash 路由，可部署到任意静态托管）
 │   │   └── src/
 │   │       ├── views/        # HomeView / ToolView / AboutView
-│   │       ├── tools/        # catalog（工具目录）、components（id→组件映射）、91 个工具组件、imageRuntime、useImageTool、qrRuntime、pdfRuntime
+│   │       ├── tools/        # catalog（工具目录）、components（id→组件映射）、99 个工具组件、imageRuntime、useImageTool、qrRuntime、pdfRuntime
 │   │       ├── i18n.ts       # vue-i18n 初始化、语言检测与切换
 │   │       └── router.ts
 │   └── desktop/              # Tauri 2 桌面壳（加载 apps/web 构建产物）
@@ -66,11 +66,11 @@ haoyang-toolbox/
 │   ├── text-tools/           # 去重、统计、替换、大小写/命名/行处理、提取、折行、标点、简繁、拼音、Markdown（MIT）
 │   ├── file-tools/           # JSON、Base64/URL、diff、正则、哈希、时间戳、随机密码、UUID/ULID、进制/字节、颜色、AES/HMAC/TOTP（MIT）
 │   ├── image-tools/          # 图片判断、字节格式化、缩放计算、二维码矩阵、Wi-Fi 载荷、证件照、马赛克、切图 / 拼接布局（MIT）
-│   ├── culture-tools/        # 公历农历、干支、生肖、节气（MIT，tyme4ts）
+│   ├── culture-tools/        # 公历农历、干支、生肖、二十四节气（MIT，tyme4ts）
 │   ├── dev-tools/            # JSON 转 TS、CSV↔JSON、Markdown 表格、JWT、YAML、SQL、Cron（MIT）
 │   ├── net-tools/            # IPv4/网段计算、CIDR 展开、随机 MAC/端口、Basic 认证头（MIT）
 │   ├── pdf-tools/            # PDF 合并、拆页、旋转、页码、水印、加密、图片 / 文字转 PDF（MIT，@cantoo/pdf-lib）
-│   └── life-tools/           # BMI、体脂、基础代谢、单位换算、房贷、复利、配速、PPI 等生活计算（MIT，无依赖）
+│   └── life-tools/           # 生活计算（BMI、房贷、复利、配速、PPI 等）+ 本地校验（身份证、银行卡、车牌、ISBN、VIN、信用代码）+ 个税（MIT，无依赖）
 ├── scripts/
 │   ├── check-i18n.mjs        # 三语一致性与工具目录对齐检查
 │   └── gen-brand-icon.py     # 仅用标准库生成 1024px 品牌图标源图
@@ -80,15 +80,15 @@ haoyang-toolbox/
 └── .github/workflows/ci.yml  # pnpm verify
 ```
 
-## 可用工具（91 个）
+## 可用工具（99 个）
 
 | 板块 | 可用工具 | 规划中 |
 |---|---|---|
 | 文本处理（17） | 文本去重、字数统计、批量替换、文本比较、正则测试、大小写转换、命名转换、文本行处理、提取邮箱和网址、按宽度折行、中英标点、表格转 Markdown、Markdown 预览、简繁转换、汉字转拼音、人民币大写、全角半角 | 文本排版清理（PRD 待排期） |
 | 图片处理（23） | 图片转 Base64、图片压缩、图片格式转换、颜色工具（HEX/RGB/HSL）、图片信息、图片翻转、图片旋转、图片缩放、图片裁剪、图片加边、图片圆角、图片滤镜、二维码生成、Wi-Fi 二维码、二维码识别、条形码生成、图片水印、图片 EXIF、九宫格切图、图片拼接、长图切割、图片打码、证件照尺寸 | 图片转 PDF 等 PDF 系列（批次 4b-2） |
 | 文件与开发（35） | JSON 格式化、JSON 转 TypeScript、CSV 与 JSON、JWT 查看、YAML 转换、SQL 格式化、Cron 表达式、Base64 / URL 编解码、Unix 时间戳、字符串哈希、随机密码、UUID 生成、进制转换、字节换算、AES 加解密、HMAC 签名、ULID 生成、动态口令、IP 数字转换、网段计算、IP 范围转网段、IPv6 本地网段、MAC 地址、随机端口、Basic 认证头、PDF 合并、PDF 拆页、图片转 PDF、PDF 转图片、PDF 旋转、PDF 水印、PDF 加密、文字转 PDF、PDF 提取文字、PDF 加页码 | 文件批量改名 |
-| 生活计算（15） | BMI 计算、体脂估算、基础代谢、标准体重、腰臀比、单位换算、百分比 / 折扣、年龄计算、房贷计算、复利计算、小费、AA 分账、配速计算、阅读时间、屏幕 PPI | 更多财税 / 生活计算（PRD 待排期） |
-| 传统文化（1） | 公历农历互转（干支 / 生肖 / 节气） | — |
+| 生活计算（22） | BMI 计算、体脂估算、基础代谢、标准体重、腰臀比、单位换算、百分比 / 折扣、年龄计算、房贷计算、复利计算、小费、AA 分账、配速计算、阅读时间、屏幕 PPI、身份证校验、银行卡校验、统一社会信用代码、车牌校验、ISBN 校验、车架号校验、个税试算 | 更多财税 / 生活计算（PRD 待排期） |
+| 传统文化（2） | 公历农历互转（干支 / 生肖 / 节气）、二十四节气 | — |
 | SEO 与运营 | — | URL 状态检测 |
 | 自媒体创作 | — | 字幕格式转换 |
 
@@ -127,7 +127,7 @@ haoyang-toolbox/
 
 ## 与旧资料的关系
 
-- `E:\Cursor\public-api-tools`（旧 Next.js 工具站，282 个工具，MIT）：**批次 1（13 个，v0.2.0）、批次 2（14 个，v0.3.0）、批次 3（14 个，v0.4.0）、批次 4a（8 个，v0.5.0）、批次 4b-1（11 个，v0.6.0）、批次 4b-2（10 个，v0.7.0）与批次 5（15 个，v0.8.0 开发中）已源码级并入**，共 85 个；其余按批次继续迁移，见 `docs/merge-old-site.md`。旧站本身保持原样，未做修改。
+- `E:\Cursor\public-api-tools`（旧 Next.js 工具站，282 个工具，MIT）：**批次 1（13 个，v0.2.0）、批次 2（14 个，v0.3.0）、批次 3（14 个，v0.4.0）、批次 4a（8 个，v0.5.0）、批次 4b-1（11 个，v0.6.0）、批次 4b-2（10 个，v0.7.0）、批次 5（15 个，v0.8.0）与批次 6（8 个，v0.9.0 开发中）已源码级并入**，共 93 个；其余按批次继续迁移，见 `docs/merge-old-site.md`。旧站本身保持原样，未做修改。
 - `D:\360极速浏览器X下载\我爱工具网源码`（ThinkPHP 5.1 工具站，163 个模板、153 个工具链接）：许可不明且为 PHP 服务端架构，**不合并源码**，仅作功能对照参考，详见 `docs/other-sources-review.md`。
 - `cms-collect-publisher/`（Python 采集/发布骨架）与 `opencmsbox/PLAN.md`（在工作区 `E:\.workbuddy\2026-12-23-08-20-38\`）是更早的预研与原型，**不并入**本 TypeScript monorepo；采集、发布、网站管理等重桌面能力将在档案的「Windows / macOS 桌面工具」阶段另行评估。
 - 本仓库的规格以《昊炀开源工具箱_项目对话整理档案.md》第 15 节为准：Vue 3 + TypeScript + Vite + Tauri 2 + Rust，第一阶段尽量无后端。
@@ -137,7 +137,7 @@ haoyang-toolbox/
 | 档案阶段 | 本仓库现状 |
 |---|---|
 | 第 1 个月：架构、UI、国际化、仓库规范 | ✅ 已完成（桌面壳已由 GitHub Actions Windows 构建验证；本地构建需装 Rust） |
-| 第 2 个月：首批约 20 个基础工具 | 🚧 91 个已上线（含旧站并入 85 个），3 个规划中 |
+| 第 2 个月：首批约 20 个基础工具 | 🚧 99 个已上线（含旧站并入 93 个），3 个规划中 |
 | 第 3 个月：Windows / macOS 桌面端 | ⏳ 壳已就位，待接本地文件能力与打包签名 |
 | 第 4–5 个月：SEO / AI / 自媒体 / 传统文化 | ⏳ 传统文化已上线公历农历；其余目录已预留分类 |
 | 第 6 个月：测试、签名、发布 1.0 | ⏳ 待办 |

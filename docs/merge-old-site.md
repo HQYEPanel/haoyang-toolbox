@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -303,6 +303,42 @@
 
 剩余（批次 6 起）：财税 / 社保公积金（tax、vat、gjj、shebao、taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu 等，公式需逐项复核）、农历扩展（jieqi、ganzhi、shengxiao、lunar、almanac、holiday、workday、buqi、xianxing）、联网查询类（部分本地校验可纯前端：idcard、bankcard、usci、plate、isbn、vin、ean、imei、fapiao、adcode、hanzi、hotline、macoui、areacode、zip 等）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask）、趣味类（22 个）、更多生活工具（datecalc、weeknum、timezone、water、sleep、steps、gpa、shoesize、unitprice、numfmt 等）；目录 / admin / pay 不并入。
 
+## 3.7 批次 6 · 本地校验与节气（v0.9.0 开发中，已完成 8 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
+|---|---|---|---|
+| `idcard` | idcard | 生活计算 | 15 / 18 位身份证：GB 11643 校验位、GB/T 2260 地区码（省 / 市 / 区三级路径）、真实出生日期与性别；离线不查档案 |
+| `bankcard` | bankcard | 生活计算 | Luhn 校验 + 卡组织识别（Visa / Mastercard / 银联 / Amex / JCB / Discover / Diners），支持空格与连字符 |
+| `usci` | usci | 生活计算 | GB 32100 统一社会信用代码 18 位校验位（31 进制权重），给出正确校验位 |
+| `plate` | plate | 生活计算 | 内地车牌格式：普通 7 位、新能源小型（D/F 前置）、新能源大型（D/F 末位）、港澳（粤Z…港澳），支持 `·` / `-` / 空格归一化 |
+| `isbn` | isbn | 生活计算 | ISBN-10 / ISBN-13 校验位与 ISBN-10 → ISBN-13 转换，支持连字符 |
+| `vin` | vin | 生活计算 | 17 位 VIN（不含 I / O / Q）校验位、WMI 前三位 |
+| `jieqi` | jieqi | 传统文化 | 公历年 24 节气列表（`culture-tools.jieQiYear`）、下一个节气倒计时与当前节气段，可切换上一年 / 今年 / 下一年 |
+| `tax` | tax | 生活计算 | 工资薪金累计预扣试算：起征点 5000 元/月、七级税率表，给出本月个税、累计个税、累计应纳税所得额与适用税率 |
+
+代码结构变化：
+
+- `packages/life-tools` 新增 `validators.ts`（身份证 / 银行卡 / 统一社会信用代码 / 车牌 / ISBN / VIN）与 `tax.ts`（`calcSalaryTax`、`TAX_BRACKETS`），以及 `idcard-regions.json`（GB/T 2260 地区表，约 90 KB，来自旧站 `src/lib/idcard-regions.json`，数据源标注 MIT `gb-t-2260`）。
+- `packages/culture-tools` 新增 `jieqi.ts`（`jieQiYear`、`nextJieQi`、`currentJieQi`、`TERM_NAMES`）与 `jieqi.test.ts`（2 个用例）。
+- 新增测试：`validators.test.ts`（身份证 15/18 位、银行卡、USCI、车牌、ISBN、VIN、个税，共 9 个用例）与 `jieqi.test.ts`。
+- `catalog.ts` 由 94 项增至 **102 项：99 个可用 + 3 个规划中**；生活计算 15 → 22 个，传统文化 1 → 2 个。
+- 三语：从旧站词典迁移 8 个工具；zh-CN 文案 904 → **1009 条**。
+- 测试：147 → **158 个**。
+
+与旧站实现的有意差异：
+
+- **修正旧站节气年份错位**：tyme4ts 的节气年以冬至为起点（`SolarTerm.fromName(2025, "冬至")` 得到 2024-12-21），旧站直接按公历年展示会把冬至显示到上一年；本仓库若发现日期年份小于目标年则取下一节气年的同名节气，保证 24 个节气都落在所选公历年内（2025 年：小寒 2025-01-05 … 冬至 2025-12-21）。
+- 车牌工具未移植旧站的「省份简称对照表 / 地区提示」数据（`plate-regions.ts` 与 4 个文案键保留未用），只做格式与类型校验，避免再引入一张地区数据表。
+- 身份证地区表仅用于展示地区路径，不做联网实名核验；页面上明确提示「仅校验号码规则与地区码」。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 1009 条 / 102 工具、typecheck、158 tests、Web 构建。
+- 无头 Chrome 真实交互验收 **9/9 通过**：首页 102 张卡片（99 可用 + 3 规划）、身份证 `110101199001011237` → 东城区 / 1990-01-01 / 男、改错校验位报“不正确”、Visa `4532 0151 1283 0366` 通过且 `…367` 提示 Luhn 未通过、USCI `91350100M000100Y43` 通过 / `…44` 给出正确校验位 3、`京A12345` 普通号牌与 `粤B·D12345` 新能源小型、ISBN-10 `0-306-40615-2` → ISBN-13 `9780306406157`、VIN `1M8GDM9A2KP042788` 通过 / 改 X 后提示不正确且期望位为 2、节气 2025 年 24 行含立春 2025-02-03 与冬至 2025-12-21 且“今年”回到 2026、个税 20000 / 3000 / 2000 第 1 月 → 300.00 与 3%。
+- 体积：首页主包 298.4 KB（gzip 111.8 KB）；8 个工具组件各 1–3 KB；身份证地区表随 `idcard` 工具按需加载，不影响首页。
+
+剩余（约 189 个）：财税 / 社保公积金（vat、gjj、shebao、taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu 等）、农历扩展（ganzhi、shengxiao、lunar、almanac、holiday、workday、buqi、xianxing）、更多生活计算（datecalc、weeknum、timezone、water、sleep、steps、gpa、shoesize、unitprice、numfmt、bjtime、coord、lorem、slugify、roman、contrast、nato、binary、mime、keycode、useragent、utm 等）、联网查询类（whois、dns、http、icp、phone、zip、areacode、macoui、pubdns、iptoolbox、onthisday、kuaidi、travelid、hotline、chengyu、fapiao、adcode、hanzi、weather、ip、fx、dog、cat、bingpic 等，需桌面端或可选本地服务）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask）、趣味类 22 个；目录 / admin / pay 不并入。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
@@ -310,7 +346,7 @@
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器与 `findrep` 留待后续 |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个已完成（见 3.6）；剩余财税 / 社保公积金、农历扩展、日期 / 时区、更多生活计算 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）已完成；剩余财税 / 社保公积金、农历扩展、日期 / 时区、更多生活计算 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、holiday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网” |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
@@ -327,5 +363,6 @@
 - 批次 4b-1 新增 `uqr@0.1.3`（MIT）、`jsqr@1.4.0`（Apache-2.0）、`jsbarcode@3.12.3`（MIT）、`exifr@7.1.3`（MIT），已登记到 `docs/licensing.md`。
 - 批次 4b-2 新增 `@cantoo/pdf-lib@2.11.1`（MIT）与 `pdfjs-dist@6.5.438`（Apache-2.0），均按需加载；已登记到 `docs/licensing.md`。
 - 批次 5（生活计算 15 个）无新增第三方依赖（纯 TypeScript 实现）。
+- 批次 6（校验与节气 8 个）无新增第三方依赖；身份证地区表 `idcard-regions.json` 来自旧站（数据源 GB/T 2260，MIT `gb-t-2260`），已登记到 `docs/licensing.md`。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

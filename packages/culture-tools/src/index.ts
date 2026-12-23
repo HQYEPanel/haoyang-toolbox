@@ -63,3 +63,4 @@ export function lunarToSolarIso(year: number, month: number, day: number, leap: 
   const solar = lunar.getSolarDay();
   return `${solar.getYear()}-${pad2(solar.getMonth())}-${pad2(solar.getDay())}`;
 }
+export { TERM_NAMES, currentJieQi, jieQiYear, nextJieQi, type JieQiItem } from "./jieqi";

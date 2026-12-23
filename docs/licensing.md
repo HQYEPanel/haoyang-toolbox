@@ -48,6 +48,8 @@
 | `@cantoo/pdf-lib` 2.11.1 | pdf-tools（运行时） | MIT | PDF 读写、合并 / 拆页 / 旋转 / 水印 / 加密（pdf-lib 维护分支）；仅 PDF 工具按需加载 |
 | `pdfjs-dist` 6.5.438 | apps/web（运行时） | Apache-2.0 | PDF 页面渲染与文字提取；仅 PDF 转图片 / PDF 提取文字按需加载，worker 单独打包 |
 | 批次 5（v0.8.0）生活计算工具 | life-tools / apps/web | — | 纯 TypeScript 实现，无新增第三方依赖 |
+| 身份证地区表 `packages/life-tools/src/idcard-regions.json` | life-tools | MIT | 数据源 GB/T 2260（旧站注释标注 MIT `gb-t-2260`）；仅用于展示地区路径，约 90 KB，随 `idcard` 工具按需加载 |
+| 批次 6（v0.9.0）校验与节气工具 | life-tools / culture-tools / apps/web | — | 无新增第三方依赖（节气复用已有 `tyme4ts`） |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
 - 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。

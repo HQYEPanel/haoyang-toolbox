@@ -93,4 +93,12 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   pace: defineAsyncComponent(() => import("./PaceTool.vue")),
   readtime: defineAsyncComponent(() => import("./ReadTimeTool.vue")),
   ppi: defineAsyncComponent(() => import("./PpiTool.vue")),
+  idcard: defineAsyncComponent(() => import("./IdCardTool.vue")),
+  bankcard: defineAsyncComponent(() => import("./BankCardTool.vue")),
+  usci: defineAsyncComponent(() => import("./UsciTool.vue")),
+  plate: defineAsyncComponent(() => import("./PlateTool.vue")),
+  isbn: defineAsyncComponent(() => import("./IsbnTool.vue")),
+  vin: defineAsyncComponent(() => import("./VinTool.vue")),
+  jieqi: defineAsyncComponent(() => import("./JieqiTool.vue")),
+  tax: defineAsyncComponent(() => import("./TaxTool.vue")),
 };

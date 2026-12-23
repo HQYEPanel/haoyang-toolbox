@@ -358,3 +358,18 @@ export function calcPpi(inch: number, width: number, height: number) {
     aspectH: Math.round(height) / g,
   };
 }
+export {
+  cardBrand,
+  checkIsbn,
+  checkVin,
+  luhnOk,
+  parseBankCard,
+  parseIdCard,
+  plateCheck,
+  usciCheck,
+  type CardBrand,
+  type IdCardInfo,
+  type IsbnResult,
+  type PlateKind,
+} from "./validators";
+export { calcSalaryTax, TAX_BRACKETS } from "./tax";

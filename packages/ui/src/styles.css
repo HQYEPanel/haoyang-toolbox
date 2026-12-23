@@ -1249,6 +1249,31 @@ a.hy-btn {
   }
 }
 
+/* ---------- 表格 ---------- */
+
+.hy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.hy-table th,
+.hy-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--hy-border);
+}
+
+.hy-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hy-muted);
+}
+
+.hy-table tr:last-child td {
+  border-bottom: 0;
+}
+
 /* ---------- 响应式 ---------- */
 
 @media (max-width: 640px) {

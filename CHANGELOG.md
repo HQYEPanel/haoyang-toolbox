@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 6 · 本地校验与节气（8 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 8 个工具：身份证校验、银行卡校验、统一社会信用代码、车牌校验、ISBN 校验、车架号校验、二十四节气、个税试算。
+- `packages/life-tools` 新增 `validators.ts`（含 GB/T 2260 地区表 `idcard-regions.json`）与 `tax.ts`；`packages/culture-tools` 新增 `jieqi.ts`；新增 11 个单元测试。
+- 修正旧站节气年份错位：tyme4ts 节气年以冬至为起点，现保证 24 个节气都落在所选公历年内（2025 年冬至为 2025-12-21）。
+- 工具目录 102 项（99 可用 + 3 规划中）；生活计算 15 → 22 个、传统文化 1 → 2 个；三语词条脚本迁移（zh-CN 904 → 1009 条）。
+- 单元测试 147 → 158 个；无头 Chrome 交互验收 9/9 通过。
+- 更新 `docs/merge-old-site.md`（新增 3.7 批次 6）、`docs/legacy-tools-inventory.md`（282 个中已并 93 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+
 ### 新增：合并旧工具站批次 5 · 生活计算（15 个工具）
 
 - 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 15 个生活计算工具：BMI、体脂估算、基础代谢、标准体重、腰臀比、单位换算、百分比 / 折扣、年龄计算、房贷计算、复利计算、小费、AA 分账、配速计算、阅读时间、屏幕 PPI。
