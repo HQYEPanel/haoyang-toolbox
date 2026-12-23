@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7、批次 8、批次 9、批次 10、批次 11、批次 12 与批次 13 对应 **v0.10.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 至批次 14 对应 **v0.10.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -673,6 +673,35 @@
 
 剩余（79 个待迁移，另 2 个已覆盖：`findrep` → `text-replace`、`leave` → `nianjia`；`payqr` 需服务端短链）：联网与查询类 26+（weather、ip、fx、dog、cat、bingpic、whois、dns、http、icp、phone、zip、areacode、macoui、pubdns、iptoolbox、ean、imei、onthisday、kuaidi、travelid、hotline、chengyu、fapiao、adcode、hanzi 等）、实用小工具（img64、symbols、calc、svgph、lunar 旧版、textimg、idbg、gradient、favicon、sign、eyedrop、fontsize、ruler、snapshot、shift、paint、cert、docx 等）、开发辅助（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask、punycode 等）、趣味类（stopwatch、timer、emoji、typing、reaction、wheel、metro、noise、draw、article、ascii、piano、speech、morse、lucky、hitokoto、record、randcolor、randnum 等）。目录 / admin / pay 不并入。
 
+## 3.15 批次 14 · 字号权限、脱敏与随机小工具（v0.10.0 开发中，已完成 8 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
+|---|---|---|---|
+| `fontsize` | fontsize | 生活计算 | 字号换算：px / pt（1pt = 96/72 px）/ em（按根字号）互转，附实际字号预览 |
+| `mask` | mask | 文件与开发 | 文本脱敏：手机号前 3 后 4、身份证前 3 后 4、银行卡前 4 后 4、邮箱保留开头 1–2 位与域名，可逐类开关 |
+| `chmod` | chmod | 文件与开发 | 文件权限：三组 r/w/x 勾选 → 三位八进制与 `-rwxr-xr--` 符号，八进制输入可反向回填 |
+| `urlparse` | urlparse | 文件与开发 | 网址拆解：协议、主机、端口、路径、查询串、锚点、origin 与逐项查询参数 |
+| `punycode` | punycode | 文件与开发 | 域名 Punycode：IDN ↔ `xn--` 互转（逐标签处理，支持 `münchen` 等） |
+| `randcolor` | randcolor | 生活计算 | 随机颜色：1–24 个 WebCrypto 随机 HEX 色值 + 色块与一键复制 |
+| `randnum` | randnum | 生活计算 | 随机数：闭区间 1–200 个整数，可不重复；数量超过区间总量报错 |
+| `lucky` | lucky | 生活计算 | 随机抽签：抛硬币、掷骰子、名单随机抽一项（空名单提示） |
+
+代码结构变化：
+
+- `packages/file-tools` 新增 `web-dev.ts`（fontUnits / chmod 系列 / parseUrlParts / randomColors / randomInts / flipCoin / rollDice / drawOne），并并入旧站 `punycode.ts` 与 `text-mask.ts`；新导出约 20 个符号。
+- 新增 `packages/file-tools/src/batch14.test.ts` 共 7 个用例（测试总数 286 → 293）。
+- `catalog.ts` 210 → **218 项：215 可用 + 3 规划中**；文件与开发 46 → 50、生活计算 99 → 105。
+- 三语迁移 8 个工具（zh-CN 2378 → 2440 条），补充 `punycode.invalid` 文案。
+- 与旧站差异：`mask` 改为输入即实时脱敏（保留四类开关）；`chmod` 八进制与勾选双向同步（旧站为受控 octal 解析）；`randcolor` / `randnum` 首次点击生成；`lucky` 合并硬币 / 骰子 / 名单为单页三项输出。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 2440 条 / 218 工具、typecheck、293 tests、Web 构建。
+- 无头 Chrome E2E **9/9 通过**：首页 218 卡（215 可用 + 3 规划）；字号 16px↔12pt、1.5em@16→24px、0 报错；脱敏四类组合输出；权限 755/754/700 与符号同步；网址 9 行 + `q = hello` 与空输入报错；Punycode 例子.测试 ↔ xn--fsqu00a.xn--0zwm56d；随机颜色 8→3；随机数范围与 unique 报错；抽签硬币 / 骰子 / 名单与空名单报错。
+- 体积：首页主包 477.6 KB（gzip 178.9 KB）；8 个新组件 1.8–3.2 KB；共享 web-dev 块 2.1 KB；无新增第三方依赖。
+
+剩余 71 个：开发辅助（calc、xml、jsondiff、crongen、morse、symbols、emoji、filehash 等），图片 / 画布（svgph、gradient、favicon、textimg、idbg、sign、draw、ruler、eyedrop、snapshot、record），音频 / 互动（stopwatch、timer、typing、reaction、wheel、metro、noise、piano、speech、ascii、article），本地数据查询（areacode、zip、phone、macoui、pubdns、iptoolbox、hotline、chengyu、hanzi、adcode、fapiao、ean、imei、travelid、kuaidi 识别、cert、docx），联网 26+（桌面端 / 本地服务）；`img64`/`lunar`/`decode`/`base64`/`json`/`payqr` 待对照去重或标注已覆盖 / 不并入。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
@@ -680,7 +709,7 @@
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器留待后续（`findrep` 已由现有 `text-replace` 覆盖，见 3.11） |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）已完成；剩余剩余小工具、开发辅助与趣味类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）+ 字号权限、脱敏与随机小工具 8 个（3.15）已完成；剩余开发辅助、画布 / 音频 / 互动、本地数据与联网类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网”；`holiday` 已在批次 8 改为内置 2025 / 2026 静态数据 |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
@@ -705,5 +734,6 @@
 - 批次 11（财税劳动、贷款储蓄与法律估算 18 个）无新增第三方依赖（纯 TypeScript 数学估算）。
 - 批次 12（生活杂项估算 16 个）无新增第三方依赖（纯 TypeScript 数学估算）。
 - 批次 13（生活小工具、纸张与文本统计 16 个）无新增第三方依赖（纯 TypeScript）。
+- 批次 14（字号权限、脱敏与随机小工具 8 个）无新增第三方依赖（纯 TypeScript / WebCrypto）。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

@@ -2764,5 +2764,83 @@
     "ok": "一般",
     "strong": "較強",
     "veryStrong": "很強"
+  },
+  "fontsize": {
+    "name": "字號換算",
+    "description": "在 px、pt 和 em 之間換算，並預覽實際大小。",
+    "hint": "em / rem 按根字號計算。螢幕預設 96 DPI，1pt ≈ 1.333px。",
+    "from": "已知",
+    "value": "數值",
+    "base": "根字號（px）",
+    "preview": "預覽文字 Aa 字號",
+    "invalid": "請填寫有效的字號。"
+  },
+  "mask": {
+    "name": "文字遮蔽",
+    "description": "一鍵隱藏文字裡的手機號、身分證、銀行卡、信箱等敏感資訊，保留部分特徵便於核對。",
+    "hint": "貼上文字，選擇要遮蔽的類型後點擊開始。號碼按完整數字串識別：身分證 → 銀行卡 → 手機號，長號優先。",
+    "input": "原始文字",
+    "output": "遮蔽結果",
+    "run": "開始遮蔽",
+    "phone": "手機號（前3後4）",
+    "idcard": "身分證（前3後4）",
+    "bankcard": "銀行卡（前4後4）",
+    "email": "信箱（保留網域）"
+  },
+  "chmod": {
+    "name": "檔案權限",
+    "description": "用勾選或三位八進位查看 Linux 檔案權限。",
+    "user": "擁有者",
+    "group": "使用者群組",
+    "other": "其他人",
+    "r": "讀",
+    "w": "寫",
+    "x": "執行",
+    "octal": "八進位",
+    "symbolic": "符號"
+  },
+  "urlparse": {
+    "name": "網址拆解",
+    "description": "把網址拆成協定、網域、路徑和查詢參數。",
+    "input": "網址",
+    "invalid": "請輸入有效網址",
+    "query": "參數"
+  },
+  "punycode": {
+    "name": "網域 Punycode",
+    "description": "國際化網域與 Punycode 互轉。",
+    "ascii": "轉為 Punycode",
+    "unicode": "轉為 Unicode",
+    "invalid": "請輸入有效的網域。"
+  },
+  "randcolor": {
+    "name": "隨機顏色",
+    "description": "隨機產生一組 HEX 顏色，方便挑配色。",
+    "count": "數量"
+  },
+  "randnum": {
+    "name": "隨機數",
+    "description": "在指定範圍內產生一組隨機整數。",
+    "min": "最小值",
+    "max": "最大值",
+    "count": "個數",
+    "unique": "不重複",
+    "invalid": "請填寫有效範圍，個數為 1–200。",
+    "uniqueErr": "不重複時，個數不能大於範圍內的整數個數。"
+  },
+  "lucky": {
+    "name": "隨機抽籤",
+    "description": "拋硬幣、擲骰子，或從名單裡抽出一項。",
+    "coin": "硬幣",
+    "dice": "骰子",
+    "flip": "拋一次",
+    "roll": "擲一次",
+    "heads": "正面",
+    "tails": "反面",
+    "list": "抽籤名單，一行一項",
+    "listHint": "每行一個選項",
+    "draw": "抽一項",
+    "empty": "請先寫至少一行選項",
+    "sample": "看電影\n出去走走\n在家休息\n點一份外送"
   }
 }

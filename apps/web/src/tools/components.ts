@@ -209,4 +209,12 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   wordcount: defineAsyncComponent(() => import("./WordCountTool.vue")),
   contrast: defineAsyncComponent(() => import("./ContrastTool.vue")),
   passcheck: defineAsyncComponent(() => import("./PassCheckTool.vue")),
+  fontsize: defineAsyncComponent(() => import("./FontSizeTool.vue")),
+  mask: defineAsyncComponent(() => import("./MaskTool.vue")),
+  chmod: defineAsyncComponent(() => import("./ChmodTool.vue")),
+  urlparse: defineAsyncComponent(() => import("./UrlparseTool.vue")),
+  punycode: defineAsyncComponent(() => import("./PunycodeTool.vue")),
+  randcolor: defineAsyncComponent(() => import("./RandColorTool.vue")),
+  randnum: defineAsyncComponent(() => import("./RandNumTool.vue")),
+  lucky: defineAsyncComponent(() => import("./LuckyTool.vue")),
 };

@@ -57,6 +57,7 @@
 | 批次 11（v0.10.0）财税劳动、贷款储蓄与法律估算 | life-tools / apps/web | — | 无新增第三方依赖（纯 TypeScript 数学估算） |
 | 批次 12（v0.10.0）生活杂项估算 | life-tools / apps/web | — | 无新增第三方依赖（纯 TypeScript 数学估算） |
 | 批次 13（v0.10.0）生活小工具、纸张与文本统计 | life-tools / apps/web | — | 无新增第三方依赖（纯 TypeScript） |
+| 批次 14（v0.10.0）字号权限、脱敏与随机小工具 | file-tools / apps/web | — | 无新增第三方依赖（旧站自有 `punycode.ts` / `text-mask.ts` 并入，MIT） |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
 - 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。

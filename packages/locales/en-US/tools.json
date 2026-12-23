@@ -2764,5 +2764,83 @@
     "ok": "Okay",
     "strong": "Strong",
     "veryStrong": "Very strong"
+  },
+  "fontsize": {
+    "name": "Font size",
+    "description": "Convert among px, pt, and em, and preview the size.",
+    "hint": "em / rem use the root size. At 96 DPI, 1pt is about 1.333px.",
+    "from": "Known",
+    "value": "Value",
+    "base": "Root size (px)",
+    "preview": "Preview Aa",
+    "invalid": "Enter a valid font size."
+  },
+  "mask": {
+    "name": "Text Masker",
+    "description": "Hide phone numbers, ID cards, bank cards and emails in text while keeping a few check digits.",
+    "hint": "Paste text, choose what to mask, then run. Digits are detected as whole runs: ID card → bank card → phone.",
+    "input": "Original text",
+    "output": "Masked result",
+    "run": "Mask now",
+    "phone": "Phone (first 3, last 4)",
+    "idcard": "ID card (first 3, last 4)",
+    "bankcard": "Bank card (first 4, last 4)",
+    "email": "Email (keep domain)"
+  },
+  "chmod": {
+    "name": "File permissions",
+    "description": "Inspect Linux file modes with checkboxes or a 3-digit octal value.",
+    "user": "Owner",
+    "group": "Group",
+    "other": "Others",
+    "r": "Read",
+    "w": "Write",
+    "x": "Execute",
+    "octal": "Octal",
+    "symbolic": "Symbolic"
+  },
+  "urlparse": {
+    "name": "URL parser",
+    "description": "Split a URL into protocol, host, path, and query parameters.",
+    "input": "URL",
+    "invalid": "Enter a valid URL",
+    "query": "Query"
+  },
+  "punycode": {
+    "name": "Punycode domains",
+    "description": "Convert IDN domains to Punycode and back.",
+    "ascii": "To Punycode",
+    "unicode": "To Unicode",
+    "invalid": "Enter a valid domain name."
+  },
+  "randcolor": {
+    "name": "Random colors",
+    "description": "Generate a set of random HEX colors for palettes.",
+    "count": "Count"
+  },
+  "randnum": {
+    "name": "Random numbers",
+    "description": "Generate random integers in a chosen range.",
+    "min": "Minimum",
+    "max": "Maximum",
+    "count": "Count",
+    "unique": "No repeats",
+    "invalid": "Enter a valid range and a count from 1 to 200.",
+    "uniqueErr": "For unique numbers, count cannot exceed the size of the range."
+  },
+  "lucky": {
+    "name": "Coin, dice, draw",
+    "description": "Flip a coin, roll a die, or pick one line from a list.",
+    "coin": "Coin",
+    "dice": "Dice",
+    "flip": "Flip",
+    "roll": "Roll",
+    "heads": "Heads",
+    "tails": "Tails",
+    "list": "Draw list, one option per line",
+    "listHint": "One option per line",
+    "draw": "Draw one",
+    "empty": "Add at least one option first",
+    "sample": "Watch a movie\nGo for a walk\nStay home\nOrder food"
   }
 }

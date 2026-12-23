@@ -2764,5 +2764,83 @@
     "ok": "一般",
     "strong": "较强",
     "veryStrong": "很强"
+  },
+  "fontsize": {
+    "name": "字号换算",
+    "description": "在 px、pt 和 em 之间换算，并预览实际大小。",
+    "hint": "em / rem 按根字号计算。屏幕默认 96 DPI，1pt ≈ 1.333px。",
+    "from": "已知",
+    "value": "数值",
+    "base": "根字号（px）",
+    "preview": "预览文字 Aa 字号",
+    "invalid": "请填写有效的字号。"
+  },
+  "mask": {
+    "name": "文本脱敏",
+    "description": "一键隐藏文本里的手机号、身份证、银行卡、邮箱等敏感信息，保留部分特征便于核对。",
+    "hint": "粘贴文本，选择要脱敏的类型后点击开始。号码按完整数字串识别：身份证 → 银行卡 → 手机号，长号优先。",
+    "input": "原始文本",
+    "output": "脱敏结果",
+    "run": "开始脱敏",
+    "phone": "手机号（前3后4）",
+    "idcard": "身份证（前3后4）",
+    "bankcard": "银行卡（前4后4）",
+    "email": "邮箱（保留域名）"
+  },
+  "chmod": {
+    "name": "文件权限",
+    "description": "用勾选或三位八进制查看 Linux 文件权限。",
+    "user": "所有者",
+    "group": "用户组",
+    "other": "其他人",
+    "r": "读",
+    "w": "写",
+    "x": "执行",
+    "octal": "八进制",
+    "symbolic": "符号"
+  },
+  "urlparse": {
+    "name": "网址拆解",
+    "description": "把网址拆成协议、域名、路径和查询参数。",
+    "input": "网址",
+    "invalid": "请输入有效网址",
+    "query": "参数"
+  },
+  "punycode": {
+    "name": "域名 Punycode",
+    "description": "国际化域名与 Punycode 互转。",
+    "ascii": "转为 Punycode",
+    "unicode": "转为 Unicode",
+    "invalid": "请输入有效的域名。"
+  },
+  "randcolor": {
+    "name": "随机颜色",
+    "description": "随机生成一组 HEX 颜色，方便挑配色。",
+    "count": "数量"
+  },
+  "randnum": {
+    "name": "随机数",
+    "description": "在指定范围内生成一组随机整数。",
+    "min": "最小值",
+    "max": "最大值",
+    "count": "个数",
+    "unique": "不重复",
+    "invalid": "请填写有效范围，个数为 1–200。",
+    "uniqueErr": "不重复时，个数不能大于范围内的整数个数。"
+  },
+  "lucky": {
+    "name": "随机抽签",
+    "description": "抛硬币、掷骰子，或从名单里抽出一项。",
+    "coin": "硬币",
+    "dice": "骰子",
+    "flip": "抛一次",
+    "roll": "掷一次",
+    "heads": "正面",
+    "tails": "反面",
+    "list": "抽签名单，一行一项",
+    "listHint": "每行一个选项",
+    "draw": "抽一项",
+    "empty": "请先写至少一行选项",
+    "sample": "看电影\n出去走走\n在家休息\n点一份外卖"
   }
 }

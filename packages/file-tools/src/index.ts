@@ -102,3 +102,24 @@ export { colorHarmony, hslToHex, type ColorHarmony } from "./color";
 export { buildMailto, decodeSafelink, stripTracking } from "./link";
 export { randomToken, type TokenKind } from "./generate";
 export { buildVcard } from "./vcard";
+export {
+  bitsValue,
+  chmodOctal,
+  chmodSymbolic,
+  drawOne,
+  flipCoin,
+  fontUnits,
+  octalToChmod,
+  parseUrlParts,
+  randomColors,
+  randomInt,
+  randomInts,
+  rollDice,
+  valueToBits,
+  type FontFrom,
+  type FontUnitsResult,
+  type RwBits,
+  type UrlParts,
+} from "./web-dev";
+export { domainToAscii, domainToUnicode, punycodeDecode, punycodeEncode } from "./punycode";
+export { DEFAULT_MASK_TYPES, maskText, type MaskTypes } from "./text-mask";
