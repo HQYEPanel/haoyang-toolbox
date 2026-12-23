@@ -1,0 +1,302 @@
+{
+  "updatedAt": "2026-11-03",
+  "note": "Static curated public service numbers. Not live directory sync.",
+  "items": [
+    {
+      "id": "gov-12345",
+      "cat": "gov",
+      "name": "政务服务便民热线",
+      "nameTw": "政務服務便民熱線",
+      "nameEn": "Government service hotline",
+      "number": "12345"
+    },
+    {
+      "id": "gov-110",
+      "cat": "gov",
+      "name": "报警",
+      "nameTw": "報警",
+      "nameEn": "Police",
+      "number": "110"
+    },
+    {
+      "id": "gov-119",
+      "cat": "gov",
+      "name": "火警",
+      "nameTw": "火警",
+      "nameEn": "Fire",
+      "number": "119"
+    },
+    {
+      "id": "gov-120",
+      "cat": "gov",
+      "name": "急救",
+      "nameTw": "急救",
+      "nameEn": "Ambulance",
+      "number": "120"
+    },
+    {
+      "id": "gov-122",
+      "cat": "gov",
+      "name": "交通事故报警",
+      "nameTw": "交通事故報警",
+      "nameEn": "Traffic accident",
+      "number": "122"
+    },
+    {
+      "id": "gov-119-fire",
+      "cat": "gov",
+      "name": "消防救援",
+      "nameTw": "消防救援",
+      "nameEn": "Fire rescue",
+      "number": "119"
+    },
+    {
+      "id": "gov-12315",
+      "cat": "gov",
+      "name": "市场监管投诉举报",
+      "nameTw": "市場監管投訴舉報",
+      "nameEn": "Market regulation complaints",
+      "number": "12315"
+    },
+    {
+      "id": "gov-12328",
+      "cat": "gov",
+      "name": "交通运输服务监督",
+      "nameTw": "交通運輸服務監督",
+      "nameEn": "Transport supervision",
+      "number": "12328"
+    },
+    {
+      "id": "gov-12333",
+      "cat": "gov",
+      "name": "人力资源社会保障",
+      "nameTw": "人力資源社會保障",
+      "nameEn": "HR & social security",
+      "number": "12333"
+    },
+    {
+      "id": "gov-12348",
+      "cat": "gov",
+      "name": "法律援助",
+      "nameTw": "法律援助",
+      "nameEn": "Legal aid",
+      "number": "12348"
+    },
+    {
+      "id": "gov-12369",
+      "cat": "gov",
+      "name": "环保举报",
+      "nameTw": "環保舉報",
+      "nameEn": "Environment tip line",
+      "number": "12369"
+    },
+    {
+      "id": "gov-12320",
+      "cat": "gov",
+      "name": "公共卫生热线",
+      "nameTw": "公共衛生熱線",
+      "nameEn": "Public health",
+      "number": "12320"
+    },
+    {
+      "id": "tel-10086",
+      "cat": "telecom",
+      "name": "中国移动",
+      "nameTw": "中國移動",
+      "nameEn": "China Mobile",
+      "number": "10086"
+    },
+    {
+      "id": "tel-10010",
+      "cat": "telecom",
+      "name": "中国联通",
+      "nameTw": "中國聯通",
+      "nameEn": "China Unicom",
+      "number": "10010"
+    },
+    {
+      "id": "tel-10000",
+      "cat": "telecom",
+      "name": "中国电信",
+      "nameTw": "中國電信",
+      "nameEn": "China Telecom",
+      "number": "10000"
+    },
+    {
+      "id": "tel-10099",
+      "cat": "telecom",
+      "name": "中国广电",
+      "nameTw": "中國廣電",
+      "nameEn": "China Broadnet",
+      "number": "10099"
+    },
+    {
+      "id": "bank-95588",
+      "cat": "bank",
+      "name": "工商银行",
+      "nameTw": "工商銀行",
+      "nameEn": "ICBC",
+      "number": "95588"
+    },
+    {
+      "id": "bank-95599",
+      "cat": "bank",
+      "name": "农业银行",
+      "nameTw": "農業銀行",
+      "nameEn": "ABC",
+      "number": "95599"
+    },
+    {
+      "id": "bank-95566",
+      "cat": "bank",
+      "name": "中国银行",
+      "nameTw": "中國銀行",
+      "nameEn": "Bank of China",
+      "number": "95566"
+    },
+    {
+      "id": "bank-95533",
+      "cat": "bank",
+      "name": "建设银行",
+      "nameTw": "建設銀行",
+      "nameEn": "CCB",
+      "number": "95533"
+    },
+    {
+      "id": "bank-95559",
+      "cat": "bank",
+      "name": "交通银行",
+      "nameTw": "交通銀行",
+      "nameEn": "Bank of Communications",
+      "number": "95559"
+    },
+    {
+      "id": "bank-95555",
+      "cat": "bank",
+      "name": "招商银行",
+      "nameTw": "招商銀行",
+      "nameEn": "CMB",
+      "number": "95555"
+    },
+    {
+      "id": "bank-95558",
+      "cat": "bank",
+      "name": "中信银行",
+      "nameTw": "中信銀行",
+      "nameEn": "CITIC Bank",
+      "number": "95558"
+    },
+    {
+      "id": "bank-95568",
+      "cat": "bank",
+      "name": "民生银行",
+      "nameTw": "民生銀行",
+      "nameEn": "CMBC",
+      "number": "95568"
+    },
+    {
+      "id": "bank-95561",
+      "cat": "bank",
+      "name": "兴业银行",
+      "nameTw": "興業銀行",
+      "nameEn": "CIB",
+      "number": "95561"
+    },
+    {
+      "id": "bank-95528",
+      "cat": "bank",
+      "name": "浦发银行",
+      "nameTw": "浦發銀行",
+      "nameEn": "SPDB",
+      "number": "95528"
+    },
+    {
+      "id": "bank-95508",
+      "cat": "bank",
+      "name": "广发银行",
+      "nameTw": "廣發銀行",
+      "nameEn": "CGB",
+      "number": "95508"
+    },
+    {
+      "id": "bank-95511",
+      "cat": "bank",
+      "name": "平安银行",
+      "nameTw": "平安銀行",
+      "nameEn": "Ping An Bank",
+      "number": "95511"
+    },
+    {
+      "id": "bank-95580",
+      "cat": "bank",
+      "name": "邮政储蓄银行",
+      "nameTw": "郵政儲蓄銀行",
+      "nameEn": "PSBC",
+      "number": "95580"
+    },
+    {
+      "id": "util-95598",
+      "cat": "utility",
+      "name": "国家电网供电服务",
+      "nameTw": "國家電網供電服務",
+      "nameEn": "State Grid power",
+      "number": "95598"
+    },
+    {
+      "id": "util-96777",
+      "cat": "utility",
+      "name": "部分地区燃气服务（示例）",
+      "nameTw": "部分地區燃氣服務（示例）",
+      "nameEn": "Gas service (example)",
+      "number": "96777"
+    },
+    {
+      "id": "util-96116",
+      "cat": "utility",
+      "name": "部分城市水务热线（示例）",
+      "nameTw": "部分城市水務熱線（示例）",
+      "nameEn": "Water service (example)",
+      "number": "96116"
+    },
+    {
+      "id": "util-12122",
+      "cat": "utility",
+      "name": "高速公路救援（示例）",
+      "nameTw": "高速公路救援（示例）",
+      "nameEn": "Highway rescue (example)",
+      "number": "12122"
+    },
+    {
+      "id": "util-95105",
+      "cat": "utility",
+      "name": "中国石油客服（示例）",
+      "nameTw": "中國石油客服（示例）",
+      "nameEn": "PetroChina (example)",
+      "number": "95105"
+    },
+    {
+      "id": "util-95500",
+      "cat": "utility",
+      "name": "太平洋保险",
+      "nameTw": "太平洋保險",
+      "nameEn": "CPIC",
+      "number": "95500"
+    },
+    {
+      "id": "util-95518",
+      "cat": "utility",
+      "name": "中国人保",
+      "nameTw": "中國人保",
+      "nameEn": "PICC",
+      "number": "95518"
+    },
+    {
+      "id": "util-95519",
+      "cat": "utility",
+      "name": "中国人寿",
+      "nameTw": "中國人壽",
+      "nameEn": "China Life",
+      "number": "95519"
+    }
+  ]
+}

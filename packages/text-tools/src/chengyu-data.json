@@ -1,0 +1,2634 @@
+{
+  "updatedAt": "2026-11-04",
+  "note": "常用成语示例库（本地精选，非全库）",
+  "items": [
+    {
+      "word": "一心一意",
+      "pinyin": "yī xīn yī yì",
+      "meaning": "心思意念专一，没有杂念。",
+      "example": "他一心一意地准备考试。"
+    },
+    {
+      "word": "三心二意",
+      "pinyin": "sān xīn èr yì",
+      "meaning": "意志不坚定，犹豫不决。",
+      "example": "做事不要三心二意。"
+    },
+    {
+      "word": "四面八方",
+      "pinyin": "sì miàn bā fāng",
+      "meaning": "各个方向、各个方面。",
+      "example": "游客从四面八方赶来。"
+    },
+    {
+      "word": "五光十色",
+      "pinyin": "wǔ guāng shí sè",
+      "meaning": "色彩鲜艳，花样繁多。",
+      "example": "夜市五光十色。"
+    },
+    {
+      "word": "七上八下",
+      "pinyin": "qī shàng bā xià",
+      "meaning": "心里慌乱不安。",
+      "example": "他心里七上八下。"
+    },
+    {
+      "word": "九牛一毛",
+      "pinyin": "jiǔ niú yī máo",
+      "meaning": "极大数量中的极小量。",
+      "example": "这点钱对他只是九牛一毛。"
+    },
+    {
+      "word": "十全十美",
+      "pinyin": "shí quán shí měi",
+      "meaning": "完美无缺。",
+      "example": "世上难有十全十美的事。"
+    },
+    {
+      "word": "百发百中",
+      "pinyin": "bǎi fā bǎi zhòng",
+      "meaning": "射箭或做事非常准。",
+      "example": "他投篮几乎百发百中。"
+    },
+    {
+      "word": "千方百计",
+      "pinyin": "qiān fāng bǎi jì",
+      "meaning": "想尽一切办法。",
+      "example": "父母千方百计供孩子上学。"
+    },
+    {
+      "word": "万无一失",
+      "pinyin": "wàn wú yī shī",
+      "meaning": "绝对不会出差错。",
+      "example": "方案要确保万无一失。"
+    },
+    {
+      "word": "一见钟情",
+      "pinyin": "yī jiàn zhōng qíng",
+      "meaning": "初次见面就产生爱情。",
+      "example": "两人一见钟情。"
+    },
+    {
+      "word": "一举两得",
+      "pinyin": "yī jǔ liǎng dé",
+      "meaning": "做一件事得到两方面的好处。",
+      "example": "骑车上班一举两得。"
+    },
+    {
+      "word": "一帆风顺",
+      "pinyin": "yī fān fēng shùn",
+      "meaning": "比喻非常顺利。",
+      "example": "祝你旅途一帆风顺。"
+    },
+    {
+      "word": "一鸣惊人",
+      "pinyin": "yī míng jīng rén",
+      "meaning": "平时默默无闻，突然做出惊人成绩。",
+      "example": "他一鸣惊人拿了冠军。"
+    },
+    {
+      "word": "一诺千金",
+      "pinyin": "yī nuò qiān jīn",
+      "meaning": "答应的事一定做到。",
+      "example": "做人要一诺千金。"
+    },
+    {
+      "word": "一丝不苟",
+      "pinyin": "yī sī bù gǒu",
+      "meaning": "做事认真细致，一点儿不马虎。",
+      "example": "她工作一丝不苟。"
+    },
+    {
+      "word": "一目了然",
+      "pinyin": "yī mù liǎo rán",
+      "meaning": "一眼就能看清楚。",
+      "example": "图表让数据一目了然。"
+    },
+    {
+      "word": "一针见血",
+      "pinyin": "yī zhēn jiàn xiě",
+      "meaning": "说话直截了当，切中要害。",
+      "example": "他的批评一针见血。"
+    },
+    {
+      "word": "一成不变",
+      "pinyin": "yī chéng bù biàn",
+      "meaning": "一经形成，不再改变。",
+      "example": "规则并非一成不变。"
+    },
+    {
+      "word": "一视同仁",
+      "pinyin": "yī shì tóng rén",
+      "meaning": "同等对待，不加区别。",
+      "example": "老师应对学生一视同仁。"
+    },
+    {
+      "word": "二龙戏珠",
+      "pinyin": "èr lóng xì zhū",
+      "meaning": "两条龙抢珠的装饰图案。",
+      "example": "门楣雕着二龙戏珠。"
+    },
+    {
+      "word": "两全其美",
+      "pinyin": "liǎng quán qí měi",
+      "meaning": "做一件事顾全两方面。",
+      "example": "这样安排两全其美。"
+    },
+    {
+      "word": "两袖清风",
+      "pinyin": "liǎng xiù qīng fēng",
+      "meaning": "为官清廉，没有贪腐。",
+      "example": "他为官两袖清风。"
+    },
+    {
+      "word": "三顾茅庐",
+      "pinyin": "sān gù máo lú",
+      "meaning": "诚心诚意一再邀请。",
+      "example": "老板三顾茅庐请他出山。"
+    },
+    {
+      "word": "三思而行",
+      "pinyin": "sān sī ér xíng",
+      "meaning": "反复考虑后再行动。",
+      "example": "重大决定要三思而行。"
+    },
+    {
+      "word": "三省吾身",
+      "pinyin": "sān xǐng wú shēn",
+      "meaning": "多次自我反省。",
+      "example": "君子每日三省吾身。"
+    },
+    {
+      "word": "三生有幸",
+      "pinyin": "sān shēng yǒu xìng",
+      "meaning": "极为幸运。",
+      "example": "能遇见您真是三生有幸。"
+    },
+    {
+      "word": "三言两语",
+      "pinyin": "sān yán liǎng yǔ",
+      "meaning": "很少的几句话。",
+      "example": "三言两语说不清楚。"
+    },
+    {
+      "word": "四面楚歌",
+      "pinyin": "sì miàn chǔ gē",
+      "meaning": "四面受敌，孤立无援。",
+      "example": "公司陷入四面楚歌。"
+    },
+    {
+      "word": "四通八达",
+      "pinyin": "sì tōng bā dá",
+      "meaning": "交通非常便利。",
+      "example": "这座城四通八达。"
+    },
+    {
+      "word": "五湖四海",
+      "pinyin": "wǔ hú sì hǎi",
+      "meaning": "全国各地，世界各地。",
+      "example": "朋友来自五湖四海。"
+    },
+    {
+      "word": "五花八门",
+      "pinyin": "wǔ huā bā mén",
+      "meaning": "花样繁多，各式各样。",
+      "example": "商品五花八门。"
+    },
+    {
+      "word": "六神无主",
+      "pinyin": "liù shén wú zhǔ",
+      "meaning": "惊慌失措，不知怎么办。",
+      "example": "突如其来的消息让他六神无主。"
+    },
+    {
+      "word": "七嘴八舌",
+      "pinyin": "qī zuǐ bā shé",
+      "meaning": "你一言我一语，人多嘴杂。",
+      "example": "大家七嘴八舌讨论起来。"
+    },
+    {
+      "word": "八面玲珑",
+      "pinyin": "bā miàn líng lóng",
+      "meaning": "处事圆滑，各方面都应付得好。",
+      "example": "他为人八面玲珑。"
+    },
+    {
+      "word": "九死一生",
+      "pinyin": "jiǔ sǐ yī shēng",
+      "meaning": "经历极大危险而幸存。",
+      "example": "他从火灾中九死一生逃出。"
+    },
+    {
+      "word": "十拿九稳",
+      "pinyin": "shí ná jiǔ wěn",
+      "meaning": "很有把握。",
+      "example": "这场比赛他们十拿九稳。"
+    },
+    {
+      "word": "百折不挠",
+      "pinyin": "bǎi zhé bù náo",
+      "meaning": "意志坚强，不因挫折屈服。",
+      "example": "她百折不挠继续研究。"
+    },
+    {
+      "word": "百年树人",
+      "pinyin": "bǎi nián shù rén",
+      "meaning": "培养人才需要很长时间。",
+      "example": "教育是百年树人的事业。"
+    },
+    {
+      "word": "千钧一发",
+      "pinyin": "qiān jūn yī fà",
+      "meaning": "情况万分危急。",
+      "example": "千钧一发之际他出手相救。"
+    },
+    {
+      "word": "千载难逢",
+      "pinyin": "qiān zǎi nán féng",
+      "meaning": "机会极其难得。",
+      "example": "这是千载难逢的机会。"
+    },
+    {
+      "word": "万众一心",
+      "pinyin": "wàn zhòng yī xīn",
+      "meaning": "大家团结一致。",
+      "example": "全国人民万众一心。"
+    },
+    {
+      "word": "万紫千红",
+      "pinyin": "wàn zǐ qiān hóng",
+      "meaning": "百花齐放，色彩缤纷。",
+      "example": "春天万紫千红。"
+    },
+    {
+      "word": "守株待兔",
+      "pinyin": "shǒu zhū dài tù",
+      "meaning": "妄想不劳而获。",
+      "example": "不能守株待兔等机会。"
+    },
+    {
+      "word": "画蛇添足",
+      "pinyin": "huà shé tiān zú",
+      "meaning": "多此一举，反而坏事。",
+      "example": "解释太多反而画蛇添足。"
+    },
+    {
+      "word": "亡羊补牢",
+      "pinyin": "wáng yáng bǔ láo",
+      "meaning": "出了问题及时补救还不算晚。",
+      "example": "现在改正还来得及，亡羊补牢。"
+    },
+    {
+      "word": "掩耳盗铃",
+      "pinyin": "yǎn ěr dào líng",
+      "meaning": "自己欺骗自己。",
+      "example": "这样做无异于掩耳盗铃。"
+    },
+    {
+      "word": "狐假虎威",
+      "pinyin": "hú jiǎ hǔ wēi",
+      "meaning": "借别人势力欺压人。",
+      "example": "他不过是狐假虎威。"
+    },
+    {
+      "word": "井底之蛙",
+      "pinyin": "jǐng dǐ zhī wā",
+      "meaning": "见识短浅的人。",
+      "example": "别做井底之蛙。"
+    },
+    {
+      "word": "对牛弹琴",
+      "pinyin": "duì niú tán qín",
+      "meaning": "对不懂的人讲深奥道理。",
+      "example": "跟他讲这些简直对牛弹琴。"
+    },
+    {
+      "word": "刻舟求剑",
+      "pinyin": "kè zhōu qiú jiàn",
+      "meaning": "办事刻板，不知变通。",
+      "example": "时代变了，不能刻舟求剑。"
+    },
+    {
+      "word": "杯弓蛇影",
+      "pinyin": "bēi gōng shé yǐng",
+      "meaning": "疑神疑鬼，自相惊扰。",
+      "example": "别杯弓蛇影吓唬自己。"
+    },
+    {
+      "word": "杞人忧天",
+      "pinyin": "qǐ rén yōu tiān",
+      "meaning": "不必要的或无根据的忧虑。",
+      "example": "你别杞人忧天了。"
+    },
+    {
+      "word": "愚公移山",
+      "pinyin": "yú gōng yí shān",
+      "meaning": "做事有毅力，不怕困难。",
+      "example": "要用愚公移山的精神。"
+    },
+    {
+      "word": "精卫填海",
+      "pinyin": "jīng wèi tián hǎi",
+      "meaning": "意志坚定，不畏艰难。",
+      "example": "她有精卫填海般的决心。"
+    },
+    {
+      "word": "女娲补天",
+      "pinyin": "nǚ wā bǔ tiān",
+      "meaning": "神话中补天救世。",
+      "example": "传说女娲补天。"
+    },
+    {
+      "word": "开天辟地",
+      "pinyin": "kāi tiān pì dì",
+      "meaning": "前所未有的伟大事业。",
+      "example": "这是开天辟地的创举。"
+    },
+    {
+      "word": "天长地久",
+      "pinyin": "tiān cháng dì jiǔ",
+      "meaning": "时间长久，永远不变。",
+      "example": "祝你们友谊天长地久。"
+    },
+    {
+      "word": "天涯海角",
+      "pinyin": "tiān yá hǎi jiǎo",
+      "meaning": "极远的地方。",
+      "example": "即使天涯海角也要找到。"
+    },
+    {
+      "word": "天花乱坠",
+      "pinyin": "tiān huā luàn zhuì",
+      "meaning": "话说得极为动听夸张。",
+      "example": "他把产品说得天花乱坠。"
+    },
+    {
+      "word": "天衣无缝",
+      "pinyin": "tiān yī wú fèng",
+      "meaning": "事物周密完善，找不出毛病。",
+      "example": "计划做得天衣无缝。"
+    },
+    {
+      "word": "天经地义",
+      "pinyin": "tiān jīng dì yì",
+      "meaning": "理所当然，不容怀疑。",
+      "example": "赡养父母是天经地义。"
+    },
+    {
+      "word": "地大物博",
+      "pinyin": "dì dà wù bó",
+      "meaning": "疆域辽阔，物产丰富。",
+      "example": "中国地大物博。"
+    },
+    {
+      "word": "人山人海",
+      "pinyin": "rén shān rén hǎi",
+      "meaning": "人聚集得非常多。",
+      "example": "广场上人山人海。"
+    },
+    {
+      "word": "人声鼎沸",
+      "pinyin": "rén shēng dǐng fèi",
+      "meaning": "人群喧闹，像水在锅里沸腾。",
+      "example": "市场里人声鼎沸。"
+    },
+    {
+      "word": "人满为患",
+      "pinyin": "rén mǎn wéi huàn",
+      "meaning": "人太多造成困难。",
+      "example": "景区人满为患。"
+    },
+    {
+      "word": "人云亦云",
+      "pinyin": "rén yún yì yún",
+      "meaning": "没有主见，随声附和。",
+      "example": "写文章不要人云亦云。"
+    },
+    {
+      "word": "人才济济",
+      "pinyin": "rén cái jǐ jǐ",
+      "meaning": "有才能的人很多。",
+      "example": "公司人才济济。"
+    },
+    {
+      "word": "以人为本",
+      "pinyin": "yǐ rén wéi běn",
+      "meaning": "把人的利益放在首位。",
+      "example": "管理要以人为本。"
+    },
+    {
+      "word": "以身作则",
+      "pinyin": "yǐ shēn zuò zé",
+      "meaning": "用自己的行动做榜样。",
+      "example": "领导要以身作则。"
+    },
+    {
+      "word": "以德服人",
+      "pinyin": "yǐ dé fú rén",
+      "meaning": "用道德使人信服。",
+      "example": "他主张以德服人。"
+    },
+    {
+      "word": "以卵击石",
+      "pinyin": "yǐ luǎn jī shí",
+      "meaning": "自不量力。",
+      "example": "以卵击石必败无疑。"
+    },
+    {
+      "word": "以毒攻毒",
+      "pinyin": "yǐ dú gōng dú",
+      "meaning": "用对方的办法对付对方。",
+      "example": "有时需要以毒攻毒。"
+    },
+    {
+      "word": "以逸待劳",
+      "pinyin": "yǐ yì dài láo",
+      "meaning": "养精蓄锐，等待对方疲劳。",
+      "example": "采取以逸待劳策略。"
+    },
+    {
+      "word": "不可思议",
+      "pinyin": "bù kě sī yì",
+      "meaning": "无法想象，难以理解。",
+      "example": "变化快得不可思议。"
+    },
+    {
+      "word": "不可一世",
+      "pinyin": "bù kě yī shì",
+      "meaning": "自以为了不起。",
+      "example": "他成功后变得不可一世。"
+    },
+    {
+      "word": "不可开交",
+      "pinyin": "bù kě kāi jiāo",
+      "meaning": "无法摆脱或结束。",
+      "example": "忙得不可开交。"
+    },
+    {
+      "word": "不约而同",
+      "pinyin": "bù yuē ér tóng",
+      "meaning": "没有约定而行动一致。",
+      "example": "大家不约而同站起来。"
+    },
+    {
+      "word": "不耻下问",
+      "pinyin": "bù chǐ xià wèn",
+      "meaning": "乐于向地位低的人请教。",
+      "example": "他虚心好学，不耻下问。"
+    },
+    {
+      "word": "不求甚解",
+      "pinyin": "bù qiú shèn jiě",
+      "meaning": "只求懂个大概，不求深入。",
+      "example": "读书不能只满足于不求甚解。"
+    },
+    {
+      "word": "不拘一格",
+      "pinyin": "bù jū yī gé",
+      "meaning": "不局限于一种规格。",
+      "example": "选才要不拘一格。"
+    },
+    {
+      "word": "不卑不亢",
+      "pinyin": "bù bēi bù kàng",
+      "meaning": "既不自卑也不傲慢。",
+      "example": "他待人接物不卑不亢。"
+    },
+    {
+      "word": "不速之客",
+      "pinyin": "bù sù zhī kè",
+      "meaning": "没有邀请突然到来的客人。",
+      "example": "门外来了一位不速之客。"
+    },
+    {
+      "word": "不翼而飞",
+      "pinyin": "bù yì ér fēi",
+      "meaning": "东西突然不见了。",
+      "example": "钱包不翼而飞。"
+    },
+    {
+      "word": "不辞而别",
+      "pinyin": "bù cí ér bié",
+      "meaning": "没有告别就离开。",
+      "example": "他不辞而别离开了。"
+    },
+    {
+      "word": "不劳而获",
+      "pinyin": "bù láo ér huò",
+      "meaning": "自己不劳动而取得成果。",
+      "example": "不能指望不劳而获。"
+    },
+    {
+      "word": "不屈不挠",
+      "pinyin": "bù qū bù náo",
+      "meaning": "意志坚定，不屈服。",
+      "example": "她不屈不挠地抗争。"
+    },
+    {
+      "word": "不慌不忙",
+      "pinyin": "bù huāng bù máng",
+      "meaning": "沉着镇定。",
+      "example": "他不慌不忙地回答。"
+    },
+    {
+      "word": "不闻不问",
+      "pinyin": "bù wén bù wèn",
+      "meaning": "漠不关心。",
+      "example": "对集体事务他不闻不问。"
+    },
+    {
+      "word": "不知所措",
+      "pinyin": "bù zhī suǒ cuò",
+      "meaning": "不知道怎么办才好。",
+      "example": "突如其来的场面让她不知所措。"
+    },
+    {
+      "word": "不以为然",
+      "pinyin": "bù yǐ wéi rán",
+      "meaning": "不认为是对的，表示不同意。",
+      "example": "他对这个建议不以为然。"
+    },
+    {
+      "word": "不胜枚举",
+      "pinyin": "bù shèng méi jǔ",
+      "meaning": "无法一一列举，形容很多。",
+      "example": "类似例子不胜枚举。"
+    },
+    {
+      "word": "不胫而走",
+      "pinyin": "bù jìng ér zǒu",
+      "meaning": "消息迅速传播。",
+      "example": "消息不胫而走。"
+    },
+    {
+      "word": "不谋而合",
+      "pinyin": "bù móu ér hé",
+      "meaning": "事先没有商量而意见一致。",
+      "example": "两人想法不谋而合。"
+    },
+    {
+      "word": "不择手段",
+      "pinyin": "bù zé shǒu duàn",
+      "meaning": "为达目的什么手段都用。",
+      "example": "他为升职不择手段。"
+    },
+    {
+      "word": "不寒而栗",
+      "pinyin": "bù hán ér lì",
+      "meaning": "不冷而发抖，形容恐惧。",
+      "example": "那段经历让人不寒而栗。"
+    },
+    {
+      "word": "不告而别",
+      "pinyin": "bù gào ér bié",
+      "meaning": "没有告知就离开。",
+      "example": "他不告而别回了老家。"
+    },
+    {
+      "word": "不期而遇",
+      "pinyin": "bù qī ér yù",
+      "meaning": "没有约定而意外相遇。",
+      "example": "街头不期而遇老朋友。"
+    },
+    {
+      "word": "东山再起",
+      "pinyin": "dōng shān zài qǐ",
+      "meaning": "失败后重新得势。",
+      "example": "球队誓要东山再起。"
+    },
+    {
+      "word": "东张西望",
+      "pinyin": "dōng zhāng xī wàng",
+      "meaning": "到处看，注意力不集中。",
+      "example": "课堂上不要东张西望。"
+    },
+    {
+      "word": "东窗事发",
+      "pinyin": "dōng chuāng shì fā",
+      "meaning": "阴谋或坏事败露。",
+      "example": "他贪污的东窗事发了。"
+    },
+    {
+      "word": "中流砥柱",
+      "pinyin": "zhōng liú dǐ zhù",
+      "meaning": "起支柱作用的人或力量。",
+      "example": "他是团队的中流砥柱。"
+    },
+    {
+      "word": "临危不惧",
+      "pinyin": "lín wēi bù jù",
+      "meaning": "遇到危险毫不畏惧。",
+      "example": "消防员临危不惧。"
+    },
+    {
+      "word": "临阵磨枪",
+      "pinyin": "lín zhèn mó qiāng",
+      "meaning": "事到临头才匆忙准备。",
+      "example": "别总是临阵磨枪。"
+    },
+    {
+      "word": "乐不思蜀",
+      "pinyin": "lè bù sī shǔ",
+      "meaning": "快乐得忘了本或故乡。",
+      "example": "玩得乐不思蜀。"
+    },
+    {
+      "word": "乐极生悲",
+      "pinyin": "lè jí shēng bēi",
+      "meaning": "高兴到极点转而发生不幸。",
+      "example": "狂欢时要注意乐极生悲。"
+    },
+    {
+      "word": "乘风破浪",
+      "pinyin": "chéng fēng pò làng",
+      "meaning": "志向远大，排除困难前进。",
+      "example": "青年应乘风破浪。"
+    },
+    {
+      "word": "习以为常",
+      "pinyin": "xí yǐ wéi cháng",
+      "meaning": "经常做便成了习惯。",
+      "example": "加班对他已习以为常。"
+    },
+    {
+      "word": "争先恐后",
+      "pinyin": "zhēng xiān kǒng hòu",
+      "meaning": "争着向前，唯恐落后。",
+      "example": "大家争先恐后报名。"
+    },
+    {
+      "word": "事半功倍",
+      "pinyin": "shì bàn gōng bèi",
+      "meaning": "费力小而收效大。",
+      "example": "方法对了就能事半功倍。"
+    },
+    {
+      "word": "事倍功半",
+      "pinyin": "shì bèi gōng bàn",
+      "meaning": "费力大而收效小。",
+      "example": "盲目努力往往事倍功半。"
+    },
+    {
+      "word": "事与愿违",
+      "pinyin": "shì yǔ yuàn wéi",
+      "meaning": "事情的发展与愿望相反。",
+      "example": "努力过后仍事与愿违。"
+    },
+    {
+      "word": "事在人为",
+      "pinyin": "shì zài rén wéi",
+      "meaning": "事情成败取决于人的努力。",
+      "example": "别灰心，事在人为。"
+    },
+    {
+      "word": "井井有条",
+      "pinyin": "jǐng jǐng yǒu tiáo",
+      "meaning": "整齐有条理。",
+      "example": "房间收拾得井井有条。"
+    },
+    {
+      "word": "从容不迫",
+      "pinyin": "cóng róng bù pò",
+      "meaning": "不慌不忙，沉着镇定。",
+      "example": "他从容不迫地应对。"
+    },
+    {
+      "word": "从头至尾",
+      "pinyin": "cóng tóu zhì wěi",
+      "meaning": "自始至终。",
+      "example": "他把经过从头至尾说了一遍。"
+    },
+    {
+      "word": "仗义执言",
+      "pinyin": "zhàng yì zhí yán",
+      "meaning": "为了正义说公道话。",
+      "example": "他敢于仗义执言。"
+    },
+    {
+      "word": "任劳任怨",
+      "pinyin": "rèn láo rèn yuàn",
+      "meaning": "做事不辞辛苦，不怕埋怨。",
+      "example": "她任劳任怨地照顾家人。"
+    },
+    {
+      "word": "优柔寡断",
+      "pinyin": "yōu róu guǎ duàn",
+      "meaning": "做事犹豫，不果断。",
+      "example": "领导最忌优柔寡断。"
+    },
+    {
+      "word": "侃侃而谈",
+      "pinyin": "kǎn kǎn ér tán",
+      "meaning": "理直气壮、从容不迫地谈话。",
+      "example": "他在会上侃侃而谈。"
+    },
+    {
+      "word": "依依不舍",
+      "pinyin": "yī yī bù shě",
+      "meaning": "非常留恋，舍不得离开。",
+      "example": "分别时大家依依不舍。"
+    },
+    {
+      "word": "信手拈来",
+      "pinyin": "xìn shǒu niān lái",
+      "meaning": "随手拿来，形容写作用典自如。",
+      "example": "他的例子信手拈来。"
+    },
+    {
+      "word": "信誓旦旦",
+      "pinyin": "xìn shì dàn dàn",
+      "meaning": "誓言诚恳可信。",
+      "example": "他信誓旦旦保证改过。"
+    },
+    {
+      "word": "修身齐家",
+      "pinyin": "xiū shēn qí jiā",
+      "meaning": "修养自身、管理好家庭。",
+      "example": "古人讲修身齐家治国平天下。"
+    },
+    {
+      "word": "健步如飞",
+      "pinyin": "jiàn bù rú fēi",
+      "meaning": "走路又快又稳。",
+      "example": "老人依然健步如飞。"
+    },
+    {
+      "word": "光明正大",
+      "pinyin": "guāng míng zhèng dà",
+      "meaning": "心地光明，言行正派。",
+      "example": "做人要光明正大。"
+    },
+    {
+      "word": "光明磊落",
+      "pinyin": "guāng míng lěi luò",
+      "meaning": "胸怀坦白，正大光明。",
+      "example": "他一生光明磊落。"
+    },
+    {
+      "word": "光阴似箭",
+      "pinyin": "guāng yīn sì jiàn",
+      "meaning": "时间过得极快。",
+      "example": "光阴似箭，转眼又一年。"
+    },
+    {
+      "word": "全心全意",
+      "pinyin": "quán xīn quán yì",
+      "meaning": "投入全部精力。",
+      "example": "全心全意为人民服务。"
+    },
+    {
+      "word": "全力以赴",
+      "pinyin": "quán lì yǐ fù",
+      "meaning": "把全部力量都投进去。",
+      "example": "比赛要全力以赴。"
+    },
+    {
+      "word": "全神贯注",
+      "pinyin": "quán shén guàn zhù",
+      "meaning": "精神高度集中。",
+      "example": "他全神贯注地听讲。"
+    },
+    {
+      "word": "再接再厉",
+      "pinyin": "zài jiē zài lì",
+      "meaning": "继续努力，再加一把劲。",
+      "example": "取得成绩后要再接再厉。"
+    },
+    {
+      "word": "冰清玉洁",
+      "pinyin": "bīng qīng yù jié",
+      "meaning": "品格高尚纯洁。",
+      "example": "她为人冰清玉洁。"
+    },
+    {
+      "word": "冷嘲热讽",
+      "pinyin": "lěng cháo rè fěng",
+      "meaning": "尖酸刻薄地嘲笑讽刺。",
+      "example": "别对人冷嘲热讽。"
+    },
+    {
+      "word": "出口成章",
+      "pinyin": "chū kǒu chéng zhāng",
+      "meaning": "话说出来就是文章，形容文思敏捷。",
+      "example": "他口才好，出口成章。"
+    },
+    {
+      "word": "出类拔萃",
+      "pinyin": "chū lèi bá cuì",
+      "meaning": "超出同类，卓越出众。",
+      "example": "他是出类拔萃的人才。"
+    },
+    {
+      "word": "出奇制胜",
+      "pinyin": "chū qí zhì shèng",
+      "meaning": "用奇妙方法取胜。",
+      "example": "球队靠出奇制胜赢下比赛。"
+    },
+    {
+      "word": "出人头地",
+      "pinyin": "chū rén tóu dì",
+      "meaning": "超出一般人，有所成就。",
+      "example": "父母盼他出人头地。"
+    },
+    {
+      "word": "分秒必争",
+      "pinyin": "fēn miǎo bì zhēng",
+      "meaning": "时间抓得很紧。",
+      "example": "冲刺阶段要分秒必争。"
+    },
+    {
+      "word": "分道扬镳",
+      "pinyin": "fēn dào yáng biāo",
+      "meaning": "各走各的路。",
+      "example": "两人最终分道扬镳。"
+    },
+    {
+      "word": "切磋琢磨",
+      "pinyin": "qiē cuō zhuó mó",
+      "meaning": "互相研讨，取长补短。",
+      "example": "同学之间常切磋琢磨。"
+    },
+    {
+      "word": "别出心裁",
+      "pinyin": "bié chū xīn cái",
+      "meaning": "独创一格，与众不同。",
+      "example": "设计别出心裁。"
+    },
+    {
+      "word": "别具一格",
+      "pinyin": "bié jù yī gé",
+      "meaning": "另有一种风格。",
+      "example": "这座建筑别具一格。"
+    },
+    {
+      "word": "刻苦耐劳",
+      "pinyin": "kè kǔ nài láo",
+      "meaning": "能吃苦，不怕累。",
+      "example": "他一向刻苦耐劳。"
+    },
+    {
+      "word": "前功尽弃",
+      "pinyin": "qián gōng jìn qì",
+      "meaning": "以前的努力全部白费。",
+      "example": "坚持不住就会前功尽弃。"
+    },
+    {
+      "word": "前车之鉴",
+      "pinyin": "qián chē zhī jiàn",
+      "meaning": "前人的失败可作教训。",
+      "example": "要以失败为前车之鉴。"
+    },
+    {
+      "word": "前仆后继",
+      "pinyin": "qián pū hòu jì",
+      "meaning": "前面倒下后面跟上去，英勇奋斗。",
+      "example": "先烈前仆后继。"
+    },
+    {
+      "word": "功亏一篑",
+      "pinyin": "gōng kuī yī kuì",
+      "meaning": "只差最后一点未能成功。",
+      "example": "项目差点功亏一篑。"
+    },
+    {
+      "word": "功成名就",
+      "pinyin": "gōng chéng míng jiù",
+      "meaning": "功业建成，名声成就。",
+      "example": "他早已功成名就。"
+    },
+    {
+      "word": "勤能补拙",
+      "pinyin": "qín néng bǔ zhuō",
+      "meaning": "勤奋能够弥补笨拙。",
+      "example": "记住勤能补拙。"
+    },
+    {
+      "word": "勤俭节约",
+      "pinyin": "qín jiǎn jié yuē",
+      "meaning": "勤劳又节俭。",
+      "example": "要养成勤俭节约的习惯。"
+    },
+    {
+      "word": "卧薪尝胆",
+      "pinyin": "wò xīn cháng dǎn",
+      "meaning": "刻苦自励，发愤图强。",
+      "example": "他卧薪尝胆准备东山再起。"
+    },
+    {
+      "word": "危言耸听",
+      "pinyin": "wēi yán sǒng tīng",
+      "meaning": "故意说吓人的话使人吃惊。",
+      "example": "别危言耸听吓唬人。"
+    },
+    {
+      "word": "历历在目",
+      "pinyin": "lì lì zài mù",
+      "meaning": "清楚分明地呈现在眼前。",
+      "example": "当年情景仍历历在目。"
+    },
+    {
+      "word": "厚积薄发",
+      "pinyin": "hòu jī bó fā",
+      "meaning": "充分积累后再发挥。",
+      "example": "学术讲究厚积薄发。"
+    },
+    {
+      "word": "厚此薄彼",
+      "pinyin": "hòu cǐ bó bǐ",
+      "meaning": "优待一方，冷淡另一方。",
+      "example": "父母不应厚此薄彼。"
+    },
+    {
+      "word": "发奋图强",
+      "pinyin": "fā fèn tú qiáng",
+      "meaning": "决心努力谋求强盛。",
+      "example": "青年要发奋图强。"
+    },
+    {
+      "word": "发人深省",
+      "pinyin": "fā rén shēn xǐng",
+      "meaning": "启发人深刻思考。",
+      "example": "这句话发人深省。"
+    },
+    {
+      "word": "口是心非",
+      "pinyin": "kǒu shì xīn fēi",
+      "meaning": "嘴里说的和心里想的不一致。",
+      "example": "做人不要口是心非。"
+    },
+    {
+      "word": "口若悬河",
+      "pinyin": "kǒu ruò xuán hé",
+      "meaning": "说话滔滔不绝。",
+      "example": "他辩论时口若悬河。"
+    },
+    {
+      "word": "叹为观止",
+      "pinyin": "tàn wéi guān zhǐ",
+      "meaning": "赞叹所见事物好到极点。",
+      "example": "表演令人叹为观止。"
+    },
+    {
+      "word": "同甘共苦",
+      "pinyin": "tóng gān gòng kǔ",
+      "meaning": "共同享受幸福，共同承担艰苦。",
+      "example": "夫妻同甘共苦。"
+    },
+    {
+      "word": "同心协力",
+      "pinyin": "tóng xīn xié lì",
+      "meaning": "团结一致，共同努力。",
+      "example": "大家同心协力完成任务。"
+    },
+    {
+      "word": "同舟共济",
+      "pinyin": "tóng zhōu gòng jì",
+      "meaning": "同心协力渡过难关。",
+      "example": "危难时刻要同舟共济。"
+    },
+    {
+      "word": "名不虚传",
+      "pinyin": "míng bù xū chuán",
+      "meaning": "名声与实际相符。",
+      "example": "这道菜果然名不虚传。"
+    },
+    {
+      "word": "名副其实",
+      "pinyin": "míng fù qí shí",
+      "meaning": "名称或名声与实际一致。",
+      "example": "他是名副其实的专家。"
+    },
+    {
+      "word": "名列前茅",
+      "pinyin": "míng liè qián máo",
+      "meaning": "名次排在前面。",
+      "example": "成绩名列前茅。"
+    },
+    {
+      "word": "名正言顺",
+      "pinyin": "míng zhèng yán shùn",
+      "meaning": "名义正当，道理也说得通。",
+      "example": "这样做名正言顺。"
+    },
+    {
+      "word": "后顾之忧",
+      "pinyin": "hòu gù zhī yōu",
+      "meaning": "来自后方的忧虑。",
+      "example": "解决了后顾之忧才能安心。"
+    },
+    {
+      "word": "后来居上",
+      "pinyin": "hòu lái jū shàng",
+      "meaning": "后起的超过先前的。",
+      "example": "新队伍后来居上。"
+    },
+    {
+      "word": "含辛茹苦",
+      "pinyin": "hán xīn rú kǔ",
+      "meaning": "忍受辛苦。",
+      "example": "父母含辛茹苦抚养子女。"
+    },
+    {
+      "word": "含糊其辞",
+      "pinyin": "hán hú qí cí",
+      "meaning": "话说得不清楚，故意不说明白。",
+      "example": "他回答得含糊其辞。"
+    },
+    {
+      "word": "否极泰来",
+      "pinyin": "pǐ jí tài lái",
+      "meaning": "坏到极点，好的就来了。",
+      "example": "困境过后否极泰来。"
+    },
+    {
+      "word": "和蔼可亲",
+      "pinyin": "hé ǎi kě qīn",
+      "meaning": "态度温和，容易接近。",
+      "example": "老师和蔼可亲。"
+    },
+    {
+      "word": "和颜悦色",
+      "pinyin": "hé yán yuè sè",
+      "meaning": "温和喜悦的脸色。",
+      "example": "她总是和颜悦色。"
+    },
+    {
+      "word": "咬文嚼字",
+      "pinyin": "yǎo wén jiáo zì",
+      "meaning": "过分斟酌字句。",
+      "example": "别一味咬文嚼字。"
+    },
+    {
+      "word": "咬牙切齿",
+      "pinyin": "yǎo yá qiè chǐ",
+      "meaning": "形容痛恨到极点。",
+      "example": "他恨得咬牙切齿。"
+    },
+    {
+      "word": "喜出望外",
+      "pinyin": "xǐ chū wàng wài",
+      "meaning": "遇到意外好事而特别高兴。",
+      "example": "收到录取通知喜出望外。"
+    },
+    {
+      "word": "喜气洋洋",
+      "pinyin": "xǐ qì yáng yáng",
+      "meaning": "充满欢喜的神色。",
+      "example": "过年家家喜气洋洋。"
+    },
+    {
+      "word": "喜闻乐见",
+      "pinyin": "xǐ wén lè jiàn",
+      "meaning": "喜欢听，乐意看。",
+      "example": "这是群众喜闻乐见的节目。"
+    },
+    {
+      "word": "喷薄欲出",
+      "pinyin": "pēn bó yù chū",
+      "meaning": "气势旺盛，将要涌现。",
+      "example": "朝阳喷薄欲出。"
+    },
+    {
+      "word": "喋喋不休",
+      "pinyin": "dié dié bù xiū",
+      "meaning": "说话没完没了。",
+      "example": "他喋喋不休说个不停。"
+    },
+    {
+      "word": "嘻嘻哈哈",
+      "pinyin": "xī xī hā hā",
+      "meaning": "嬉笑欢乐的样子。",
+      "example": "别整天嘻嘻哈哈不认真。"
+    },
+    {
+      "word": "因材施教",
+      "pinyin": "yīn cái shī jiào",
+      "meaning": "根据对象特点进行教育。",
+      "example": "教学要因材施教。"
+    },
+    {
+      "word": "因地制宜",
+      "pinyin": "yīn dì zhì yí",
+      "meaning": "根据当地情况制定办法。",
+      "example": "政策要因地制宜。"
+    },
+    {
+      "word": "因势利导",
+      "pinyin": "yīn shì lì dǎo",
+      "meaning": "顺着事物发展趋势加以引导。",
+      "example": "要因势利导化解矛盾。"
+    },
+    {
+      "word": "国色天香",
+      "pinyin": "guó sè tiān xiāng",
+      "meaning": "形容牡丹花极美，也喻女子美丽。",
+      "example": "牡丹国色天香。"
+    },
+    {
+      "word": "圆圆满满",
+      "pinyin": "yuán yuán mǎn mǎn",
+      "meaning": "圆满无缺。",
+      "example": "祝大家圆圆满满。"
+    },
+    {
+      "word": "土生土长",
+      "pinyin": "tǔ shēng tǔ zhǎng",
+      "meaning": "本地生长。",
+      "example": "他是土生土长的本地人。"
+    },
+    {
+      "word": "坚韧不拔",
+      "pinyin": "jiān rèn bù bá",
+      "meaning": "意志坚强，不可动摇。",
+      "example": "成功需要坚韧不拔。"
+    },
+    {
+      "word": "坚持不懈",
+      "pinyin": "jiān chí bù xiè",
+      "meaning": "坚持到底，毫不松懈。",
+      "example": "学习要坚持不懈。"
+    },
+    {
+      "word": "坚定不移",
+      "pinyin": "jiān dìng bù yí",
+      "meaning": "立场、意志等稳定不动摇。",
+      "example": "目标坚定不移。"
+    },
+    {
+      "word": "坚不可摧",
+      "pinyin": "jiān bù kě cuī",
+      "meaning": "非常坚固，摧毁不了。",
+      "example": "防线坚不可摧。"
+    },
+    {
+      "word": "埋头苦干",
+      "pinyin": "mái tóu kǔ gàn",
+      "meaning": "专心勤奋地干。",
+      "example": "他埋头苦干不求名利。"
+    },
+    {
+      "word": "塞翁失马",
+      "pinyin": "sài wēng shī mǎ",
+      "meaning": "坏事不一定坏，可能变好。",
+      "example": "塞翁失马，焉知非福。"
+    },
+    {
+      "word": "墨守成规",
+      "pinyin": "mò shǒu chéng guī",
+      "meaning": "死守老规矩，不肯改变。",
+      "example": "创新就不能墨守成规。"
+    },
+    {
+      "word": "大公无私",
+      "pinyin": "dà gōng wú sī",
+      "meaning": "完全为公，没有私心。",
+      "example": "他办事大公无私。"
+    },
+    {
+      "word": "大同小异",
+      "pinyin": "dà tóng xiǎo yì",
+      "meaning": "大体相同，稍有差异。",
+      "example": "两种方案大同小异。"
+    },
+    {
+      "word": "大显身手",
+      "pinyin": "dà xiǎn shēn shǒu",
+      "meaning": "充分显露本领。",
+      "example": "比赛中他大显身手。"
+    },
+    {
+      "word": "大开眼界",
+      "pinyin": "dà kāi yǎn jiè",
+      "meaning": "大大增长见识。",
+      "example": "展览让人大开眼界。"
+    },
+    {
+      "word": "大器晚成",
+      "pinyin": "dà qì wǎn chéng",
+      "meaning": "能担当大事的人成就较晚。",
+      "example": "他属于大器晚成。"
+    },
+    {
+      "word": "大惊小怪",
+      "pinyin": "dà jīng xiǎo guài",
+      "meaning": "对不足为奇的事过分惊讶。",
+      "example": "这点事别大惊小怪。"
+    },
+    {
+      "word": "大摇大摆",
+      "pinyin": "dà yáo dà bǎi",
+      "meaning": "走路神气十足。",
+      "example": "他大摇大摆走进来。"
+    },
+    {
+      "word": "大刀阔斧",
+      "pinyin": "dà dāo kuò fǔ",
+      "meaning": "办事果断有魄力。",
+      "example": "改革要大刀阔斧。"
+    },
+    {
+      "word": "大相径庭",
+      "pinyin": "dà xiāng jìng tíng",
+      "meaning": "相差很远，大不相同。",
+      "example": "结果与预期大相径庭。"
+    },
+    {
+      "word": "大义凛然",
+      "pinyin": "dà yì lǐn rán",
+      "meaning": "正义之气令人敬畏。",
+      "example": "他面对威胁大义凛然。"
+    },
+    {
+      "word": "天马行空",
+      "pinyin": "tiān mǎ xíng kōng",
+      "meaning": "才思纵横，不受拘束。",
+      "example": "想象可以天马行空。"
+    },
+    {
+      "word": "天翻地覆",
+      "pinyin": "tiān fān dì fù",
+      "meaning": "变化极大。",
+      "example": "时代发生了天翻地覆的变化。"
+    },
+    {
+      "word": "天罗地网",
+      "pinyin": "tiān luó dì wǎng",
+      "meaning": "上下四方设置的罗网。",
+      "example": "警方布下天罗地网。"
+    },
+    {
+      "word": "头头是道",
+      "pinyin": "tóu tóu shì dào",
+      "meaning": "说话做事很有条理。",
+      "example": "他说得头头是道。"
+    },
+    {
+      "word": "奋不顾身",
+      "pinyin": "fèn bù gù shēn",
+      "meaning": "奋勇向前，不顾自身。",
+      "example": "战士奋不顾身救人。"
+    },
+    {
+      "word": "奋发图强",
+      "pinyin": "fèn fā tú qiáng",
+      "meaning": "振作精神，努力自强。",
+      "example": "青年要奋发图强。"
+    },
+    {
+      "word": "女中豪杰",
+      "pinyin": "nǚ zhōng háo jié",
+      "meaning": "女性中杰出的人物。",
+      "example": "她是女中豪杰。"
+    },
+    {
+      "word": "如火如荼",
+      "pinyin": "rú huǒ rú tú",
+      "meaning": "声势浩大，气氛热烈。",
+      "example": "建设如火如荼展开。"
+    },
+    {
+      "word": "如鱼得水",
+      "pinyin": "rú yú dé shuǐ",
+      "meaning": "得到适合自己的环境。",
+      "example": "他到了新单位如鱼得水。"
+    },
+    {
+      "word": "如愿以偿",
+      "pinyin": "rú yuàn yǐ cháng",
+      "meaning": "愿望得到实现。",
+      "example": "终于如愿以偿考上大学。"
+    },
+    {
+      "word": "如释重负",
+      "pinyin": "rú shì zhòng fù",
+      "meaning": "像放下重担一样轻松。",
+      "example": "交卷后如释重负。"
+    },
+    {
+      "word": "如坐针毡",
+      "pinyin": "rú zuò zhēn zhān",
+      "meaning": "坐立不安。",
+      "example": "等待结果时如坐针毡。"
+    },
+    {
+      "word": "如雷贯耳",
+      "pinyin": "rú léi guàn ěr",
+      "meaning": "人的名声很大。",
+      "example": "先生大名如雷贯耳。"
+    },
+    {
+      "word": "妙不可言",
+      "pinyin": "miào bù kě yán",
+      "meaning": "美妙到无法用言语表达。",
+      "example": "风景妙不可言。"
+    },
+    {
+      "word": "妙手回春",
+      "pinyin": "miào shǒu huí chūn",
+      "meaning": "医术高明，能使重病痊愈。",
+      "example": "医生妙手回春。"
+    },
+    {
+      "word": "委曲求全",
+      "pinyin": "wěi qū qiú quán",
+      "meaning": "勉强迁就，以求保全。",
+      "example": "他只好委曲求全。"
+    },
+    {
+      "word": "威风凛凛",
+      "pinyin": "wēi fēng lǐn lǐn",
+      "meaning": "威严可畏，气势逼人。",
+      "example": "仪仗队威风凛凛。"
+    },
+    {
+      "word": "字斟句酌",
+      "pinyin": "zì zhēn jù zhuó",
+      "meaning": "对每一字句反复推敲。",
+      "example": "写公文要字斟句酌。"
+    },
+    {
+      "word": "学而不厌",
+      "pinyin": "xué ér bù yàn",
+      "meaning": "学习不感到满足。",
+      "example": "他学而不厌。"
+    },
+    {
+      "word": "学无止境",
+      "pinyin": "xué wú zhǐ jìng",
+      "meaning": "求学的道路没有尽头。",
+      "example": "学无止境，继续加油。"
+    },
+    {
+      "word": "守口如瓶",
+      "pinyin": "shǒu kǒu rú píng",
+      "meaning": "说话谨慎，严守秘密。",
+      "example": "这件事请你守口如瓶。"
+    },
+    {
+      "word": "安居乐业",
+      "pinyin": "ān jū lè yè",
+      "meaning": "安定地生活，愉快地工作。",
+      "example": "人民安居乐业。"
+    },
+    {
+      "word": "安然无恙",
+      "pinyin": "ān rán wú yàng",
+      "meaning": "平安无事，没有受到损害。",
+      "example": "地震后全家安然无恙。"
+    },
+    {
+      "word": "完璧归赵",
+      "pinyin": "wán bì guī zhào",
+      "meaning": "原物完好无损地归还。",
+      "example": "图书已完璧归赵。"
+    },
+    {
+      "word": "定心丸",
+      "pinyin": "dìng xīn wán",
+      "meaning": "使人安心的保证。",
+      "example": "这份合同是定心丸。"
+    },
+    {
+      "word": "容光焕发",
+      "pinyin": "róng guāng huàn fā",
+      "meaning": "脸上有光彩，精神饱满。",
+      "example": "他最近容光焕发。"
+    },
+    {
+      "word": "富丽堂皇",
+      "pinyin": "fù lì táng huáng",
+      "meaning": "宏伟美丽，气势盛大。",
+      "example": "宫殿富丽堂皇。"
+    },
+    {
+      "word": "察言观色",
+      "pinyin": "chá yán guān sè",
+      "meaning": "观察言语脸色以揣摩心意。",
+      "example": "他善于察言观色。"
+    },
+    {
+      "word": "对症下药",
+      "pinyin": "duì zhèng xià yào",
+      "meaning": "针对问题采取有效办法。",
+      "example": "管理要对症下药。"
+    },
+    {
+      "word": "寻根问底",
+      "pinyin": "xún gēn wèn dǐ",
+      "meaning": "追究根底。",
+      "example": "孩子爱寻根问底。"
+    },
+    {
+      "word": "将心比心",
+      "pinyin": "jiāng xīn bǐ xīn",
+      "meaning": "设身处地为别人着想。",
+      "example": "请将心比心体谅一下。"
+    },
+    {
+      "word": "小题大做",
+      "pinyin": "xiǎo tí dà zuò",
+      "meaning": "把小事情当作大事情来办。",
+      "example": "别小题大做。"
+    },
+    {
+      "word": "小巧玲珑",
+      "pinyin": "xiǎo qiǎo líng lóng",
+      "meaning": "小而灵巧精致。",
+      "example": "首饰小巧玲珑。"
+    },
+    {
+      "word": "小心翼翼",
+      "pinyin": "xiǎo xīn yì yì",
+      "meaning": "谨慎小心，丝毫不敢疏忽。",
+      "example": "他小心翼翼地捧着花瓶。"
+    },
+    {
+      "word": "居安思危",
+      "pinyin": "jū ān sī wēi",
+      "meaning": "处在安定环境要想到可能出现的危险。",
+      "example": "治国要居安思危。"
+    },
+    {
+      "word": "屡见不鲜",
+      "pinyin": "lǚ jiàn bù xiān",
+      "meaning": "多次见到，不觉得新奇。",
+      "example": "类似事件屡见不鲜。"
+    },
+    {
+      "word": "左顾右盼",
+      "pinyin": "zuǒ gù yòu pàn",
+      "meaning": "向左右两边看。",
+      "example": "他左顾右盼等人。"
+    },
+    {
+      "word": "巧夺天工",
+      "pinyin": "qiǎo duó tiān gōng",
+      "meaning": "人工的精巧胜过天然。",
+      "example": "雕刻巧夺天工。"
+    },
+    {
+      "word": "己所不欲",
+      "pinyin": "jǐ suǒ bù yù",
+      "meaning": "自己不想要的。",
+      "example": "己所不欲，勿施于人。"
+    },
+    {
+      "word": "巾帼英雄",
+      "pinyin": "jīn guó yīng xióng",
+      "meaning": "女性英雄。",
+      "example": "她是当代巾帼英雄。"
+    },
+    {
+      "word": "常胜将军",
+      "pinyin": "cháng shèng jiāng jūn",
+      "meaning": "一直打胜仗的将军。",
+      "example": "他被称作常胜将军。"
+    },
+    {
+      "word": "平易近人",
+      "pinyin": "píng yì jìn rén",
+      "meaning": "态度谦逊和蔼，使人容易接近。",
+      "example": "首长平易近人。"
+    },
+    {
+      "word": "平心而论",
+      "pinyin": "píng xīn ér lùn",
+      "meaning": "平心静气地评论。",
+      "example": "平心而论，他做得不错。"
+    },
+    {
+      "word": "并行不悖",
+      "pinyin": "bìng xíng bù bèi",
+      "meaning": "同时进行，互不冲突。",
+      "example": "发展与环保可并行不悖。"
+    },
+    {
+      "word": "废寝忘食",
+      "pinyin": "fèi qǐn wàng shí",
+      "meaning": "顾不上睡觉，忘记吃饭。",
+      "example": "他废寝忘食地工作。"
+    },
+    {
+      "word": "开门见山",
+      "pinyin": "kāi mén jiàn shān",
+      "meaning": "说话写文章直截了当。",
+      "example": "他开门见山说明来意。"
+    },
+    {
+      "word": "开诚布公",
+      "pinyin": "kāi chéng bù gōng",
+      "meaning": "诚意待人，坦白无私。",
+      "example": "大家开诚布公地谈。"
+    },
+    {
+      "word": "张灯结彩",
+      "pinyin": "zhāng dēng jié cǎi",
+      "meaning": "挂上灯笼彩带，表示喜庆。",
+      "example": "街上张灯结彩迎新年。"
+    },
+    {
+      "word": "强词夺理",
+      "pinyin": "qiǎng cí duó lǐ",
+      "meaning": "本来没有理硬说成有理。",
+      "example": "别强词夺理。"
+    },
+    {
+      "word": "当机立断",
+      "pinyin": "dāng jī lì duàn",
+      "meaning": "在关键时刻立即做出决断。",
+      "example": "领导当机立断拍板。"
+    },
+    {
+      "word": "当务之急",
+      "pinyin": "dāng wù zhī jí",
+      "meaning": "当前急切应办的事。",
+      "example": "解决就业是当务之急。"
+    },
+    {
+      "word": "形影不离",
+      "pinyin": "xíng yǐng bù lí",
+      "meaning": "关系亲密，经常相伴。",
+      "example": "两形影不离。"
+    },
+    {
+      "word": "彬彬有礼",
+      "pinyin": "bīn bīn yǒu lǐ",
+      "meaning": "文雅而有礼貌。",
+      "example": "他待人彬彬有礼。"
+    },
+    {
+      "word": "彰明较著",
+      "pinyin": "zhāng míng jiào zhù",
+      "meaning": "非常明显，容易看清。",
+      "example": "事实彰明较著。"
+    },
+    {
+      "word": "彼一时此一时",
+      "pinyin": "bǐ yī shí cǐ yī shí",
+      "meaning": "那是一个时候，现在又是一个时候。",
+      "example": "彼一时此一时，不能照搬。"
+    },
+    {
+      "word": "循序渐进",
+      "pinyin": "xún xù jiàn jìn",
+      "meaning": "按照一定步骤逐渐深入。",
+      "example": "学习要循序渐进。"
+    },
+    {
+      "word": "循循善诱",
+      "pinyin": "xún xún shàn yòu",
+      "meaning": "善于有步骤地引导。",
+      "example": "老师循循善诱。"
+    },
+    {
+      "word": "心口如一",
+      "pinyin": "xīn kǒu rú yī",
+      "meaning": "心里想的和嘴里说的一致。",
+      "example": "他心口如一。"
+    },
+    {
+      "word": "心安理得",
+      "pinyin": "xīn ān lǐ dé",
+      "meaning": "自信事情做得合理，心里坦然。",
+      "example": "这样处理他心安理得。"
+    },
+    {
+      "word": "心平气和",
+      "pinyin": "xīn píng qì hé",
+      "meaning": "心情平静，态度温和。",
+      "example": "请心平气和地商量。"
+    },
+    {
+      "word": "心甘情愿",
+      "pinyin": "xīn gān qíng yuàn",
+      "meaning": "心里完全愿意。",
+      "example": "他心甘情愿帮忙。"
+    },
+    {
+      "word": "心直口快",
+      "pinyin": "xīn zhí kǒu kuài",
+      "meaning": "性情直爽，有话就说。",
+      "example": "她心直口快得罪人。"
+    },
+    {
+      "word": "心旷神怡",
+      "pinyin": "xīn kuàng shén yí",
+      "meaning": "心境开阔，精神愉快。",
+      "example": "登山后心旷神怡。"
+    },
+    {
+      "word": "心花怒放",
+      "pinyin": "xīn huā nù fàng",
+      "meaning": "心情极其喜悦高兴。",
+      "example": "听到好消息心花怒放。"
+    },
+    {
+      "word": "心血来潮",
+      "pinyin": "xīn xuè lái cháo",
+      "meaning": "临时突然产生的念头。",
+      "example": "别心血来潮乱花钱。"
+    },
+    {
+      "word": "念念不忘",
+      "pinyin": "niàn niàn bù wàng",
+      "meaning": "牢记在心，时刻不忘。",
+      "example": "他念念不忘故乡。"
+    },
+    {
+      "word": "忽忽不乐",
+      "pinyin": "hū hū bù lè",
+      "meaning": "失意而不高兴。",
+      "example": "他整天忽忽不乐。"
+    },
+    {
+      "word": "恍然大悟",
+      "pinyin": "huǎng rán dà wù",
+      "meaning": "忽然完全明白了。",
+      "example": "听完解释才恍然大悟。"
+    },
+    {
+      "word": "恰到好处",
+      "pinyin": "qià dào hǎo chù",
+      "meaning": "说话做事正合适。",
+      "example": "分寸把握得恰到好处。"
+    },
+    {
+      "word": "恰如其分",
+      "pinyin": "qià rú qí fèn",
+      "meaning": "正合适，不过分。",
+      "example": "评价要恰如其分。"
+    },
+    {
+      "word": "恭恭敬敬",
+      "pinyin": "gōng gōng jìng jìng",
+      "meaning": "非常恭敬。",
+      "example": "他恭恭敬敬地递上茶。"
+    },
+    {
+      "word": "息息相关",
+      "pinyin": "xī xī xiāng guān",
+      "meaning": "彼此关系非常密切。",
+      "example": "生态与人类息息相关。"
+    },
+    {
+      "word": "悍然不顾",
+      "pinyin": "hàn rán bù gù",
+      "meaning": "蛮横强横，不顾一切。",
+      "example": "对方悍然不顾劝阻。"
+    },
+    {
+      "word": "悠然自得",
+      "pinyin": "yōu rán zì dé",
+      "meaning": "悠闲而舒适。",
+      "example": "他在乡下悠然自得。"
+    },
+    {
+      "word": "悲欢离合",
+      "pinyin": "bēi huān lí hé",
+      "meaning": "悲伤、欢乐、离散、聚合等人生经历。",
+      "example": "人生充满悲欢离合。"
+    },
+    {
+      "word": "惊天动地",
+      "pinyin": "jīng tiān dòng dì",
+      "meaning": "声势或意义极大。",
+      "example": "这是惊天动地的消息。"
+    },
+    {
+      "word": "惊喜交集",
+      "pinyin": "jīng xǐ jiāo jí",
+      "meaning": "又惊又喜。",
+      "example": "久别重逢惊喜交集。"
+    },
+    {
+      "word": "惊弓之鸟",
+      "pinyin": "jīng gōng zhī niǎo",
+      "meaning": "受过惊吓，稍有动静就害怕。",
+      "example": "经历创伤后如惊弓之鸟。"
+    },
+    {
+      "word": "意味深长",
+      "pinyin": "yì wèi shēn cháng",
+      "meaning": "含义深刻，耐人寻味。",
+      "example": "他的话意味深长。"
+    },
+    {
+      "word": "爱不释手",
+      "pinyin": "ài bù shì shǒu",
+      "meaning": "喜爱得舍不得放手。",
+      "example": "这本书让他爱不释手。"
+    },
+    {
+      "word": "爱屋及乌",
+      "pinyin": "ài wū jí wū",
+      "meaning": "爱一个人而连带关心与他有关的人或物。",
+      "example": "父母爱屋及乌。"
+    },
+    {
+      "word": "感人肺腑",
+      "pinyin": "gǎn rén fèi fǔ",
+      "meaning": "使人内心深受感动。",
+      "example": "事迹感人肺腑。"
+    },
+    {
+      "word": "慈眉善目",
+      "pinyin": "cí méi shàn mù",
+      "meaning": "形容人的容貌慈祥善良。",
+      "example": "老人慈眉善目。"
+    },
+    {
+      "word": "慷慨解囊",
+      "pinyin": "kāng kǎi jiě náng",
+      "meaning": "毫不吝啬地拿出钱来帮助人。",
+      "example": "他慷慨解囊相助。"
+    },
+    {
+      "word": "成人之美",
+      "pinyin": "chéng rén zhī měi",
+      "meaning": "帮助别人实现其好事。",
+      "example": "君子成人之美。"
+    },
+    {
+      "word": "成竹在胸",
+      "pinyin": "chéng zhú zài xiōng",
+      "meaning": "做事之前已有全面考虑。",
+      "example": "他成竹在胸。"
+    },
+    {
+      "word": "战战兢兢",
+      "pinyin": "zhàn zhàn jīng jīng",
+      "meaning": "因害怕而微微发抖，小心谨慎。",
+      "example": "他战战兢兢地汇报。"
+    },
+    {
+      "word": "手足无措",
+      "pinyin": "shǒu zú wú cuò",
+      "meaning": "手脚不知放哪里，形容慌乱。",
+      "example": "突然提问让他手足无措。"
+    },
+    {
+      "word": "手忙脚乱",
+      "pinyin": "shǒu máng jiǎo luàn",
+      "meaning": "做事慌张，没有条理。",
+      "example": "客人来了手忙脚乱。"
+    },
+    {
+      "word": "手到擒来",
+      "pinyin": "shǒu dào qín lái",
+      "meaning": "做事很有把握或毫不费力。",
+      "example": "这点小事手到擒来。"
+    },
+    {
+      "word": "打草惊蛇",
+      "pinyin": "dǎ cǎo jīng shé",
+      "meaning": "做事不密使对方有了防备。",
+      "example": "行动前别打草惊蛇。"
+    },
+    {
+      "word": "抛砖引玉",
+      "pinyin": "pāo zhuān yǐn yù",
+      "meaning": "先发表粗浅意见引出更好见解。",
+      "example": "我先抛砖引玉。"
+    },
+    {
+      "word": "拍手称快",
+      "pinyin": "pāi shǒu chēng kuài",
+      "meaning": "拍着手喊痛快，多指正义得到伸张。",
+      "example": "判决后群众拍手称快。"
+    },
+    {
+      "word": "拆东墙补西墙",
+      "pinyin": "chāi dōng qiáng bǔ xī qiáng",
+      "meaning": "临时勉强应付。",
+      "example": "别再拆东墙补西墙。"
+    },
+    {
+      "word": "招兵买马",
+      "pinyin": "zhāo bīng mǎi mǎ",
+      "meaning": "组织或扩充力量。",
+      "example": "公司在招兵买马。"
+    },
+    {
+      "word": "拔苗助长",
+      "pinyin": "bá miáo zhù zhǎng",
+      "meaning": "违反规律急于求成。",
+      "example": "教育切忌拔苗助长。"
+    },
+    {
+      "word": "拖泥带水",
+      "pinyin": "tuō ní dài shuǐ",
+      "meaning": "说话做事不干脆。",
+      "example": "作风不要拖泥带水。"
+    },
+    {
+      "word": "招摇过市",
+      "pinyin": "zhāo yáo guò shì",
+      "meaning": "故意在人多处炫耀自己。",
+      "example": "别招摇过市。"
+    },
+    {
+      "word": "按部就班",
+      "pinyin": "àn bù jiù bān",
+      "meaning": "按照一定条理，遵循程序。",
+      "example": "工作要按部就班。"
+    },
+    {
+      "word": "捉襟见肘",
+      "pinyin": "zhuō jīn jiàn zhǒu",
+      "meaning": "顾此失彼，穷于应付。",
+      "example": "预算捉襟见肘。"
+    },
+    {
+      "word": "挑拨离间",
+      "pinyin": "tiǎo bō lí jiàn",
+      "meaning": "搬弄是非，使别人不和。",
+      "example": "他总是挑拨离间。"
+    },
+    {
+      "word": "指手画脚",
+      "pinyin": "zhǐ shǒu huà jiǎo",
+      "meaning": "说话时手脚比划，也指胡乱指挥。",
+      "example": "别对别人指手画脚。"
+    },
+    {
+      "word": "按图索骥",
+      "pinyin": "àn tú suǒ jì",
+      "meaning": "按照线索寻找。",
+      "example": "可按图索骥查资料。"
+    },
+    {
+      "word": "捷足先登",
+      "pinyin": "jié zú xiān dēng",
+      "meaning": "行动快的人先达到目的。",
+      "example": "报名要快，捷足先登。"
+    },
+    {
+      "word": "扬长避短",
+      "pinyin": "yáng cháng bì duǎn",
+      "meaning": "发扬长处，避开短处。",
+      "example": "合作要扬长避短。"
+    },
+    {
+      "word": "扬眉吐气",
+      "pinyin": "yáng méi tǔ qì",
+      "meaning": "形容被压抑的心情得到舒展。",
+      "example": "夺冠后扬眉吐气。"
+    },
+    {
+      "word": "改邪归正",
+      "pinyin": "gǎi xié guī zhèng",
+      "meaning": "改正错误，回到正道。",
+      "example": "他决心改邪归正。"
+    },
+    {
+      "word": "改过自新",
+      "pinyin": "gǎi guò zì xīn",
+      "meaning": "改正错误，重新做人。",
+      "example": "给他改过自新的机会。"
+    },
+    {
+      "word": "攻无不克",
+      "pinyin": "gōng wú bù kè",
+      "meaning": "攻打没有攻不下的。",
+      "example": "这支部队攻无不克。"
+    },
+    {
+      "word": "放虎归山",
+      "pinyin": "fàng hǔ guī shān",
+      "meaning": "放过敌人，留下后患。",
+      "example": "不能放虎归山。"
+    },
+    {
+      "word": "故弄玄虚",
+      "pinyin": "gù nòng xuán xū",
+      "meaning": "故意玩弄使人迷惑的花招。",
+      "example": "别故弄玄虚。"
+    },
+    {
+      "word": "故步自封",
+      "pinyin": "gù bù zì fēng",
+      "meaning": "安于现状，不求进步。",
+      "example": "思想不能故步自封。"
+    },
+    {
+      "word": "斤斤计较",
+      "pinyin": "jīn jīn jì jiào",
+      "meaning": "过分计较琐细事情。",
+      "example": "别对小事斤斤计较。"
+    },
+    {
+      "word": "斩钉截铁",
+      "pinyin": "zhǎn dīng jié tiě",
+      "meaning": "说话办事坚决果断。",
+      "example": "他回答得斩钉截铁。"
+    },
+    {
+      "word": "断章取义",
+      "pinyin": "duàn zhāng qǔ yì",
+      "meaning": "不顾全文截取片段。",
+      "example": "引用不可断章取义。"
+    },
+    {
+      "word": "无中生有",
+      "pinyin": "wú zhōng shēng yǒu",
+      "meaning": "凭空捏造。",
+      "example": "指控纯属无中生有。"
+    },
+    {
+      "word": "无懈可击",
+      "pinyin": "wú xiè kě jī",
+      "meaning": "没有弱点可以攻击。",
+      "example": "论证几乎无懈可击。"
+    },
+    {
+      "word": "无独有偶",
+      "pinyin": "wú dú yǒu ǒu",
+      "meaning": "虽然罕见，但不只一个。",
+      "example": "无独有偶，又出一例。"
+    },
+    {
+      "word": "无微不至",
+      "pinyin": "wú wēi bù zhì",
+      "meaning": "关怀照顾得非常细心周到。",
+      "example": "护士照顾得无微不至。"
+    },
+    {
+      "word": "无忧无虑",
+      "pinyin": "wú yōu wú lǜ",
+      "meaning": "没有一点忧虑。",
+      "example": "童年无忧无虑。"
+    },
+    {
+      "word": "无影无踪",
+      "pinyin": "wú yǐng wú zōng",
+      "meaning": "完全消失，不知去向。",
+      "example": "嫌疑人逃得无影无踪。"
+    },
+    {
+      "word": "无济于事",
+      "pinyin": "wú jì yú shì",
+      "meaning": "对事情没有帮助。",
+      "example": "空谈无济于事。"
+    },
+    {
+      "word": "无精打采",
+      "pinyin": "wú jīng dǎ cǎi",
+      "meaning": "精神不振，提不起劲头。",
+      "example": "他一上午无精打采。"
+    },
+    {
+      "word": "无边无际",
+      "pinyin": "wú biān wú jì",
+      "meaning": "广阔得望不到边际。",
+      "example": "草原无边无际。"
+    },
+    {
+      "word": "无与伦比",
+      "pinyin": "wú yǔ lún bǐ",
+      "meaning": "没有可以相比的。",
+      "example": "成就无与伦比。"
+    },
+    {
+      "word": "日积月累",
+      "pinyin": "rì jī yuè lěi",
+      "meaning": "长时间不断地积累。",
+      "example": "词汇要日积月累。"
+    },
+    {
+      "word": "日新月异",
+      "pinyin": "rì xīn yuè yì",
+      "meaning": "发展、进步很快。",
+      "example": "科技日新月异。"
+    },
+    {
+      "word": "旭日东升",
+      "pinyin": "xù rì dōng shēng",
+      "meaning": "早晨太阳从东方升起。",
+      "example": "事业如旭日东升。"
+    },
+    {
+      "word": "时不我待",
+      "pinyin": "shí bù wǒ dài",
+      "meaning": "时间不会等待我们。",
+      "example": "改革时不我待。"
+    },
+    {
+      "word": "时来运转",
+      "pinyin": "shí lái yùn zhuǎn",
+      "meaning": "机会来了，命运好转。",
+      "example": "他终于时来运转。"
+    },
+    {
+      "word": "晴天霹雳",
+      "pinyin": "qíng tiān pī lì",
+      "meaning": "突然发生的意外令人震惊的事件。",
+      "example": "噩耗如晴天霹雳。"
+    },
+    {
+      "word": "暧昧不明",
+      "pinyin": "ài mèi bù míng",
+      "meaning": "态度含糊，不明朗。",
+      "example": "立场暧昧不明。"
+    },
+    {
+      "word": "暴风骤雨",
+      "pinyin": "bào fēng zhòu yǔ",
+      "meaning": "来势迅猛的风雨，喻激烈。",
+      "example": "改革如暴风骤雨。"
+    },
+    {
+      "word": "曲高和寡",
+      "pinyin": "qū gāo hè guǎ",
+      "meaning": "言论或作品不通俗，能理解的人少。",
+      "example": "曲高和寡难普及。"
+    },
+    {
+      "word": "更上一层楼",
+      "pinyin": "gèng shàng yī céng lóu",
+      "meaning": "再提高一步。",
+      "example": "成绩还要更上一层楼。"
+    },
+    {
+      "word": "望尘莫及",
+      "pinyin": "wàng chén mò jí",
+      "meaning": "远远落后，赶不上。",
+      "example": "他的水平让人望尘莫及。"
+    },
+    {
+      "word": "望穿秋水",
+      "pinyin": "wàng chuān qiū shuǐ",
+      "meaning": "盼望得眼睛都要望穿了。",
+      "example": "母亲望穿秋水等归人。"
+    },
+    {
+      "word": "望梅止渴",
+      "pinyin": "wàng méi zhǐ kě",
+      "meaning": "用空想安慰自己。",
+      "example": "别拿口号望梅止渴。"
+    },
+    {
+      "word": "朝三暮四",
+      "pinyin": "zhāo sān mù sì",
+      "meaning": "反复无常。",
+      "example": "别朝三暮四换目标。"
+    },
+    {
+      "word": "朝气蓬勃",
+      "pinyin": "zhāo qì péng bó",
+      "meaning": "精力旺盛，充满活力。",
+      "example": "青年朝气蓬勃。"
+    },
+    {
+      "word": "朝夕相处",
+      "pinyin": "zhāo xī xiāng chǔ",
+      "meaning": "每天在一起。",
+      "example": "室友朝夕相处。"
+    },
+    {
+      "word": "木已成舟",
+      "pinyin": "mù yǐ chéng zhōu",
+      "meaning": "事情已成定局，无法改变。",
+      "example": "木已成舟，只能接受。"
+    },
+    {
+      "word": "未雨绸缪",
+      "pinyin": "wèi yǔ chóu móu",
+      "meaning": "事先做好准备。",
+      "example": "防汛要未雨绸缪。"
+    },
+    {
+      "word": "本末倒置",
+      "pinyin": "běn mò dào zhì",
+      "meaning": "把主要和次要弄颠倒。",
+      "example": "别本末倒置。"
+    },
+    {
+      "word": "杞人忧天",
+      "pinyin": "qǐ rén yōu tiān",
+      "meaning": "不必要的忧虑。",
+      "example": "你别杞人忧天。"
+    },
+    {
+      "word": "来日方长",
+      "pinyin": "lái rì fāng cháng",
+      "meaning": "未来的日子还很长。",
+      "example": "失败了不要紧，来日方长。"
+    },
+    {
+      "word": "来之不易",
+      "pinyin": "lái zhī bù yì",
+      "meaning": "成果得来很不容易。",
+      "example": "幸福生活来之不易。"
+    },
+    {
+      "word": "杯水车薪",
+      "pinyin": "bēi shuǐ chē xīn",
+      "meaning": "力量太小，解决不了问题。",
+      "example": "这点援助杯水车薪。"
+    },
+    {
+      "word": "枯木逢春",
+      "pinyin": "kū mù féng chūn",
+      "meaning": "重新获得生机。",
+      "example": "老厂枯木逢春。"
+    },
+    {
+      "word": "栉风沐雨",
+      "pinyin": "zhì fēng mù yǔ",
+      "meaning": "奔波劳碌，不避风雨。",
+      "example": "他栉风沐雨奔走调查。"
+    },
+    {
+      "word": "根深蒂固",
+      "pinyin": "gēn shēn dì gù",
+      "meaning": "基础牢固，不易动摇。",
+      "example": "观念根深蒂固。"
+    },
+    {
+      "word": "栩栩如生",
+      "pinyin": "xǔ xǔ rú shēng",
+      "meaning": "形象生动活泼，像活的一样。",
+      "example": "雕塑栩栩如生。"
+    },
+    {
+      "word": "格格不入",
+      "pinyin": "gé gé bù rù",
+      "meaning": "有抵触，不投合。",
+      "example": "他与环境格格不入。"
+    },
+    {
+      "word": "欢天喜地",
+      "pinyin": "huān tiān xǐ dì",
+      "meaning": "非常欢喜。",
+      "example": "孩子们欢天喜地过节。"
+    },
+    {
+      "word": "欣欣向荣",
+      "pinyin": "xīn xīn xiàng róng",
+      "meaning": "繁荣兴旺。",
+      "example": "经济欣欣向荣。"
+    },
+    {
+      "word": "欣喜若狂",
+      "pinyin": "xīn xǐ ruò kuáng",
+      "meaning": "高兴到了极点。",
+      "example": "中奖后欣喜若狂。"
+    },
+    {
+      "word": "此起彼伏",
+      "pinyin": "cǐ qǐ bǐ fú",
+      "meaning": "这里起来，那里落下，连续不断。",
+      "example": "掌声此起彼伏。"
+    },
+    {
+      "word": "步履维艰",
+      "pinyin": "bù lǚ wéi jiān",
+      "meaning": "行走困难，进展艰难。",
+      "example": "创业初期步履维艰。"
+    },
+    {
+      "word": "死灰复燃",
+      "pinyin": "sǐ huī fù rán",
+      "meaning": "已经停息的事物又重新活动起来。",
+      "example": "警惕歪风死灰复燃。"
+    },
+    {
+      "word": "残羹冷炙",
+      "pinyin": "cán gēng lěng zhì",
+      "meaning": "吃剩的饭菜。",
+      "example": "不愿寄人篱下吃残羹冷炙。"
+    },
+    {
+      "word": "每况愈下",
+      "pinyin": "měi kuàng yù xià",
+      "meaning": "情况越来越坏。",
+      "example": "身体每况愈下。"
+    },
+    {
+      "word": "毛遂自荐",
+      "pinyin": "máo suì zì jiàn",
+      "meaning": "自己推荐自己。",
+      "example": "他毛遂自荐当队长。"
+    },
+    {
+      "word": "水到渠成",
+      "pinyin": "shuǐ dào qú chéng",
+      "meaning": "条件成熟，事情自然成功。",
+      "example": "准备充分就会水到渠成。"
+    },
+    {
+      "word": "水落石出",
+      "pinyin": "shuǐ luò shí chū",
+      "meaning": "事情真相完全显露。",
+      "example": "调查后终于水落石出。"
+    },
+    {
+      "word": "水深火热",
+      "pinyin": "shuǐ shēn huǒ rè",
+      "meaning": "生活极端痛苦。",
+      "example": "百姓曾处水深火热。"
+    },
+    {
+      "word": "水涨船高",
+      "pinyin": "shuǐ zhǎng chuán gāo",
+      "meaning": "基础提高，依托它的事物也相应提高。",
+      "example": "收入涨了，开销也水涨船高。"
+    },
+    {
+      "word": "汗流浃背",
+      "pinyin": "hàn liú jiā bèi",
+      "meaning": "汗流得湿透了背上衣服。",
+      "example": "他紧张得汗流浃背。"
+    },
+    {
+      "word": "汗马功劳",
+      "pinyin": "hàn mǎ gōng láo",
+      "meaning": "征战的功劳，也泛指功劳。",
+      "example": "他立下汗马功劳。"
+    },
+    {
+      "word": "江郎才尽",
+      "pinyin": "jiāng láng cái jìn",
+      "meaning": "文思枯竭。",
+      "example": "作家担心自己江郎才尽。"
+    },
+    {
+      "word": "池鱼之殃",
+      "pinyin": "chí yú zhī yāng",
+      "meaning": "无端受祸。",
+      "example": "别受池鱼之殃。"
+    },
+    {
+      "word": "沉鱼落雁",
+      "pinyin": "chén yú luò yàn",
+      "meaning": "女子容貌极美。",
+      "example": "她有沉鱼落雁之貌。"
+    },
+    {
+      "word": "沽名钓誉",
+      "pinyin": "gū míng diào yù",
+      "meaning": "故意做作以谋取名誉。",
+      "example": "别沽名钓誉。"
+    },
+    {
+      "word": "泰然自若",
+      "pinyin": "tài rán zì ruò",
+      "meaning": "沉着镇定，毫不在意。",
+      "example": "面对危机他泰然自若。"
+    },
+    {
+      "word": "洋洋得意",
+      "pinyin": "yáng yáng dé yì",
+      "meaning": "十分得意的样子。",
+      "example": "他考完试洋洋得意。"
+    },
+    {
+      "word": "海阔天空",
+      "pinyin": "hǎi kuò tiān kōng",
+      "meaning": "形容说话或想象无拘无束。",
+      "example": "两人海阔天空地聊。"
+    },
+    {
+      "word": "海誓山盟",
+      "pinyin": "hǎi shì shān méng",
+      "meaning": "男女相爱时立下的誓言。",
+      "example": "两人海誓山盟。"
+    },
+    {
+      "word": "润物无声",
+      "pinyin": "rùn wù wú shēng",
+      "meaning": "默默地给人以影响或帮助。",
+      "example": "教育润物无声。"
+    },
+    {
+      "word": "淡泊明志",
+      "pinyin": "dàn bó míng zhì",
+      "meaning": "不追求名利以表明志向高洁。",
+      "example": "他淡泊明志。"
+    },
+    {
+      "word": "深思熟虑",
+      "pinyin": "shēn sī shú lǜ",
+      "meaning": "深入细致地考虑。",
+      "example": "决定经过深思熟虑。"
+    },
+    {
+      "word": "深情厚谊",
+      "pinyin": "shēn qíng hòu yì",
+      "meaning": "深厚的感情与友谊。",
+      "example": "两国人民深情厚谊。"
+    },
+    {
+      "word": "源远流长",
+      "pinyin": "yuán yuǎn liú cháng",
+      "meaning": "历史悠久。",
+      "example": "中华文明源远流长。"
+    },
+    {
+      "word": "滔滔不绝",
+      "pinyin": "tāo tāo bù jué",
+      "meaning": "说话连续不断。",
+      "example": "他讲得滔滔不绝。"
+    },
+    {
+      "word": "满载而归",
+      "pinyin": "mǎn zài ér guī",
+      "meaning": "收获很大地回来。",
+      "example": "考察团满载而归。"
+    },
+    {
+      "word": "漆黑一团",
+      "pinyin": "qī hēi yī tuán",
+      "meaning": "非常黑暗，什么也看不见。",
+      "example": "夜里漆黑一团。"
+    },
+    {
+      "word": "火上浇油",
+      "pinyin": "huǒ shàng jiāo yóu",
+      "meaning": "使人更加愤怒或使事态更严重。",
+      "example": "别火上浇油。"
+    },
+    {
+      "word": "灯红酒绿",
+      "pinyin": "dēng hóng jiǔ lǜ",
+      "meaning": "繁华热闹的夜生活。",
+      "example": "他厌倦灯红酒绿。"
+    },
+    {
+      "word": "炉火纯青",
+      "pinyin": "lú huǒ chún qīng",
+      "meaning": "功夫达到纯熟完美的境界。",
+      "example": "技艺炉火纯青。"
+    },
+    {
+      "word": "热火朝天",
+      "pinyin": "rè huǒ cháo tiān",
+      "meaning": "场面热烈、情绪高涨。",
+      "example": "工地热火朝天。"
+    },
+    {
+      "word": "燃眉之急",
+      "pinyin": "rán méi zhī jí",
+      "meaning": "非常紧迫的事情。",
+      "example": "先解决燃眉之急。"
+    },
+    {
+      "word": "点石成金",
+      "pinyin": "diǎn shí chéng jīn",
+      "meaning": "能把不好的改成好的。",
+      "example": "编辑点石成金。"
+    },
+    {
+      "word": "烟消云散",
+      "pinyin": "yān xiāo yún sàn",
+      "meaning": "消失得无影无踪。",
+      "example": "误会烟消云散。"
+    },
+    {
+      "word": "照本宣科",
+      "pinyin": "zhào běn xuān kē",
+      "meaning": "死板地照现成文稿宣读。",
+      "example": "讲课不能照本宣科。"
+    },
+    {
+      "word": "熙熙攘攘",
+      "pinyin": "xī xī rǎng rǎng",
+      "meaning": "人来人往，非常热闹。",
+      "example": "街上熙熙攘攘。"
+    },
+    {
+      "word": "熟能生巧",
+      "pinyin": "shú néng shēng qiǎo",
+      "meaning": "熟练了就能找到窍门。",
+      "example": "练习多了熟能生巧。"
+    },
+    {
+      "word": "熟视无睹",
+      "pinyin": "shú shì wú dǔ",
+      "meaning": "经常看到却跟没看见一样。",
+      "example": "对浪费不能熟视无睹。"
+    },
+    {
+      "word": "爱莫能助",
+      "pinyin": "ài mò néng zhù",
+      "meaning": "心里愿意帮助，但力量做不到。",
+      "example": "这件事我爱莫能助。"
+    },
+    {
+      "word": "独树一帜",
+      "pinyin": "dú shù yī zhì",
+      "meaning": "独自创立一种风格。",
+      "example": "画派独树一帜。"
+    },
+    {
+      "word": "独善其身",
+      "pinyin": "dú shàn qí shēn",
+      "meaning": "只顾自己好，不管别人。",
+      "example": "危难时不能只独善其身。"
+    },
+    {
+      "word": "独出心裁",
+      "pinyin": "dú chū xīn cái",
+      "meaning": "想出的办法与众不同。",
+      "example": "设计独出心裁。"
+    },
+    {
+      "word": "狼狈为奸",
+      "pinyin": "láng bèi wéi jiān",
+      "meaning": "互相勾结干坏事。",
+      "example": "两人狼狈为奸。"
+    },
+    {
+      "word": "猛志常在",
+      "pinyin": "měng zhì cháng zài",
+      "meaning": "雄心壮志始终不衰。",
+      "example": "他猛志常在。"
+    },
+    {
+      "word": "猪朋狗友",
+      "pinyin": "zhū péng gǒu yǒu",
+      "meaning": "好吃懒做、不务正业的朋友。",
+      "example": "别交猪朋狗友。"
+    },
+    {
+      "word": "玄之又玄",
+      "pinyin": "xuán zhī yòu xuán",
+      "meaning": "非常玄妙，难以捉摸。",
+      "example": "理论玄之又玄。"
+    },
+    {
+      "word": "玩物丧志",
+      "pinyin": "wán wù sàng zhì",
+      "meaning": "迷恋于所玩赏的事物而丧失进取心。",
+      "example": "玩物丧志不可取。"
+    },
+    {
+      "word": "玩火自焚",
+      "pinyin": "wán huǒ zì fén",
+      "meaning": "干冒险或害人的勾当，最后受害的还是自己。",
+      "example": "侵略者玩火自焚。"
+    },
+    {
+      "word": "珠联璧合",
+      "pinyin": "zhū lián bì hé",
+      "meaning": "美好的人或事物凑在一起。",
+      "example": "两人搭档珠联璧合。"
+    },
+    {
+      "word": "班门弄斧",
+      "pinyin": "bān mén nòng fǔ",
+      "meaning": "在行家面前卖弄本领。",
+      "example": "在您面前班门弄斧了。"
+    },
+    {
+      "word": "瑕不掩瑜",
+      "pinyin": "xiá bù yǎn yú",
+      "meaning": "缺点掩盖不了优点。",
+      "example": "瑕不掩瑜，总体仍出色。"
+    },
+    {
+      "word": "生命不息",
+      "pinyin": "shēng mìng bù xī",
+      "meaning": "只要活着就不停息。",
+      "example": "战斗到生命不息。"
+    },
+    {
+      "word": "生生不息",
+      "pinyin": "shēng shēng bù xī",
+      "meaning": "不断地生长、繁殖。",
+      "example": "文明生生不息。"
+    },
+    {
+      "word": "画龙点睛",
+      "pinyin": "huà lóng diǎn jīng",
+      "meaning": "在关键处加上一笔使内容更加生动有力。",
+      "example": "标题起了画龙点睛作用。"
+    },
+    {
+      "word": "疾恶如仇",
+      "pinyin": "jí è rú chóu",
+      "meaning": "憎恨坏人坏事像憎恨仇敌一样。",
+      "example": "他疾恶如仇。"
+    },
+    {
+      "word": "病入膏肓",
+      "pinyin": "bìng rù gāo huāng",
+      "meaning": "病情严重到无法医治。",
+      "example": "制度已病入膏肓。"
+    },
+    {
+      "word": "百折不回",
+      "pinyin": "bǎi zhé bù huí",
+      "meaning": "意志坚强，无论受多少挫折都不退缩。",
+      "example": "她百折不回。"
+    },
+    {
+      "word": "百闻不如一见",
+      "pinyin": "bǎi wén bù rú yī jiàn",
+      "meaning": "听得再多不如亲眼看见一次。",
+      "example": "百闻不如一见。"
+    },
+    {
+      "word": "的的确确",
+      "pinyin": "dí dí què què",
+      "meaning": "实实在在，一点不假。",
+      "example": "的的确确是他干的。"
+    },
+    {
+      "word": "目不转睛",
+      "pinyin": "mù bù zhuǎn jīng",
+      "meaning": "眼睛不眨地看。",
+      "example": "孩子目不转睛盯着屏幕。"
+    },
+    {
+      "word": "目瞪口呆",
+      "pinyin": "mù dèng kǒu dāi",
+      "meaning": "吃惊得愣住。",
+      "example": "场面看得目瞪口呆。"
+    },
+    {
+      "word": "直截了当",
+      "pinyin": "zhí jié liǎo dàng",
+      "meaning": "言语行动简单爽快。",
+      "example": "请直截了当说明。"
+    },
+    {
+      "word": "相得益彰",
+      "pinyin": "xiāng dé yì zhāng",
+      "meaning": "互相配合，双方的长处更能显现。",
+      "example": "两者相得益彰。"
+    },
+    {
+      "word": "相提并论",
+      "pinyin": "xiāng tí bìng lùn",
+      "meaning": "把不同的人或事放在一起谈论。",
+      "example": "二者不能相提并论。"
+    },
+    {
+      "word": "眉飞色舞",
+      "pinyin": "méi fēi sè wǔ",
+      "meaning": "喜悦或得意的神态。",
+      "example": "他说得眉飞色舞。"
+    },
+    {
+      "word": "眉开眼笑",
+      "pinyin": "méi kāi yǎn xiào",
+      "meaning": "高兴愉快的样子。",
+      "example": "孩子眉开眼笑。"
+    },
+    {
+      "word": "看风使舵",
+      "pinyin": "kàn fēng shǐ duò",
+      "meaning": "看势头随时改变态度。",
+      "example": "做人不要只会看风使舵。"
+    },
+    {
+      "word": "真才实学",
+      "pinyin": "zhēn cái shí xué",
+      "meaning": "真正的才能和学识。",
+      "example": "他有真才实学。"
+    },
+    {
+      "word": "真知灼见",
+      "pinyin": "zhēn zhī zhuó jiàn",
+      "meaning": "正确透彻的见解。",
+      "example": "文章充满真知灼见。"
+    },
+    {
+      "word": "眼高手低",
+      "pinyin": "yǎn gāo shǒu dī",
+      "meaning": "要求的标准高，实际能力低。",
+      "example": "眼高手低做不好事。"
+    },
+    {
+      "word": "眼花缭乱",
+      "pinyin": "yǎn huā liáo luàn",
+      "meaning": "眼睛看见复杂纷繁的东西而感到迷乱。",
+      "example": "商品多得眼花缭乱。"
+    },
+    {
+      "word": "瞬息万变",
+      "pinyin": "shùn xī wàn biàn",
+      "meaning": "在极短的时间内变化快而多。",
+      "example": "行情瞬息万变。"
+    },
+    {
+      "word": "石破天惊",
+      "pinyin": "shí pò tiān jīng",
+      "meaning": "文章议论新奇惊人。",
+      "example": "论点石破天惊。"
+    },
+    {
+      "word": "破釜沉舟",
+      "pinyin": "pò fǔ chén zhōu",
+      "meaning": "下决心不顾一切干到底。",
+      "example": "他破釜沉舟放手一搏。"
+    },
+    {
+      "word": "破镜重圆",
+      "pinyin": "pò jìng chóng yuán",
+      "meaning": "夫妻失散或决裂后重又团圆。",
+      "example": "两人破镜重圆。"
+    }
+  ]
+}

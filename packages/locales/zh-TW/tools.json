@@ -3020,5 +3020,307 @@
     "start": "開始",
     "pause": "暫停",
     "done": "時間到。"
+  },
+  "decode": {
+    "name": "編碼轉換",
+    "description": "URL、HTML 實體、Unicode 編碼與解碼。",
+    "url": "URL",
+    "html": "HTML",
+    "unicode": "Unicode",
+    "encode": "編碼",
+    "decode": "解碼"
+  },
+  "js": {
+    "name": "JS 格式化",
+    "description": "整理或壓縮 JavaScript 程式碼。",
+    "format": "格式化",
+    "minify": "壓縮"
+  },
+  "css": {
+    "name": "CSS 格式化",
+    "description": "整理或壓縮 CSS 樣式。",
+    "format": "格式化",
+    "minify": "壓縮"
+  },
+  "html": {
+    "name": "HTML 格式化",
+    "description": "整理或壓縮 HTML 標記。",
+    "format": "格式化",
+    "minify": "壓縮"
+  },
+  "phone": {
+    "name": "手機號段",
+    "description": "根據號段判斷電信業者，不查詢機主個人資訊。",
+    "placeholder": "11 位手機號",
+    "invalid": "請輸入 11 位大陸手機號",
+    "number": "號碼",
+    "carrier": "電信業者",
+    "prefix": "號段",
+    "hint": "只根據公開號段判斷電信業者，不會查詢機主身分。",
+    "note": "號段歸屬為公開資料估算，虛擬號段與攜號轉網可能導致不準。",
+    "mobile": "中國移動",
+    "unicom": "中國聯通",
+    "telecom": "中國電信",
+    "broadcast": "中國廣電",
+    "virtual": "虛擬電信業者",
+    "unknown": "未知"
+  },
+  "macoui": {
+    "name": "MAC 廠商查詢",
+    "description": "依 MAC/OUI 前綴查詢網卡廠商（本地靜態庫）。",
+    "placeholder": "例如 00:1A:2B:3C:4D:5E",
+    "hint": "內建約 {count} 條常見 OUI。",
+    "note": "資料為公開 OUI 摘錄。",
+    "mac": "MAC",
+    "oui": "OUI",
+    "vendor": "廠商",
+    "unknown": "未收錄",
+    "invalid": "請輸入至少 6 位十六進位 OUI/MAC"
+  },
+  "adcode": {
+    "name": "行政區劃代碼",
+    "description": "按 6 位行政區劃代碼或省市區名稱互查。",
+    "hint": "支援代碼查名稱、名稱查代碼；省/市代碼会嘗試列出下級。",
+    "note": "資料複用站內 GB/T 2260 區劃表（與身分證歸屬地同源），涵蓋省市區县，可能未含最新撤併調整。",
+    "placeholder": "如 440300 或 深圳",
+    "result": "匹配",
+    "match": "主匹配",
+    "alt": "其他",
+    "notFound": "未找到匹配的区划代碼或名稱。",
+    "count": "條區劃",
+    "level": {
+      "province": "省級",
+      "city": "地市",
+      "district": "區縣"
+    }
+  },
+  "areacode": {
+    "name": "區號查詢",
+    "description": "依長途區號或城市名本地查詢中國大陸電話區號。",
+    "placeholder": "區號或城市名，如 010 / 深圳",
+    "hint": "支援區號查城市，或輸入城市名反查區號；無需連網。",
+    "note": "區號資料來自公開長途區號表，部分地市共用區號。",
+    "none": "未找到相符的區號或地區",
+    "code": "區號",
+    "place": "地區",
+    "matchCount": "相符數"
+  },
+  "zip": {
+    "name": "郵遞區號查詢",
+    "description": "依郵遞區號或地區名本地查詢中國大陸郵遞區號。",
+    "placeholder": "郵遞區號或地區名，如 100010 / 南山",
+    "hint": "支援 6 位郵遞區號查地區，或輸入地區名反查；資料為區縣一級公開資料。",
+    "note": "郵遞區號庫為區縣代表碼，同一郵遞區號可能涵蓋多個街道；結果僅供參考。",
+    "none": "未找到相符的郵遞區號或地區",
+    "code": "郵遞區號",
+    "place": "地區",
+    "more": "其它相符",
+    "matchCount": "相符數"
+  },
+  "hotline": {
+    "name": "名稱",
+    "description": "政務、電信業者、銀行與水電燃氣等常用客服電話，支援搜尋複製。",
+    "hint": "靜態整理的公開號碼，地區專線可能不同，請以官方公布為準。",
+    "note": "資料保存在 data/hotlines.json，可本機編輯；不爬取、不付費同步。",
+    "placeholder": "搜尋名稱或號碼，如 10086",
+    "number": "號碼",
+    "empty": "沒有符合的熱線。",
+    "count": "條",
+    "cat": {
+      "all": "全部分類",
+      "gov": "政務應急",
+      "telecom": "電信業者",
+      "bank": "銀行",
+      "utility": "公用事業/保險"
+    }
+  },
+  "chengyu": {
+    "name": "成語查詢",
+    "description": "檢索常用成語的拼音、釋義與例句（本地示例庫）。",
+    "hint": "可按成語、關鍵詞或首字搜尋。資料為常用成語示例庫，不是全庫。",
+    "note": "本地精选示例，僅供學習參考；釋義以權威辭書為準。",
+    "placeholder": "輸入成語、首字或關鍵詞，如 一 或 一心一意",
+    "example": "例句",
+    "empty": "沒有符合的成語。",
+    "count": "條"
+  },
+  "hanzi": {
+    "name": "漢字查詢",
+    "description": "查看漢字拼音、Unicode 碼位與 UTF-8 位元組（本機解析）。",
+    "hint": "輸入一個或多個漢字；本頁做單字資訊查看。整句轉拼音請用「漢字轉拼音」。",
+    "note": "拼音來自本機 pinyin-pro；未內建筆畫庫故不展示筆畫。碼位與 UTF-8 在瀏覽器內計算。",
+    "placeholder": "輸入漢字，如 漢 或 漢字",
+    "char": "字",
+    "pinyin": "拼音",
+    "pinyinNum": "數字調",
+    "unicode": "Unicode",
+    "utf8": "UTF-8",
+    "empty": "請輸入要查詢的字元。"
+  },
+  "kin": {
+    "name": "親戚稱呼",
+    "description": "輸入「媽媽的哥哥」這類關係，算出該怎麼稱呼。",
+    "hint": "點下面的稱呼拼出關係，或直接輸入並用「的」連接。結果僅供參考，各地叫法可能不同。",
+    "sex": "我是",
+    "male": "男",
+    "female": "女",
+    "reverse": "對方怎麼稱呼我",
+    "chain": "關係",
+    "placeholder": "例如：媽媽的哥哥",
+    "back": "刪一截",
+    "empty": "算不出這個稱呼，請換一種說法。",
+    "hop": {
+      "爸爸": "爸爸",
+      "妈妈": "媽媽",
+      "哥哥": "哥哥",
+      "弟弟": "弟弟",
+      "姐姐": "姐姐",
+      "妹妹": "妹妹",
+      "丈夫": "丈夫",
+      "妻子": "妻子",
+      "儿子": "兒子",
+      "女儿": "女兒"
+    },
+    "result": "稱呼"
+  },
+  "shift": {
+    "name": "倒班表",
+    "description": "按上班/休息循環，列出接下來兩週誰上班、誰休息。",
+    "hint": "點格子切換上班或休息，加減天數改循環長度。例如上上休就是兩班一休。",
+    "start": "開始日期",
+    "pattern": "循環",
+    "work": "上班",
+    "rest": "休息",
+    "invalid": "請選擇日期，並至少保留一天循環。",
+    "d0": "日",
+    "d1": "一",
+    "d2": "二",
+    "d3": "三",
+    "d4": "四",
+    "d5": "五",
+    "d6": "六"
+  },
+  "paint": {
+    "name": "塗料估算",
+    "description": "按牆面面積、遍數和塗布率，估算要買幾桶漆。",
+    "hint": "塗布率看漆桶說明，常見乳膠漆大約每升 8–12 平方公尺。損耗可按邊角預留。",
+    "area": "面積（平方公尺）",
+    "coats": "遍數",
+    "coverage": "每升可塗（平方公尺）",
+    "waste": "損耗（%）",
+    "can": "每桶升數",
+    "liters": "需要升數",
+    "cans": "建議桶數",
+    "invalid": "請填寫有效的面積和塗布率。"
+  },
+  "ean": {
+    "name": "條碼校驗",
+    "description": "校驗 EAN-13、EAN-8 或 UPC-A 的校驗位，不查詢商品。",
+    "hint": "只檢查編碼是否寫對，不會去查這是什麼商品。",
+    "code": "條碼",
+    "kind": "類型",
+    "check": "校驗",
+    "ok": "通過",
+    "bad": "不正確",
+    "expected": "正確校驗位",
+    "invalid": "請輸入 8、12 或 13 位數字。"
+  },
+  "imei": {
+    "name": "IMEI 校驗",
+    "description": "校驗 15 位 IMEI 的校驗位，不查詢手機檔案。",
+    "hint": "只檢查編碼是否寫對，不會去查這台手機是誰的。",
+    "code": "IMEI",
+    "check": "校驗",
+    "ok": "通過",
+    "bad": "不正確",
+    "expected": "正確校驗位",
+    "tac": "型號批號",
+    "invalid": "請輸入 15 位數字。"
+  },
+  "travelid": {
+    "name": "旅行證件校驗",
+    "description": "校驗護照、港澳通行證、台胞證、赴台通行證號碼格式，不核驗真偽。",
+    "placeholder": "如 E12345678 或 C12345678",
+    "hint": "只檢查常見號碼寫法，不會連網核驗證件真偽或出入境紀錄。",
+    "note": "格式通過不代表證件有效。規則為公開資料整理，特殊本式可能識別不全。",
+    "number": "證件號",
+    "kind": "類型",
+    "prefix": "字頭",
+    "serial": "序號",
+    "format": "格式",
+    "invalid": "無法識別為常見旅行證件號碼格式。",
+    "kindNames": {
+      "passport": "中國護照（格式）",
+      "hkmo": "往來港澳通行證",
+      "twCompatriot": "台胞證",
+      "twPermit": "往來臺灣通行證"
+    },
+    "fmt": {
+      "passportLetter8": "1 位字母 + 8 位數字",
+      "passportTwoLetter7": "2 位字母 + 7 位數字",
+      "hkmoClassic": "C/W + 8 位數字",
+      "hkmoElectronic": "C/W + 字母 + 7 位數字",
+      "twCompatriot8": "8 位數字",
+      "twCompatriotAlpha": "字母 + 7/8 位數字",
+      "twPermitClassic": "L/T + 8 位數字",
+      "twPermitElectronic": "L/T + 字母 + 7 位數字"
+    }
+  },
+  "fapiao": {
+    "name": "發票號碼格式校驗",
+    "description": "本地檢查增值稅發票代碼/號碼位數格式，不查真偽。",
+    "hint": "紙質/電子普票常見為代碼 10 或 12 位 + 號碼 8 位；數電發票多為 20 位號碼。",
+    "note": "仅做公開規則的格式校驗，不聯網國稅、不驗真偽、不提供抵扣證明。",
+    "code": "發票代碼",
+    "number": "發票號碼",
+    "codePh": "10/12 位，或貼上 20 位數电票號碼",
+    "numberPh": "8 位或 20 位",
+    "check": "校驗格式",
+    "result": "結果",
+    "pass": "格式通過",
+    "fail": "格式不符",
+    "field": {
+      "code": "代碼",
+      "number": "號碼",
+      "combined": "號碼"
+    },
+    "detail": {
+      "empty": "未填寫",
+      "emptyCode": "未填寫代碼",
+      "emptyNumber": "未填寫號碼",
+      "paperCode10": "10 位發票代碼（紙質常見）",
+      "code12": "12 位發票代碼（紙質/電子常見）",
+      "fullyDigital20": "20 位數电發票號碼",
+      "number8": "8 位發票號碼",
+      "badCode": "代碼位數不符合常見 10/12 位",
+      "badNumber": "號碼位數不符合常見 8/20 位"
+    },
+    "sum": {
+      "okPaper": "代碼+號碼格式符合常見紙質/電子發票",
+      "okDigital": "符合常見數電發票 20 位號碼格式",
+      "okPartial": "已填字段格式通過",
+      "needCode": "仅有 8 位號碼时通常还需發票代碼",
+      "mismatch": "代碼與號碼組合不符合常見規則",
+      "bad": "格式未通過",
+      "empty": "請填寫發票代碼和/或號碼"
+    }
+  },
+  "idbg": {
+    "name": "證件照換底色",
+    "description": "在瀏覽器裡把證件照背景換成白、藍或紅，檔案不會上傳。",
+    "hint": "按照片四角顏色替換背景，複雜背景可能不乾淨。處理只在本機完成。",
+    "white": "白底",
+    "blue": "藍底",
+    "red": "紅底",
+    "tooLarge": "圖片不能超過 8MB。"
+  },
+  "favicon": {
+    "name": "網站圖示",
+    "description": "用一兩個字或一張圖，做成圓角 PNG 圖示。",
+    "hint": "可輸入文字，也可上傳圖片。處理只在本機完成。",
+    "text": "文字",
+    "size": "尺寸",
+    "bg": "底色",
+    "fg": "字色"
   }
 }

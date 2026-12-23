@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 16 · 编码格式、本地查询与图片小工具（21 个工具）
+
+- 从旧工具站继续源码级移植 21 个工具：编码转换（URL/HTML/Unicode）、JS / CSS / HTML 格式化与压缩、MAC 厂商查询、手机号段、EAN/UPC 校验、IMEI 校验、旅行证件校验、发票格式校验、行政区划代码、区号查询、邮编查询、常用服务热线、亲戚称呼、倒班表、涂料估算、成语查询、汉字查询、证件照换底色、网站图标。
+- 新增依赖 `relationship.js@1.2.9`（MIT）；静态数据集 `areacode-data.json`（350 条）、`postal-data.json`（2876 条）、`chengyu-data.json`（438 条）、`hotline-data.json`（37 条）、`mac-oui-data.json`（510 条）迁自旧站；`life-tools` 新增 `codes.ts` / `travelid.ts` / `fapiao.ts` / `adcode.ts` / `areacode.ts` / `postal.ts` / `hotline.ts` / `plans.ts`，`text-tools` 新增 `escape.ts` / `chengyu.ts` / `hanzi.ts` / `kin.ts`，`dev-tools` 新增 `code-format.ts`，`file-tools` 新增 `mac-oui.ts`，`image-tools` 新增 `recolor.ts`。
+- 新增 26 个单元测试（348 个）；工具目录 237 → 258 项（255 可用 + 3 规划中）；文本处理 35、图片处理 30、文件与开发 59、生活计算 122、传统文化 7；zh-CN 文案 2580 → 2824 条；旧站已并 249 个、已覆盖 6 个、待迁 27 个。
+- 无头 Chrome 交互验收 19/19 通过；`base64` / `json` / `img64` / `lunar` 由现有 `codec` / `json-format` / `image-base64` / `lunar-convert` 覆盖不单独并入；更新 inventory、merge-old-site（新增 3.17）、README、docs/i18n.md、docs/licensing.md。
+
 ### 新增：合并旧工具站批次 15 · 计算器、编码与互动小工具（19 个工具）
 
 - 从旧工具站继续源码级移植 19 个工具：计算器、特殊符号、摩斯电码、表情符号、ASCII 字、文章生成器、XML 转换、JSON 对比、Cron 生成、文件哈希、渐变色、SVG 占位图、文字转图片、背景噪声、打字测速、反应时间、转盘抽签、秒表、倒计时。

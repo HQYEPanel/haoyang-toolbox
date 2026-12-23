@@ -134,3 +134,7 @@ export { EMOJI_ITEMS, filterEmoji, type EmojiItem } from "./emoji";
 export { decodeMorse, encodeMorse } from "./morse";
 export { renderBanner } from "./ascii";
 export { generateArticle, type ArticleLocale } from "./article";
+export { decodeHtml, decodeUnicode, decodeUrl, encodeHtml, encodeUnicode, encodeUrl } from "./escape";
+export { CHENGYU_COUNT, CHENGYU_ITEMS, CHENGYU_UPDATED_AT, searchChengyu, type ChengyuItem } from "./chengyu";
+export { inspectHanzi, type HanziCharInfo } from "./hanzi";
+export { appendKinHop, KIN_HOPS, kinTitles, popKinHop, type KinHop } from "./kin";

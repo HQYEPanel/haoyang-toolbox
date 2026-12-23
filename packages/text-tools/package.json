@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "pinyin-pro": "^3.29.4"
+    "pinyin-pro": "^3.29.4",
+    "relationship.js": "^1.2.9"
   },
   "devDependencies": {
     "typescript": "5.9.3"

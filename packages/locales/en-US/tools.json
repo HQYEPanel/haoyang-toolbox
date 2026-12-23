@@ -3020,5 +3020,307 @@
     "start": "Start",
     "pause": "Pause",
     "done": "Time's up."
+  },
+  "decode": {
+    "name": "Encode / decode",
+    "description": "URL, HTML entity, and Unicode encode or decode.",
+    "url": "URL",
+    "html": "HTML",
+    "unicode": "Unicode",
+    "encode": "Encode",
+    "decode": "Decode"
+  },
+  "js": {
+    "name": "JS formatter",
+    "description": "Pretty-print or minify JavaScript.",
+    "format": "Format",
+    "minify": "Minify"
+  },
+  "css": {
+    "name": "CSS formatter",
+    "description": "Pretty-print or minify CSS.",
+    "format": "Format",
+    "minify": "Minify"
+  },
+  "html": {
+    "name": "HTML formatter",
+    "description": "Pretty-print or minify HTML.",
+    "format": "Format",
+    "minify": "Minify"
+  },
+  "phone": {
+    "name": "Mobile prefix",
+    "description": "Guess the carrier from the number prefix. No personal lookup.",
+    "placeholder": "11-digit mainland number",
+    "invalid": "Enter an 11-digit mainland mobile number",
+    "number": "Number",
+    "carrier": "Carrier",
+    "prefix": "Prefix",
+    "hint": "Carrier is inferred from public prefixes. Owner identity is never queried.",
+    "note": "Prefix data is approximate; MVNO and number portability may differ.",
+    "mobile": "China Mobile",
+    "unicom": "China Unicom",
+    "telecom": "China Telecom",
+    "broadcast": "China Broadnet",
+    "virtual": "MVNO",
+    "unknown": "Unknown"
+  },
+  "macoui": {
+    "name": "MAC vendor (OUI)",
+    "description": "Look up NIC vendors from a local OUI subset.",
+    "placeholder": "e.g. 00:1A:2B:3C:4D:5E",
+    "hint": "About {count} common OUIs bundled offline.",
+    "note": "Excerpt of public OUI data; IEEE is authoritative.",
+    "mac": "MAC",
+    "oui": "OUI",
+    "vendor": "Vendor",
+    "unknown": "Not listed",
+    "invalid": "Enter at least 6 hex digits"
+  },
+  "adcode": {
+    "name": "Admin Division Codes",
+    "description": "Look up 6-digit PRC administrative division codes by code or place name.",
+    "hint": "Code→name and name→code; province/city codes may list children.",
+    "note": "Reuses the on-site GB/T 2260 region table (same as ID-card regions). Coverage is province/city/county and may miss the newest merges.",
+    "placeholder": "e.g. 440300 or 深圳",
+    "result": "Match",
+    "match": "Primary",
+    "alt": "Other",
+    "notFound": "No matching division code or name.",
+    "count": "regions",
+    "level": {
+      "province": "Province-level",
+      "city": "Prefecture-level",
+      "district": "County-level"
+    }
+  },
+  "areacode": {
+    "name": "Area code",
+    "description": "Look up mainland China landline area codes by code or city, offline.",
+    "placeholder": "Area code or city, e.g. 010 / Shenzhen",
+    "hint": "Query by area code or city name. No network request.",
+    "note": "Area codes come from a public long-distance table; some cities share a code.",
+    "none": "No matching area code or place",
+    "code": "Area code",
+    "place": "Place",
+    "matchCount": "Matches"
+  },
+  "zip": {
+    "name": "Postal code",
+    "description": "Look up mainland China postal codes by ZIP or place name, offline.",
+    "placeholder": "ZIP or place, e.g. 100010 / Nanshan",
+    "hint": "Query a 6-digit ZIP or a place name. Coverage is district-level public data.",
+    "note": "Each ZIP is a district-level representative code; streets may share or differ. For reference only.",
+    "none": "No matching postal code or place",
+    "code": "Postal code",
+    "place": "Place",
+    "more": "Other matches",
+    "matchCount": "Matches"
+  },
+  "hotline": {
+    "name": "Name",
+    "description": "Curated government, carrier, bank, and utility hotlines with search and copy.",
+    "hint": "Static public numbers. Local exclusive lines may differ — trust official listings.",
+    "note": "Editable at data/hotlines.json. No crawling and no paid directory sync.",
+    "placeholder": "Search name or number, e.g. 10086",
+    "number": "Number",
+    "empty": "No matching hotlines.",
+    "count": "entries",
+    "cat": {
+      "all": "All categories",
+      "gov": "Government / emergency",
+      "telecom": "Carriers",
+      "bank": "Banks",
+      "utility": "Utilities / insurance"
+    }
+  },
+  "chengyu": {
+    "name": "Chinese Idioms",
+    "description": "Look up common Chinese idioms with pinyin, meaning, and examples (local sample set).",
+    "hint": "Search by idiom, keyword, or first character. This is a curated sample library, not a full dictionary.",
+    "note": "Local sample set for study only; prefer authoritative dictionaries for citation.",
+    "placeholder": "Idiom, first character, or keyword, e.g. 一 or 一心一意",
+    "example": "Example",
+    "empty": "No matching idioms.",
+    "count": "entries"
+  },
+  "hanzi": {
+    "name": "Chinese character inspector",
+    "description": "Inspect hanzi pinyin, Unicode code points, and UTF-8 bytes locally.",
+    "hint": "Enter one or more characters. This page inspects characters; use “Pinyin” for full-sentence conversion.",
+    "note": "Pinyin comes from local pinyin-pro. Stroke counts are omitted (no bundled stroke table). Code points and UTF-8 are computed in the browser.",
+    "placeholder": "Enter characters, e.g. 汉",
+    "char": "Char",
+    "pinyin": "Pinyin",
+    "pinyinNum": "Tone numbers",
+    "unicode": "Unicode",
+    "utf8": "UTF-8",
+    "empty": "Enter characters to inspect."
+  },
+  "kin": {
+    "name": "Kinship terms",
+    "description": "Enter a chain like “mom’s older brother” and see the kinship term.",
+    "hint": "Tap the relation chips or type a chain joined by 的. Terms vary by region; this is only a guide.",
+    "sex": "I am",
+    "male": "Male",
+    "female": "Female",
+    "reverse": "How they address me",
+    "chain": "Relation",
+    "placeholder": "Example: 妈妈的哥哥",
+    "back": "Remove last",
+    "empty": "No matching term. Try another wording.",
+    "hop": {
+      "爸爸": "Dad",
+      "妈妈": "Mom",
+      "哥哥": "Older brother",
+      "弟弟": "Younger brother",
+      "姐姐": "Older sister",
+      "妹妹": "Younger sister",
+      "丈夫": "Husband",
+      "妻子": "Wife",
+      "儿子": "Son",
+      "女儿": "Daughter"
+    },
+    "result": "Title"
+  },
+  "shift": {
+    "name": "Shift roster",
+    "description": "Show the next two weeks from a work/rest cycle.",
+    "hint": "Tap a cell to switch work or rest. Add or remove days to change the cycle, such as two on, one off.",
+    "start": "Start date",
+    "pattern": "Cycle",
+    "work": "Work",
+    "rest": "Off",
+    "invalid": "Pick a date and keep at least one day in the cycle.",
+    "d0": "Sun",
+    "d1": "Mon",
+    "d2": "Tue",
+    "d3": "Wed",
+    "d4": "Thu",
+    "d5": "Fri",
+    "d6": "Sat"
+  },
+  "paint": {
+    "name": "Paint estimate",
+    "description": "Estimate how many cans of paint you need from wall area and coats.",
+    "hint": "Coverage is on the can. Interior paint is often 8–12 m² per litre. Waste covers edges and touch-ups.",
+    "area": "Area (m²)",
+    "coats": "Coats",
+    "coverage": "m² per litre",
+    "waste": "Waste (%)",
+    "can": "Litres per can",
+    "liters": "Litres needed",
+    "cans": "Cans to buy",
+    "invalid": "Enter a valid area and coverage."
+  },
+  "ean": {
+    "name": "Barcode check",
+    "description": "Check EAN-13, EAN-8, or UPC-A checksums. No product lookup.",
+    "hint": "This only checks whether the code is well formed. It does not look up the item.",
+    "code": "Barcode",
+    "kind": "Type",
+    "check": "Checksum",
+    "ok": "Valid",
+    "bad": "Invalid",
+    "expected": "Expected check digit",
+    "invalid": "Enter 8, 12, or 13 digits."
+  },
+  "imei": {
+    "name": "IMEI check",
+    "description": "Check the 15-digit IMEI checksum. No device lookup.",
+    "hint": "This only checks whether the number is well formed. It does not identify the phone.",
+    "code": "IMEI",
+    "check": "Checksum",
+    "ok": "Valid",
+    "bad": "Invalid",
+    "expected": "Expected check digit",
+    "tac": "TAC",
+    "invalid": "Enter 15 digits."
+  },
+  "travelid": {
+    "name": "Travel ID Format Check",
+    "description": "Check Chinese passport / HK-Macao / Taiwan travel permit number formats. Not authenticity.",
+    "placeholder": "e.g. E12345678 or C12345678",
+    "hint": "Format rules only — no online verification of documents or border records.",
+    "note": "A valid format does not prove a document is real. Special booklet series may be incomplete.",
+    "number": "ID number",
+    "kind": "Type",
+    "prefix": "Prefix",
+    "serial": "Serial",
+    "format": "Format",
+    "invalid": "Not a recognized common travel-ID pattern.",
+    "kindNames": {
+      "passport": "Chinese passport (format)",
+      "hkmo": "HK/Macao travel permit",
+      "twCompatriot": "Taiwan Compatriot Permit",
+      "twPermit": "Mainland–Taiwan travel permit"
+    },
+    "fmt": {
+      "passportLetter8": "1 letter + 8 digits",
+      "passportTwoLetter7": "2 letters + 7 digits",
+      "hkmoClassic": "C/W + 8 digits",
+      "hkmoElectronic": "C/W + letter + 7 digits",
+      "twCompatriot8": "8 digits",
+      "twCompatriotAlpha": "Letter + 7/8 digits",
+      "twPermitClassic": "L/T + 8 digits",
+      "twPermitElectronic": "L/T + letter + 7 digits"
+    }
+  },
+  "fapiao": {
+    "name": "Invoice Number Format",
+    "description": "Local format checks for VAT invoice codes/numbers — not authenticity.",
+    "hint": "Paper/e-ordinary invoices often use a 10/12-digit code + 8-digit number; fully digital invoices often use a 20-digit number.",
+    "note": "Format only. No tax-authority lookup, no authenticity check, no deduction proof.",
+    "code": "Invoice code",
+    "number": "Invoice number",
+    "codePh": "10/12 digits, or paste a 20-digit digital invoice number",
+    "numberPh": "8 or 20 digits",
+    "check": "Check format",
+    "result": "Result",
+    "pass": "format OK",
+    "fail": "format fail",
+    "field": {
+      "code": "Code",
+      "number": "Number",
+      "combined": "Number"
+    },
+    "detail": {
+      "empty": "Empty",
+      "emptyCode": "Code empty",
+      "emptyNumber": "Number empty",
+      "paperCode10": "10-digit invoice code (common paper)",
+      "code12": "12-digit invoice code (paper/e-common)",
+      "fullyDigital20": "20-digit fully digital invoice number",
+      "number8": "8-digit invoice number",
+      "badCode": "Code length is not the common 10/12",
+      "badNumber": "Number length is not the common 8/20"
+    },
+    "sum": {
+      "okPaper": "Code+number match common paper/e-invoice patterns",
+      "okDigital": "Matches common 20-digit fully digital invoice number",
+      "okPartial": "Filled fields look valid",
+      "needCode": "An 8-digit number alone usually also needs an invoice code",
+      "mismatch": "Code/number combination does not match common rules",
+      "bad": "Format failed",
+      "empty": "Enter an invoice code and/or number"
+    }
+  },
+  "idbg": {
+    "name": "ID photo background",
+    "description": "Swap an ID photo background to white, blue, or red in the browser. The file is not uploaded.",
+    "hint": "Replaces colors similar to the photo corners. Busy backgrounds may not come out clean. Processing stays on this device.",
+    "white": "White",
+    "blue": "Blue",
+    "red": "Red",
+    "tooLarge": "Images cannot exceed 8MB."
+  },
+  "favicon": {
+    "name": "Favicon",
+    "description": "Turn one or two letters, or an image, into a rounded PNG icon.",
+    "hint": "Type letters or upload an image. Processing stays on this device.",
+    "text": "Text",
+    "size": "Size",
+    "bg": "Background",
+    "fg": "Letters"
   }
 }

@@ -33,6 +33,7 @@
 | `pinyin-pro` 3.29 | text-tools（运行时） | MIT | 汉字转拼音；随工具按需加载 |
 | `tyme4ts` 1.5 | culture-tools（运行时） | MIT | 公历农历 / 干支 / 节气；随工具按需加载 |
 | `js-yaml` 5.6 | dev-tools（运行时） | MIT | YAML 解析与序列化；随工具按需加载 |
+| `relationship.js` 1.2.9 | text-tools（运行时） | MIT | 中文亲戚称呼计算（约 344 KB）；仅亲戚称呼工具按需加载 |
 | `sql-formatter` 15.10 | dev-tools（运行时） | MIT | SQL 格式化（六种方言）；随工具按需加载 |
 | `cron-parser` 5.11 | dev-tools（运行时） | MIT | Cron 表达式未来执行时间；随工具按需加载 |
 | 传递依赖：`luxon` 3.7（MIT）、`nearley` 2.20（MIT）、`moo` 0.5（BSD-3-Clause）、`commander` 2.20（MIT）、`argparse` 2.0（Python-2.0）、`railroad-diagrams` 1.0（CC0-1.0） | dev-tools 传递引入 | 均为宽松许可 | 经 `cron-parser` / `sql-formatter` 引入，与 AGPL/GPL/MIT 兼容 |
@@ -59,6 +60,7 @@
 | 批次 13（v0.10.0）生活小工具、纸张与文本统计 | life-tools / apps/web | — | 无新增第三方依赖（纯 TypeScript） |
 | 批次 14（v0.10.0）字号权限、脱敏与随机小工具 | file-tools / apps/web | — | 无新增第三方依赖（旧站自有 `punycode.ts` / `text-mask.ts` 并入，MIT） |
 | 批次 15（v0.10.0）计算器、编码与互动小工具 | dev-tools / text-tools / file-tools / image-tools / life-tools / apps/web | — | 无新增第三方依赖（纯 TypeScript / Canvas / WebAudio / WebCrypto；`emoji`、`symbols` 为旧站静态数据 MIT） |
+| 批次 16（v0.10.0）编码格式、本地查询与图片小工具 | text-tools / dev-tools / life-tools / file-tools / image-tools / apps/web | `relationship.js` 1.2.9（MIT） | 其余为纯 TypeScript / Canvas；静态数据 `areacode-data.json`、`postal-data.json`、`chengyu-data.json`、`hotline-data.json`、`mac-oui-data.json` 迁自旧站（MIT，来源注释见模块头） |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
 - 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。

@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 至批次 15 对应 **v0.10.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 至批次 16 对应 **v0.10.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -752,14 +752,67 @@
 
 剩余 52 个：联网 / 查询 33（weather、ip、fx、dog、cat、bingpic、whois、dns、http、icp、phone、zip、areacode、macoui、pubdns、iptoolbox、ean、imei、onthisday、kuaidi、travelid、hotline、chengyu、fapiao、adcode、hanzi 等，需桌面端 / 本地服务或静态数据），画布 / 图片（img64、idbg、favicon、draw、sign、eyedrop、ruler、snapshot、shift、paint），音频 / 趣味（piano、speech、hitokoto、metro、record），开发辅助与其他（decode、base64、json、js、css、html、lunar、kin、cert、docx、payqr）；`payqr` 需服务端短链暂不并入，`decode`/`base64`/`json`/`img64`/`lunar` 待对照去重。
 
+## 3.17 批次 16 · 编码格式、本地查询与图片小工具（v0.10.0 开发中，已完成 21 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
+|---|---|---|---|
+| `decode` | decode | 文件与开发 | 编码转换：URL（空格 `+`）/ HTML 实体（20 个命名 + 数字）/ Unicode（`\uXXXX`、`\u{...}`、`\xXX`）编解码 |
+| `js` | js | 文件与开发 | JS 格式化 / 压缩：字符串、模板与注释感知的轻量状态机，不做语法校验 |
+| `css` | css | 文件与开发 | CSS 格式化 / 压缩：去注释、按 `{ } ;` 缩进，压缩折叠空白与末尾分号 |
+| `html` | html | 文件与开发 | HTML 格式化 / 压缩：识别 void 标签（br/img 等）不增缩进，压缩去注释 |
+| `macoui` | macoui | 文件与开发 | MAC / OUI 厂商查询：内置 510 条 OUI（`mac-oui-data.json`），支持 6/12/16 位十六进制与分隔符 |
+| `phone` | phone | 生活计算 | 手机号段：11 位 `1[3-9]` 开头号段 → 移动 / 联通 / 电信 / 广电 / 虚拟 / 未知，提示仅供参考 |
+| `ean` | ean | 生活计算 | 条码校验：EAN-8 / UPC-A（12 位）/ EAN-13 的校验位计算与判断 |
+| `imei` | imei | 生活计算 | IMEI 校验：15 位 Luhn 校验位 + 前 8 位 TAC 提取 |
+| `travelid` | travelid | 生活计算 | 旅行证件格式：护照（1 字母+8 位 / 2 字母+7 位）、港澳通行证（C/W…）、台胞证、往来台湾通行证（L/T…） |
+| `fapiao` | fapiao | 生活计算 | 发票号码格式：纸质 10/12 位代码 + 8 位号码、数电 20 位号码，输出字段明细与不匹配原因 |
+| `adcode` | adcode | 生活计算 | 行政区划代码：复用身份证地区表（3219 条 GB/T 2260），代码 / 名称互查并按省市区列下级 |
+| `areacode` | areacode | 生活计算 | 区号查询：350 条长途区号，支持 010 / 755 / 深圳 名称反查（`areacode-data.json`，MIT 来源 @province-city-china） |
+| `zip` | zip | 生活计算 | 邮编查询：2876 条区县代表邮编，支持 6 位邮编 / 地区名反查（`postal-data.json`，MIT 来源 tombcato/china-zipcode-data） |
+| `hotline` | hotline | 生活计算 | 常用服务热线：37 条（政务 / 运营商 / 银行 / 公用事业），三语名称、分类筛选、搜索与逐条复制 |
+| `kin` | kin | 生活计算 | 亲戚称呼：引入 `relationship.js@1.2.9`（MIT），10 种关系串联、性别切换、对方回称与简繁输出 |
+| `shift` | shift | 生活计算 | 倒班表：自定义上班 / 休息循环（1–8 天）、14 天排班网格，按周几显示 |
+| `paint` | paint | 生活计算 | 涂料估算：面积 × 遍数 ×（1 + 损耗）÷ 涂布率，按每桶升数向上取整 |
+| `chengyu` | chengyu | 传统文化 | 成语查询：本地精选 438 条（`chengyu-data.json`），按成语 / 首字 / 拼音 / 释义 / 例句检索 |
+| `hanzi` | hanzi | 文本处理 | 汉字查询：pinyin-pro 带调与数字调拼音、Unicode 码位、UTF-8 字节（`inspectHanzi`） |
+| `idbg` | idbg | 图片处理 | 证件照换底色：四角均值估背景色，像素距离 < 90 替换为白 / 蓝 / 红或自定义色；≤8MB，纯本地 Canvas |
+| `favicon` | favicon | 图片处理 | 网站图标：文字（≤2 字）或上传图片生成 18% 圆角 PNG，尺寸 32/64/180/512 可选并下载 |
+
+代码结构变化：
+
+- `text-tools` 新增 `escape.ts`（URL/HTML/Unicode 编解码）、`chengyu.ts` + `chengyu-data.json`、`hanzi.ts`、`kin.ts` + `relationship.d.ts`；`package.json` 新增 `relationship.js@^1.2.9`。
+- `dev-tools` 新增 `code-format.ts`（formatCode / minifyCode）；
+- `life-tools` 新增 `codes.ts`（checkEan / checkImei / parsePhone）、`travelid.ts`、`fapiao.ts`、`adcode.ts`、`areacode.ts` + `areacode-data.json`、`postal.ts` + `postal-data.json`、`hotline.ts` + `hotline-data.json`、`plans.ts`（shiftDays / paintNeed）。
+- `file-tools` 新增 `mac-oui.ts` + `mac-oui-data.json`；`image-tools` 新增 `recolor.ts`（parseHexRgb / colorDistance / replaceBackground）。
+- 新增 5 个测试文件 26 个用例（测试总数 322 → 348）；21 个 Vue 组件手写。
+- `catalog.ts` 237 → **258 项：255 可用 + 3 规划中**；文本处理 34 → 35、图片处理 28 → 30、文件与开发 54 → 59、生活计算 110 → 122、传统文化 6 → 7。
+- 三语迁移 21 个工具（zh-CN 2580 → 2824 条）；新增 `decode.encode/decode`、`js`/`css`/`html` 的 `format/minify`；`travelid` 的 `kind.*` 分组改名 `kindNames.*` 以避开顶层 `kind` 标签键冲突。
+
+与旧站差异：
+
+- 旧站 `areacode` / `zip` / `macoui` / `adcode` 通过 `/api/datasets/*` 二次加载数据，新站全部改为直接打包静态 JSON（随工具异步 chunk 按需加载，离线可用）。
+- 旧站 `phone` / `adcode` / `areacode` / `zip` / `macoui` / `travelid` / `fapiao` 通过「查询 / 校验」按钮触发，新站改为输入即算（computed），错误与空态即时反馈；`fapiao` 成功时显示汇总行，失败时显示 `.hy-error` 原因并保留字段明细。
+- `kin` 的繁体判断改用新仓库 `convertZh`；关系按钮的 i18n 键保留中文关系名（`hop.爸爸` 等），英文界面同样有对应译名。
+- `hanzi` 中 pinyin-pro 的 `toneType: "mark"` 改为当前版本支持的 `"symbol"`。
+- `idbg` 图标等旧站默认示例去除；`favicon` 无改动规则，预览用 data URL 便于本地下载。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 2824 条 / 258 工具、typecheck、348 tests、Web 构建。
+- 无头 Chrome E2E **19/19 通过**：首页 258 卡（255 可用 + 3 规划）；编码转换三模式与非法 URL；JS/CSS/HTML 格式化与压缩；手机号 138 / 199 / 非法；EAN-13/EAN-8/UPC-A 与错误；IMEI 通过 / 不通过；旅行证件护照 / 港澳 / 非法；发票纸质 / 不匹配 / 仅 8 位 / 20 位数电；行政区划 440300 / 深圳 / 44 列表 / 未找到；区号 010 / 深圳 / 未知；邮编 100010 / 518000 / 未知；热线 37 行 / 搜 10086 / 银行 13 行；成语 40 条 / 一心一意 / 空；汉字 汉 / 汉A / 空；亲戚 大舅 / 清空+爸爸 / 回称儿子 / 火星亲戚报错；倒班 14 格 + 切换 + 增删；涂料 8.80/2；证件照 5×5 上传后底色 [43,91,215] → 白底 [255,255,255] 且中心黑点保留；favicon 64→32 PNG。
+- 体积：首页主包 525.7 KB（gzip 196.6 KB）；21 个新组件 1.6–3.9 KB，含内联数据的异步 chunk 为 ZipTool 193.4 KB（邮编 JSON）、AreaCodeTool 15.1 KB、MacOuiTool 10.6 KB；`relationship.js` 为 297 KB 独立异步共享块，仅打开亲戚称呼时加载，不进入首页。
+- 新增依赖：`relationship.js@1.2.9`（MIT，约 344 KB unpacked），已登记 `docs/licensing.md`。
+
+剩余 27 个：联网 / 查询 12（weather、ip、fx、dog、cat、bingpic、whois、dns、http、icp、pubdns、iptoolbox），画布 / 音频 / 互动 9（metro、draw、sign、piano、speech、record、eyedrop、ruler、snapshot），其他 6（cert、docx、payqr、hitokoto、onthisday、kuaidi）；`payqr` 需服务端短链不并入，联网类需桌面端 / 可选本地服务。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
 |---|---|---|
-| ~~2 · 开发辅助~~ ✅ 已完成 16 个 | 见 3.1、3.16 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`、`crongen`、`xml`（`findrep` 已由现有 `text-replace` 覆盖，见 3.11） |
+| ~~2 · 开发辅助~~ ✅ 已完成 24 个 | 见 3.1、3.16、3.17 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`、`crongen`、`xml`、`decode`、`js`、`css`、`html`、`macoui`、`hanzi`、`kin`（`findrep` 由 `text-replace`、`base64` 由 `codec`、`json` 由 `json-format` 覆盖） |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）+ 字号权限、脱敏与随机小工具 8 个（3.15）+ 计算器、编码与互动小工具 19 个（3.16）已完成；剩余联网 / 查询、画布 / 音频 / 趣味与少量开发辅助 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）+ 字号权限、脱敏与随机小工具 8 个（3.15）+ 计算器、编码与互动小工具 19 个（3.16）+ 编码格式、本地查询与图片小工具 21 个（3.17）已完成；剩余联网 / 查询 12 个、画布 / 音频 / 互动 9 个、证书 / Word 等 6 个 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网”；`holiday` 已在批次 8 改为内置 2025 / 2026 静态数据 |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
@@ -786,5 +839,6 @@
 - 批次 13（生活小工具、纸张与文本统计 16 个）无新增第三方依赖（纯 TypeScript）。
 - 批次 14（字号权限、脱敏与随机小工具 8 个）无新增第三方依赖（纯 TypeScript / WebCrypto）。
 - 批次 15（计算器、编码与互动小工具 19 个）无新增第三方依赖（纯 TypeScript / Canvas / WebAudio / WebCrypto；`emoji` 与 `symbols` 为旧站静态数据，MIT）。
+- 批次 16 新增 `relationship.js@1.2.9`（MIT，亲戚称呼）；其余为纯 TypeScript / Canvas；静态数据 `areacode-data.json`、`postal-data.json`、`chengyu-data.json`、`hotline-data.json`、`mac-oui-data.json` 均来自旧站（MIT，来源注释见各模块文件头），已登记 `docs/licensing.md`。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

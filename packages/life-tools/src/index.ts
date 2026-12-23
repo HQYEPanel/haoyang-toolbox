@@ -610,3 +610,23 @@ export {
   type NoiseKind,
   type TypingScore,
 } from "./life-fun";
+export { checkEan, checkImei, parsePhone, type CarrierName } from "./codes";
+export { parseTravelId, type TravelIdKind, type TravelIdResult } from "./travelid";
+export {
+  validateFapiao,
+  type FapiaoFieldResult,
+  type FapiaoKind,
+  type FapiaoResult,
+} from "./fapiao";
+export { ADCODE_COUNT, lookupAdcode, type AdcodeHit, type AdcodeResult } from "./adcode";
+export { areaRowCount, lookupAreaCode, type AreaCodeHit, type AreaCodeResult, type AreaRow } from "./areacode";
+export { lookupPostal, postalRowCount, type PostalHit, type PostalResult, type PostalRow } from "./postal";
+export {
+  HOTLINE_ITEMS,
+  HOTLINE_UPDATED_AT,
+  hotlineDisplayName,
+  searchHotlines,
+  type HotlineCat,
+  type HotlineItem,
+} from "./hotline";
+export { paintNeed, shiftDays, type PaintInput, type PaintResult, type ShiftDay, type ShiftKind } from "./plans";

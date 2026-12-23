@@ -17,3 +17,4 @@ export { evalMath } from "./math-eval";
 export { formatXml, jsonToXml, xmlToJson } from "./xml";
 export { diffJson, type JsonDiffKind, type JsonDiffRow } from "./json-diff";
 export { buildCron, CRON_PRESETS, type CronGenFields, type CronGenOptions, type CronPreset } from "./cron-gen";
+export { formatCode, minifyCode, type CodeKind } from "./code-format";

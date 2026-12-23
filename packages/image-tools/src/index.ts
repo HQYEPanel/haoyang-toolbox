@@ -66,3 +66,4 @@ export {
 export { gradientCss, gradientPoints, type GradientPoints } from "./gradient";
 export { svgPlaceholder } from "./svg";
 export { wrapByMeasure } from "./text-wrap";
+export { colorDistance, parseHexRgb, replaceBackground, type Rgb } from "./recolor";
