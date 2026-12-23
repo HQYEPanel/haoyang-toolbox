@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 4b-1 · 媒体工具（11 个工具）
+
+- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 11 个媒体工具：二维码生成、Wi-Fi 二维码、二维码识别、条形码生成、图片水印、图片 EXIF、九宫格切图、图片拼接、长图切割、图片打码、证件照尺寸。
+- `packages/image-tools` 新增 `media.ts`（`qrMatrix`、`wifiQrPayload`、`idPhotoPixels`、`coverCropRect`、`mosaicImageData`、`gridRects`、`splitRects`、`joinLayout`）与 10 个单元测试；Web 端新增 `qrRuntime.ts` 与 11 个组件。
+- 新增依赖：`uqr@0.1.3`（MIT）、`jsqr@1.4.0`（Apache-2.0）、`jsbarcode@3.12.3`（MIT）、`exifr@7.1.3`（MIT）；均已登记到 `docs/licensing.md`。
+- 工具目录 69 项（66 可用 + 3 规划中）；图片处理板块 12 → 23 个；三语词条脚本迁移（zh-CN 525 → 621 条）。
+- 单元测试 113 → 123 个；无头 Chrome 交互验收 14/14 通过（含生成二维码后再上传识别回原链接、打码连续两次、EAN-13 合法/非法输入）。
+- 更新 `docs/merge-old-site.md`（新增 3.4 批次 4b-1）、`docs/legacy-tools-inventory.md`（282 个中已并 60 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+
 ### 新增：合并旧工具站批次 4a · 图片处理（8 个工具）
 
 - 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 8 个图片工具：图片信息、图片翻转、图片旋转、图片缩放、图片裁剪、图片加边、图片圆角、图片滤镜。

@@ -1142,6 +1142,113 @@ a.hy-btn {
   border-top: 1px solid var(--hy-border);
 }
 
+/* ---------- 媒体工具（二维码 / 条码 / 切图 / 拼接） ---------- */
+
+.hy-qr-box {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  border: 1px solid var(--hy-border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.hy-qr-img {
+  width: min(280px, 100%);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.hy-svg-box {
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--hy-border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.hy-svg-box svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.hy-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--hy-text);
+  cursor: pointer;
+}
+
+.hy-check input {
+  accent-color: var(--hy-accent);
+}
+
+.hy-tiles {
+  display: grid;
+  gap: 8px;
+}
+
+.hy-tiles--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hy-tiles--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hy-tile {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--hy-border);
+  border-radius: 8px;
+  background: var(--hy-surface-2);
+  cursor: pointer;
+}
+
+.hy-tile:hover {
+  border-color: var(--hy-accent);
+}
+
+.hy-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hy-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hy-mini-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--hy-muted);
+}
+
+.hy-mini-field .hy-input {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .hy-tiles--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hy-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ---------- 响应式 ---------- */
 
 @media (max-width: 640px) {

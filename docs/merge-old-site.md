@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -182,13 +182,53 @@
 
 剩余（批次 4b，待后续）：PDF 系列（pdfmerge、pdfsplit、imgtopdf、pdfimg、pdfpage、pdfturn、pdfmark、pdfpass、pdftxt、txtpdf）、二维码 / 条码（qr、qrscan、wifiqr、barcode）、EXIF（exif）、水印（watermark）、拼接 / 切图（imgjoin、imggrid、imgsplit）、证件照（idphoto）、打码（imgmosaic）、文字图（textimg）、支付码（payqr）等，需要引入 `pdf-lib`、`pdfjs-dist`、`jsqr`、`jsbarcode`、`exifr` 等宽松许可依赖。
 
+## 3.4 批次 4b-1 · 媒体工具（v0.6.0 开发中，已完成 11 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 新增能力 |
+|---|---|---|---|
+| `qr` | qr | 图片处理 | 文本 / 链接生成二维码 PNG，可选容错级别 L/M/Q/H（`uqr` 编码 + Canvas 绘制） |
+| `wifiqr` | wifiqr | 图片处理 | Wi-Fi 配置二维码：WPA/WEP/开放网络、隐藏网络，自动转义 `\ ; , : "`，显示载荷并复制 |
+| `qrscan` | qrscan | 图片处理 | 上传图片识别二维码内容（`jsqr` 解码 + Canvas 像素），识别失败给明确提示 |
+| `barcode` | barcode | 图片处理 | CODE128 / CODE39 / EAN13 / EAN8 / UPC / ITF 六种格式（`jsbarcode` 渲染 SVG），可下载 SVG，非法内容提示 |
+| `watermark` | watermark | 图片处理 | Canvas 文字水印：五个位置、透明度 0.15–0.9、描边保证可读，导出 JPEG |
+| `exif` | exif | 图片处理 | 读取 EXIF（`exifr`，键与值翻译），最多展示 80 项；无 EXIF 时明确提示 |
+| `imggrid` | imggrid | 图片处理 | 3×3 九宫格切图，点单张下载或全部下载（间隔 180ms 避免浏览器拦截） |
+| `imgjoin` | imgjoin | 图片处理 | 最多 4 张图横 / 竖拼接，按最长边等比缩放对齐（`joinLayout`），导出 PNG |
+| `imgsplit` | imgsplit | 图片处理 | 上下 / 左右切成 2–8 张（`splitRects`），点单张下载或全部下载 |
+| `imgmosaic` | imgmosaic | 图片处理 | 数值框选区域 + 6–48 格马赛克（`mosaicImageData`），可连续遮多块；旧站为拖拽框选 |
+| `idphoto` | idphoto | 图片处理 | 六种证件照规格 × 300/350/600 DPI，按比例裁切 + 上下取景滑块（`coverCropRect`），导出 JPEG |
+
+代码结构变化：
+
+- `packages/image-tools` 新增 `media.ts`：`qrMatrix`（`uqr` 依赖，MIT）、`wifiQrPayload`、`idPhotoPixels` / `ID_PHOTO_SIZES`、`coverCropRect`、`mosaicImageData`、`gridRects`、`splitRects`、`joinLayout`；新增 `media.test.ts` 10 个用例（QR 矩阵、Wi-Fi 转义、证件照像素、裁切、网格、马赛克、拼接布局）。
+- Web 端新增 `qrRuntime.ts`（`qrPngDataUrl`）与 11 个组件；`packages/ui/src/styles.css` 新增 `.hy-qr-box` / `.hy-qr-img` / `.hy-svg-box` / `.hy-check` / `.hy-tiles` / `.hy-tile` / `.hy-grid-4` / `.hy-mini-field`。
+- 新增依赖：`uqr@0.1.3`（MIT）、`jsqr@1.4.0`（Apache-2.0）、`jsbarcode@3.12.3`（MIT）、`exifr@7.1.3`（MIT）。
+- `catalog.ts` 由 58 项增至 **69 项：66 个可用 + 3 个规划中**；图片处理 12 → 23 个。
+- 三语：从旧站词典迁移 11 个工具，补 `qr.ecc`、`wifiqr.payload`、`imgmosaic.rect/x/y/width/height/invalid`，改写 `imgmosaic.hint` 与 `idphoto.hint`（去掉对不存在的“证件照换底色”的引用）；zh-CN 文案 525 → **621 条**。
+- 测试：113 → **123 个**。
+
+与旧站实现的有意差异：
+
+- 二维码默认示例不再使用旧站域名，组件初始为空由用户输入；容错级别可选；
+- 图片打码由“在图上拖拽框选”改为数值坐标 + 尺寸输入（可键盘操作、可精确控制，支持连续遮多块）；
+- 九宫格 / 长图切割的“全部下载”仍按 180ms 间隔触发，避免浏览器批量下载拦截；
+- 条形码格式保留旧站六种，未引入额外格式。
+
+未并入：`payqr`（收款码合并）依赖服务端短链接与扫码 App 跳转，纯前端无法实现，留待桌面端 / 可选本地服务阶段；`textimg` 仍在剩余清单。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 621 条 / 69 工具、typecheck、123 tests、Web 构建。
+- 无头 Chrome 真实交互验收 **14/14 通过**：首页 69 张卡片（66 可用 + 3 规划）、二维码生成 PNG（533px）、Wi-Fi 载荷与二维码、上传刚生成的二维码识别回原链接、条形码 SVG（44 段）、EAN-13 合法 / 非法输入、水印预览、EXIF 解析或空提示、九宫格 9 张、两张图拼接、长图 3 → 4 张、打码连续两次、证件照 295×413。
+- 体积：首页主包 254.8 KB（gzip 89.9 KB）；按需分包：`QrTool` 2.2 KB、`WifiQrTool` 3.6 KB、`WatermarkTool` 4.1 KB、`BarcodeTool` 65.8 KB（gzip 12.5 KB）、`QrScanTool` 132.3 KB（gzip 48.7 KB）。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
 |---|---|---|
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器与 `findrep` 留待后续 |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
-| 4 · 图片 / PDF / 媒体（进行中） | 图片 8 个已完成（见 3.3）；剩余 imgjoin、imggrid、imgsplit、idphoto、imgmosaic、exif、watermark、pdf* 系列、qr / qrscan / barcode / wifiqr 等 | 剩余部分需 `pdf-lib`、`pdfjs-dist`、`jsbarcode`、`jsqr`、`exifr`、`uqr`（均为宽松许可）；PDF 体积较大按需加载 |
+| 4 · 图片 / PDF / 媒体（进行中） | 图片 8 个（3.3）+ 媒体 11 个（3.4）已完成；剩余 PDF 系列（pdfmerge、pdfsplit、imgtopdf、pdfimg、pdfpage、pdfturn、pdfmark、pdfpass、pdftxt、txtpdf）、textimg、payqr | PDF 系列需 `pdf-lib`、`pdfjs-dist`（MIT / Apache-2.0）；payqr 需服务端短链，暂不并入 |
 | 5 · 生活计算 / 财税 / 农历扩展 | loan、tax、compound、gjj、shebao、almanac、jieqi、ganzhi、workday、holiday 计算类 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、holiday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网” |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
@@ -203,5 +243,6 @@
 - 批次 2 新增依赖：`js-yaml@5.6.1`、`sql-formatter@15.10.1`、`cron-parser@5.11.0`（均 MIT），传递依赖 `luxon` / `nearley` / `moo` / `commander` / `argparse` / `railroad-diagrams` 已登记到 `docs/licensing.md`。
 - 批次 3 无新增第三方依赖（AES / HMAC / TOTP 基于 WebCrypto，`packages/net-tools` 为纯 TS 实现）。
 - 批次 4a（图片 8 个工具）无新增第三方依赖（使用浏览器 Canvas 2D 原生能力）。
+- 批次 4b-1 新增 `uqr@0.1.3`（MIT）、`jsqr@1.4.0`（Apache-2.0）、`jsbarcode@3.12.3`（MIT）、`exifr@7.1.3`（MIT），已登记到 `docs/licensing.md`。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。

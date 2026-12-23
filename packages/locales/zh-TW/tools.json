@@ -565,5 +565,123 @@
     "sepia": "褪色",
     "invert": "反相",
     "hue": "色相"
+  },
+  "qr": {
+    "name": "二維碼產生",
+    "description": "把文字或連結產生可下載的二維碼圖片。",
+    "placeholder": "輸入文字或連結",
+    "submit": "產生二維碼",
+    "alt": "產生的二維碼",
+    "download": "下載 PNG",
+    "tooLong": "內容太長，放不進一個二維碼。",
+    "ecc": "容錯級別"
+  },
+  "wifiqr": {
+    "name": "Wi-Fi 二維碼",
+    "description": "產生手機可掃的 Wi-Fi 設定二維碼，密碼只在你的瀏覽器裡處理。",
+    "ssid": "網路名稱",
+    "password": "密碼",
+    "auth": "加密方式",
+    "open": "開放網路（無密碼）",
+    "hidden": "隱藏網路",
+    "submit": "產生二維碼",
+    "needSsid": "請填寫網路名稱",
+    "needPass": "請填寫密碼",
+    "alt": "Wi-Fi 二維碼",
+    "payload": "二維碼內容"
+  },
+  "qrscan": {
+    "name": "二維碼識別",
+    "description": "上傳圖片，識別其中的二維碼內容。",
+    "tooLarge": "圖片不能超過 20MB",
+    "empty": "沒有識別到二維碼",
+    "placeholder": "識別結果會顯示在這裡"
+  },
+  "barcode": {
+    "name": "條碼產生",
+    "description": "根據文字產生條碼，可下載 SVG。",
+    "content": "內容",
+    "format": "格式",
+    "invalid": "目前格式無法產生該內容，例如 EAN-13 需要合法數字。",
+    "hint": "CODE128 適合普通文字；超市條碼請用 EAN-13。"
+  },
+  "watermark": {
+    "name": "圖片浮水印",
+    "description": "在瀏覽器裡給圖片加文字浮水印，檔案不會上傳到伺服器。",
+    "text": "浮水印文字",
+    "position": "位置",
+    "opacity": "透明度",
+    "br": "右下",
+    "bl": "左下",
+    "tr": "右上",
+    "tl": "左上",
+    "center": "置中",
+    "hint": "選擇一張圖片後即可預覽。",
+    "tooLarge": "圖片請小於 20 MB"
+  },
+  "exif": {
+    "name": "圖片 EXIF",
+    "description": "讀取照片裡的拍攝參數，檔案只在瀏覽器裡解析。",
+    "hint": "部分手機或網圖會去掉 EXIF。GPS 等敏感欄位若存在也會顯示，請自行決定是否分享。",
+    "empty": "這張圖沒有可讀的 EXIF。",
+    "tooLarge": "圖片請小於 20 MB"
+  },
+  "imggrid": {
+    "name": "九宮格切圖",
+    "description": "把一張圖切成 3×3，方便發朋友圈或小紅書。",
+    "hint": "選擇圖片後切成九張，點某一張即可下載。檔案只在本機處理。",
+    "downloadAll": "下載全部",
+    "tooLarge": "圖片不能超過 8MB。"
+  },
+  "imgjoin": {
+    "name": "圖片拼接",
+    "description": "把最多 4 張圖橫著或豎著拼成一張，檔案不會上傳。",
+    "hint": "一次最多選 4 張。處理只在本機完成。",
+    "horizontal": "左右拼接",
+    "vertical": "上下拼接",
+    "tooLarge": "單張圖片不能超過 8MB。"
+  },
+  "imgsplit": {
+    "name": "長圖切割",
+    "description": "把長圖或寬圖切成若干張，方便發朋友圈或小紅書。",
+    "hint": "上下切適合長截圖，左右切適合寬圖。一次最多 8 張。九宮格請用「九宮格切圖」。",
+    "dir": "方向",
+    "vertical": "上下切",
+    "horizontal": "左右切",
+    "count": "張數",
+    "downloadAll": "全部下載",
+    "tooLarge": "圖片不能超過 8MB。",
+    "invalid": "張數請選 2 到 8。"
+  },
+  "imgmosaic": {
+    "name": "圖片打碼",
+    "description": "框選一塊區域打馬賽克，適合截圖遮擋。圖片不會上傳。",
+    "hint": "填寫要遮擋的區域座標與大小，再點打碼；可連續遮多塊。圖片不會上傳。",
+    "block": "格子大小",
+    "apply": "打碼",
+    "tooLarge": "圖片太大，請換一張不超過 20 MB 的。",
+    "rect": "打碼區域（像素）",
+    "x": "X",
+    "y": "Y",
+    "width": "寬度",
+    "height": "高度",
+    "invalid": "打碼區域無效或超出圖片範圍。"
+  },
+  "idphoto": {
+    "name": "證件照尺寸",
+    "description": "把照片裁成一寸、二寸、簽證等常用證件照尺寸，檔案留在本機。",
+    "hint": "按比例居中裁切後再縮放到列印像素。可用滑桿上下移動取景。",
+    "size": "規格",
+    "dpi": "DPI",
+    "offset": "取景上下",
+    "pixels": "像素",
+    "inch1": "一寸 25×35 毫米",
+    "inch1s": "小一寸 22×32 毫米",
+    "inch1l": "大一寸 33×48 毫米",
+    "inch2": "二寸 35×49 毫米",
+    "visa": "簽證 35×45 毫米",
+    "square": "方證 51×51 毫米",
+    "tooLarge": "圖片不能超過 8MB。",
+    "invalid": "請選擇有效的尺寸和 DPI。"
   }
 }

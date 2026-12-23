@@ -565,5 +565,123 @@
     "sepia": "Fade",
     "invert": "Invert",
     "hue": "Hue"
+  },
+  "qr": {
+    "name": "QR code",
+    "description": "Turn text or a URL into a downloadable QR image.",
+    "placeholder": "Enter text or a URL",
+    "submit": "Generate QR",
+    "alt": "Generated QR code",
+    "download": "Download PNG",
+    "tooLong": "Too much text for one QR code.",
+    "ecc": "Error correction"
+  },
+  "wifiqr": {
+    "name": "Wi-Fi QR code",
+    "description": "Make a Wi-Fi QR code phones can scan. The password stays in your browser.",
+    "ssid": "Network name",
+    "password": "Password",
+    "auth": "Security",
+    "open": "Open network (no password)",
+    "hidden": "Hidden network",
+    "submit": "Generate QR code",
+    "needSsid": "Enter a network name",
+    "needPass": "Enter a password",
+    "alt": "Wi-Fi QR code",
+    "payload": "QR payload"
+  },
+  "qrscan": {
+    "name": "QR scan",
+    "description": "Upload an image and read a QR code from it.",
+    "tooLarge": "Images must be 20MB or smaller",
+    "empty": "No QR code found",
+    "placeholder": "Decoded text appears here"
+  },
+  "barcode": {
+    "name": "Barcode",
+    "description": "Generate a barcode from text and download SVG.",
+    "content": "Content",
+    "format": "Format",
+    "invalid": "This format cannot encode that value. EAN-13 needs a valid number.",
+    "hint": "CODE128 works with ordinary text. Use EAN-13 for retail barcodes."
+  },
+  "watermark": {
+    "name": "Image watermark",
+    "description": "Add a text watermark in the browser. The file is not uploaded.",
+    "text": "Watermark text",
+    "position": "Position",
+    "opacity": "Opacity",
+    "br": "Bottom right",
+    "bl": "Bottom left",
+    "tr": "Top right",
+    "tl": "Top left",
+    "center": "Center",
+    "hint": "Pick an image to preview.",
+    "tooLarge": "Please keep images under 20 MB"
+  },
+  "exif": {
+    "name": "Image EXIF",
+    "description": "Read camera metadata from a photo. Parsing stays in the browser.",
+    "hint": "Some phones and web images strip EXIF. GPS and other sensitive fields are shown if present — share with care.",
+    "empty": "This image has no readable EXIF.",
+    "tooLarge": "Please keep images under 20 MB"
+  },
+  "imggrid": {
+    "name": "Nine-grid crop",
+    "description": "Split a photo into a 3×3 grid for social posts.",
+    "hint": "Choose an image to split into nine tiles. Click a tile to download. Processing stays on this device.",
+    "downloadAll": "Download all",
+    "tooLarge": "Images cannot exceed 8MB."
+  },
+  "imgjoin": {
+    "name": "Join images",
+    "description": "Join up to four images horizontally or vertically. Files are not uploaded.",
+    "hint": "Choose up to four images. Processing stays on this device.",
+    "horizontal": "Side by side",
+    "vertical": "Stacked",
+    "tooLarge": "Each image cannot exceed 8MB."
+  },
+  "imgsplit": {
+    "name": "Split long image",
+    "description": "Cut a tall or wide image into several pieces for social posts.",
+    "hint": "Top-to-bottom suits long screenshots; left-to-right suits wide images. Up to 8 pieces. Use the 9-grid tool for a 3×3 set.",
+    "dir": "Direction",
+    "vertical": "Top to bottom",
+    "horizontal": "Left to right",
+    "count": "Pieces",
+    "downloadAll": "Download all",
+    "tooLarge": "The image cannot be larger than 8MB.",
+    "invalid": "Choose between 2 and 8 pieces."
+  },
+  "imgmosaic": {
+    "name": "Image mosaic",
+    "description": "Drag a box to pixelate part of a screenshot. Nothing is uploaded.",
+    "hint": "Enter the area to cover, then apply the mosaic. You can cover several areas in a row. The image never leaves your browser.",
+    "block": "Block size",
+    "apply": "Pixelate",
+    "tooLarge": "The image is too large. Please use a file under 20 MB.",
+    "rect": "Mosaic area (px)",
+    "x": "X",
+    "y": "Y",
+    "width": "Width",
+    "height": "Height",
+    "invalid": "The mosaic area is invalid or outside the image."
+  },
+  "idphoto": {
+    "name": "ID photo size",
+    "description": "Crop a photo to common ID sizes such as 1-inch, 2-inch, or visa. The file stays on this device.",
+    "hint": "Crops to the target ratio and scales to print pixels. Use the slider to shift the framing vertically.",
+    "size": "Size",
+    "dpi": "DPI",
+    "offset": "Frame up / down",
+    "pixels": "Pixels",
+    "inch1": "1-inch 25×35 mm",
+    "inch1s": "Small 1-inch 22×32 mm",
+    "inch1l": "Large 1-inch 33×48 mm",
+    "inch2": "2-inch 35×49 mm",
+    "visa": "Visa 35×45 mm",
+    "square": "Square 51×51 mm",
+    "tooLarge": "The image cannot be larger than 8MB.",
+    "invalid": "Choose a valid size and DPI."
   }
 }

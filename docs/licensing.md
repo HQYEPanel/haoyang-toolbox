@@ -41,6 +41,10 @@
 | `pnpm` 11 | 包管理 | MIT | 仅开发期 |
 | 批次 3（v0.4.0）工具 | file-tools / net-tools | — | AES / HMAC / TOTP 使用浏览器标准 WebCrypto，无新增第三方依赖 |
 | 批次 4a（v0.5.0）图片工具 | image-tools / apps/web | — | 使用浏览器 Canvas 2D 原生能力，无新增第三方依赖 |
+| `uqr` 0.1.3 | image-tools（运行时） | MIT | 二维码矩阵编码；随二维码工具按需加载 |
+| `jsqr` 1.4.0 | apps/web（运行时） | Apache-2.0 | 二维码识别（解码 Canvas 像素）；仅二维码识别工具按需加载 |
+| `jsbarcode` 3.12.3 | apps/web（运行时） | MIT | 一维条形码 SVG 渲染；仅条形码工具按需加载 |
+| `exifr` 7.1.3 | apps/web（运行时） | MIT | 图片 EXIF 解析；仅 EXIF 工具按需加载 |
 
 - 全部依赖均为宽松或弱 copyleft 许可，与 AGPL/GPL/MIT 组合兼容。
 - 运行时无需任何字体、图标字体或外部 CDN：界面使用系统字体，图标为项目自绘并由 `scripts/gen-brand-icon.py` 生成。

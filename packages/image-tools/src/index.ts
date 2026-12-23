@@ -40,3 +40,22 @@ export {
   type ConvertFormat,
   type ImageAspect,
 } from "./geometry";
+export {
+  coverCropRect,
+  gridRects,
+  ID_PHOTO_SIZES,
+  idPhotoPixels,
+  joinLayout,
+  mosaicImageData,
+  qrMatrix,
+  splitRects,
+  wifiQrPayload,
+  type CropRect,
+  type IdPhotoId,
+  type JoinLayout,
+  type JoinRect,
+  type MosaicInput,
+  type QrEcc,
+  type QrMatrix,
+  type WifiAuth,
+} from "./media";
