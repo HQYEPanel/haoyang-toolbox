@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### 新增：合并旧工具站批次 7 · 财税、干支生肖与生活计算（15 个工具）
+
+- 从旧工具站 `E://Cursor//public-api-tools` 继续源码级移植 15 个工具：增值税、公积金粗算、五险缴存粗算、成绩 GPA、鞋码对照、饮水建议、睡眠周期、步数换算、日期计算、今年第几周、时区转换、数字千分位、单价比较、干支纪年、生肖年份。
+- `packages/life-tools` 新增 `finance.ts` 与 `misc.ts`；`packages/culture-tools` 新增 `ganzhi.ts`；新增 16 个单元测试。
+- 工具目录 117 项（114 可用 + 3 规划中）；生活计算 22 → 35 个、传统文化 2 → 4 个；三语词条脚本迁移（zh-CN 1009 → 1223 条）。
+- 单元测试 158 → 174 个；无头 Chrome 交互验收 16/16 通过；修复公积金可选数字字段在 `type=number` 下的 `.trim()` 崩溃。
+- 更新 `docs/merge-old-site.md`（新增 3.8 批次 7）、`docs/legacy-tools-inventory.md`（282 个中已并 108 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+
 ### 新增：合并旧工具站批次 6 · 本地校验与节气（8 个工具）
 
 - 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 8 个工具：身份证校验、银行卡校验、统一社会信用代码、车牌校验、ISBN 校验、车架号校验、二十四节气、个税试算。

@@ -64,3 +64,16 @@ export function lunarToSolarIso(year: number, month: number, day: number, leap: 
   return `${solar.getYear()}-${pad2(solar.getMonth())}-${pad2(solar.getDay())}`;
 }
 export { TERM_NAMES, currentJieQi, jieQiYear, nextJieQi, type JieQiItem } from "./jieqi";
+export {
+  ALL_GANZHI,
+  DI_ZHI,
+  SHENGXIAO,
+  TIAN_GAN,
+  ganzhiOfYear,
+  shengxiaoIndex,
+  shengxiaoOfYear,
+  yearsOfGanzhi,
+  yearsOfShengxiao,
+  type GanzhiResult,
+  type ShengxiaoId,
+} from "./ganzhi";

@@ -2,7 +2,7 @@
 
 - 旧站位置：`E:\Cursor\public-api-tools`（Next.js 15 工具站，本机项目，未改动）
 - 合并目标：`D:\开源工具\haoyang-toolbox`（本仓库）
-- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**（开发中，未打 tag）
+- 记录时间：2026-12-23；批次 1 对应 **v0.2.0**，批次 2 对应 **v0.3.0**、批次 3 对应 **v0.4.0**、批次 4a 对应 **v0.5.0**、批次 4b-1 对应 **v0.6.0**、批次 4b-2 对应 **v0.7.0**、批次 5 对应 **v0.8.0**、批次 6 对应 **v0.9.0**、批次 7 对应 **v0.10.0**（开发中，未打 tag）
 
 ## 1. 旧站盘点
 
@@ -339,6 +339,51 @@
 
 剩余（约 189 个）：财税 / 社保公积金（vat、gjj、shebao、taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu 等）、农历扩展（ganzhi、shengxiao、lunar、almanac、holiday、workday、buqi、xianxing）、更多生活计算（datecalc、weeknum、timezone、water、sleep、steps、gpa、shoesize、unitprice、numfmt、bjtime、coord、lorem、slugify、roman、contrast、nato、binary、mime、keycode、useragent、utm 等）、联网查询类（whois、dns、http、icp、phone、zip、areacode、macoui、pubdns、iptoolbox、onthisday、kuaidi、travelid、hotline、chengyu、fapiao、adcode、hanzi、weather、ip、fx、dog、cat、bingpic 等，需桌面端或可选本地服务）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask）、趣味类 22 个；目录 / admin / pay 不并入。
 
+## 3.8 批次 7 · 财税、干支生肖与更多生活计算（v0.10.0 开发中，已完成 15 个）
+
+| 新工具 id | 旧 slug | 分类 | 说明 / 公式 |
+|---|---|---|---|
+| `vat` | vat | 生活计算 | 增值税换算：含税→不含税、不含税→含税，预设 13 / 9 / 6 / 3 / 1% + 自定义税率（0–20%） |
+| `gjj` | gjj | 生活计算 | 公积金粗算：基数 ×（单位% + 个人%）= 月缴，×12 年缴；可选「余额 × 倍数」与「基数 × 倍数」贷款粗算 |
+| `shebao` | shebao | 生活计算 | 五险缴存粗算：养老 / 医疗 / 失业 / 工伤 / 生育五项比例可编辑，输出每项单位 / 个人月缴与合计 |
+| `gpa` | gpa | 生活计算 | 百分制 → 4.0 制（90+ 4.0、85 3.7 … 60 1.0），按「课名 分数 学分」逐行加权 |
+| `shoesize` | shoesize | 生活计算 | 欧码 / 英码 / 美码男 / 美码女 / 中国毫米码对照（35–48 共 14 档），按最接近一档匹配 |
+| `water` | water | 生活计算 | 每日饮水：体重 × 35 ml，勾选运动再加 400 ml，附 250 ml 杯数 |
+| `sleep` | sleep | 生活计算 | 90 分钟睡眠周期（入睡约 14 分钟）：6 / 5 / 4 / 3 轮，支持「现在睡→几点起」与「几点起→几点睡」 |
+| `steps` | steps | 生活计算 | 步数 → 公里（步数 × 步长 ÷ 100000）与千卡（步数 × 0.04 × 体重/70） |
+| `datecalc` | datecalc | 生活计算 | 三段式：两日相差（天 / 年月日 / 工作日）、按日 / 周 / 月 / 年 / 工作日推算、按出生日期算年龄 |
+| `weeknum` | weeknum | 生活计算 | ISO 周（如 2026-W52）、星期、当年第几天与剩余天数 |
+| `timezone` | timezone | 生活计算 | 13 个时区互转（date-fns-free，Intl 迭代求墙上时间），输出两地时间与 UTC 时刻 |
+| `numfmt` | numfmt | 生活计算 | 千分位分组（保留最多 8 位小数）+ 万元换算 |
+| `unitprice` | unitprice | 生活计算 | 两件商品按每 100 克单价比较，差值 < 0.005 判定「差不多」 |
+| `ganzhi` | ganzhi | 传统文化 | 公历年 ↔ 干支互查：(年−4) mod 60，显示天干 / 地支 / 生肖，或按六十甲子列邻近年份 |
+| `shengxiao` | shengxiao | 传统文化 | 公历年 ↔ 生肖互查：(年−4) mod 12，或按 12 生肖列邻近年份 |
+
+代码结构变化：
+
+- `packages/life-tools` 新增 `finance.ts`（`calcVat` / `VAT_RATES`、`calcGjj`、`calcShebao` / `SHEBAO_DEFAULT_RATES`）与 `misc.ts`（`dailyWater`、`stepStats`、`calcGpa` / `scoreToGpa`、`matchShoe` / `SHOE_ROWS`、`unitPrice`、`groupNumber`、`weekInfo`、`sleepPlan`、`addDays/addMonths/addYears/addWorkdays/countWeekdays`、`TIME_ZONES` / `convertTimeZone`）。
+- `packages/culture-tools` 新增 `ganzhi.ts`（`ganzhiOfYear`、`yearsOfGanzhi`、`shengxiaoOfYear`、`yearsOfShengxiao`、`ALL_GANZHI`、`SHENGXIAO`）。
+- 新增测试 `packages/culture-tools/src/ganzhi.test.ts`（3 个）与 `packages/life-tools/src/batch7.test.ts`（13 个）。
+- `catalog.ts` 由 102 项增至 **117 项：114 个可用 + 3 个规划中**；生活计算 22 → 35 个，传统文化 2 → 4 个。
+- 三语：从旧站词典迁移 15 个工具（`shengxiao.a.*`、`shebao.i.*`、`timezone.z.*` 点号键展开为嵌套对象）；zh-CN 文案 1009 → **1223 条**。
+- 测试：158 → **174 个**。
+
+与旧站实现的有意差异：
+
+- 干支不再依赖旧站 `lunar.ts` 的 `yearGanZhi`，直接按 `(year-4) mod 60` 计算，与生肖工具同一纪年起点（旧站注释所述口径），不按春节 / 立春分界；
+- 时区换算同样用 `Intl.DateTimeFormat` 迭代 4 轮求墙上时间，不引入 date-fns / luxon；
+- 睡眠工具的跨日标记按日期差显示 `+1` / `-1`（旧站只显示时间）；
+- 财税、社保、公积金页面均带“示例公式 / 以当地政策为准”提示，默认比例是常见示例。
+- 踩坑：公积金可选字段原写 `balance.value.trim()`，但 `type="number"` 下 Vue 会把 `v-model` 值转成 number，`.trim` 不存在导致组件报错；改为 `String(v).trim()` 的 `optional()` 辅助并通过验收。
+
+验收与体积：
+
+- `pnpm verify` 全绿：i18n 1223 条 / 117 工具、typecheck、174 tests、Web 构建。
+- 无头 Chrome 真实交互验收 **16/16 通过**：首页 117 张卡片（114 可用 + 3 规划）、干支 2026 丙午马 / 甲辰含 2024、生肖 2026 马 / 龙含 2024、增值税 113↔100、公积金 700/700/1400/16800 与贷款 750000/100000、五险 1050.00/2670.00/3720.00、GPA 3.88/5、鞋码 260 mm、饮水 2450→2850、睡眠 4 行与 07:00→21:46、步数 5.60 km/297 kcal、日期计算 0 天与年龄、周数 2026-W52 星期三、时区上海 12:00→UTC 04:00、千分位 1,234,567.89/123.46、单价 2.00 vs 2.50→商品 A。
+- 体积：首页主包 324.6 KB（gzip 122.1 KB）；15 个工具组件各 1–3 KB，无新增依赖。
+
+剩余（174 个）：财税其余（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、pp 等）、农历扩展（lunar、almanac、holiday、workday、buqi、xianxing、cnnum、cnunit 等）、更多生活（bjtime、coord、timezone 扩展、sleep/steps 已做、gpa 已做、shoesize 已做、unit 扩展、odds 等）、实用小工具（lorem、slugify、roman、contrast、nato、binary、mime、emailnorm、obfuscate、eta、listconv、keycode、useragent、meta、safelink、codepoint、device、utm、findrep、token、palette、aspect、htmlstrip、wordfreq、until、worldclock、mailto、untrack、vcard、ics、pomodoro 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余 13 个、趣味类 22 个；目录 / admin / pay 不并入。
+
 ## 4. 后续批次建议
 
 | 批次 | 范围（旧 slug 示例） | 说明 |
@@ -346,7 +391,7 @@
 | ~~2 · 开发辅助~~ ✅ 已完成 14 个 | 见 3.1 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`；`cronGen` 生成器与 `findrep` 留待后续 |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
 | 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）已完成；剩余财税 / 社保公积金、农历扩展、日期 / 时区、更多生活计算 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）已完成；剩余财税、农历扩展、日期 / 时区、更多生活计算 | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造 | whois、dns、http、icp、bingpic、onthisday、holiday、kuaidi、weather、ip、fx、qr、dog、cat | 旧站依赖 `/api/*` 或第三方公开接口，浏览器直连有 CORS 限制；需桌面端（Tauri）或可选本地服务，并在界面标注“联网” |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 
@@ -364,5 +409,6 @@
 - 批次 4b-2 新增 `@cantoo/pdf-lib@2.11.1`（MIT）与 `pdfjs-dist@6.5.438`（Apache-2.0），均按需加载；已登记到 `docs/licensing.md`。
 - 批次 5（生活计算 15 个）无新增第三方依赖（纯 TypeScript 实现）。
 - 批次 6（校验与节气 8 个）无新增第三方依赖；身份证地区表 `idcard-regions.json` 来自旧站（数据源 GB/T 2260，MIT `gb-t-2260`），已登记到 `docs/licensing.md`。
+- 批次 7（财税、干支生肖与生活计算 15 个）无新增第三方依赖（纯 TypeScript 实现）。
 - 旧站文档里已有的 clean-room 约束（不复制 it-tools、fly63 等源码）继续沿用；后续批次引入新依赖时同步登记许可证。
 - 建议：旧站仓库当前有约 246 个未提交改动，合并没有修改它；请尽快在 `E:\Cursor\public-api-tools` 执行一次提交或打包备份，避免误删。
