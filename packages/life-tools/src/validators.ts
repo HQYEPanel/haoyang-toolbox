@@ -45,7 +45,8 @@ export function parseIdCard(raw: string): IdCardInfo {
   if (/^\d{15}$/.test(id)) {
     const region = id.slice(0, 6);
     const yy = Number(id.slice(6, 8));
-    const year = yy >= 30 ? 1900 + yy : 2000 + yy;
+    // 15 位身份证只存在于 1985–1999 年，出生年份一律为 19xx
+    const year = 1900 + yy;
     const month = Number(id.slice(8, 10));
     const day = Number(id.slice(10, 12));
     const birthday = `${year}-${id.slice(8, 10)}-${id.slice(10, 12)}`;
@@ -84,6 +85,7 @@ export function parseIdCard(raw: string): IdCardInfo {
 export type CardBrand = "visa" | "mastercard" | "unionpay" | "amex" | "jcb" | "discover" | "diners" | "unknown";
 
 export function luhnOk(number: string): boolean {
+  if (!/^\d+$/.test(number)) return false;
   let sum = 0;
   let alt = false;
   for (let i = number.length - 1; i >= 0; i -= 1) {

@@ -183,5 +183,9 @@ function applyOp(op: string, a: number, b: number): number {
 function formatNumber(value: number): string {
   if (Object.is(value, -0)) return "0";
   if (Number.isInteger(value) && Math.abs(value) < 1e12) return String(value);
-  return value.toPrecision(12).replace(/\.?0+$/, "").replace(/(\.\d*?)0+e/, "$1e");
+  const text = value.toPrecision(12);
+  const eIndex = text.search(/e/i);
+  // 科学计数法只裁掉尾数的小数尾零，不能动指数部分（1e+20 的指数尾零不能被删）
+  if (eIndex >= 0) return `${text.slice(0, eIndex).replace(/\.?0+$/, "")}${text.slice(eIndex)}`;
+  return text.replace(/\.?0+$/, "");
 }

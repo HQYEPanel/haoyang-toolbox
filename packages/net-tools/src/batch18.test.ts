@@ -213,7 +213,7 @@ describe("weather mapping", () => {
     expect(weatherTheme(3)).toBe("overcast");
     expect(weatherTheme(45)).toBe("fog");
     expect(weatherTheme(51)).toBe("rain");
-    expect(weatherTheme(80)).toBe("snow");
+    expect(weatherTheme(80)).toBe("rain");
     expect(weatherTheme(95)).toBe("storm");
     expect(weatherLabelKey(0)).toBe("clear");
     expect(weatherLabelKey(51)).toBe("lightDrizzle");

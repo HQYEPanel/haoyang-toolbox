@@ -25,7 +25,7 @@ function solarToIso(solar: SolarDay): string {
 /** 某公历年的二十四节气（按日期升序）；年份需在 1900–2100。 */
 export function jieQiYear(year: number): JieQiItem[] {
   const y = Math.trunc(year);
-  if (y < 1900 || y > 2100) throw new Error("range");
+  if (!Number.isFinite(y) || y < 1900 || y > 2100) throw new Error("range");
   const items: JieQiItem[] = TERM_NAMES.map((name, index) => {
     // tyme4ts 的节气年以冬至为起点（如「2025 年冬至」是 2024-12-21）；
     // 这里按公历年展示，若落在上一年则取下一节气年同名节气。
@@ -40,6 +40,7 @@ export function jieQiYear(year: number): JieQiItem[] {
 export function nextJieQi(fromIso?: string): { item: JieQiItem; daysLeft: number; year: number } {
   const now = new Date();
   const iso = fromIso || `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) throw new Error("invalid");
   const [y] = iso.split("-").map(Number);
   let list = jieQiYear(y);
   let hit = list.find((item) => item.date >= iso);
@@ -59,6 +60,7 @@ export function nextJieQi(fromIso?: string): { item: JieQiItem; daysLeft: number
 export function currentJieQi(fromIso?: string): { name: string; dayIndex: number } {
   const now = new Date();
   const iso = fromIso || `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) throw new Error("invalid");
   const [y, m, d] = iso.split("-").map(Number);
   const solar = SolarDay.fromYmd(y, m, d);
   const termDay = solar.getTermDay();

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onBeforeUnmount, ref } from "vue";
 
 const props = defineProps<{
   text: string;
@@ -10,6 +10,8 @@ const props = defineProps<{
 }>();
 
 const state = ref<"idle" | "copied" | "failed">("idle");
+let resetTimer = 0;
+onBeforeUnmount(() => window.clearTimeout(resetTimer));
 const buttonText = computed(() =>
   state.value === "copied"
     ? props.copiedLabel
@@ -54,7 +56,8 @@ async function copy(): Promise<void> {
   }
   if (!ok) ok = legacyCopy(props.text);
   state.value = ok ? "copied" : "failed";
-  window.setTimeout(() => {
+  window.clearTimeout(resetTimer);
+  resetTimer = window.setTimeout(() => {
     state.value = "idle";
   }, 1600);
 }

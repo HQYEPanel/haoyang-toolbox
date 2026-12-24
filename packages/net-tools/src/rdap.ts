@@ -80,9 +80,14 @@ export function ipv4ToInt(ip: string): number {
   return (((parts[0] ?? 0) << 24) | ((parts[1] ?? 0) << 16) | ((parts[2] ?? 0) << 8) | (parts[3] ?? 0)) >>> 0;
 }
 
+function isIpv4Literal(text: string): boolean {
+  if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(text)) return false;
+  return text.split(".").every((part) => Number(part) <= 255);
+}
+
 export function ipv4InCidr(ip: string, cidr: string): boolean {
   const [base, bitsRaw] = cidr.split("/");
-  if (!base || !/^\d{1,3}(\.\d{1,3}){3}$/.test(base)) return false;
+  if (!base || !isIpv4Literal(base) || !isIpv4Literal(ip)) return false;
   const bits = Number(bitsRaw);
   if (!Number.isInteger(bits) || bits < 0 || bits > 32) return false;
   const mask = bits === 0 ? 0 : (~0 << (32 - bits)) >>> 0;

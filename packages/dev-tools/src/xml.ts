@@ -4,27 +4,35 @@ function escapeXml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-/** 按标签层级把 XML 整理成缩进文本；空输入返回空串。 */
+const XML_TOKEN_RE = /<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<![^>]*>|<\/?[^>]+>/g;
+
+/** 按标签层级把 XML 整理成缩进文本；注释 / CDATA / 处理指令整体保留，不再按 > 截断。空输入返回空串。 */
 export function formatXml(input: string): string {
   const text = input.trim();
   if (!text) return "";
-  const collapsed = text.replace(/>\s+</g, "><");
-  const parts = collapsed.split(/(<[^>]+>)/).filter(Boolean);
-  let indent = 0;
   const lines: string[] = [];
-  for (const part of parts) {
-    if (part.startsWith("</")) {
+  let indent = 0;
+  let last = 0;
+  const pushText = (raw: string): void => {
+    const piece = raw.trim();
+    if (piece) lines.push(`${"  ".repeat(indent)}${piece}`);
+  };
+  for (const match of text.matchAll(XML_TOKEN_RE)) {
+    const index = match.index ?? 0;
+    if (index > last) pushText(text.slice(last, index));
+    const token = match[0];
+    if (token.startsWith("</")) {
       indent = Math.max(0, indent - 1);
-      lines.push(`${"  ".repeat(indent)}${part}`);
-    } else if (part.startsWith("<?") || part.startsWith("<!") || /^<[^>]+\/>$/.test(part)) {
-      lines.push(`${"  ".repeat(indent)}${part}`);
-    } else if (part.startsWith("<")) {
-      lines.push(`${"  ".repeat(indent)}${part}`);
-      indent += 1;
+      lines.push(`${"  ".repeat(indent)}${token}`);
+    } else if (token.startsWith("<?") || token.startsWith("<!") || token.endsWith("/>")) {
+      lines.push(`${"  ".repeat(indent)}${token}`);
     } else {
-      lines.push(`${"  ".repeat(indent)}${part}`);
+      lines.push(`${"  ".repeat(indent)}${token}`);
+      indent += 1;
     }
+    last = index + token.length;
   }
+  if (last < text.length) pushText(text.slice(last));
   return `${lines.join("\n")}\n`;
 }
 

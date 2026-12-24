@@ -3,9 +3,9 @@
 /** 把点分十进制 IPv4 解析为无符号 32 位整数；非法输入抛出 Error("invalid")。 */
 export function parseIpv4(text: string): number {
   const parts = text.trim().split(".");
-  if (parts.length !== 4) throw new Error("invalid");
+  if (parts.length !== 4 || parts.some((part) => !/^\d{1,3}$/.test(part))) throw new Error("invalid");
   const nums = parts.map(Number);
-  if (nums.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) throw new Error("invalid");
+  if (nums.some((n) => n < 0 || n > 255)) throw new Error("invalid");
   return ((nums[0] << 24) | (nums[1] << 16) | (nums[2] << 8) | nums[3]) >>> 0;
 }
 

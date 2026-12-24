@@ -38,9 +38,9 @@ function sectionToChinese(n: number): string {
   return out;
 }
 
-/** 整数 → 中文数字（正负均可，|n| ≤ 1 万亿）。 */
+/** 整数 → 中文数字（正负均可，|n| < 1 万亿，即最大 9999 亿 9999 万 9999）。 */
 export function numberToChinese(n: number): string {
-  if (!Number.isInteger(n) || Math.abs(n) > 1_0000_0000_0000) throw new Error("invalid");
+  if (!Number.isInteger(n) || Math.abs(n) > 999_999_999_999) throw new Error("invalid");
   if (n === 0) return "零";
   if (n < 0) return `负${numberToChinese(-n)}`;
   const yi = Math.floor(n / 100_000_000);

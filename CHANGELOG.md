@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### 修复：全仓审计（第二轮，v0.11.0 开发中）
+
+- 正确性修复：`evalMath` 科学计数法指数被尾零正则截断（如 `1e20` 显示成 `1e+2`）；按入职日期算年假在整周年日少算一天（满 1 年算出 0.999 年、0 天）；`numberToChinese(1e12)` 输出「undefined 千亿」（上限改为严格小于 1 万亿）；`yearsOfShengxiao` 对较小基准年会返回负数年份；`weatherTheme` 把 80–82 阵雨归为 snow；`parseIpv4` 接受空段与指数写法（`1..2.3`、`1e2.1.1.1`）；15 位身份证 00–29 年误判为 2000 年后；`luhnOk` 对空串返回 true；`ipv4InCidr` 未校验 IP 字面量；`calcTqhk` 对非数字 `prepayAmount` 产出 NaN；`calcAnnualTax` / `calcRetirement` / `hasHolidayData` 用 `in` 触发原型链属性；`stripHtml` 双重解码实体且超范围数字实体抛 RangeError；`toSlug` 180 字截断后遗留尾随连字符；`normalizeEmail` 接受多个 @ 或制表符；`formatXml` 会把注释 / CDATA 中的 > < 截断；节气函数对 NaN / 非法日期输入缺少校验。
+- 组件：`CopyButton` 连续点击时旧的复位定时器会提前清掉新状态，且卸载后未清理定时器。
+- 工程：`apps/web` 移除未直接使用的依赖 `@cantoo/pdf-lib` 与 `uqr`（由其实际使用方 `pdf-tools` / `image-tools` 声明），同步 `pnpm-lock.yaml`。
+- 测试：新增 5 个 `audit.test.ts`（15 个用例），全仓用例 403 → 418（57 个测试文件）；`pnpm verify` 全绿（i18n 3200 / 281 工具、typecheck、418 tests、build）。
+- 回归：无头 Chrome 重跑 e2e_batch8 / 9 / 11 / 15 / 18 / 19 的功能检查全部通过（历史脚本中首页卡片数、当日默认日期等写死断言已过时，不计为回归）；batch19 34/34。
+
 ### 新增：批次 19 · 规划工具落地（3 个工具，v0.11.0 开发中）
 
 - 实现原「规划中」的 3 个工具，工具目录 281 项全部可用（规划中 0 个）：

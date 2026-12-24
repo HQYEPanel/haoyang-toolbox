@@ -110,7 +110,7 @@ export function isMakeupWork(iso: string): boolean {
 
 /** 是否收录了该年份的放假安排。 */
 export function hasHolidayData(year: number): boolean {
-  return String(year) in DEFAULT_HOLIDAY_YEARS;
+  return Object.prototype.hasOwnProperty.call(DEFAULT_HOLIDAY_YEARS, String(year));
 }
 
 /** 某年的放假安排副本；未收录返回 null。 */

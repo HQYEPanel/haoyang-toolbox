@@ -37,7 +37,8 @@ export function toSlug(input: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
-    .slice(0, 180);
+    .slice(0, 180)
+    .replace(/-+$/g, "");
 }
 
 /* ---------- 罗马数字 ---------- */
@@ -152,7 +153,7 @@ export interface NormalizedEmail {
 export function normalizeEmail(raw: string): NormalizedEmail {
   const email = raw.trim().toLowerCase();
   const at = email.lastIndexOf("@");
-  if (at < 1 || at === email.length - 1 || email.includes(" ")) throw new Error("invalid");
+  if (at < 1 || at === email.length - 1 || /\s/.test(email) || email.indexOf("@") !== at) throw new Error("invalid");
   const local = email.slice(0, at);
   const domain = email.slice(at + 1);
   if (!domain.includes(".")) throw new Error("invalid");
@@ -179,22 +180,18 @@ export function obfuscateText(input: string): string {
 
 /* ---------- 去掉网页标签 ---------- */
 
+const BASIC_ENTITIES: Record<string, string> = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+
 function decodeBasicEntities(text: string): string {
-  return text
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'")
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => {
-      const code = parseInt(hex, 16);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : "";
-    })
-    .replace(/&#(\d+);/g, (_, dec: string) => {
-      const code = Number(dec);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : "";
-    });
+  // 单遍解码：避免 &amp;lt; 先解出 &lt; 又被二次解成 <；超范围数字实体保持原样而不是抛 RangeError
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, body: string) => {
+    if (body[0] === "#") {
+      const hex = body[1] === "x" || body[1] === "X";
+      const code = Number.parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);
+      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+    }
+    return BASIC_ENTITIES[body.toLowerCase()] ?? match;
+  });
 }
 
 /** 去掉 script / style 与全部标签，解码常见实体并压缩空白，只保留可读文字。 */

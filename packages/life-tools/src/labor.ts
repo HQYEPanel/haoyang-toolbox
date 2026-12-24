@@ -249,8 +249,14 @@ export function yearsFromHireDate(hireDate: string, asOf = new Date()): number {
   }
   const end = new Date(asOf.getFullYear(), asOf.getMonth(), asOf.getDate(), 12);
   if (hire > end) throw new Error("future");
-  const ms = end.getTime() - hire.getTime();
-  return ms / (365.25 * 24 * 3600 * 1000);
+  // 先按日历日算完整周年，再加本年余下的天数，避免 365.25 折算让满整年差一天（满 1 年却算出 0.999 年）
+  let fullYears = end.getFullYear() - hire.getFullYear();
+  if (end.getMonth() < hire.getMonth() || (end.getMonth() === hire.getMonth() && end.getDate() < hire.getDate())) {
+    fullYears -= 1;
+  }
+  const anchor = new Date(hire.getFullYear() + fullYears, hire.getMonth(), hire.getDate(), 12);
+  const rest = (end.getTime() - anchor.getTime()) / (365.25 * 24 * 3600 * 1000);
+  return fullYears + rest;
 }
 
 /** 按工龄年数或入职日期估算法定带薪年假（满 1 年 5 天、满 10 年 10 天、满 20 年 15 天）。 */
@@ -358,7 +364,7 @@ function shiftMonth(year: number, month: number, delta: number): { year: number;
 export function calcRetirement(birthYear: number, birthMonth: number, kind: RetireKind): RetireResult {
   if (!Number.isInteger(birthYear) || birthYear < 1940 || birthYear > 2015) throw new Error("retire");
   if (!Number.isInteger(birthMonth) || birthMonth < 1 || birthMonth > 12) throw new Error("retire");
-  if (!(kind in RETIRE_RULE)) throw new Error("retire");
+  if (!Object.prototype.hasOwnProperty.call(RETIRE_RULE, kind)) throw new Error("retire");
   const rule = RETIRE_RULE[kind];
   const original = shiftMonth(birthYear, birthMonth, rule.baseMonths);
   const reformIndex = 2025 * 12;

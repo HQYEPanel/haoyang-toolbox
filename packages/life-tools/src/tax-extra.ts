@@ -89,7 +89,7 @@ export function calcAnnualTax(fields: AnnualTaxInput): AnnualTaxResult {
   const certificate = 3600 * Math.round(requireAmount(fields.certificates, 0, 3));
   const medicalPaid = requireAmount(fields.medical, 0, 2_000_000);
   const medical = Math.min(80_000, Math.max(0, medicalPaid - 15_000));
-  if (!(fields.housing in HOUSING_MONTHLY)) throw new Error("invalid");
+  if (!Object.prototype.hasOwnProperty.call(HOUSING_MONTHLY, fields.housing)) throw new Error("invalid");
   const housing = HOUSING_MONTHLY[fields.housing] * months(fields.housingMonths);
   const elder = requireAmount(fields.elderMonthly, 0, 3000) * months(fields.elderMonths);
   const basic = 60_000;

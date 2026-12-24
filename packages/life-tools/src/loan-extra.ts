@@ -196,7 +196,9 @@ export function calcTqhk(input: TqhkInput): TqhkResult {
   monthlyPayment = money(monthlyPayment);
   const remainingMonthsBefore = Math.max(0, originalMonths - paidMonths);
   const remainingInterestBefore = money(Math.max(0, monthlyPayment * remainingMonthsBefore - remainingPrincipal));
-  const prepayAmount = money(Math.max(0, Number(input.prepayAmount || 0)));
+  const prepayRaw = Number(input.prepayAmount ?? 0);
+  if (!Number.isFinite(prepayRaw) || prepayRaw < 0) throw new Error("invalid");
+  const prepayAmount = money(prepayRaw);
 
   if (input.mode === "payoff") {
     return {

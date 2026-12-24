@@ -82,8 +82,9 @@ export function yearsOfShengxiao(id: ShengxiaoId, aroundYear: number, count = 10
   const target = SHENGXIAO.indexOf(id);
   if (target < 0 || !Number.isInteger(aroundYear)) throw new Error("invalid");
   const out: number[] = [];
-  const start = aroundYear - count * 6;
-  for (let y = start; out.length < count * 2 + 1; y += 1) {
+  const start = Math.max(1, aroundYear - count * 6);
+  const end = Math.min(9999, aroundYear + count * 12);
+  for (let y = start; y <= end && out.length < count * 2 + 1; y += 1) {
     if (shengxiaoIndex(y) === target) out.push(y);
   }
   const centered = out
