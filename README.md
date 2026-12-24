@@ -24,7 +24,7 @@
 | 单元测试 | ✅ **447 个用例**（vitest），覆盖 core / text-tools / file-tools / image-tools / culture-tools / dev-tools / net-tools / pdf-tools / life-tools / seo-tools |
 | Web 构建 | ✅ `pnpm verify` 全绿（i18n 检查 + 类型检查 + 测试 + 构建） |
 | 旧工具站合并 | ✅ 批次 1（13 个）+ 批次 2（14 个）+ 批次 3（14 个）+ 批次 4a（8 个）+ 批次 4b-1（11 个）+ 批次 4b-2（10 个）+ 批次 5（15 个）+ 批次 6（8 个）+ 批次 7（15 个）+ 批次 8（12 个）+ 批次 9（16 个）+ 批次 10（15 个）+ 批次 11（18 个）+ 批次 12（16 个）+ 批次 13（16 个）+ 批次 14（8 个）+ 批次 15（19 个）+ 批次 16（21 个）+ 批次 17（14 个）+ 批次 18（9 个）共 272 个工具已从 `E:\Cursor\public-api-tools` 源码级移植，见 `docs/merge-old-site.md` 与 `docs/legacy-tools-inventory.md`（282 个旧工具中已并 272 个、6 个由现有工具覆盖、4 个未并入：`payqr` 需服务端短链，`http` / `icp` / `bingpic` 需服务端代理） |
-| Tauri 2 桌面壳 | ✅ 配置、Rust 入口、最小权限 capabilities、全套平台图标；已通过 GitHub Actions（`windows-latest`）首次编译，产出 `haoyang-toolbox.exe`（约 8.9 MB）、MSI 与 NSIS 安装包（v0.1.0，见 Desktop Build 工作流）；本机无 Rust 工具链，本地构建仍需安装 Rust |
+| Tauri 2 桌面壳 | ✅ 配置、Rust 入口、最小权限 capabilities、全套平台图标；已通过 GitHub Actions（`windows-latest`）在 v0.11.0 tag 构建成功，产出 `haoyang-toolbox.exe`、MSI 与 NSIS 安装包（artifact `haoyang-toolbox-windows`，约 12 MB，见 Desktop Build 工作流；CSP 已放行在线工具所需 `connect-src https:`、`img-src https:` 与录音回放 `media-src blob:`）；本机无 Rust 工具链，本地构建仍需安装 Rust |
 | 许可证与社区文件 | ✅ AGPL-3.0 / GPL-3.0 / MIT / CC BY-SA 4.0 全文，CONTRIBUTING / SECURITY / CODE_OF_CONDUCT，GitHub Actions CI |
 | 后续工具包 | ⏳ `ai-tools`、`media-tools` 在对应里程碑创建（`seo-tools` 已于 v0.10.0 随「网页分享标签」创建） |
 
