@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+### 修复：全仓审计（第十一轮 · P3 薄组件抽查，v0.11.0 开发中）
+
+- `WorkdayTool`：所选起始日期年份没有内置放假安排表（如 2027）时，面板回退显示最后有数据年份（2026）的放假与调休列表且不标注年份，容易被当成本年安排 → 不再回退，显示已有「该年份暂无内置放假安排表」提示。
+- `AesTool`：加密 / 解密进行中点「清空」，在途任务完成后仍会把结果写回 → 加任务序号丢弃过期结果，清空时取消在途任务并复位 busy。
+- `TypingTool`：打完整段后再输入，textarea 会多出字符而分数不变 → 完成后立即把输入框回写为已完成文本。
+- `DateCalcTool`：「日期加减」的数量清空后按 0 天计算并返回同一日期 → 空值按无效输入提示。
+- `file-tools/timestamp`：`parseLocalInputValue("2026-02-30T10:00")` 这类溢出日期被滚成 3 月 2 日 → 校验年月日时分秒与输入一致，非法返回 null；`merged.test.ts` 补 5 条断言（2 月 30 日 / 非闰年 2 月 29 日 / 13 月 / 24 时 / 闰年 2 月 29 日有效）。
+- 抽查范围（33 个表单 / 展示组件，约 1,900 行脚本）：Almanac、Holiday、TaxFull、DateCalc、Shift、Timestamp、WifiQr、CronGen、Palette、JwtView、Insure、LunarConvert、Tqhk、Fuel、Reaction、Aes、TextReplace、Keycode、Yanglao、Otp、Kin、Workday、TxtPdf、Ics、Coord、Gjj、Svgph、Hmac、Typing、WorldClock、Stopwatch、Calc、JsonToTs、Password；其余确认无问题（含 2026 年时区文案 13/13 键齐全、计算器 ×÷ 映射、万年历切换与跨夜时辰判断、Tqhk 还清/缩短语义）。
+- 测试：新增无头 Chrome E2E `e2e_p3a.mjs` 3 项全过（工作日 2027 空提示且 2026 正常、打字完成后拒绝多余字符、日期加减空数量提示无效）；全仓单测仍 447 个用例；`pnpm verify` 全绿。
+- 回归：batch3 15/16、batch7 14/16、batch8 13/15、batch15 19/20 的功能检查全部通过（失败项仍为历史脚本写死的首页卡片数与依赖「今天」的日期断言）。
+
 ### 文档：全仓审计（第十轮 · P4 文档一致性与测试复核，v0.11.0 开发中）
 
 - `README.md`：工具表列名「规划中」改为「后续规划」，图片行移除过时的「图片转 PDF 等 PDF 系列（批次 4b-2）」备注（相关 PDF 工具早已上线）；目录结构更新为 `ci / deploy / desktop` 三个工作流；`culture-tools`、`net-tools`、`file-tools`、`seo-tools` 的包描述补齐当前能力（万年历 / 星座 / 三包 / 限行 / 成语、天气映射 / DoH / RDAP / 公共 DNS、ZIP 打包 / 改名规则 / X.509 / DOCX、URL 状态检测）。

@@ -23,13 +23,23 @@ export function toLocalInputValue(date: Date): string {
 export function parseLocalInputValue(value: string): Date | null {
   const match = value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/);
   if (!match) return null;
-  const date = new Date(
-    Number(match[1]),
-    Number(match[2]) - 1,
-    Number(match[3]),
-    Number(match[4]),
-    Number(match[5]),
-    Number(match[6] ?? "0")
-  );
-  return Number.isNaN(date.getTime()) ? null : date;
+  const y = Number(match[1]);
+  const mo = Number(match[2]);
+  const d = Number(match[3]);
+  const hh = Number(match[4]);
+  const mm = Number(match[5]);
+  const ss = Number(match[6] ?? "0");
+  const date = new Date(y, mo - 1, d, hh, mm, ss);
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.getFullYear() !== y ||
+    date.getMonth() !== mo - 1 ||
+    date.getDate() !== d ||
+    date.getHours() !== hh ||
+    date.getMinutes() !== mm ||
+    date.getSeconds() !== ss
+  ) {
+    return null;
+  }
+  return date;
 }

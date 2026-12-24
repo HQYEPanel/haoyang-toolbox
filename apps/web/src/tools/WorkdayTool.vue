@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { countWorkdays, holidaySchedule, HOLIDAY_YEARS } from "@haoyang/culture-tools";
+import { countWorkdays, holidaySchedule } from "@haoyang/culture-tools";
 import { addDays, formatIsoDate, parseIsoDate } from "@haoyang/life-tools";
 
 const { t } = useI18n();
@@ -24,7 +24,7 @@ const parsed = computed(() => {
 
 const schedule = computed(() => {
   const year = Number((from.value || "").slice(0, 4));
-  return holidaySchedule(year) ?? holidaySchedule(HOLIDAY_YEARS[HOLIDAY_YEARS.length - 1]);
+  return Number.isInteger(year) ? holidaySchedule(year) : null;
 });
 
 const rows = computed(() => {

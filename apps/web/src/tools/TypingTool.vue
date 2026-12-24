@@ -23,7 +23,10 @@ function stopTimer(): void {
 const score = computed(() => typingScore(passage.value, typed.value, started.value ? Math.max(ms.value, 250) : 0));
 
 function onInput(event: Event): void {
-  if (score.value.done) return;
+  if (score.value.done) {
+    (event.target as HTMLTextAreaElement).value = typed.value;
+    return;
+  }
   const next = (event.target as HTMLTextAreaElement).value;
   if (startedAt === null && next) {
     startedAt = performance.now();

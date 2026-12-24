@@ -11,6 +11,7 @@ const input = ref("");
 const output = ref("");
 const error = ref("");
 const busy = ref(false);
+let runSeq = 0;
 
 async function run(action: "encrypt" | "decrypt"): Promise<void> {
   error.value = "";
@@ -18,21 +19,27 @@ async function run(action: "encrypt" | "decrypt"): Promise<void> {
     error.value = t("tools.aes.needPassword");
     return;
   }
+  const seq = ++runSeq;
   busy.value = true;
   try {
-    output.value =
+    const next =
       action === "encrypt"
         ? await aesEncrypt(input.value, password.value)
         : await aesDecrypt(input.value, password.value);
+    if (seq !== runSeq) return;
+    output.value = next;
   } catch {
+    if (seq !== runSeq) return;
     output.value = "";
     error.value = t("tools.aes.failed");
   } finally {
-    busy.value = false;
+    if (seq === runSeq) busy.value = false;
   }
 }
 
 function clearAll(): void {
+  runSeq += 1;
+  busy.value = false;
   input.value = "";
   output.value = "";
   error.value = "";

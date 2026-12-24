@@ -81,6 +81,11 @@ describe("timestamp helpers", () => {
     expect(parseLocalInputValue(value)?.getTime()).toBe(date.getTime());
     expect(parseLocalInputValue("2026-12-23T08:05")?.getSeconds()).toBe(0);
     expect(parseLocalInputValue("not a date")).toBeNull();
+    expect(parseLocalInputValue("2026-02-30T10:00")).toBeNull();
+    expect(parseLocalInputValue("2026-02-29T10:00")).toBeNull();
+    expect(parseLocalInputValue("2026-13-01T10:00")).toBeNull();
+    expect(parseLocalInputValue("2026-01-01T24:00")).toBeNull();
+    expect(parseLocalInputValue("2024-02-29T00:00")?.getDate()).toBe(29);
   });
 });
 

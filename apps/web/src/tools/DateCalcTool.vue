@@ -48,7 +48,8 @@ function weekdayLabel(date: Date): string {
 
 function runShift(): void {
   const a = parseIsoDate(base.value);
-  const n = Number(amount.value);
+  const raw = String(amount.value ?? "").trim();
+  const n = raw === "" ? Number.NaN : Number(raw);
   if (!a || !Number.isInteger(n) || n < 0) {
     shiftResult.value = "";
     shiftError.value = t("tools.datecalc.invalid");
