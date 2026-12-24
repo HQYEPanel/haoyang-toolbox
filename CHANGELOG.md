@@ -2,6 +2,34 @@
 
 （暂无）
 
+## [0.19.0] - 2026-12-24
+
+### 新增：批次 26 · 对照 sciforu.com 新增「科学计算」分类与 10 个工具
+
+对照 <https://www.sciforu.com/>（SciAtlas）的 13 个学科 × 30 个 = 390 个工具（地球与地质、航空航天、机械工程、材料与晶体、结构生物学、药代动力学、密码学、微生物、生物化学、化学工程、量子科学、数学与拓扑、农业与微气候），其主体是公式计算器与少量数值模拟实验室；按公开功能描述用 TypeScript + Vue 独立实现其中 10 个通用性最强、可纯本地计算的功能，并新增 **科学计算** 分类：**工具 335 → 345**（科学计算 10 个），zh-CN 文案 4328 → 4548，单元测试 564 → 576（79 → 80 个文件），公共包 12 → 13。
+
+- **溶液稀释与配液计算**（`solution-dilution`）：C₁V₁ = C₂V₂ 求母液体积、补加溶剂与稀释倍数（目标浓度高于母液时提示）；另可按 m = c·V·M 由摩尔浓度、体积与摩尔质量换算溶质质量（g 与 mg）。
+- **比尔-朗伯定律**（`beer-lambert`）：A = ε·c·l 与 T = 10^(−A)，支持由浓度求吸光度 / 透光率与由吸光度反算浓度，ε、光程两种模式共用。
+- **能斯特方程**（`nernst`）：E = E° − (RT/nF)·ln Q，按输入温度计算电极电位、能斯特斜率（V/decade）与热力学温度（25 ℃ 时 n = 1 约 59.16 mV/decade）。
+- **布拉格衍射与晶面间距**（`bragg`）：nλ = 2d·sinθ 求 θ、2θ 与最大可观测级数（nλ > 2d 时明确提示无解），或由 θ 反推 d。
+- **标准大气（ISA 0–11 km）**（`standard-atmosphere`）：由海拔求对流层温度、气压、气压比、空气密度与声速，范围外给出提示。
+- **霍曼转移轨道**（`hohmann`）：地球 / 月球 / 火星 / 太阳四中心天体，输入两圆轨道半径求两次点火 Δv、总 Δv、转移时间及四条轨道速度。
+- **圆管流量与压降**（`pipe-flow`）：由管径、流量、密度、黏度、管长与粗糙度求流速、雷诺数、流态（层流 / 过渡流 / 湍流）、达西摩擦因子（层流 64/Re，湍流 Swamee–Jain 显式近似）、沿程压降与水头损失。
+- **梁挠度与弯曲应力**（`beam-deflection`）：矩形截面悬臂梁（自由端载荷）δ = FL³/(3EI)、M = FL，简支梁跨中载荷 δ = FL³/(48EI)、M = FL/4，并给出 I = bh³/12 与最大弯曲应力 σ = M·(h/2)/I。
+- **正态分布概率与分位数**（`normal-distribution`）：由 x 求 z、概率密度、P(X ≤ x) 与上尾概率；由累积概率 p 反查分位数与 z（erfc 数值近似，分位数用 Acklam 近似 + 一步 Halley 修正）。
+- **微生物生长与倍增时间**（`microbial-growth`）：两点法求 μ = ln(N₁/N₀)/Δt、倍增时间 ln2/μ 与世代数 log₂(N₁/N₀)；指数预测 N(t) = N₀·e^(μt)。
+
+新增 `@haoyang/science-tools`（纯 TS、无依赖）承载 10 个模块与 12 个单测；`ToolCategory` 增加 `science`，首页分类筛选、`common.categories.science` 三语（科学计算 / 科學計算 / Science）与 README 分类表同步。未复刻：2D/3D 电阻率反演、RNA 折叠、蛋白结构查看、质粒图谱、密度矩阵 / Bloch 球 / 量子线路、精馏 McCabe–Thiele、流程模拟、相图、晶体结构、FFT / SVD / 线性方程组、ODE 与混沌可视化等数值实验室，以及各学科的大量专科公式（可按需在后续批次继续选取）。
+
+### 工程与验证
+
+- 新增 `packages/science-tools`（`solution.ts`、`spectroscopy.ts`、`electrochem.ts`、`crystallography.ts`、`atmosphere.ts`、`orbital.ts`、`fluid.ts`、`beam.ts`、`statistics.ts`、`microbiology.ts`、`index.ts`、`science.test.ts`）。
+- 组件：`SolutionDilutionTool`、`BeerLambertTool`、`NernstTool`、`BraggTool`、`StandardAtmosphereTool`、`HohmannTool`、`PipeFlowTool`、`BeamDeflectionTool`、`NormalDistributionTool`、`MicrobialGrowthTool`，共用 `scienceFormat.ts`（readNumber / formatSci / formatInt）。
+- 三语：新增 zh-CN 文案 220 条，zh-TW 由简繁映射与术语表生成、en-US 同步；`pnpm check:i18n` 通过（4548 条 / 345 工具）。
+- 测试：`science.test.ts` 12 个用例（含类目边界、无解与参数校验）；全仓 564 → 576 用例 / 79 → 80 文件；`pnpm verify` 全绿。
+- E2E：新增 `.work/e2e_batch26.mjs` **12/12 通过**（首页 345 卡片、科学计算分类 10 个、10 个工具默认结果 / 切换 Tab / 错误提示）；`e2e_batch24`、`e2e_batch25` 回归通过。
+- 版本号同步为 0.19.0。
+
 ## [0.18.1] - 2026-12-24
 
 ### 审计修复：第十八轮（桌面端 M1 代码）

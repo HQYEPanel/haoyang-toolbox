@@ -50,6 +50,9 @@ importers:
       '@haoyang/pdf-tools':
         specifier: workspace:*
         version: link:../../packages/pdf-tools
+      '@haoyang/science-tools':
+        specifier: workspace:*
+        version: link:../../packages/science-tools
       '@haoyang/seo-tools':
         specifier: workspace:*
         version: link:../../packages/seo-tools
@@ -168,6 +171,12 @@ importers:
       '@cantoo/pdf-lib':
         specifier: ^2.11.1
         version: 2.11.1(html-entities@2.6.1)
+    devDependencies:
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
+  packages/science-tools:
     devDependencies:
       typescript:
         specifier: 5.9.3
