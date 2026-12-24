@@ -2441,7 +2441,8 @@
     "abo": "Possible ABO",
     "rh": "Possible Rh",
     "pos": "Positive +",
-    "neg": "Negative -"
+    "neg": "Negative -",
+    "invalid": "Select both parents' blood types."
   },
   "ovul": {
     "name": "Ovulation window",
@@ -2919,7 +2920,8 @@
   "randcolor": {
     "name": "Random colors",
     "description": "Generate a set of random HEX colors for palettes.",
-    "count": "Count"
+    "count": "Count",
+    "summary": "Click Generate to pick a random set of colors."
   },
   "randnum": {
     "name": "Random numbers",

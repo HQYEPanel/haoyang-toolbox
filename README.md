@@ -16,7 +16,7 @@
 |---|---|
 | Monorepo（pnpm workspace） | ✅ `apps/web`、`apps/desktop`、`packages/*`（12 个公共包） |
 | 前端与共享逻辑 | ✅ Vue 3.5 + TypeScript 5.9 + Vite 8，公共包为纯 TS |
-| 三语框架 | ✅ zh-CN / zh-TW / en-US（zh-CN 3201 条文案）；`pnpm check:i18n` 校验键集合、禁用字符与工具目录对齐 |
+| 三语框架 | ✅ zh-CN / zh-TW / en-US（zh-CN 3203 条文案）；`pnpm check:i18n` 校验键集合、禁用字符与工具目录对齐 |
 | 可用工具 | ✅ **281 个**（见下表） |
 | 规划中工具卡片 | ✅ 0 个（原 3 个规划工具「文件批量改名」「URL 状态检测」「字幕格式转换」已在 v0.11.0 全部上线） |
 | 单元测试 | ✅ **447 个用例**（vitest），覆盖 core / text-tools / file-tools / image-tools / culture-tools / dev-tools / net-tools / pdf-tools / life-tools / seo-tools |

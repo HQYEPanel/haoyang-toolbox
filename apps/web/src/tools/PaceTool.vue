@@ -18,7 +18,7 @@ const pace = ref("5:00");
 
 const result = computed(() => {
   try {
-    const paceMin = parsePace(pace.value);
+    const paceMin = known.value === "pace" ? 0 : parsePace(pace.value);
     const value = calcPace({
       distance: Number(distance.value),
       timeMin: Number(time.value),

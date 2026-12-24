@@ -2441,7 +2441,8 @@
     "abo": "孩子可能的 ABO",
     "rh": "孩子可能的 Rh",
     "pos": "陽性 +",
-    "neg": "陰性 -"
+    "neg": "陰性 -",
+    "invalid": "請選擇父母的血型。"
   },
   "ovul": {
     "name": "排卵期",
@@ -2919,7 +2920,8 @@
   "randcolor": {
     "name": "隨機顏色",
     "description": "隨機產生一組 HEX 顏色，方便挑配色。",
-    "count": "數量"
+    "count": "數量",
+    "summary": "點擊生成，隨機挑一組配色。"
   },
   "randnum": {
     "name": "隨機數",
