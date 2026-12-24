@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseIpv4, parseSubnet } from "./ipv4";
 import { ipv4InCidr } from "./rdap";
 import { weatherTheme } from "./weather";
-import { classifyIp } from "./ip-info";
+import { classifyIp, isIpv6Literal } from "./ip-info";
 
 describe("weather theme ranges", () => {
   it("treats 80-82 as rain and 71-77 / 85-86 as snow", () => {
@@ -49,5 +49,37 @@ describe("classifyIp validation", () => {
     expect(classifyIp("1.2.3")).toBe("");
     expect(classifyIp("192.168.1.256")).toBe("");
     expect(classifyIp("")).toBe("");
+  });
+
+  it("validates full IPv6 group structure and rejects malformed literals", () => {
+    for (const good of [
+      "::",
+      "::1",
+      "1::",
+      "2001:db8::1",
+      "2001:0db8:0000:0000:0000:ff00:0042:8329",
+      "1:2:3:4:5:6:7:8",
+      "1:2:3:4:5:6:7::",
+      "::ffff:192.168.1.1",
+      "1:2:3:4:5:6:192.168.1.1",
+    ]) {
+      expect(classifyIp(good), good).toBe("IPv6");
+    }
+    for (const bad of [
+      "1:2:3:4:5:6:7:8:9",
+      "1:2:3::4:5:6:7:8",
+      "::1:2:3:4:5:6:7:8",
+      "1:2:3:4:5:6:7::8",
+      "12345::1",
+      "8::8::1",
+      "192.168.1.1::",
+      "::ffff:192.168.1.999",
+      "1:2:",
+      ":1:2:3:4:5:6:7",
+    ]) {
+      expect(classifyIp(bad), bad).toBe("");
+    }
+    expect(isIpv6Literal("2001:db8::1")).toBe(true);
+    expect(isIpv6Literal("1:2:3")).toBe(false);
   });
 });

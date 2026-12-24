@@ -67,6 +67,13 @@ describe("replaceText", () => {
     expect(result).toEqual({ text: "12/2026-23", count: 1, error: "" });
   });
 
+  it("counts zero-width regex matches the same way replace does", () => {
+    expect(replaceText("ab", { find: "a*", replace: "X", useRegex: true })).toEqual({ text: "XXbX", count: 3, error: "" });
+    expect(replaceText("ab", { find: "(?=b)", replace: "-", useRegex: true })).toEqual({ text: "a-b", count: 1, error: "" });
+    expect(replaceText("ab", { find: "^", replace: ">", useRegex: true })).toEqual({ text: ">ab", count: 1, error: "" });
+    expect(replaceText("ab", { find: "$", replace: "<", useRegex: true })).toEqual({ text: "ab<", count: 1, error: "" });
+  });
+
   it("reports invalid regex without touching input", () => {
     const result = replaceText("abc", { find: "(", replace: "x", useRegex: true });
     expect(result.count).toBe(0);

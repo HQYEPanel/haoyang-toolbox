@@ -6,6 +6,17 @@
 
 （暂无）
 
+## [0.11.1] - 2026-12-24
+
+### 修复：网络纯函数与样式兼容性补丁
+
+- `net-tools/ip-info`：`classifyIp` 此前只对 IPv6 做字符集与 `::` 结构粗校验，`1:2:3:4:5:6:7:8:9`、`1:2:3::4:5:6:7:8`、`::ffff:192.168.1.999` 等会被判为 IPv6 → 新增 `isIpv6Literal`（严格校验 8 组 / `::` 至少省略 1 组 / 仅末尾允许内嵌 IPv4 / 每段 1–4 位十六进制）并导出，`classifyIp` 复用同一 IPv4 / IPv6 校验。
+- `ui/styles.css`（1,304 行全量逐行复核）：22 个 CSS 变量全部有定义且全部被使用、括号平衡、无 `!important`；`.hy-header` 在 `color-mix(...)` 之前增加 `background: var(--hy-bg)` 回退，不支持 `color-mix` 的旧 WebView 下标题栏不再变透明。
+- 复核确认非缺陷：`text-tools/replaceText` 的零宽正则计数——`String.prototype.match(/g)` 的项数与 `String.prototype.replace` 回调次数在 `a*`、`(?=b)`、`^`、`$`、`x*`、`\b` 等场景逐一实测一致（如 `"ab"` 配 `a*` 均为 3 次），此前记录为「计数偏大」系误判；新增 4 条断言固化该行为。
+- 测试文件复核：60 个文件 / 5,846 行，全部包含断言、无 `.skip`/`.only`/`.todo`、无 `it` 空断言，弱断言仅 2 处且语义合理（`rejects.toBeTruthy`、示例字段非空）；逐行审阅了全部 10 个 `audit.test.ts` 与 `batch19.test.ts`、`url-status.test.ts`。
+- 测试：新增 `net-tools` 1 个用例（IPv6 结构 9 组正例 + 10 组反例）与 `text-tools` 1 个用例（零宽正则计数），全仓 447 → 449 用例 / 60 文件；`pnpm verify` 全绿（i18n 3203 条 / 281 工具）。
+- 回归：无头 Chrome 重跑 `batch15`（19/20）、`batch18`（12/13），失败项均为历史脚本写死的首页卡片数，功能断言全部通过。
+
 ## [0.11.0] - 2026-12-24
 
 首个完整公开发布（汇总批次 2 至批次 19 与十二轮全仓审计）：**281 个可用工具**、全部可用无规划中卡片、三语（zh-CN / zh-TW / en-US）、447 个单元测试 / 60 个文件、Web 静态部署与 Tauri 2 桌面壳；Windows 桌面端（exe / MSI / NSIS）由 Desktop Build 工作流在 v0.11.0 tag 构建通过（artifact `haoyang-toolbox-windows`，约 12 MB）。

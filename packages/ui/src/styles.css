@@ -118,6 +118,7 @@ textarea {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--hy-border);
+  background: var(--hy-bg);
   background: color-mix(in srgb, var(--hy-bg) 86%, transparent);
   backdrop-filter: saturate(1.4) blur(12px);
 }

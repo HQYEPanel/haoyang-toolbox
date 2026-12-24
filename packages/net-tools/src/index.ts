@@ -27,4 +27,4 @@ export {
   type WhoisInfo,
 } from "./rdap";
 export { PUB_DNS, type PubDnsEntry } from "./pubdns";
-export { classifyIp, IP_SOURCES, IP_TOOLBOX_SLUGS, type IpSource } from "./ip-info";
+export { classifyIp, IP_SOURCES, IP_TOOLBOX_SLUGS, isIpv6Literal, type IpSource } from "./ip-info";
