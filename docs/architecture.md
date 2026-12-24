@@ -42,7 +42,7 @@
 ## 5. 桌面壳（Tauri 2）
 
 - `apps/desktop/src-tauri/tauri.conf.json`：`beforeDevCommand` 启动 `@haoyang/web` 开发服务，`beforeBuildCommand` 先构建 Web；`productName` 使用 ASCII `Haoyang Toolbox` 作为二进制/安装目录名，窗口标题为中文。
-- `capabilities/default.json` 只包含 `core:default`；后续新增能力按最小权限逐项添加。
+- `capabilities/default.json`：`core:default` + `http:default`（URL scope 仅放行 `http://*` 与 `https://*`）。`http:default` 对应 `tauri-plugin-http`（Rust 侧 reqwest，2.10.0，要求 Rust ≥ 1.94）：前端经 `apps/web/src/tools/nativeFetch.ts` 的 `appFetch` 在桌面端走 IPC 调原生请求，绕过浏览器 CORS 与混合内容限制；Web 端自动回退 `window.fetch`。未开放本地端口 / 本地服务。后续新增能力按最小权限逐项添加。
 - CSP：`default-src 'self'; connect-src 'self' https: http:; img-src 'self' data: blob: https:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'`——`connect-src` 放行在线工具的公共接口（含 URL 检测的 http 目标）、`img-src https:` 放行远程结果图片、`media-src blob:` 放行录音回放；`devCsp` 额外保留 `ws://localhost:5173` 供热更新。
 - 图标：`assets/brand/icon-1024.png`（由 `scripts/gen-brand-icon.py` 生成）→ `pnpm desktop:icon` → `src-tauri/icons/*`。
 - 已验证：GitHub Actions `Desktop Build`（`windows-latest`）首次编译成功，产出 exe / MSI / NSIS；本机未装 Rust，`pnpm desktop:dev/build` 需在安装 Rust 的机器上执行，或手动触发该工作流。
@@ -53,7 +53,7 @@
 |---|---|
 | 本地文件批处理 | Tauri 插件（fs / dialog）或 Rust command，按最小权限授予用户选择的目录 |
 | 大文本 / 图片批处理 | 先 Web Worker 防卡顿；性能瓶颈明确后再下沉 Rust |
-| 状态码 / 响应头类联网工具（如 `url-status`） | 浏览器端受 CORS 限制：允许跨域的目标可读取精确状态码与内容类型，其余仅能以不透明请求判断可达性；完整响应头需桌面端 / 可选本地代理服务（Python FastAPI 或 Go） |
+| 状态码 / 响应头类联网工具（如 `url-status`、`gzip-check`） | 浏览器端受 CORS 限制：允许跨域的目标可读取精确状态码与内容类型，其余仅能以不透明请求判断可达性；**桌面端已通过 `tauri-plugin-http` 原生 HTTP 通道解决（v0.18.0）**，可读取任意 http/https 目标的真实状态码、响应头与响应体 |
 | 采集 / 发布 / 网站管理助手 | 档案“桌面专业工具”阶段单独立项；工作区现有的 Python 原型 `cms-collect-publisher` 仅作参考，不直接进入本仓库依赖链 |
 | 国际化新语言 | 只增加语言包目录与 `LOCALE_NATIVE_LABELS` 条目，不改工具逻辑 |
 | 软件盒子 / 更新 | 基于 GitHub Releases 与 SHA-256 校验，桌面端增加更新检查模块 |

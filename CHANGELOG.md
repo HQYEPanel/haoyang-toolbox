@@ -2,6 +2,21 @@
 
 （暂无）
 
+## [0.18.0] - 2026-12-24
+
+### 新增：桌面端 M1 · 原生 HTTP 通道（tauri-plugin-http）
+
+桌面壳此前只有 `core:default` 权限，13 个联网工具与浏览器版一样受同源策略与混合内容限制：gzip 响应头读不到、任意站点状态码只能靠不透明请求猜、http 目标被拦截。本版把网络请求下沉到 Rust 侧，桌面端成为真正的「网页版 + 原生能力」双形态。
+
+- Rust：`apps/desktop/src-tauri/Cargo.toml` 增加 `tauri-plugin-http = "2"`（解析到 2.10.0，要求 Rust ≥ 1.94，`rust-version` 同步由 1.77.2 提到 1.94）；`src/lib.rs` 注册 `.plugin(tauri_plugin_http::init())`；`capabilities/default.json` 在 `core:default` 之外增加 `http:default`，URL 范围仅放行 `http://*` 与 `https://*`；`Cargo.lock` 由 CI 构建产物回写更新。
+- Web 桥接：新增 `apps/web/src/tools/nativeFetch.ts`——`isDesktopApp()` 以 `window.__TAURI_INTERNALS__` 判断桌面环境；`createAppFetch` 在桌面端懒加载 `@tauri-apps/plugin-http` 的 `fetch`（Rust 侧 reqwest，IPC 通道，非本地端口），加载结果与失败后重试逻辑收在闭包里，传入 `init` 浅拷贝避免插件就地删除扩展字段；普通浏览器直接回退 `window.fetch`，行为与之前一致；导出单例 `appFetch`。
+- 接入工具（13 个）：gzip 压缩检测、URL 状态检测、Whois 查询、DNS 查询、IP 工具箱、SSE 调试与解析、天气预报、汇率换算、北京时间校时、猫咪冷知识、随机狗图、一言、历史上的今天——全部把 `fetch` 换成 `appFetch`。
+- 桌面提示：`common.json` 三语新增 `desktop.netNote`；GzipCheckTool 与 UrlStatusTool 在桌面端显示「网络请求由本地原生通道发出，不受浏览器跨域（CORS）与混合内容限制」；Web 端不显示。
+- 测试：新增 `apps/web/src/tools/nativeFetch.test.ts`（5 例：桌面检测、Web 回退不加载插件、桌面走原生 fetch 且加载器只调用一次、`init` 不被篡改、加载失败可重试与原生错误冒泡）；`vitest.config.mts` 的 include 增加 `apps/web/src/**/*.test.ts`；全仓 558 → 563 用例 / 78 → 79 文件。
+- 三语：zh-CN 文案 4327 → 4328，zh-TW / en-US 同步。
+- 验证：`pnpm verify` 全绿；`e2e_batch22` 7/7（gzip 探测经 Web 回退 + 模拟 `window.fetch`）、`e2e_p2c` 4/4（天气 / 北京时间取消语义）、`e2e_batch24` 11/11、`e2e_batch25` 11/11；先以 `workflow_dispatch` 在 main 上跑通 Desktop Build（51606608115）确认 Rust 依赖可编译并取回 `Cargo.lock`，随后发布 v0.18.0 触发 CI / Deploy Web / Desktop Build 全量验证。
+- 设计取舍：没有自建 axum 本地 HTTP 服务（不开放 localhost 端口、无 token / CORS / DNS rebinding 面），直接采用 Tauri 官方 HTTP 插件经 IPC 调 Rust 侧 reqwest，权限由 capabilities 的 URL scope 约束；后续本地文件、SQLite 文章库与采集发布同样走 Tauri 插件 / command，不额外起端口。
+
 ## [0.17.1] - 2026-12-24
 
 ### 审计修复：第十七轮（批次 25 代码二轮审计）
