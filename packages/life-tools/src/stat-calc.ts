@@ -5,12 +5,17 @@ export interface NumberListParse {
   invalid: string[];
 }
 
-/** 解析以空白、逗号、中文逗号或分号分隔的数字列表；无法识别的片段收入 invalid。 */
+/** 把全角数字与全角小数点转成半角。 */
+function normalizeFullWidth(text: string): string {
+  return text.replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0)).replace(/．/g, ".");
+}
+
+/** 解析以空白、逗号、中文逗号或分号分隔的数字列表（兼容全角数字）；无法识别的片段收入 invalid。 */
 export function parseNumberList(input: string): NumberListParse {
   const values: number[] = [];
   const invalid: string[] = [];
   for (const token of input.split(/[\s,，;；]+/).filter(Boolean)) {
-    const value = Number(token);
+    const value = Number(normalizeFullWidth(token));
     if (Number.isFinite(value)) values.push(value);
     else invalid.push(token);
   }

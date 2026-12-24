@@ -5067,6 +5067,7 @@
     "decrypting": "Decrypting…",
     "decryptResultLabel": "Decrypted text",
     "decryptEmpty": "Decrypted text appears here after a successful decryption.",
+    "decryptEmptyResult": "(empty plain text)",
     "errPem": "Invalid PEM key format. Check that the header, footer and body were copied completely.",
     "errTooLarge": "Plain text exceeds this key's single-operation limit (for RSA-OAEP + SHA-256, modulus bytes minus 66; about 190 bytes at 2048 bits).",
     "errEncrypt": "Encryption failed: make sure the public key is valid and unmodified.",

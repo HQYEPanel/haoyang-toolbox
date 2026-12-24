@@ -13,9 +13,14 @@ export interface FractionValue {
   denominator: number;
 }
 
-/** 解析比例字符串："2:3"、"2：3：5"、"2,3,5"、"2 3 5"；至少两项、非负且总和大于 0，否则抛 "ratio"。 */
+/** 把全角数字与全角小数点转成半角，方便中文输入法直接输入。 */
+function normalizeFullWidth(text: string): string {
+  return text.replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0)).replace(/．/g, ".");
+}
+
+/** 解析比例字符串："2:3"、"2：3：5"、"2,3,5"、"2 3 5"（兼容全角数字）；至少两项、非负且总和大于 0，否则抛 "ratio"。 */
 export function parseRatio(input: string): number[] {
-  const normalized = input.trim().replace(/[：，、]/g, (ch) => (ch === "：" ? ":" : ","));
+  const normalized = normalizeFullWidth(input.trim()).replace(/[：，、]/g, (ch) => (ch === "：" ? ":" : ","));
   if (!normalized) throw new Error("ratio");
   const tokens = normalized.split(/[:,\s]+/).filter(Boolean);
   if (tokens.length < 2) throw new Error("ratio");
@@ -74,7 +79,7 @@ export function simplifyFraction(numerator: number, denominator: number): Fracti
 /** 分数转小数字符串（最多 precision 位小数，去掉末尾多余的 0）；非法分数抛 "fraction"。 */
 export function fractionToDecimal(numerator: number, denominator: number, precision = 8): string {
   if (!Number.isFinite(numerator) || !Number.isFinite(denominator) || denominator === 0) throw new Error("fraction");
-  const digits = Math.min(12, Math.max(1, Math.trunc(precision)));
+  const digits = Math.min(12, Math.max(1, Math.trunc(Number.isFinite(precision) ? precision : 8)));
   const value = numerator / denominator;
   if (!Number.isFinite(value) || Math.abs(value) > Number.MAX_SAFE_INTEGER) throw new Error("fraction");
   let text = value.toFixed(digits);
@@ -85,7 +90,7 @@ export function fractionToDecimal(numerator: number, denominator: number, precis
 
 /** 有限小数转最简分数；支持正负号与 `.75` 写法，非法输入抛 "decimal"。 */
 export function decimalToFraction(input: string): FractionValue {
-  const raw = input.trim();
+  const raw = normalizeFullWidth(input.trim());
   const match = /^([+-]?)(\d*)(?:\.(\d+))?$/.exec(raw);
   if (!match) throw new Error("decimal");
   const [, sign, intPart = "", fracPart = ""] = match;

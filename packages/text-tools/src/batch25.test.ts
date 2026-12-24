@@ -22,6 +22,20 @@ describe("delimited text to HTML table", () => {
       ["a", "b"],
       ["1", "2"],
     ]);
+    // 引号内的逗号不应影响分隔符识别（分号分隔的文件）
+    expect(parseDelimited('"a,b";c\n"d,e";f')).toEqual([
+      ["a,b", "c"],
+      ["d,e", "f"],
+    ]);
+    // 自定义分隔符只接受单个字符，非法时回退自动识别
+    expect(parseDelimited("a,b\n1,2", "||")).toEqual([
+      ["a", "b"],
+      ["1", "2"],
+    ]);
+    expect(parseDelimited("a|b\n1|2", "|")).toEqual([
+      ["a", "b"],
+      ["1", "2"],
+    ]);
   });
 
   it("builds escaped HTML tables with header, caption and class options", () => {
@@ -114,5 +128,9 @@ describe("US dollar amount in words", () => {
     // 前导零不应被算进 15 位上限
     expect(usdToWords("0000000000000001.5")).toMatchObject({ dollars: 1, cents: 50 });
     expect(usdToWords("000000000000000000000.99").checkText).toBe("ZERO DOLLARS AND NINETY-NINE CENTS");
+    // 省略整数位或小数位的小数写法
+    expect(usdToWords(".5")).toMatchObject({ dollars: 0, cents: 50, checkText: "ZERO DOLLARS AND FIFTY CENTS" });
+    expect(usdToWords("1.")).toMatchObject({ dollars: 1, cents: 0, checkText: "ONE DOLLAR AND NO CENTS" });
+    expect(() => usdToWords(".")).toThrow("amount");
   });
 });

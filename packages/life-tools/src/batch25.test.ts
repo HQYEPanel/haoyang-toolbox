@@ -46,6 +46,8 @@ describe("ratio and fraction helpers", () => {
     expect(parseRatio("2：3，5")).toEqual([2, 3, 5]);
     expect(parseRatio(" 1 2 3 ")).toEqual([1, 2, 3]);
     expect(parseRatio("0:5")).toEqual([0, 5]);
+    expect(parseRatio("２：３：５")).toEqual([2, 3, 5]);
+    expect(parseRatio("1．5，2")).toEqual([1.5, 2]);
     expect(() => parseRatio("")).toThrow("ratio");
     expect(() => parseRatio("单个")).toThrow("ratio");
     expect(() => parseRatio("1:-2")).toThrow("ratio");
@@ -79,6 +81,8 @@ describe("ratio and fraction helpers", () => {
     expect(fractionToDecimal(2, 4, 2)).toBe("0.5");
     expect(fractionToDecimal(-1, 3, 4)).toBe("-0.3333");
     expect(fractionToDecimal(4, 2)).toBe("2");
+    expect(fractionToDecimal(1, 3, Number.NaN)).toBe("0.33333333");
+    expect(fractionToDecimal(1, 3, Number.POSITIVE_INFINITY)).toBe("0.33333333");
     expect(() => fractionToDecimal(1, 0)).toThrow("fraction");
 
     expect(decimalToFraction("0.125")).toEqual({ numerator: 1, denominator: 8 });
@@ -86,6 +90,8 @@ describe("ratio and fraction helpers", () => {
     expect(decimalToFraction("-0.5")).toEqual({ numerator: -1, denominator: 2 });
     expect(decimalToFraction(".75")).toEqual({ numerator: 3, denominator: 4 });
     expect(decimalToFraction("3")).toEqual({ numerator: 3, denominator: 1 });
+    expect(decimalToFraction("０.５")).toEqual({ numerator: 1, denominator: 2 });
+    expect(decimalToFraction("１．２５")).toEqual({ numerator: 5, denominator: 4 });
     expect(() => decimalToFraction("abc")).toThrow("decimal");
     expect(() => decimalToFraction("")).toThrow("decimal");
     expect(() => decimalToFraction("1.")).toThrow("decimal");
@@ -98,6 +104,7 @@ describe("statistics calculator", () => {
     expect(parseNumberList("1, 2\n3，4；5; x 6abc")).toEqual({ values: [1, 2, 3, 4, 5], invalid: ["x", "6abc"] });
     expect(parseNumberList("  ")).toEqual({ values: [], invalid: [] });
     expect(parseNumberList("-1.5, 2e2, Infinity").values).toEqual([-1.5, 200]);
+    expect(parseNumberList("１２，１５；３．５")).toEqual({ values: [12, 15, 3.5], invalid: [] });
   });
 
   it("computes mean, median, quartiles, range and sample variance", () => {

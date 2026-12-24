@@ -5067,6 +5067,7 @@
     "decrypting": "正在解密…",
     "decryptResultLabel": "解密結果",
     "decryptEmpty": "解密成功後在此顯示原文。",
+    "decryptEmptyResult": "（原文為空字串）",
     "errPem": "PEM 金鑰格式無效，請檢查是否完整複製了頁眉、頁腳與內容。",
     "errTooLarge": "明文超出該公鑰單次可加密的長度上限（RSA-OAEP + SHA-256 爲模數位元組數減 66 位元組，2048 位約 190 位元組）。",
     "errEncrypt": "加密失敗：請確認公鑰有效且內容未被修改。",

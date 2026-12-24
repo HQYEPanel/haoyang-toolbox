@@ -37,7 +37,8 @@ const delayNumber = computed<number | null>(() => {
   const raw = String(crawlDelay.value ?? "").trim();
   if (!raw) return null;
   const value = Number(raw);
-  return Number.isFinite(value) && value > 0 ? value : Number.NaN;
+  // 与提示文案一致：只接受 >= 1 的整数，小数（如 0.5、1.9）视为无效且不写入结果
+  return Number.isInteger(value) && value >= 1 ? value : Number.NaN;
 });
 
 const badSitemaps = computed(() =>

@@ -11,9 +11,11 @@ export function escapeHtmlText(text: string): string {
 
 function detectDelimiter(text: string): string {
   const firstLine = text.split("\n").find((line) => line.trim() !== "") ?? "";
-  if (firstLine.includes("\t")) return "\t";
-  if (firstLine.includes(",")) return ",";
-  if (firstLine.includes(";")) return ";";
+  // 忽略双引号内的内容："a,b";c 应按分号切分，而不是把引号里的逗号当分隔符
+  const bare = firstLine.replace(/"(?:[^"]|"")*"/g, "");
+  if (bare.includes("\t")) return "\t";
+  if (bare.includes(",")) return ",";
+  if (bare.includes(";")) return ";";
   return ",";
 }
 
@@ -21,7 +23,8 @@ function detectDelimiter(text: string): string {
 export function parseDelimited(text: string, delimiter?: string): string[][] {
   const normalized = text.replace(/\r\n?/g, "\n");
   if (!normalized.trim()) return [];
-  const sep = delimiter ?? detectDelimiter(normalized);
+  // 自定义分隔符只支持单个字符（多字符或空串时回退自动识别）
+  const sep = delimiter && delimiter.length === 1 ? delimiter : detectDelimiter(normalized);
   const rows: string[][] = [];
   let row: string[] = [];
   let field = "";

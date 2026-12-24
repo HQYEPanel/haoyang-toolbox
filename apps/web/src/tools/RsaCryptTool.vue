@@ -25,6 +25,7 @@ const encryptError = ref("");
 const decryptInput = ref("");
 const decryptError = ref("");
 const decryptOut = ref("");
+const decryptDone = ref(false);
 
 const maxBytes = computed(() => maxPlaintextBytes(Number(bits.value)));
 const plainBytes = computed(() => new TextEncoder().encode(plain.value).length);
@@ -78,12 +79,14 @@ function useCipherForDecrypt(): void {
   if (!cipher.value) return;
   decryptInput.value = cipher.value;
   decryptError.value = "";
+  decryptDone.value = false;
 }
 
 async function decrypt(): Promise<void> {
   if (busy.value !== "none") return;
   decryptError.value = "";
   decryptOut.value = "";
+  decryptDone.value = false;
   if (!privateKey.value.trim()) {
     decryptError.value = t("tools.rsa-crypt.errNoPrivate");
     return;
@@ -91,6 +94,7 @@ async function decrypt(): Promise<void> {
   busy.value = "decrypt";
   try {
     decryptOut.value = await rsaDecrypt(decryptInput.value, privateKey.value);
+    decryptDone.value = true;
   } catch (err) {
     const code = err instanceof Error ? err.message : "";
     decryptError.value =
@@ -227,9 +231,9 @@ async function decrypt(): Promise<void> {
         {{ busy === "decrypt" ? t("tools.rsa-crypt.decrypting") : t("tools.rsa-crypt.decrypt") }}
       </button>
       <p v-if="decryptError" id="rsa-decrypt-error" class="hy-error" role="alert">{{ decryptError }}</p>
-      <div v-if="decryptOut" class="hy-field hy-field--plain rsa-out-field">
+      <div v-if="decryptDone" class="hy-field hy-field--plain rsa-out-field">
         <label>{{ t("tools.rsa-crypt.decryptResultLabel") }}</label>
-        <pre id="rsa-decrypt-out" class="hy-result hy-result--mono rsa-out">{{ decryptOut }}</pre>
+        <pre id="rsa-decrypt-out" class="hy-result hy-result--mono rsa-out">{{ decryptOut || t("tools.rsa-crypt.decryptEmptyResult") }}</pre>
       </div>
       <p v-else id="rsa-decrypt-empty" class="hy-note">{{ t("tools.rsa-crypt.decryptEmpty") }}</p>
     </section>

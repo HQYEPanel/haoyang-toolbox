@@ -87,9 +87,10 @@ export interface UsdWordsResult {
 function parseAmount(input: string | number): { dollars: bigint; cents: number } {
   let raw = typeof input === "number" ? (Number.isFinite(input) ? String(input) : "") : input;
   raw = raw.trim().replace(/[$,\s]/g, "");
-  if (!/^\d+(\.\d+)?$/.test(raw)) throw new Error("amount");
+  // 接受 12、12.5、12.、.5 这几种常见写法
+  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(raw)) throw new Error("amount");
   const [rawInt = "0", fracPart = ""] = raw.split(".");
-  const intPart = rawInt.replace(/^0+(?=\d)/, "");
+  const intPart = (rawInt || "0").replace(/^0+(?=\d)/, "");
   if (intPart.length > 15) throw new Error("toolarge");
   let dollars = BigInt(intPart);
   let cents = 0;
