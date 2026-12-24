@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch, isDesktopApp } from "./nativeFetch";
 import { CopyButton } from "@haoyang/ui";
 import {
   classifyProbe,
@@ -15,6 +16,7 @@ import {
 import { triggerDownload } from "./imageRuntime";
 
 const { t } = useI18n();
+const desktop = isDesktopApp();
 
 const SAMPLE = "https://example.com\nhttps://example.com/not-found\nhttps://www.baidu.com";
 
@@ -101,7 +103,7 @@ async function probeUrl(url: string, signal: AbortSignal): Promise<ProbeRow> {
     return { url, kind: reason, status: 0, statusText: "", finalUrl: "", type: "", ms: elapsed(), error: "" };
   };
   try {
-    const res = await fetch(url, { method: "GET", mode: "cors", redirect: "follow", cache: "no-store", signal });
+    const res = await appFetch(url, { method: "GET", mode: "cors", redirect: "follow", cache: "no-store", signal });
     discardBody(res);
     const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
     return {
@@ -117,7 +119,7 @@ async function probeUrl(url: string, signal: AbortSignal): Promise<ProbeRow> {
   } catch {
     if (signal.aborted) return aborted();
     try {
-      const res = await fetch(url, { method: "GET", mode: "no-cors", redirect: "follow", cache: "no-store", signal });
+      const res = await appFetch(url, { method: "GET", mode: "no-cors", redirect: "follow", cache: "no-store", signal });
       discardBody(res);
       return { url, kind: "opaque", status: 0, statusText: "", finalUrl: "", type: "", ms: elapsed(), error: "" };
     } catch {
@@ -257,6 +259,7 @@ onBeforeUnmount(() => {
           :placeholder="t('tools.url-status.placeholder')"
         ></textarea>
       </div>
+      <p v-if="desktop" id="urlstatus-desktop" class="hy-note">{{ t("common.desktop.netNote") }}</p>
       <form class="urlstatus-form" @submit.prevent="start">
         <div class="hy-field hy-field--plain urlstatus-timeout">
           <label for="urlstatus-timeout">{{ t("tools.url-status.timeout") }}</label>

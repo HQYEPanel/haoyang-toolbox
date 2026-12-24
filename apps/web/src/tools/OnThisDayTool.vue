@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch } from "./nativeFetch";
 import { parseOnThisDayFeed, pickEvenItems, type OnThisDayEvent } from "@haoyang/culture-tools";
 
 const { t, locale } = useI18n();
@@ -41,7 +42,7 @@ async function fetchJson(url: string): Promise<unknown> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 12_000);
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await appFetch(url, { signal: controller.signal });
     if (!res.ok) throw new Error(`upstream ${res.status}`);
     return await res.json();
   } finally {

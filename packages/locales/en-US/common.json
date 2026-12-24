@@ -80,5 +80,8 @@
   },
   "locale": {
     "label": "Switch language"
+  },
+  "desktop": {
+    "netNote": "Desktop app: requests go through the native network stack and bypass browser CORS and mixed-content limits, so any http or https URL can be probed directly."
   }
 }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch } from "./nativeFetch";
 import { domainToAscii } from "@haoyang/file-tools";
 import {
   isPrivateIpLiteral,
@@ -25,7 +26,7 @@ async function fetchWithTimeout(url: string, timeoutMs: number, init: RequestIni
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetch(url, { ...init, signal: controller.signal, redirect: "follow" });
+    return await appFetch(url, { ...init, signal: controller.signal, redirect: "follow" });
   } finally {
     window.clearTimeout(timer);
   }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch } from "./nativeFetch";
 import { weatherIcon, weatherLabelKey, weatherTheme, windArrow } from "@haoyang/net-tools";
 
 const { t, locale } = useI18n();
@@ -90,7 +91,7 @@ async function fetchWithTimeout(url: string, timeoutMs = 10000): Promise<Respons
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetch(url, { signal: controller.signal });
+    return await appFetch(url, { signal: controller.signal });
   } finally {
     window.clearTimeout(timer);
   }

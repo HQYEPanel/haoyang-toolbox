@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch } from "./nativeFetch";
 import { CopyButton } from "@haoyang/ui";
 import { formatInZone } from "@haoyang/life-tools";
 
@@ -37,7 +38,7 @@ async function syncNet(): Promise<void> {
   const abortTimer = window.setTimeout(() => controller.abort(), 6000);
   try {
     const t0 = Date.now();
-    const res = await fetch("https://worldtimeapi.org/api/timezone/Asia/Shanghai", {
+    const res = await appFetch("https://worldtimeapi.org/api/timezone/Asia/Shanghai", {
       cache: "no-store",
       signal: controller.signal,
     });

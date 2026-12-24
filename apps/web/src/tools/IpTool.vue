@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch } from "./nativeFetch";
 import { classifyIp, IP_SOURCES } from "@haoyang/net-tools";
 
 const { t } = useI18n();
@@ -56,7 +57,7 @@ async function probeSource(index: number): Promise<void> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 5000);
   try {
-    const res = await fetch(source.url, { signal: controller.signal, cache: "no-store" });
+    const res = await appFetch(source.url, { signal: controller.signal, cache: "no-store" });
     if (!res.ok) throw new Error(String(res.status));
     const value = source.parse(await res.text()).trim();
     if (!value) throw new Error("empty");
@@ -174,7 +175,7 @@ async function lookup(target?: string): Promise<void> {
     const url = target
       ? `https://get.geojs.io/v1/ip/geo/${encodeURIComponent(target)}.json`
       : "https://get.geojs.io/v1/ip/geo.json";
-    const res = await fetch(url);
+    const res = await appFetch(url);
     if (!res.ok) throw new Error("geo");
     result.value = (await res.json()) as GeoJs;
   } catch {

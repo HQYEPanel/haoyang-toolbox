@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch } from "./nativeFetch";
 import { CopyButton } from "@haoyang/ui";
 
 interface Hitokoto {
@@ -27,7 +28,7 @@ async function load(): Promise<void> {
   const timer = window.setTimeout(() => controller.abort(), 8000);
   try {
     const lang = locale.value === "en-US" ? "en" : "zh";
-    const res = await fetch(`https://v1.hitokoto.cn/?c=d&c=i&c=k&lang=${lang}`, { signal: controller.signal });
+    const res = await appFetch(`https://v1.hitokoto.cn/?c=d&c=i&c=k&lang=${lang}`, { signal: controller.signal });
     if (!res.ok) throw new Error("hitokoto");
     const data = (await res.json()) as Hitokoto;
     if (!data || typeof data.hitokoto !== "string" || !data.hitokoto.trim()) throw new Error("hitokoto");

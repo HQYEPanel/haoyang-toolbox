@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch } from "./nativeFetch";
 import { CopyButton } from "@haoyang/ui";
 import { createSseParser, formatSseEvent, parseSseStream, type SseEvent } from "@haoyang/file-tools";
 
@@ -80,7 +81,7 @@ async function connect(): Promise<void> {
   activeController = controller;
   phase.value = "connecting";
   try {
-    const res = await fetch(target.toString(), {
+    const res = await appFetch(target.toString(), {
       headers: { Accept: "text/event-stream" },
       cache: "no-store",
       signal: controller.signal,

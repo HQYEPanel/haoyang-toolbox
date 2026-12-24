@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch, isDesktopApp } from "./nativeFetch";
 import { analyzeResponseHeaders } from "@haoyang/dev-tools";
 
 const { t } = useI18n();
+const desktop = isDesktopApp();
 
 const url = ref("");
 const probing = ref(false);
@@ -59,7 +61,7 @@ async function runProbe(): Promise<void> {
   activeController = controller;
   const timer = window.setTimeout(() => controller.abort(), 8000);
   try {
-    const res = await fetch(target, {
+    const res = await appFetch(target, {
       method: "GET",
       mode: "cors",
       cache: "no-store",
@@ -114,6 +116,7 @@ function clearHeaders(): void {
       <div class="hy-panel__head">
         <h2>{{ t("tools.gzip-check.probeTitle") }}</h2>
       </div>
+      <p v-if="desktop" id="gzip-desktop" class="hy-note">{{ t("common.desktop.netNote") }}</p>
       <p class="hy-note">{{ t("tools.gzip-check.hint") }}</p>
       <div class="hy-field hy-field--plain">
         <label for="gzip-url">{{ t("tools.gzip-check.urlLabel") }}</label>

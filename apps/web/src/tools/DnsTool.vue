@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch } from "./nativeFetch";
 import { domainToAscii } from "@haoyang/file-tools";
 import {
   DNS_TYPES,
@@ -56,7 +57,7 @@ async function run(): Promise<void> {
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 6000);
       try {
-        const res = await fetch(endpoint.url, {
+        const res = await appFetch(endpoint.url, {
           signal: controller.signal,
           headers: endpoint.headers,
           redirect: "follow",

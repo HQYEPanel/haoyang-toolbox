@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch } from "./nativeFetch";
 
 const { t } = useI18n();
 
@@ -14,7 +15,7 @@ async function load(): Promise<void> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 8000);
   try {
-    const res = await fetch("https://catfact.ninja/fact", { signal: controller.signal });
+    const res = await appFetch("https://catfact.ninja/fact", { signal: controller.signal });
     if (!res.ok) throw new Error("cat");
     const data = (await res.json()) as { fact?: string };
     if (!data.fact) throw new Error("cat");

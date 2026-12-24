@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { appFetch } from "./nativeFetch";
 import { FX_CODES, parseFxRate } from "@haoyang/life-tools";
 
 const { t } = useI18n();
@@ -35,7 +36,7 @@ async function convert(): Promise<void> {
     const timer = window.setTimeout(() => controller.abort(), 10000);
     let res: Response;
     try {
-      res = await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${base}.json`, {
+      res = await appFetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${base}.json`, {
         signal: controller.signal,
       });
     } catch {
