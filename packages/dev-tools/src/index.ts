@@ -21,3 +21,18 @@ export { formatCode, minifyCode, type CodeKind } from "./code-format";
 
 export { MODEL_LANGUAGES, jsonToModel, type ModelLanguage, type ModelOptions } from "./json-model";
 export { REGEX_CODE_LANGS, regexSnippets, type RegexCodeLang, type RegexCodeOptions } from "./regex-code";
+
+export { convertHtaccess, type HtaccessReason, type HtaccessResult, type HtaccessWarning } from "./htaccess";
+export { normalizeWsUrl } from "./ws-url";
+export { ANDROID_KEYCODES, lookupKeycode, searchKeycodes, type AndroidKeycode } from "./android-keycode";
+export { formatPhp } from "./php-format";
+export {
+  HTTP_HEADERS,
+  HTTP_METHODS,
+  HTTP_PORTS,
+  HTTP_STATUS,
+  type HttpHeaderRow,
+  type HttpMethodRow,
+  type HttpPortRow,
+  type HttpStatusRow,
+} from "./http-ref";

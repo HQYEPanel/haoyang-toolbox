@@ -1,4 +1,30 @@
-# 更新日志（CHANGELOG）
+## [Unreleased]
+
+（暂无）
+
+## [0.13.0] - 2026-12-24
+
+### 新增：批次 21 · 站长与开发工具（10 个）
+
+参考前期整理的「我爱工具网源码」功能清单中剩余的站长 / 参考手册类需求，独立实现 10 个工具：**工具 291 → 301**（文件与开发 71 → 81），zh-CN 文案 3389 → 3549，单元测试 482 → 498。
+
+- **.htaccess 转 Nginx**（`htaccess-nginx`）：RewriteRule（R / L / NC / F / G 等标记）、Redirect、ErrorDocument、DirectoryIndex、Options -Indexes、AddDefaultCharset 转 Nginx 片段；RewriteCond、Header 等列出逐行警告。
+- **WebSocket 测试**（`websocket-test`）：ws / wss 连接、发送消息、收发与系统日志（最多 200 条），校验空值 / 非法地址 / 非 ws 协议，卸载时关闭连接。
+- **键盘按键测试**（`keyboard-test`）：实时显示 key / code / keyCode / 修饰键、当前按住按键与最近 30 条按键历史；不拦截 Ctrl / Cmd / Alt 组合。
+- **Android 按键码**（`android-keycode`）：141 条 KeyEvent 按键码对照表，支持数字码与名称模糊搜索。
+- **迅雷 / 旋风链接加解密**（`thunder-url`）：thunder://（AA…ZZ Base64）与 qqdl:// 编解码，UTF-8，自动识别协议。
+- **DES / 3DES / RC4 加解密**（`sym-cipher`）：DES / 3DES（ECB / CBC，PKCS#7 填充）、RC4 流加密；密钥与 IV 支持文本 / 十六进制、结果支持 Base64 / 十六进制；已用 FIPS DES 与 RC4 标准测试向量校验。
+- **JSON 与 GET 参数互转**（`json-query`）：JSON → 方括号查询串（数组下标、对象方括号路径）；查询串 → JSON 支持 a[]=1 追加与 a[0]=1 下标；非法 JSON 与根类型错误提示。
+- **PHP 代码格式化**（`php-format`）：轻量 tokenizer 保留字符串与注释，按大括号缩进、控制结构空格、二元运算符与分号换行整理；不处理 heredoc。
+- **HTTP 参考手册**（`http-ref`）：47 个状态码、9 个请求方法（含安全 / 幂等标记）、22 个常见请求头、23 个常用端口，支持搜索与三语说明（繁体由简繁映射生成）。
+- **桌面快捷方式生成**（`shortcut`）：生成 Windows .url（InternetShortcut）文件，可选图标地址，只允许 http / https / ftp，自动清洗下载文件名。
+
+### 工程与验证
+
+- 模块：`dev-tools` 新增 `htaccess.ts`、`ws-url.ts`、`android-keycode.ts`、`php-format.ts`、`http-ref.ts`；`file-tools` 新增 `thunder.ts`、`sym-cipher.ts`、`query.ts`、`shortcut.ts`。
+- 测试：`dev-tools` / `file-tools` 各新增 `batch21.test.ts`（共 16 个用例），全仓 482 → 498 用例 / 66 文件；`pnpm verify` 全绿（i18n 3549 条 / 301 工具）。
+- E2E：新增无头 Chrome 脚本 `.work/e2e_batch21.mjs` **15/15 通过**，覆盖 10 个工具主流程与错误分支（含伪造 WebSocket 握手收发、键盘事件、DES / RC4 标准向量与解密回环）。
+- 文档：README 当前状态 / 工具表 / 测试数 / 文案数；`docs/i18n.md`；版本号 16 处同步为 0.13.0。
 
 本项目遵循语义化版本（SemVer）。每个版本记录用户可见的变化。
 
@@ -16,8 +42,6 @@
 - `dev-tools/regex-code`：JS 正则字面量中的换行与 U+2028 / U+2029 生成非法代码 → 转义为 `\n` / `\r` / `\u2028` / `\u2029`；Python 原始字符串不能跨行或落在 `"` 上（含单双引号、换行时回退 JSON 字符串或改用单引号原始串）；Go 原始字符串不能含反引号且回车会被丢弃，改用双引号字符串。
 - 组件：`TextEffectsTool` 清空列数输入时 `Number("")` 变 0（每列 1 字）→ 回退默认 12；`StringCompressTool` 解压模式示例在异步压缩完成前切换模式会写入错误内容 → 完成后校验模式；`RunCodeTool` 单条控制台日志超过 4000 字符时截断，避免超长日志撑爆页面。
 - 测试：批次 20 测试新增 7 个用例（全仓 475 → 482），覆盖围栏长度 / 表格保留、超长竖排栈溢出、URL 清洗与尖括号包裹、解压超限、属性内 `>` 与脚本块剥离、短词高频保留、可选类型 / Go 标签转义、跨行正则字面量。
-
-（下一版本发布前继续在此追加）
 
 ## [0.12.0] - 2026-12-24
 

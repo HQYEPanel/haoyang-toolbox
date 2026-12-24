@@ -170,3 +170,16 @@ export {
 } from "./subtitle";
 
 export { compressText, decompressText } from "./compress";
+
+export { decodeThunder, encodeQqdl, encodeThunder, type ThunderDecodeResult, type ThunderProtocol } from "./thunder";
+export { jsonToQuery, queryToJson } from "./query";
+export {
+  decryptText,
+  desEncryptBlock,
+  encryptText,
+  type SymAlgorithm,
+  type SymCipherSpec,
+  type SymEncoding,
+  type SymMode,
+} from "./sym-cipher";
+export { buildUrlShortcut, normalizeShortcutUrl, shortcutFileName, type ShortcutInput } from "./shortcut";
