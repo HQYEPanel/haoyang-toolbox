@@ -2,7 +2,7 @@
 
 /** 每行字数会被限制在 8–200 之间；空行保留。 */
 export function wrapText(text: string, width: number): string {
-  const w = Math.min(200, Math.max(8, Math.round(width)));
+  const w = Number.isFinite(width) ? Math.min(200, Math.max(8, Math.round(width))) : 8;
   const lines: string[] = [];
   for (const para of text.split(/\r?\n/)) {
     if (!para) {

@@ -52,7 +52,7 @@ export function decodeHtml(text: string): string {
         if (!Number.isInteger(code) || code < 0 || code > 0x10ffff) return match;
         return String.fromCodePoint(code);
       }
-      return HTML_NAMED[body] ?? match;
+      return Object.prototype.hasOwnProperty.call(HTML_NAMED, body) ? HTML_NAMED[body]! : match;
     } catch {
       return match;
     }
@@ -72,7 +72,11 @@ export function encodeUnicode(text: string): string {
 /** 还原 `\uXXXX`、`\u{...}` 与 `\xXX` 转义；其他字符保持原样。 */
 export function decodeUnicode(text: string): string {
   return text
-    .replace(/\\u\{([0-9a-fA-F]+)\}/g, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/\\u\{([0-9a-fA-F]+)\}/g, (match, hex: string) => {
+      const code = parseInt(hex, 16);
+      if (!Number.isFinite(code) || code > 0x10ffff) return match;
+      return String.fromCodePoint(code);
+    })
     .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)))
     .replace(/\\x([0-9a-fA-F]{2})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
 }

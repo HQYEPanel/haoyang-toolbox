@@ -6,7 +6,7 @@ function indentLine(level: number): string {
   return "  ".repeat(Math.max(0, level));
 }
 
-/** 按语言美化代码；HTML 保留文本节点，JS 保留字符串、模板与注释内容。 */
+/** 按语言美化代码；HTML 保留文本节点，JS 保留字符串、模板、注释与正则字面量内容。 */
 export function formatCode(text: string, kind: CodeKind): string {
   if (kind === "html") return formatHtml(text);
   if (kind === "css") return formatCss(text);
@@ -20,8 +20,50 @@ export function minifyCode(text: string, kind: CodeKind): string {
   return minifyJs(text);
 }
 
+/** 用私用区占位符保护 CSS 字符串字面量并去掉注释，避免引号内的符号被当作结构。 */
+function maskCss(src: string): { text: string; strings: string[] } {
+  const strings: string[] = [];
+  let out = "";
+  let i = 0;
+  while (i < src.length) {
+    const ch = src[i] ?? "";
+    const next = src[i + 1] ?? "";
+    if (ch === "/" && next === "*") {
+      const end = src.indexOf("*/", i + 2);
+      i = end === -1 ? src.length : end + 2;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      let j = i + 1;
+      let escape = false;
+      while (j < src.length) {
+        const c = src[j] ?? "";
+        if (!escape && c === ch) {
+          j += 1;
+          break;
+        }
+        if (!escape && c === "\n") break;
+        escape = !escape && c === "\\";
+        j += 1;
+      }
+      out += `\uE000${strings.length}\uE001`;
+      strings.push(src.slice(i, j));
+      i = j;
+      continue;
+    }
+    out += ch;
+    i += 1;
+  }
+  return { text: out, strings };
+}
+
+function unmaskCss(text: string, strings: string[]): string {
+  return text.replace(/\uE000(\d+)\uE001/g, (_, index: string) => strings[Number(index)] ?? "");
+}
+
 function formatCss(src: string): string {
-  const compact = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").trim();
+  const { text, strings } = maskCss(src);
+  const compact = text.replace(/\s+/g, " ").trim();
   let out = "";
   let indent = 0;
   for (const ch of compact) {
@@ -41,23 +83,62 @@ function formatCss(src: string): string {
       out += ch;
     }
   }
-  return out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  return unmaskCss(out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim(), strings) + "\n";
 }
 
 function minifyCss(src: string): string {
-  return src
-    .replace(/\/\*[\s\S]*?\*\//g, "")
+  const { text, strings } = maskCss(src);
+  const compact = text
     .replace(/\s+/g, " ")
     .replace(/\s*([{}:;,>])\s*/g, "$1")
     .replace(/;}/g, "}")
     .trim();
+  return unmaskCss(compact, strings);
+}
+
+/** HTML 分词：标签内引号中的 `>` 不结束标签，文本中的 `<` 不当作标签起点。 */
+function htmlTokens(src: string): string[] {
+  const tokens: string[] = [];
+  let text = "";
+  let i = 0;
+  const flush = () => {
+    if (text) {
+      tokens.push(text);
+      text = "";
+    }
+  };
+  while (i < src.length) {
+    const ch = src[i] ?? "";
+    const next = src[i + 1] ?? "";
+    if (ch !== "<" || !/[A-Za-z/!?]/.test(next)) {
+      text += ch;
+      i += 1;
+      continue;
+    }
+    flush();
+    let j = i + 1;
+    let quote: string | null = null;
+    while (j < src.length) {
+      const c = src[j] ?? "";
+      if (quote) {
+        if (c === quote) quote = null;
+      } else if (c === '"' || c === "'") {
+        quote = c;
+      } else if (c === ">") {
+        j += 1;
+        break;
+      }
+      j += 1;
+    }
+    tokens.push(src.slice(i, j));
+    i = j;
+  }
+  flush();
+  return tokens;
 }
 
 function formatHtml(src: string): string {
-  const tokens = src
-    .replace(/>\s+</g, "><")
-    .split(/(<[^>]+>)/)
-    .filter((part) => part.length > 0);
+  const tokens = htmlTokens(src);
   const voidTags = /<(!DOCTYPE|area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\b/i;
   let indent = 0;
   const lines: string[] = [];
@@ -90,6 +171,38 @@ function minifyHtml(src: string): string {
     .replace(/>\s+</g, "><")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+const REGEX_AFTER_CHAR = "=(:,[!&|?{};+-*%^~<>";
+const REGEX_AFTER_WORD =
+  /(?:^|[^\w$])(return|typeof|instanceof|in|of|new|delete|void|throw|case|do|else|yield|await)$/;
+
+/** 根据已输出内容推断 `/` 是正则字面量起点还是除号。 */
+function canStartRegex(out: string): boolean {
+  const trimmed = out.replace(/\s+$/, "");
+  if (!trimmed) return true;
+  const last = trimmed[trimmed.length - 1] ?? "";
+  if (REGEX_AFTER_CHAR.includes(last)) return true;
+  return REGEX_AFTER_WORD.test(trimmed);
+}
+
+/** 从 src[start] 的 `/` 开始消费一个正则字面量，返回结束下标（不含标志位）。 */
+function scanRegex(src: string, start: number): number {
+  let j = start + 1;
+  let inClass = false;
+  while (j < src.length) {
+    const c = src[j] ?? "";
+    if (c === "\\") {
+      j += 2;
+      continue;
+    }
+    if (c === "\n" || c === "\r") break;
+    if (c === "[") inClass = true;
+    else if (c === "]") inClass = false;
+    else if (c === "/" && !inClass) return j + 1;
+    j += 1;
+  }
+  return j;
 }
 
 function formatJs(src: string): string {
@@ -125,6 +238,13 @@ function formatJs(src: string): string {
       const end = src.indexOf("*/", i + 2);
       out += src.slice(i, end === -1 ? src.length : end + 2);
       i = end === -1 ? src.length : end + 2;
+      continue;
+    }
+    if (ch === "/" && canStartRegex(out)) {
+      const end = scanRegex(src, i);
+      out += src.slice(i, end);
+      i = end;
+      lineStart = false;
       continue;
     }
     if (ch === "'" || ch === '"' || ch === "`") {
@@ -202,6 +322,13 @@ function minifyJs(src: string): string {
       i = end === -1 ? src.length : end + 2;
       continue;
     }
+    if (ch === "/" && canStartRegex(out)) {
+      const end = scanRegex(src, i);
+      if (/[\w$]$/.test(out)) out += " ";
+      out += src.slice(i, end);
+      i = end;
+      continue;
+    }
     if (ch === "'" || ch === '"' || ch === "`") {
       quote = ch;
       out += ch;
@@ -210,7 +337,9 @@ function minifyJs(src: string): string {
       continue;
     }
     if (/\s/.test(ch)) {
-      if (out && /[\w$]/.test(out[out.length - 1] ?? "") && /[\w$]/.test(next)) out += " ";
+      const prev = out[out.length - 1] ?? "";
+      if (out && /[\w$]/.test(prev) && /[\w$]/.test(next)) out += " ";
+      else if ((prev === "+" || prev === "-") && next === prev) out += " ";
       i += 1;
       continue;
     }

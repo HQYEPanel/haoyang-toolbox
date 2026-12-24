@@ -39,9 +39,18 @@ export const IP_SOURCES: IpSource[] = [
 /** IP 字面量 → "IPv4" / "IPv6" / ""（不合法时）。 */
 export function classifyIp(ip: string): string {
   const value = ip.trim();
-  if (value.includes(":")) return "IPv6";
-  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(value)) return "IPv4";
-  return "";
+  if (!value) return "";
+  if (value.includes(":")) {
+    if (!/^[0-9a-fA-F:.]+$/.test(value)) return "";
+    if (value.includes(":::")) return "";
+    const compressed = value.includes("::");
+    if (!compressed && value.split(":").filter(Boolean).length < 3) return "";
+    if (compressed && value.split("::").length > 2) return "";
+    return "IPv6";
+  }
+  const parts = value.split(".");
+  if (parts.length !== 4 || !parts.every((part) => /^\d{1,3}$/.test(part) && Number(part) <= 255)) return "";
+  return "IPv4";
 }
 
 /** IP 工具箱入口链接的工具 id 列表。 */

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { evalMath } from "./math-eval";
 import { formatXml } from "./xml";
+import { formatCode, minifyCode } from "./code-format";
+import { nextCronDates } from "./cron";
 import { viewJwt } from "./jwt";
 import { jsonToTypeScript } from "./json-ts";
 
@@ -57,5 +59,33 @@ describe("jsonToTypeScript optionality", () => {
     const ts = jsonToTypeScript('{"items":[{"toString":"x"},{"name":"y"}]}');
     expect(ts).toContain("toString?: string;");
     expect(ts).toContain("name?: string;");
+  });
+});
+
+describe("code formatter keeps literals intact", () => {
+  it("does not treat regex literals as comments or division silently", () => {
+    expect(minifyCode("const re = /a\\/b/; const x = a / b;", "js")).toBe("const re=/a\\/b/;const x=a/b;");
+    expect(minifyCode("const re = /\\/\\//; const y = 1;", "js")).toBe("const re=/\\/\\//;const y=1;");
+    expect(minifyCode("return /x/.test(s);", "js")).toBe("return /x/.test(s);");
+    expect(minifyCode("a - -b; a + +b;", "js")).toBe("a- -b;a+ +b;");
+    const formatted = formatCode("const re = /a\\/b/; // c", "js");
+    expect(formatted).toContain("/a\\/b/");
+    expect(formatted).toContain("// c");
+  });
+
+  it("keeps CSS string contents and quoted > in HTML attributes", () => {
+    expect(minifyCode('a { content: "x; y: z"; }', "css")).toBe('a{content:"x; y: z"}');
+    expect(formatCode('a{content:"x;y"}', "css")).toBe('a {\n  content:"x;y"\n}\n');
+    expect(formatCode('<a title="1 > 0">x</a>', "html")).toBe('<a title="1 > 0">\n  x\n</a>\n');
+    expect(minifyCode("<div>1 < 2</div>", "html")).toBe("<div>1 < 2</div>");
+  });
+});
+
+describe("nextCronDates count guard", () => {
+  it("rejects invalid counts and caps at 200", () => {
+    expect(nextCronDates("0 9 * * *", 3, "UTC")).toHaveLength(3);
+    expect(() => nextCronDates("0 9 * * *", 0)).toThrow("count");
+    expect(() => nextCronDates("0 9 * * *", 1.5)).toThrow("count");
+    expect(nextCronDates("0 9 * * *", 500, "UTC")).toHaveLength(200);
   });
 });

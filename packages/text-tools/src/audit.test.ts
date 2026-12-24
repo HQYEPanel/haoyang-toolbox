@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { normalizeEmail, stripHtml, toSlug } from "./misc";
+import { decodeHtml, decodeUnicode } from "./escape";
+import { punctToChinese } from "./punct";
+import { wrapText } from "./wrap";
 
 describe("html entity decoding", () => {
   it("decodes entities once and keeps out-of-range numeric entities intact", () => {
@@ -23,5 +26,33 @@ describe("slug and email edges", () => {
     expect(() => normalizeEmail("a b@c.com")).toThrow("invalid");
     expect(() => normalizeEmail("a@b\tc.com")).toThrow("invalid");
     expect(normalizeEmail("Foo.Bar+tag@GoogleMail.com").canonical).toBe("foobar@gmail.com");
+  });
+});
+
+describe("escape helpers edge cases", () => {
+  it("does not resolve prototype-named HTML entities", () => {
+    expect(decodeHtml("&constructor; &toString; &amp; &copy;")).toBe("&constructor; &toString; & ©");
+    expect(decodeHtml("&hasOwnProperty;")).toBe("&hasOwnProperty;");
+  });
+
+  it("keeps out-of-range unicode escapes intact", () => {
+    expect(decodeUnicode("\\u{10ffff}")).toBe(String.fromCodePoint(0x10ffff));
+    expect(decodeUnicode("\\u{110000}")).toBe("\\u{110000}");
+    expect(decodeUnicode("\\u{1f600} \\u4e2d")).toBe("😀 中");
+  });
+});
+
+describe("punct to Chinese keeps comparison operators", () => {
+  it("does not turn angle brackets into book-title marks", () => {
+    expect(punctToChinese("a < b && c > d")).toBe("a < b && c > d");
+    expect(punctToChinese("《书名》")).toBe("《书名》");
+    expect(punctToChinese("Hello, world.")).toBe("Hello， world。");
+  });
+});
+
+describe("wrapText non-finite width", () => {
+  it("falls back to the minimum width instead of producing empty lines", () => {
+    expect(wrapText("一二三四五六七八九十", Number.NaN)).toBe("一二三四五六七八\n九十");
+    expect(wrapText("abc", Number.POSITIVE_INFINITY)).toBe("abc");
   });
 });

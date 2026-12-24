@@ -80,7 +80,6 @@ function paintLine(line: string, fill: string): string {
 }
 
 /** 把 A–Z、0–9 与常用标点画成 7 行横幅（fill 为填充字符，默认 #）；每 12 字自动折段。 */
-/** 把 A–Z、0–9 与常用标点画成 7 行横幅（fill 为填充字符，默认 #）；每 12 字自动折段。 */
 export function renderBanner(text: string, fill = "#"): string {
   const lines = text.replace(/\r\n/g, "\n").split("\n");
   const blocks: string[] = [];

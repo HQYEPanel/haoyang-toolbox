@@ -3,6 +3,8 @@ import { chineseToNumber, numberToChinese } from "./cnnum";
 import { yearsOfShengxiao } from "./ganzhi";
 import { hasHolidayData } from "./holidays";
 import { currentJieQi, jieQiYear, nextJieQi } from "./jieqi";
+import { plainEventText } from "./onthisday";
+import { tailsForWeekday } from "./xianxing";
 
 describe("chinese number bounds", () => {
   it("caps below one trillion and round-trips the maximum", () => {
@@ -41,5 +43,19 @@ describe("jieqi and holiday input guards", () => {
     expect(hasHolidayData(2026)).toBe(true);
     expect(hasHolidayData(2027)).toBe(false);
     expect(hasHolidayData(Number.NaN)).toBe(false);
+  });
+});
+
+describe("on-this-day and xianxing guards", () => {
+  it("keeps out-of-range numeric entities intact", () => {
+    expect(plainEventText("A &#999999999; B &#x110000; C &#20013;")).toBe("A &#999999999; B &#x110000; C 中");
+    expect(plainEventText("His &amp; hers")).toBe("His & hers");
+  });
+
+  it("rejects weekdays outside 1-5 and invalid city ids", () => {
+    expect(tailsForWeekday("beijing", 5)).toEqual(["5", "0"]);
+    expect(() => tailsForWeekday("beijing", 6 as never)).toThrow("invalid");
+    expect(() => tailsForWeekday("beijing", 0 as never)).toThrow("invalid");
+    expect(() => tailsForWeekday("atlantis" as never, 1)).toThrow("invalid");
   });
 });

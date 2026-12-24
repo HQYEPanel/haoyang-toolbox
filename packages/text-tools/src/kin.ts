@@ -1,7 +1,6 @@
 /** 中文亲戚称呼计算（relationship.js MIT）：支持 10 种关系串联、对方回称与简繁切换。 */
 
 /// <reference path="./relationship.d.ts" />
-/// <reference path="./relationship.d.ts" />
 import relationshipCn from "relationship.js";
 import relationshipHk from "relationship.js/zh-HK";
 import { convertZh } from "./zh";

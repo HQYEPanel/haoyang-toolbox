@@ -52,5 +52,7 @@ export function getXianxing(id: XianxingCityId): XianxingRule {
 }
 
 export function tailsForWeekday(id: XianxingCityId, weekday: 1 | 2 | 3 | 4 | 5): [string, string] {
-  return getXianxing(id).weekdayTails[weekday];
+  const rule = getXianxing(id);
+  if (!Number.isInteger(weekday) || weekday < 1 || weekday > 5) throw new Error("invalid");
+  return rule.weekdayTails[weekday];
 }

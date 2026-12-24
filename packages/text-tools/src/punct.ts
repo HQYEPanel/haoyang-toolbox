@@ -47,6 +47,10 @@ export function punctToChinese(input: string): string {
       singleLeft = !singleLeft;
       continue;
     }
+    if (char === "<" || char === ">") {
+      out += char;
+      continue;
+    }
     const pair = CN_TO_EN.find(([, en]) => en.length === 1 && en === char && en !== " ");
     out += pair ? pair[0] : char;
   }
