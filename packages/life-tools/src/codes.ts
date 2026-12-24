@@ -65,7 +65,9 @@ const PREFIX: Record<string, CarrierName> = {
 };
 
 export function parsePhone(raw: string) {
-  const number = raw.replace(/\D/g, "");
+  let number = raw.replace(/\D/g, "");
+  if (number.length === 15 && number.startsWith("0086")) number = number.slice(4);
+  if (number.length === 13 && number.startsWith("86")) number = number.slice(2);
   if (!/^1\d{10}$/.test(number)) {
     return { valid: false, number, carrier: "unknown" as CarrierName, prefix: "" };
   }

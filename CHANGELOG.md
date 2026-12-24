@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+### 修复：全仓审计（第四轮 · P1 第 2 组 life-tools，v0.11.0 开发中）
+
+- `ageParts`：月末借位后 days 可能为负（如 2000-01-31 → 2000-03-01 得 -1 天）→ 按完整年月取锚点（29/30/31 日按当月最后一天对齐）再算天数。
+- `addWorkdays`：逐日循环在超大输入（如 1_000_000 个工作日）会卡死页面 → 整周折叠的常数级实现，结果与逐日参考实现逐一比对等价。
+- `formatPace`：上限 60 min/km 让 `calcPace({ known: "pace" })` 在慢速输入（0.1 km / 60 min → 600 min/km）抛 invalid → 上限放宽到 100000，慢配速正常输出 `600:00`。
+- `coord`：`decimalToDms(-0.5)` 的整数度为 `-0`，`formatDms` / `dmsToDecimal` 用 `< 0` 判定时把 `-0` 当正数（南纬 / 西经 0–1° 显示成 N/E 且往返丢负号）→ 识别负零。
+- `groupNumber`：绝对值小于 1e-6 时 `toString` 变科学计数法（`0.0000001` → `1e-7`）→ 改为定点小数处理。
+- `estimateReadTime`：CJK 扩展 B 区（U+20000–U+2A6DF）计入汉字却未被英文替换规则剔除，导致同时算作 1 个英文词 → 正则加入该区段。
+- `wallTimeToDate`：秒位非数字（`09:30:xx`）被 `|| 0` 吞掉 → 显式解析并校验秒。
+- `ics.escapeIcs`：未归一 `\r`，字段含 `\r\n` 会注入新的 ICS 属性行 → 先归一为 `\n` 再转义。
+- `calcBmi`：Infinity 输入未拦截 → 要求有限数；`shiftDays`：Invalid Date 起点 → 抛 invalid；`calcBuqi`：mode 非 `n` / `n1` 被静默当 `n` → 抛 invalid；`parsePhone`：带 `+86` / `0086` 前缀的号码被判无效 → 识别并剥离国家码。
+- 测试：`life-tools/audit.test.ts` 增加 6 个用例（含 addWorkdays 与逐日参考实现的 21 天 × 61 值对照）；429 → 435 用例；`pnpm verify` 全绿。
+- 回归：无头 Chrome 重跑 batch5 / 7 / 10 / 16 的功能检查全部通过（仅历史脚本写死首页卡片数、`weeknum` 写死「星期三」过时）。
+
 ### 修复：全仓审计（第三轮 · P1 文件 / PDF / 图片 / 开发纯函数，v0.11.0 开发中）
 
 - `punycode`：`punycodeEncode` 用 `String.fromCharCode` 返回码点，非 BMP 字符（如 emoji）被截断成错误代理字符 → 改为 `String.fromCodePoint`，`😀`、`a😀b` 可正常编码与回解。

@@ -131,7 +131,10 @@ export function groupNumber(raw: string): { grouped: string; wan: string } {
   const value = Number(text);
   if (!Number.isFinite(value) || Math.abs(value) > 1e15) throw new Error("invalid");
   const sign = value < 0 ? "-" : "";
-  const [intPart, frac = ""] = Math.abs(value).toString().split(".");
+  const abs = Math.abs(value);
+  // 绝对值很小时 toString 会变成 1e-7 这样的科学计数法，这里改用定点小数避免分组错乱
+  const plain = abs > 0 && abs < 1e-6 ? abs.toFixed(15).replace(/0+$/, "") : abs.toString();
+  const [intPart, frac = ""] = plain.split(".");
   const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   const decimals = frac ? `.${frac.slice(0, 8)}` : "";
   const wan = value / 10_000;
@@ -190,18 +193,25 @@ export function addYears(date: Date, years: number): Date {
   return addMonths(date, years * 12);
 }
 
-/** 跳过周六日加减工作日（不含法定节假日）。 */
+/** 跳过周六日加减工作日（不含法定节假日）；按整周折叠为常数级步数。 */
 export function addWorkdays(date: Date, amount: number): Date {
-  if (!Number.isInteger(amount) || amount === 0) return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const base = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  if (!Number.isInteger(amount) || amount === 0) return base;
   const step = amount > 0 ? 1 : -1;
+  // 起点在周末时先对齐到等价的工作日：正向视为从上周五出发，反向视为从下周一出
+  const dow = base.getDay();
+  if (dow === 6) base.setDate(base.getDate() + (step > 0 ? -1 : 2));
+  else if (dow === 0) base.setDate(base.getDate() + (step > 0 ? -2 : 1));
   let left = Math.abs(amount);
-  let cursor = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const weeks = Math.trunc(left / 5);
+  base.setDate(base.getDate() + step * weeks * 7);
+  left %= 5;
   while (left > 0) {
-    cursor = addDays(cursor, step);
-    const weekday = cursor.getDay();
+    base.setDate(base.getDate() + step);
+    const weekday = base.getDay();
     if (weekday !== 0 && weekday !== 6) left -= 1;
   }
-  return cursor;
+  return base;
 }
 
 /** 闭区间内的工作日天数（不含周六日）。 */
@@ -263,14 +273,17 @@ export function formatInZone(date: Date, timeZone: string): string {
 export function wallTimeToDate(value: string, timeZone: string): Date {
   const [datePart, timePart = "00:00"] = value.split("T");
   const [year, month, day] = datePart.split("-").map(Number);
-  const [hour, minute, second = 0] = timePart.split(":").map(Number);
-  if (![year, month, day, hour, minute].every(Number.isFinite)) throw new Error("invalid");
-  let guess = Date.UTC(year, month - 1, day, hour, minute, second || 0);
+  const timeBits = timePart.split(":");
+  const hour = Number(timeBits[0]);
+  const minute = Number(timeBits[1]);
+  const second = timeBits[2] === undefined ? 0 : Number(timeBits[2]);
+  if (![year, month, day, hour, minute, second].every(Number.isFinite)) throw new Error("invalid");
+  let guess = Date.UTC(year, month - 1, day, hour, minute, second);
   for (let i = 0; i < 4; i += 1) {
     const parts = zoneParts(new Date(guess), timeZone);
     const hh = Number(parts.hour === "24" ? "0" : parts.hour);
     const shown = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), hh, Number(parts.minute), Number(parts.second));
-    const wanted = Date.UTC(year, month - 1, day, hour, minute, second || 0);
+    const wanted = Date.UTC(year, month - 1, day, hour, minute, second);
     guess += wanted - shown;
   }
   return new Date(guess);

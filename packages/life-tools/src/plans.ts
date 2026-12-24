@@ -15,6 +15,7 @@ export interface ShiftDay {
 /** 从 start 起按 pattern 循环生成 7–42 天（默认取整夹取）的排班；空 pattern 抛 "invalid"。 */
 export function shiftDays(start: Date, pattern: ShiftKind[], count: number): ShiftDay[] {
   if (!pattern.length) throw new Error("invalid");
+  if (!(start instanceof Date) || Number.isNaN(start.getTime())) throw new Error("invalid");
   const days = Math.round(requireAmount(count, 7, 42));
   return Array.from({ length: days }, (_, index) => {
     const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + index);

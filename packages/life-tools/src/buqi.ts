@@ -53,6 +53,7 @@ export function calcBuqi(input: BuqiInput): BuqiResult {
   if (![yearsRaw, monthlyWageRaw].every((n) => Number.isFinite(n))) throw new Error("invalid");
   if (yearsRaw < 0 || yearsRaw > 60) throw new Error("invalid");
   if (monthlyWageRaw < 0) throw new Error("invalid");
+  if (input.mode !== "n" && input.mode !== "n1") throw new Error("invalid");
 
   let nMonths = serviceToN(yearsRaw);
   let cappedYears = false;

@@ -41,7 +41,8 @@ export function dmsToDecimal(dms: Dms): number {
   assertFinite(sec, "sec");
   if (min < 0 || min >= 60 || sec < 0 || sec >= 60) throw new Error("range");
   const abs = Math.abs(deg) + min / 60 + sec / 3600;
-  let signed = deg < 0 ? -abs : abs;
+  const negativeZero = deg < 0 || Object.is(deg, -0);
+  let signed = negativeZero ? -abs : abs;
   if (hemi === "S" || hemi === "W") signed = -Math.abs(abs);
   if (hemi === "N" || hemi === "E") signed = Math.abs(abs);
   return Math.round(signed * 1e8) / 1e8;
@@ -49,7 +50,8 @@ export function dmsToDecimal(dms: Dms): number {
 
 /** 格式化为 `39°54'15.12"N` 形式；未显式给 hemi 时按正负与 lat / lng 选 N / S / E / W。 */
 export function formatDms(dms: Dms, kind: "lat" | "lng" = "lat"): string {
-  const hemi = dms.hemi || (kind === "lat" ? (dms.deg < 0 ? "S" : "N") : dms.deg < 0 ? "W" : "E");
+  const negative = dms.deg < 0 || Object.is(dms.deg, -0);
+  const hemi = dms.hemi || (kind === "lat" ? (negative ? "S" : "N") : negative ? "W" : "E");
   const deg = Math.abs(Math.trunc(dms.deg));
   return `${deg}°${dms.min}'${dms.sec}"${hemi}`;
 }

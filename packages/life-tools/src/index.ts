@@ -61,7 +61,7 @@ function requireAmount(value: number, min: number, max: number): number {
 export type BmiBand = "under" | "normal" | "over" | "obese";
 
 export function calcBmi(cm: number, kg: number): { bmi: number; band: BmiBand } {
-  if (!(cm > 0) || !(kg > 0)) throw new Error("invalid");
+  if (!Number.isFinite(cm) || !Number.isFinite(kg) || !(cm > 0) || !(kg > 0)) throw new Error("invalid");
   const meters = cm / 100;
   const bmi = kg / (meters * meters);
   let band: BmiBand = "normal";
@@ -185,16 +185,23 @@ export function ageParts(birth: Date, today = new Date()) {
   if (utcDay(birth) > utcDay(today)) throw new Error("future");
   let years = today.getFullYear() - birth.getFullYear();
   let months = today.getMonth() - birth.getMonth();
-  let days = today.getDate() - birth.getDate();
-  if (days < 0) {
-    months -= 1;
-    const prev = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
-    days += prev;
-  }
   if (months < 0) {
     years -= 1;
     months += 12;
   }
+  // 本月还没到出生日则少算一个月；出生日为 29/30/31 时按当月最后一天对齐（避免 days 出现负数）
+  if (today.getDate() < birth.getDate()) {
+    months -= 1;
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+  }
+  const anchorYear = birth.getFullYear() + years;
+  const anchorMonth = birth.getMonth() + months;
+  const anchorLastDay = new Date(anchorYear, anchorMonth + 1, 0).getDate();
+  const anchor = new Date(anchorYear, anchorMonth, Math.min(birth.getDate(), anchorLastDay));
+  const days = Math.round((utcDay(today) - utcDay(anchor)) / 86_400_000);
   return { years, months, days, totalDays: diffDays(birth, today) };
 }
 
@@ -283,7 +290,7 @@ export function parsePace(raw: string): number {
 }
 
 export function formatPace(minPerKm: number): string {
-  const total = Math.round(requireAmount(minPerKm, 0.5, 60) * 60);
+  const total = Math.round(requireAmount(minPerKm, 0.5, 100_000) * 60);
   const minutes = Math.floor(total / 60);
   const seconds = total % 60;
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
@@ -322,7 +329,7 @@ export function estimateReadTime(text: string) {
   const chars = [...trimmed];
   let cjk = 0;
   for (const char of chars) if (isHanChar(char)) cjk += 1;
-  const latin = trimmed.replace(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g, " ");
+  const latin = trimmed.replace(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{2a6df}]/gu, " ");
   const words = latin.trim() ? latin.trim().split(/\s+/).filter(Boolean).length : 0;
   const letters = chars.filter((char) => !/\s/.test(char)).length;
   return {
