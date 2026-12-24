@@ -279,7 +279,7 @@ onBeforeUnmount(() => {
       </p>
       <p v-if="error" class="hy-error" role="alert">{{ error }}</p>
       <p v-else-if="info" id="urlstatus-info" class="hy-note">{{ info }}</p>
-      <p class="hy-note">{{ t("tools.url-status.note") }}</p>
+      <p v-if="!desktop" class="hy-note">{{ t("tools.url-status.note") }}</p>
     </section>
 
     <section v-if="rows.length > 0" class="hy-panel">

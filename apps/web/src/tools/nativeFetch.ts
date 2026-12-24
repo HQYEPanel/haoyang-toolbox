@@ -8,7 +8,15 @@
  */
 import type { fetch as tauriFetch } from "@tauri-apps/plugin-http";
 
-export type AppFetch = (input: string | URL, init?: RequestInit) => Promise<Response>;
+export interface AppFetchInit extends RequestInit {
+  /** 仅桌面端生效：连接超时（毫秒），传给插件的 Rust 客户端；不传时默认 15 秒 */
+  connectTimeout?: number;
+}
+
+export type AppFetch = (input: string | URL, init?: AppFetchInit) => Promise<Response>;
+
+/** 桌面端默认连接超时：避免目标主机不可达时请求长期挂起（调用方仍可用 AbortSignal 控制总时长）。 */
+export const DEFAULT_CONNECT_TIMEOUT_MS = 15_000;
 
 /** 是否运行在 Tauri 桌面端（Tauri v2 始终注入 `__TAURI_INTERNALS__`）。 */
 export function isDesktopApp(): boolean {
@@ -26,6 +34,8 @@ export interface AppFetchDeps {
   loadNative?: () => Promise<typeof tauriFetch>;
   /** Web 端回退实现；默认 `window.fetch` */
   fallback?: (input: string | URL, init?: RequestInit) => Promise<Response>;
+  /** 桌面端连接超时（毫秒），默认 15000 */
+  connectTimeoutMs?: number;
 }
 
 /** 创建 fetch 实现；依赖可注入，便于单元测试。 */
@@ -33,6 +43,7 @@ export function createAppFetch(deps: AppFetchDeps = {}): AppFetch {
   const desktop = deps.desktop ?? isDesktopApp;
   const loadNative = deps.loadNative ?? loadNativeFetch;
   const fallback = deps.fallback ?? ((input: string | URL, init?: RequestInit) => fetch(input, init));
+  const connectTimeoutMs = deps.connectTimeoutMs ?? DEFAULT_CONNECT_TIMEOUT_MS;
   let nativePromise: Promise<typeof tauriFetch> | null = null;
 
   const getNative = (): Promise<typeof tauriFetch> => {
@@ -46,11 +57,13 @@ export function createAppFetch(deps: AppFetchDeps = {}): AppFetch {
     return nativePromise;
   };
 
-  return async (input: string | URL, init?: RequestInit): Promise<Response> => {
+  return async (input: string | URL, init?: AppFetchInit): Promise<Response> => {
     if (!desktop()) return fallback(input, init);
     const native = await getNative();
-    // 插件实现会就地删除 init 上的扩展字段（maxRedirections 等），传浅拷贝避免影响调用方
-    return native(input, init ? { ...init } : undefined);
+    // 插件实现会就地删除 init 上的扩展字段（maxRedirections / connectTimeout 等），
+    // 这里总是新建合并对象：既避免改写调用方对象，也给桌面端请求一个默认连接超时
+    const nativeInit = { connectTimeout: connectTimeoutMs, ...(init ?? {}) } as Parameters<typeof native>[1];
+    return native(input, nativeInit);
   };
 }
 

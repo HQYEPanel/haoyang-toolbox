@@ -117,7 +117,7 @@ function clearHeaders(): void {
         <h2>{{ t("tools.gzip-check.probeTitle") }}</h2>
       </div>
       <p v-if="desktop" id="gzip-desktop" class="hy-note">{{ t("common.desktop.netNote") }}</p>
-      <p class="hy-note">{{ t("tools.gzip-check.hint") }}</p>
+      <p v-if="!desktop" class="hy-note">{{ t("tools.gzip-check.hint") }}</p>
       <div class="hy-field hy-field--plain">
         <label for="gzip-url">{{ t("tools.gzip-check.urlLabel") }}</label>
         <input

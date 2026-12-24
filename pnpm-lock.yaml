@@ -60,7 +60,7 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@tauri-apps/plugin-http':
-        specifier: 2.10.0
+        specifier: ^2.10.0
         version: 2.10.0
       exifr:
         specifier: ^7.1.3

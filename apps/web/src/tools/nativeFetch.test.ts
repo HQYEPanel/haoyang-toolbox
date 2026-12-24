@@ -42,6 +42,21 @@ describe("desktop-aware fetch", () => {
     expect(second.status).toBe(201);
     expect(loadNative).toHaveBeenCalledTimes(1);
     expect(fallback).not.toHaveBeenCalled();
+    // 桌面端默认带连接超时
+    expect(native.mock.calls[0]?.[1]).toMatchObject({ method: "HEAD", connectTimeout: 15000 });
+  });
+
+  it("lets callers override the desktop connect timeout", async () => {
+    const native = vi.fn(async (_input: URL | Request | string, _init?: RequestInit) => fakeResponse("ok"));
+    const appFetch = createAppFetch({
+      desktop: () => true,
+      loadNative: async () => native as unknown as typeof import("@tauri-apps/plugin-http").fetch,
+      connectTimeoutMs: 5000,
+    });
+    await appFetch("https://example.com/slow", { connectTimeout: 2500 });
+    await appFetch("https://example.com/default");
+    expect(native.mock.calls[0]?.[1]).toMatchObject({ connectTimeout: 2500 });
+    expect(native.mock.calls[1]?.[1]).toMatchObject({ connectTimeout: 5000 });
   });
 
   it("passes a shallow copy of init so caller options are not mutated", async () => {

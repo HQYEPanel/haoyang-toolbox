@@ -2,6 +2,15 @@
 
 （暂无）
 
+## [0.18.1] - 2026-12-24
+
+### 审计修复：第十八轮（桌面端 M1 代码）
+
+- `apps/web/src/tools/nativeFetch.ts`：桌面端请求此前不带连接超时，插件未传 `connectTimeout` 时由 reqwest 默认值决定；对没有 `AbortSignal` 的调用（如 `IpTool` 的归属地查询）目标主机不可达时可能长时间挂起。现在桌面端默认合并 `connectTimeout: 15000`（可被 `init.connectTimeout` 或 `createAppFetch({ connectTimeoutMs })` 覆盖），并且始终新建合并对象，保证调用方 `init` 不被插件就地删除扩展字段。
+- `GzipCheckTool.vue` / `UrlStatusTool.vue`：桌面端隐藏仅描述浏览器限制的旧文案（`gzip-check.hint` 与 `url-status.note`），仅显示新的桌面端说明，避免同屏出现「浏览器跨域读不到」与「桌面端不受限制」的自相矛盾提示。
+- `apps/web/package.json`：`@tauri-apps/plugin-http` 版本写法由固定 `2.10.0` 改为 `^2.10.0`，与其他依赖一致（锁文件实际仍解析 2.10.0）。
+- 测试：`nativeFetch.test.ts` 新增「桌面端默认连接超时与调用方覆盖」用例（6 例）；全仓 563 → 564 用例 / 79 文件。Rust 侧无改动。
+
 ## [0.18.0] - 2026-12-24
 
 ### 新增：桌面端 M1 · 原生 HTTP 通道（tauri-plugin-http）
