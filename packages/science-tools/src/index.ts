@@ -49,3 +49,14 @@ export {
   standardNormalQuantile,
 } from "./statistics";
 export { exponentialBiomass, growthFromTwoPoints, type GrowthParams } from "./microbiology";
+export { clearanceFromHalfLife, eliminationParams, type ClearanceResult, type EliminationResult } from "./pk";
+export { dnaFrames, normalizeSequence, reverseComplement, translateFrame, type DnaFrames } from "./dna";
+export { analyzeOligo, molesFromMass, type OligoMoles, type OligoStats } from "./oligo";
+export { bufferPh, bufferRatio, hydrogenFromPh, phFromHydrogen } from "./buffer";
+export { GAS_CONSTANT_KJ, arrheniusRate, type ArrheniusResult } from "./kinetics";
+export { scherrerSize, type ScherrerResult } from "./scherrer";
+export { BUCKLING_EFFECTIVE_LENGTH, eulerBuckling, type BucklingEnd, type BucklingInput, type BucklingResult } from "./buckling";
+export { KW_PER_METRIC_HP, TORQUE_POWER_FACTOR, powerFromTorque, torqueFromPower, type ShaftPowerResult } from "./shaft";
+export { linearRegression, parsePointText, predictLinear, type Point, type PointParseResult, type RegressionResult } from "./regression";
+export { binomialProbability, lgamma, poissonProbability, type DiscreteDistribution } from "./distributions";
+

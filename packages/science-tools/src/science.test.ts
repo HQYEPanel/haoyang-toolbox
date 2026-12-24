@@ -38,6 +38,8 @@ describe("solution dilution and solute mass", () => {
     expect(() => dilutionPlan(0, 1, 10)).toThrow("input");
     expect(() => dilutionPlan(1, 1, 0)).toThrow("input");
     expect(() => dilutionPlan(1, 1, Number.NaN)).toThrow("input");
+    // 溢出时抛错而不是返回 Infinity
+    expect(() => dilutionPlan(1e300, 1e-300, 1)).toThrow("input");
   });
 
   it("computes solute mass m = cV·M in grams and milligrams", () => {
@@ -60,6 +62,8 @@ describe("Beer-Lambert spectroscopy", () => {
     expect(() => beerAbsorbance(0, 1, 1)).toThrow("input");
     expect(() => beerAbsorbance(1, -1, 1)).toThrow("input");
     expect(() => beerAbsorbance(1, 1, 0)).toThrow("input");
+    expect(() => beerAbsorbance(1e308, 1e308, 1)).toThrow("input");
+    expect(() => beerConcentration(1e308, 1e-6, 1)).toThrow("input");
     expect(() => beerConcentration(-0.1, 1, 1)).toThrow("input");
     expect(() => beerConcentration(1, 1, 0)).toThrow("input");
   });
@@ -94,6 +98,11 @@ describe("Bragg diffraction", () => {
     expect(braggAngle(4, cuKa, 3.1356).twoThetaDeg).toBeCloseTo(158.9, 0);
     expect(braggSpacing(1, cuKa, silicon111.thetaDeg)).toBeCloseTo(3.1356, 6);
     expect(() => braggAngle(5, cuKa, 3.1356)).toThrow("norange");
+    // nλ = 2d（掠射极限 θ = 90°）时浮点舍入不应误判为无解
+    const grazing = braggAngle(3, 0.1, 0.15);
+    expect(grazing.thetaDeg).toBe(90);
+    expect(grazing.twoThetaDeg).toBe(180);
+    expect(grazing.maxOrder).toBe(3);
     expect(() => braggAngle(0, cuKa, 3.1)).toThrow("input");
     expect(() => braggSpacing(1, cuKa, 90)).toThrow("input");
     expect(() => braggSpacing(1, cuKa, 0)).toThrow("input");
@@ -140,6 +149,7 @@ describe("Hohmann transfer", () => {
     expect(same.totalDv).toBeCloseTo(0, 10);
     expect(() => hohmannTransfer(0, 7000, 8000)).toThrow("input");
     expect(() => hohmannTransfer(earthMu, 0, 8000)).toThrow("input");
+    expect(() => hohmannTransfer(1e308, 1e-308, 1)).toThrow("input");
   });
 });
 
@@ -152,6 +162,9 @@ describe("circular pipe flow", () => {
     expect(darcyFrictionFactor(100000, 0.001)).toBeCloseTo(0.0223, 3);
     expect(() => darcyFrictionFactor(0)).toThrow("input");
     expect(() => darcyFrictionFactor(1000, -0.1)).toThrow("input");
+    expect(() =>
+      pipeFlow({ diameterM: 0.05, flowM3PerS: 10 / 3600, densityKgM3: 1000, viscosityPaS: 0.001, lengthM: 1e308, roughnessM: 0.000045 }),
+    ).toThrow("input");
 
     const water = pipeFlow({
       diameterM: 0.05,

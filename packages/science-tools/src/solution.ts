@@ -26,10 +26,12 @@ export function dilutionPlan(stockConc: number, targetConc: number, targetVolume
   }
   if (targetConc > stockConc) throw new Error("concentration");
   const stockVolume = (targetConc * targetVolume) / stockConc;
+  const fold = stockConc / targetConc;
+  if (!Number.isFinite(stockVolume) || !Number.isFinite(fold)) throw new Error("input");
   return {
     stockVolume,
     diluentVolume: targetVolume - stockVolume,
-    fold: stockConc / targetConc,
+    fold,
   };
 }
 
@@ -51,5 +53,6 @@ export function soluteMass(concentration: number, volumeL: number, molarMass: nu
     throw new Error("input");
   }
   const grams = concentration * volumeL * molarMass;
+  if (!Number.isFinite(grams)) throw new Error("input");
   return { grams, mg: grams * 1000 };
 }

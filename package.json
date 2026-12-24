@@ -1,7 +1,7 @@
 {
   "name": "haoyang-toolbox",
   "private": true,
-  "version": "0.19.0",
+  "version": "0.20.0",
   "description": "昊炀开源工具箱 — 永久免费、源码公开的实用工具平台（Web + Windows + macOS）",
   "license": "SEE LICENSE IN LICENSES/",
   "packageManager": "pnpm@11.2.2",

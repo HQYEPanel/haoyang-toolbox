@@ -19,6 +19,7 @@ export function beerAbsorbance(epsilon: number, concentration: number, pathCm: n
     throw new Error("input");
   }
   const absorbance = epsilon * concentration * pathCm;
+  if (!Number.isFinite(absorbance)) throw new Error("input");
   return { absorbance, transmittance: Math.pow(10, -absorbance) };
 }
 
@@ -34,7 +35,9 @@ export function beerConcentration(absorbance: number, epsilon: number, pathCm: n
   ) {
     throw new Error("input");
   }
-  return absorbance / (epsilon * pathCm);
+  const concentration = absorbance / (epsilon * pathCm);
+  if (!Number.isFinite(concentration)) throw new Error("input");
+  return concentration;
 }
 
 /** 透光率（0–1）转吸光度 A = −log10(T)。 */

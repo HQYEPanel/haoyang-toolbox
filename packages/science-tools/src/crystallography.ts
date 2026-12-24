@@ -26,12 +26,15 @@ export function braggAngle(order: number, wavelengthA: number, dSpacingA: number
     throw new Error("input");
   }
   const sinTheta = (order * wavelengthA) / (2 * dSpacingA);
-  if (sinTheta > 1) throw new Error("norange");
-  const thetaDeg = (Math.asin(sinTheta) * 180) / Math.PI;
+  // 允许 1e-12 的浮点容差：nλ = 2d 理论上对应 θ = 90°（掠射极限），不能因舍入误判无解
+  if (sinTheta > 1 + 1e-12) throw new Error("norange");
+  const thetaDeg = (Math.asin(Math.min(1, sinTheta)) * 180) / Math.PI;
+  // 2d/λ 理论上可能为整数，避免 0.3/0.1 = 2.9999999999999996 这类舍入把级数少算 1
+  const orderRatio = (2 * dSpacingA) / wavelengthA;
   return {
     thetaDeg,
     twoThetaDeg: thetaDeg * 2,
-    maxOrder: Math.floor((2 * dSpacingA) / wavelengthA),
+    maxOrder: Math.floor(orderRatio + 1e-12 * Math.max(1, orderRatio)),
   };
 }
 

@@ -76,6 +76,8 @@ export function pipeFlow(input: PipeFlowInput): PipeFlowResult {
   const relativeRoughness = roughnessM / diameterM;
   const frictionFactor = darcyFrictionFactor(reynolds, relativeRoughness);
   const pressureDropPa = (frictionFactor * (lengthM / diameterM) * (densityKgM3 * velocityMS * velocityMS)) / 2;
+  const headLossM = pressureDropPa / (densityKgM3 * GRAVITY);
+  if (![areaM2, velocityMS, frictionFactor, pressureDropPa, headLossM].every(Number.isFinite)) throw new Error("input");
   return {
     areaM2,
     velocityMS,
@@ -84,6 +86,6 @@ export function pipeFlow(input: PipeFlowInput): PipeFlowResult {
     relativeRoughness,
     frictionFactor,
     pressureDropPa,
-    headLossM: pressureDropPa / (densityKgM3 * GRAVITY),
+    headLossM,
   };
 }

@@ -10,7 +10,6 @@ const tab = ref<"two" | "predict">("two");
 const n0 = ref("1e6");
 const n1 = ref("1.6e7");
 const hours = ref("8");
-const n0Predict = ref("1e6");
 const mu = ref("0.3466");
 const predictHours = ref("6");
 
@@ -23,9 +22,14 @@ const twoPoint = computed(() => {
   }
 });
 
+function applyTwoPointMu(): void {
+  if (!twoPoint.value.data) return;
+  mu.value = String(Number(twoPoint.value.data.specificRate.toPrecision(6)));
+}
+
 const prediction = computed(() => {
   try {
-    return { value: exponentialBiomass(readNumber(n0Predict.value), readNumber(mu.value), readNumber(predictHours.value)), error: "" };
+    return { value: exponentialBiomass(readNumber(n0.value), readNumber(mu.value), readNumber(predictHours.value)), error: "" };
   } catch (err) {
     const code = err instanceof Error ? err.message : "";
     return {
@@ -94,7 +98,7 @@ const prediction = computed(() => {
         <div class="hy-form-row">
           <div class="hy-field hy-field--plain">
             <label for="mg-n0b">{{ t("tools.microbial-growth.n0Label") }}</label>
-            <input id="mg-n0b" v-model="n0Predict" class="hy-input hy-result--mono" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" :placeholder="t('tools.microbial-growth.n0Placeholder')" />
+            <input id="mg-n0b" v-model="n0" class="hy-input hy-result--mono" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" :placeholder="t('tools.microbial-growth.n0Placeholder')" />
           </div>
           <div class="hy-field hy-field--plain">
             <label for="mg-mu-in">{{ t("tools.microbial-growth.muInputLabel") }}</label>
@@ -105,6 +109,9 @@ const prediction = computed(() => {
             <input id="mg-t" v-model="predictHours" class="hy-input hy-result--mono" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" :placeholder="t('tools.microbial-growth.predictHoursPlaceholder')" />
           </div>
         </div>
+        <button id="mg-use-mu" type="button" class="hy-btn hy-btn--ghost mg-use-mu" :disabled="!twoPoint.data" @click="applyTwoPointMu">
+          {{ t("tools.microbial-growth.useMu") }}
+        </button>
         <p v-if="prediction.error" id="mg-error" class="hy-error" role="alert">{{ prediction.error }}</p>
         <dl v-else id="mg-result" class="hy-kv mg-result">
           <dt>{{ t("tools.microbial-growth.predictLabel") }}</dt>
@@ -125,5 +132,8 @@ const prediction = computed(() => {
 .mg-num {
   font-size: 18px;
   font-weight: 700;
+}
+.mg-use-mu {
+  margin-top: 8px;
 }
 </style>

@@ -2,6 +2,41 @@
 
 （暂无）
 
+## [0.20.0] - 2026-12-25
+
+### 审计修复：第十九轮（批次 26 代码）
+
+- **溢出保护**：`solution.ts`（`dilutionPlan` / `soluteMass`）、`spectroscopy.ts`（`beerAbsorbance` / `beerConcentration`）、`orbital.ts`（`hohmannTransfer`）、`fluid.ts`（`pipeFlow` 压降与水头损失）在极端输入下原本会返回 `Infinity` / `NaN`（界面显示 “—” 而非错误）；改为结果非有限时抛 `"input"`，补对应回归测试。
+- `crystallography.ts`：`braggAngle` 在 nλ = 2d（掠射极限 θ = 90°）时浮点比值可能为 `1.0000000000000002` 被误判无解，改为 `1e-12` 容差并夹紧为 1；`maxOrder` 加相对容差，修复 `2×0.15 / 0.1 = 2.9999999999999996` 少算 1 级的问题。
+- `MicrobialGrowthTool.vue`：「两点法」与「指数预测」原来各自维护初始生物量 N₀（切换 Tab 需重填），改为共用同一 N₀；新增「填入两点法 μ」按钮，把两点法算出的比生长速率（6 位有效数字）一键写入预测的 μ 输入框。
+- `SolutionDilutionTool.vue`：结果显示固定带 `mL` 单位，而提示写「体积单位与 V₂ 一致即可」自相矛盾；三语 `unitNote` 改为「体积按 mL 输入，结果也以 mL 显示」。
+- `scienceFormat.ts`：移除未使用的 `formatInt`。
+
+### 新增：批次 27 · 对照 sciforu.com 续补 10 个工具（药代 / 核酸 / 生化 / 材料 / 力学 / 数学）
+
+接续批次 26，从 sciforu.com（SciAtlas）其余学科再独立实现 10 个可纯本地计算、通用性强的工具：**工具 345 → 355**（科学计算 10 → 20），zh-CN 文案 4548 → 4740，单元测试 576 → 588（80 → 81 个文件）。
+
+- **药代清除率与半衰期**（`pk-half-life`）：一级消除 k = CL/Vd、t½ = ln2/k；由半衰期与 Vd 反推清除率 CL = (ln2/t½)·Vd。
+- **DNA 翻译与读码框**（`dna-translation`）：序列归一化（U 按 T、忽略空白数字）、反向互补、正反链 6 个读码框按标准遗传密码翻译（* 为终止密码子），附长度与 GC%。
+- **寡核苷酸 Tm 与分子量**（`oligo-tm`）：碱基计数、GC%、Wallace Tm = 2(A+T)+4(G+C)、单链分子量 313.21A+304.2T+329.21G+289.18C−61.96，质量（ng）↔ nmol/pmol。
+- **pH 与缓冲液计算**（`buffer-ph`）：Henderson–Hasselbalch（pH = pKa + log10([A⁻]/[HA])）、碱酸比，pH ↔ [H⁺] 双向换算。
+- **阿伦尼乌斯速率温度换算**（`arrhenius`）：ln(k₂/k₁) = −(Ea/R)(1/T₂ − 1/T₁)，输出倍率、k₂ 与热力学温度。
+- **Scherrer 晶粒尺寸**（`scherrer`）：D = Kλ/(β cosθ)，β 由度换算为弧度，输出 nm 与 Å。
+- **欧拉压杆屈曲**（`buckling`）：四种端部约束 K（1 / 0.5 / 0.699 / 2），矩形截面取最弱主轴惯性矩，Pcr = π²EI_min/(KL)²。
+- **轴功率与扭矩换算**（`shaft-power`）：P = T·2πn/60、T = 9549.2966·P/n，含公制马力换算。
+- **线性回归与相关**（`linear-regression`）：成对数值逐行解析（报告并忽略无效行）、最小二乘斜率/截距、皮尔逊 r、R²、残差平方和 SSE 与预测 ŷ。
+- **二项与泊松分布**（`binomial-poisson`）：Lanczos lgamma；二项 B(n,p) 与泊松 Poisson(λ) 的 P(X=k)、P(X≤k)、均值与方差（对数伽马 + 邻项递推求和，大参数稳定）。
+
+新增模块：`pk.ts`、`dna.ts`、`oligo.ts`、`buffer.ts`、`kinetics.ts`、`scherrer.ts`、`buckling.ts`、`shaft.ts`、`regression.ts`、`distributions.ts` 与 `science-batch27.test.ts`（12 个用例）。未复刻：各数值实验室（PK 模拟、PCoA、代谢通路与反应网络、精馏与流程模拟、相图/倒易空间/晶体结构、连杆/齿轮/振动、FFT/SVD/PDE/混沌/几何/矩阵分解等）与更多专科公式。
+
+### 工程与验证
+
+- `@haoyang/science-tools` 新增 10 个模块与测试；新增组件 `PkHalfLifeTool`、`DnaTranslationTool`、`OligoTmTool`、`BufferPhTool`、`ArrheniusTool`、`ScherrerTool`、`BucklingTool`、`ShaftPowerTool`、`LinearRegressionTool`、`BinomialPoissonTool`，注册到 `catalog.ts`（`science` 分类，addedIn 0.20.0）与 `components.ts`。
+- 三语：新增 zh-CN 文案 192 条（含 `microbial-growth.useMu`），zh-TW 由简繁映射与术语表生成、en-US 同步；`pnpm check:i18n` 通过（4740 条 / 355 工具）。
+- 测试：全仓 588 用例 / 81 文件；`pnpm verify` 全绿。
+- E2E：新增 `.work/e2e_batch27.mjs` **13/13 通过**（含科学计算分类 20 个、10 个新工具结果/Tab/错误、microbial-growth 共享 N₀ 与「填入两点法 μ」）；`e2e_batch26`（分类计数改 ≥10）、`e2e_batch24`、`e2e_batch25` 回归通过。
+- 版本号同步为 0.20.0。
+
 ## [0.19.0] - 2026-12-24
 
 ### 新增：批次 26 · 对照 sciforu.com 新增「科学计算」分类与 10 个工具

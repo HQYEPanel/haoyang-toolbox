@@ -49,6 +49,18 @@ export function hohmannTransfer(mu: number, r1Km: number, r2Km: number): Hohmann
   const transferEndSpeed = transfer(r2Km);
   const dv1 = Math.abs(transferStartSpeed - circularStartSpeed);
   const dv2 = Math.abs(circularEndSpeed - transferEndSpeed);
+  const transferTimeS = Math.PI * Math.sqrt((semiMajorAxis * semiMajorAxis * semiMajorAxis) / mu);
+  const values = [
+    semiMajorAxis,
+    circularStartSpeed,
+    circularEndSpeed,
+    transferStartSpeed,
+    transferEndSpeed,
+    dv1,
+    dv2,
+    transferTimeS,
+  ];
+  if (values.some((v) => !Number.isFinite(v))) throw new Error("input");
   return {
     semiMajorAxis,
     circularStartSpeed,
@@ -58,6 +70,6 @@ export function hohmannTransfer(mu: number, r1Km: number, r2Km: number): Hohmann
     dv1,
     dv2,
     totalDv: dv1 + dv2,
-    transferTimeS: Math.PI * Math.sqrt((semiMajorAxis * semiMajorAxis * semiMajorAxis) / mu),
+    transferTimeS,
   };
 }

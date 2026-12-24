@@ -21,12 +21,3 @@ export function formatSci(value: number, significant = 6): string {
   const [mantissa, power] = value.toExponential(Math.max(0, significant - 1)).split("e");
   return `${String(Number(mantissa))}e${power ?? "0"}`;
 }
-
-/** 把数值格式化为带正负千分位的字符串（用于计数类结果）。 */
-export function formatInt(value: number): string {
-  if (!Number.isFinite(value)) return "—";
-  const rounded = Math.round(value);
-  const abs = Math.abs(rounded);
-  if (abs >= 1e15) return formatSci(rounded);
-  return String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-}
