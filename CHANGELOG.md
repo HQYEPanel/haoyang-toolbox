@@ -6,6 +6,30 @@
 
 （暂无）
 
+## [0.12.0] - 2026-12-24
+
+### 新增：批次 20 · 参考第三方功能清单独立重写的 10 个工具
+
+参考本地「我爱工具网源码」的功能点清单（未复制其 PHP / HTML / 样式 / 文案 / 数据文件），用 TypeScript + Vue 独立重写 10 个补齐短板的工具：**工具 281 → 291**（文本 35 → 38、文件与开发 67 → 71、SEO 与运营 3 → 5、自媒体创作 1 → 2），zh-CN 文案 3203 → 3389，单元测试 449 → 475。
+
+- **文章自动排版**（自媒体，`article-format`）：合并段落内软换行、段首缩进两个全角空格、段间空行、中英文 / 数字之间补空格、中文标点规范（英文标点转全角）；代码围栏与 `#` / `>` / `-` 开头的行只做标点与间距整理，不缩进、不合并。
+- **关键词密度检测**（SEO，`keyword-density`）：目标关键词出现次数与密度（次数 × 词长 ÷ 去空白总字数）；中文 2–4 字滑窗 + 英文单词高频词，过滤停用词与被更长同频词覆盖的短词。
+- **Meta 标签优化分析**（SEO，`meta-audit`）：解析 HTML 源码检查 title / description / H1 / canonical / viewport / charset / lang / Open Graph / Twitter Card / 图片 alt / JSON-LD 共 11 项，逐项给通过 / 建议 / 缺失与 0–100 分评分，并统计图片、缺 alt、链接与外链数。
+- **JSON 转实体类**（文件与开发，`json-entity`）：C# / Java / Go；数组合并多个对象的字段、缺失键标为可选、区分整数与浮点，生成属性声明 / getter-setter / struct 的 json 标签。
+- **正则生成代码**（文件与开发，`regex-code`）：JavaScript / Python / PHP / Java / Go 代码片段，处理斜杠分隔符与引号转义、flags 合法性校验，并提示 Go RE2 不支持环视与反向引用。
+- **XPath / CSS 选择器测试**（文件与开发，`xpath`）：在浏览器 DOMParser 文档上求值，支持元素、属性、文本与 XPath 函数返回值；6 个预设、CSS 选择器模式、最多 200 条结果。
+- **HTML / Markdown 互转**（文本处理，`html-markdown`）：HTML → Markdown 支持标题、段落、粗斜体、链接、图片、嵌套列表、引用、表格、代码块与实体解码，跳过脚本 / 样式；Markdown → HTML 复用安全渲染（链接仅放行 http、https、mailto 与锚点）。
+- **在线运行代码**（文件与开发，`run-code`）：HTML / CSS / JavaScript 在无同源权限的 sandbox iframe 内执行，注入 console 拦截并通过 postMessage 回传日志、错误与未处理拒绝；支持重新运行与停止重置。
+- **字符串压缩与解压**（文本处理，`string-compress`）：内置 deflate-raw + Base64URL（无填充），解压结果 4 MB 上限与流式截断，展示压缩前后字符数。
+- **文字特效与竖排**（文本处理，`text-effects`）：13 种 Unicode 样式（粗体、斜体、粗斜体、手写体、粗手写体、哥特体、黑板粗体、等宽、圈号、括号数字、删除线、下划线、斜线）、倒序、上下翻转、CSS 竖排预览与从右到左的纯文本竖排矩阵。
+
+### 工程与验证
+
+- 模块：`text-tools` 新增 `autoformat.ts`、`effects.ts`、`html-markdown.ts`；`seo-tools` 新增 `keyword-density.ts`、`meta-audit.ts`；`dev-tools` 新增 `json-model.ts`、`regex-code.ts`；`file-tools` 新增 `compress.ts`。
+- 测试：`text-tools` / `seo-tools` / `dev-tools` / `file-tools` 各新增 `batch20.test.ts`（共 26 个用例），全仓 449 → 475 用例 / 64 文件；`pnpm verify` 全绿（i18n 3389 条 / 291 工具）。
+- E2E：新增无头 Chrome 脚本 `.work/e2e_batch20.mjs` **28/28 通过**，覆盖 10 个工具的主流程与错误分支（含 run-code 的 iframe 回传、XPath 预设与 CSS 模式、压缩往返）；回归 batch18（12/13）与 batch19（32/34），失败项为历史脚本写死的首页卡片数与自媒体分类卡片数。
+- 文档：README 当前状态 / 工具表 / 测试数 / 文案数；`docs/i18n.md`；`docs/other-sources-review.md` 追加第四节记录。
+
 ## [0.11.1] - 2026-12-24
 
 ### 修复：网络纯函数与样式兼容性补丁

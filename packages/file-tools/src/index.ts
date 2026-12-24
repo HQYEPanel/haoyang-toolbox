@@ -168,3 +168,5 @@ export {
   type SubtitleParseResult,
   type SubtitleStats,
 } from "./subtitle";
+
+export { compressText, decompressText } from "./compress";

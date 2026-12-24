@@ -138,3 +138,20 @@ export { decodeHtml, decodeUnicode, decodeUrl, encodeHtml, encodeUnicode, encode
 export { CHENGYU_COUNT, CHENGYU_ITEMS, CHENGYU_UPDATED_AT, searchChengyu, type ChengyuItem } from "./chengyu";
 export { inspectHanzi, type HanziCharInfo } from "./hanzi";
 export { appendKinHop, KIN_HOPS, kinTitles, popKinHop, type KinHop } from "./kin";
+
+export {
+  ARTICLE_FORMAT_DEFAULTS,
+  addCjkSpacing,
+  formatArticle,
+  toCjkPunctuation,
+  type ArticleFormatOptions,
+} from "./autoformat";
+export {
+  TEXT_EFFECTS,
+  applyTextEffect,
+  flipText,
+  toVertical,
+  upsideDown,
+  type TextEffect,
+} from "./effects";
+export { htmlToMarkdown, markdownToHtml } from "./html-markdown";

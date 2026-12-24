@@ -3,6 +3,7 @@
 - 评审对象：`D:\360极速浏览器X下载\我爱工具网源码`
 - 评审时间：2026-12-23
 - 结论：**不合并源码**；只做功能点对照参考。该目录不进入本仓库，也不复制其中任何 PHP / HTML / JS / 样式 / 文案 / 图标 / 数据文件。
+- 后续（2026-12-24）：按功能清单用 TypeScript + Vue **独立重写** 10 个工具并随 v0.12.0 发布，见第 5 节。
 
 ## 1. 盘点
 
@@ -36,3 +37,28 @@
 | 旧工具站 `public-api-tools`（自有项目） | MIT | 源码级分批移植（见 `docs/merge-old-site.md`） |
 | `我爱工具网源码`（第三方、无授权声明） | 不明 | **不复制、不合并**，仅作功能点参考 |
 | it-tools / 极速箱 / OmniTools 等开源项目 | GPL-3.0 / Apache-2.0 / MIT 等 | **不复制**；只做同类对比与差异定位（见 `docs/competitive-landscape.md`） |
+
+## 5. v0.12.0：按功能清单独立重写（未复制源码）
+
+评审结论保持不变（不合并、不复制）。2026-12-24 按「只参考功能点」的方式，用 TypeScript + Vue 独立重写了 10 个补齐短板的工具，随 **v0.12.0** 发布：
+
+| 工具 | 分类 | 对应功能点 | 独立实现要点 |
+|---|---|---|---|
+| 文章自动排版 `article-format` | 自媒体 | 文章自动排版 | 文本行状态机：代码围栏、标题 / 列表 / 引用、普通段落（软换行合并、全角缩进、中英文空格、中文标点） |
+| 关键词密度检测 `keyword-density` | SEO | 关键词密度 | 目标词计数与密度；中文 2–4 字滑窗 + 英文单词，停用词与覆盖短词过滤 |
+| Meta 标签优化分析 `meta-audit` | SEO | Meta 标签分析 | 本地正则解析 HTML，11 项检查 + 0–100 评分（无 DOM、无网络） |
+| JSON 转实体类 `json-entity` | 文件与开发 | JSON 生成 C# / Java / Go 实体 | 自研 schema 推断（数组合并字段、可选性、int / double）与三语言代码生成 |
+| 正则生成代码 `regex-code` | 文件与开发 | 正则生成代码 | 五语言片段生成、分隔符与引号转义、flags 校验 |
+| XPath / CSS 选择器 `xpath` | 文件与开发 | XPath 工具 | 浏览器 DOMParser + XPathEvaluator 求值，支持属性 / 文本 / 函数返回值与 CSS 模式 |
+| HTML / Markdown 互转 `html-markdown` | 文本处理 | HTML 与 Markdown 互转 | 自研容错 HTML 解析器 → Markdown；反向复用安全 Markdown 渲染 |
+| 在线运行代码 `run-code` | 文件与开发 | 运行 JS / HTML / CSS | `sandbox` iframe（无同源权限）+ console / error / unhandledrejection 拦截回传 |
+| 字符串压缩与解压 `string-compress` | 文本处理 | 字符串压缩 | `CompressionStream("deflate-raw")` + Base64URL，流式解压限额 4 MB |
+| 文字特效与竖排 `text-effects` | 文本处理 | 文字竖排 / 翻转 / 特效 | Unicode 数学字母与组合符映射、倒序 / 上下翻转、竖排矩阵（从右到左） |
+
+未复刻的项与原因：
+
+- **JS 加密 / 混淆类**（`endecodejs`、`confundirjs`）：`eval` 混淆属于反面模式，不复刻；
+- **服务端抓取 / 第三方接口类**（文章采集、Gzip / 响应头检测、ICP 备案、微信域名检测）：浏览器 CORS 与第三方接口限制，计划放到桌面端本地服务或不再并入；
+- **JSON 上下 / 左右视图、定时刷新**：属界面花样或过时做法，现有工具已覆盖核心需求。
+
+这些工具的实现均为全新代码，未复制该目录的任何 PHP / HTML / 模板 / CSS / JS 文案 / 图标 / 数据文件；三语文案自写，纯函数均有单元测试（`packages/*/src/batch20.test.ts`，26 个用例），端到端由 `.work/e2e_batch20.mjs` 覆盖。

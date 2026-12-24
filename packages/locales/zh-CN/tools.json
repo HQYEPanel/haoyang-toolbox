@@ -3748,5 +3748,253 @@
     "description": "IP 归属、整型互转、子网与地址段等入口汇总。",
     "hint": "从这里进入相关 IP 工具，避免在目录里东翻西找。",
     "note": "各子工具仍保持独立页面与能力。"
+  },
+  "article-format": {
+    "name": "文章自动排版",
+    "description": "整理从网页或文档复制的文章：合并软换行、段首缩进、段间空行、中英文加空格、中文标点规范；代码块与标题列表原样保留。",
+    "hint": "粘贴文章后实时排版；可在下方开关各项规则。代码围栏与以 #、>、- 开头的行只做标点与间距整理。",
+    "placeholder": "粘贴需要排版的文章…",
+    "indent": "段首缩进（两个全角空格）",
+    "paragraphSpacing": "段落之间空一行",
+    "cjkSpacing": "中英文与数字之间加空格",
+    "punctuation": "中文标点规范（英文标点转全角）",
+    "empty": "输出会显示在这里；先粘贴文章或点击「填入示例」。",
+    "note": "缩进只加在普通段落；标题、引用、列表与代码块保持原样。合并软换行时中文直接拼接，英文之间补空格。",
+    "sample": "# 实用小技巧\n\n日常写作时,经常从网页复制来的文章带着乱七八糟的换行和空行,还会把中文和English混排在一起.这个工具可以一键整理:\n\n- 合并段落内的软换行\n- 段首自动缩进\n- 中英文之间补空格\n\n试试修改上面的选项,看看排版结果有什么变化."
+  },
+  "keyword-density": {
+    "name": "关键词密度检测",
+    "description": "粘贴文章统计高频词与关键词密度：中文按 2 到 4 字滑窗、英文按单词，自动过滤停用词与被长词覆盖的短词；可输入目标关键词核算出现次数与密度。",
+    "hint": "输入正文后即可看到高频词；填写目标关键词可额外统计它的出现次数与密度（出现次数 × 词长 ÷ 去空白总字数）。",
+    "keyword": "目标关键词（可选）",
+    "keywordPh": "例如：人工智能",
+    "text": "文章正文",
+    "placeholder": "粘贴文章正文…",
+    "empty": "输出会显示在这里；先粘贴正文或点击「填入示例」。",
+    "count": "出现次数",
+    "density": "密度",
+    "totalChars": "去空白总字数",
+    "topTitle": "高频词（中文 2–4 字 / 英文单词，最少出现 2 次）",
+    "colWord": "词",
+    "colCount": "次数",
+    "colLength": "字数",
+    "colDensity": "密度",
+    "noRows": "没有出现两次及以上的候选词；文章太短时可以换更长的文本。",
+    "note": "密度为粗略参考：中文基于滑窗统计，不做分词；被更长同频词包含的短词会被合并（例如「智能」让位于「人工智能」）。",
+    "sampleKeyword": "人工智能",
+    "sample": "人工智能正在改变我们的工作方式。从语音识别到图像理解，人工智能的应用越来越广。很多团队开始把人工智能接入客服、写作和数据分析流程，希望用更少的时间完成更多工作。\n\n当然，人工智能也带来新的问题：数据质量、隐私保护与内容审核都需要认真对待。理解人工智能的能力边界，才能更好地使用它。"
+  },
+  "meta-audit": {
+    "name": "Meta 标签优化分析",
+    "description": "粘贴网页 HTML 源码，自动检查 title、description、H1、canonical、viewport、charset、lang、Open Graph、Twitter Card、图片 alt 与 JSON-LD，给出逐项建议与 0 到 100 分评分。",
+    "hint": "在开发者工具中复制网页源码（含 head 与 body）粘贴到下方即可分析；全部在本地解析，不访问网络。",
+    "placeholder": "粘贴网页 HTML 源码…",
+    "empty": "粘贴 HTML 后自动给出评分与逐项检查结果。",
+    "colStatus": "状态",
+    "colItem": "检查项",
+    "colValue": "当前值",
+    "statsLine": "图片 {images} 张（缺 alt {missingAlt} 张）· 链接 {links} 个（外链 {externalLinks} 个）",
+    "charsValue": "{n} 字",
+    "countValue": "{n} 个",
+    "altValue": "缺 {missing} / 共 {total}",
+    "status": {
+      "pass": "通过",
+      "warn": "建议改进",
+      "fail": "缺失"
+    },
+    "og": {
+      "title": "标题",
+      "description": "描述",
+      "image": "图片"
+    },
+    "checks": {
+      "title": {
+        "label": "标题（title）",
+        "hint": "建议 10–60 个字符，简洁描述页面主题。"
+      },
+      "description": {
+        "label": "描述（description）",
+        "hint": "建议 50–160 个字符，概括页面内容以吸引点击。"
+      },
+      "h1": {
+        "label": "一级标题（H1）",
+        "hint": "每页恰好一个 H1，包含页面核心词。"
+      },
+      "canonical": {
+        "label": "规范链接（canonical）",
+        "hint": "声明首选网址，避免重复内容分散权重。"
+      },
+      "viewport": {
+        "label": "移动视口（viewport）",
+        "hint": "缺少时移动端会按桌面宽度缩放，影响体验与排名。"
+      },
+      "charset": {
+        "label": "字符编码（charset）",
+        "hint": "建议声明 utf-8，避免乱码。"
+      },
+      "lang": {
+        "label": "页面语言（html lang）",
+        "hint": "声明页面主要语言，帮助搜索引擎与朗读工具识别。"
+      },
+      "og": {
+        "label": "Open Graph 标签",
+        "hint": "至少包含 og:title、og:description 与 og:image，分享时更美观。"
+      },
+      "twitter": {
+        "label": "Twitter Card",
+        "hint": "添加 twitter:card，让 X（Twitter）分享显示卡片。"
+      },
+      "imgAlt": {
+        "label": "图片替代文本（alt）",
+        "hint": "所有内容图片都应有描述性的 alt 文本。"
+      },
+      "jsonld": {
+        "label": "结构化数据（JSON-LD）",
+        "hint": "添加 application/ld+json 脚本有助于富摘要展示。"
+      }
+    },
+    "note": "检查结果基于常见 SEO 经验阈值，仅作参考；评分 = 通过 1 分、建议 0.5 分、缺失 0 分后取平均。",
+    "sample": "<html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>示例页面标题：刚好十个字以上</title><meta name=\"description\" content=\"这里是页面摘要，用来演示 Meta 分析工具如何检查标题、描述、H1 与 Open Graph 标签的完整性，长度需要五十到一百六十个字符之间才会获得通过。\"><link rel=\"canonical\" href=\"https://example.com/page\"><meta property=\"og:title\" content=\"示例\"><meta property=\"og:description\" content=\"描述\"><meta name=\"twitter:card\" content=\"summary\"></head><body><h1>示例页面</h1><img src=\"demo.png\"><a href=\"/about\">关于</a></body></html>"
+  },
+  "json-entity": {
+    "name": "JSON 转实体类",
+    "description": "把 JSON 转成 C#、Java 或 Go 的实体类代码：自动合并数组中多个对象的字段、标记可选字段、区分整数与浮点，并生成访问方法或 struct 标签。",
+    "hint": "粘贴 JSON 后选择目标语言；数组里不同对象的字段会自动合并，某个对象缺失的键视为可选字段。",
+    "language": "目标语言",
+    "rootName": "根类名",
+    "placeholder": "粘贴 JSON…",
+    "empty": "输出代码会显示在这里；先粘贴 JSON 或点击「填入示例」。",
+    "invalid": "JSON 解析失败，请检查格式是否正确。",
+    "tooLarge": "输入过大（上限 200 KB），请精简后再试。",
+    "notes": {
+      "csharp": "C#：数组使用 List，嵌套对象为独立类；数字区分 int 与 double。",
+      "java": "Java：嵌套对象为独立类（public 类需拆分为同名文件）；数组使用 List 并自动补充 import。",
+      "go": "Go：字段带 json 标签，可选字段附加 omitempty；数字统一为 int 或 float64。"
+    }
+  },
+  "regex-code": {
+    "name": "正则生成代码",
+    "description": "输入正则表达式、标志与示例文本，一键生成 JavaScript、Python、PHP、Java 或 Go 的匹配代码片段，自动处理转义与分隔符。",
+    "hint": "填写正则（不含首尾斜杠）与标志（g 全局、i 忽略大小写、m 多行、s 点匹配换行、u Unicode、y 粘性），选择语言即可看到对应写法。",
+    "pattern": "正则表达式",
+    "flags": "标志（flags）",
+    "language": "目标语言",
+    "sample": "示例文本",
+    "empty": "请填写正则表达式。",
+    "invalid": "正则表达式无效，请检查括号与转义。",
+    "badFlags": "标志只能由 g、i、m、s、u、y 组成。",
+    "flagNote": "标志按 JavaScript 习惯书写：g 表示全局；y（粘性）在 Python、PHP、Java、Go 中没有直接对应，会被忽略。",
+    "goNote": "Go 使用 RE2 语法，不支持环视与反向引用，复杂表达式需要改写。"
+  },
+  "xpath": {
+    "name": "XPath / CSS 选择器测试",
+    "description": "粘贴 HTML 片段，用 XPath 或 CSS 选择器提取元素、文本与属性；内置标题、链接、图片等常用预设，结果即时显示在本地浏览器中。",
+    "hint": "粘贴 HTML 并输入 XPath 表达式或 CSS 选择器；支持元素、属性（例如取 //a 的 href 属性）、文本与 XPath 函数返回值。",
+    "mode": "解析方式",
+    "modeXpath": "XPath",
+    "modeCss": "CSS 选择器",
+    "expr": "表达式",
+    "placeholder": "粘贴 HTML…",
+    "matchCount": "匹配 {n} 条",
+    "noMatch": "没有匹配结果，请调整表达式或检查 HTML。",
+    "invalid": "表达式无效，请检查 XPath 或选择器语法。",
+    "truncated": "结果较多，仅显示前 {n} 条。",
+    "colKind": "类型",
+    "colValue": "内容",
+    "kind": {
+      "element": "元素",
+      "attr": "属性",
+      "text": "文本",
+      "scalar": "值"
+    },
+    "presetHeadings": "标题",
+    "presetLinks": "链接地址",
+    "presetImages": "图片地址",
+    "presetParagraphs": "段落元素",
+    "presetCssLinks": "CSS 链接",
+    "presetCssHeadings": "CSS 标题",
+    "note": "表达式在浏览器本地的 DOMParser 文档上执行，脚本不会运行、不会请求网络。"
+  },
+  "html-markdown": {
+    "name": "HTML / Markdown 互转",
+    "description": "在 HTML 与 Markdown 之间双向转换：支持标题、段落、粗体、斜体、链接、图片、列表、引用、表格与代码块；HTML 转 Markdown 时会跳过脚本与样式。",
+    "hint": {
+      "html2md": "粘贴 HTML 片段或整页源码，转换后移除脚本、样式与多余空行，并保留常见结构。",
+      "md2html": "粘贴 Markdown 文本，生成经过转义的安全 HTML（链接仅允许 http、https、mailto 与锚点）。"
+    },
+    "mode": "转换方向",
+    "modeHtml2Md": "HTML 转 Markdown",
+    "modeMd2Html": "Markdown 转 HTML",
+    "placeholder": {
+      "html2md": "粘贴 HTML…",
+      "md2html": "粘贴 Markdown…"
+    },
+    "empty": "输出会显示在这里；先粘贴内容或点击「填入示例」。",
+    "note": "输出可继续用本站的 Markdown 预览或正则工具处理；HTML 转 Markdown 不保留内联样式。",
+    "sampleHtml": "<h1>昊炀工具箱</h1><p>欢迎使用 <strong>HTML 与 Markdown 互转</strong>，支持 <a href=\"https://example.com/\">链接</a> 与 <em>斜体</em>。</p><ul><li>第一项</li><li>第二项</li></ul><blockquote><p>本地处理，不上传数据。</p></blockquote>",
+    "sampleMarkdown": "# 昊炀工具箱\n\n欢迎使用 **HTML 与 Markdown 互转**，支持 [链接](https://example.com/) 与 *斜体*。\n\n- 第一项\n- 第二项\n\n> 本地处理，不上传数据。"
+  },
+  "run-code": {
+    "name": "在线运行代码",
+    "description": "在浏览器沙箱内运行 HTML、CSS 与 JavaScript 并查看 console 输出；iframe 禁用同源权限，脚本无法访问本站页面与本地存储。",
+    "hint": "分别填写 HTML、CSS 与 JavaScript，点击「运行」在右侧沙箱 iframe 中执行；console.log、错误与未处理的 Promise 拒绝都会显示在控制台。",
+    "run": "运行",
+    "stop": "停止",
+    "preview": "预览",
+    "console": "控制台",
+    "empty": "还没有输出；代码里的 console.log 会显示在这里。",
+    "note": "代码只在你的浏览器本地沙箱中运行，请不要粘贴来路不明的代码；死循环可能让预览卡住，点「停止」可重置。"
+  },
+  "string-compress": {
+    "name": "字符串压缩与解压",
+    "description": "用 deflate 压缩文本并编码为 Base64URL，或把压缩串还原为原文；全部在本地完成，适合把长文本变成便于复制粘贴的短串。",
+    "mode": "操作",
+    "modeCompress": "压缩（文本转 Base64URL）",
+    "modeDecompress": "解压（Base64URL 转文本）",
+    "hint": {
+      "compress": "粘贴要压缩的文本；对于较长且重复度高的文本，压缩后长度明显变短。",
+      "decompress": "粘贴由本工具压缩得到的 Base64URL 字符串，还原为原始文本。"
+    },
+    "placeholder": {
+      "compress": "粘贴要压缩的文本…",
+      "decompress": "粘贴 Base64URL 压缩串…"
+    },
+    "invalid": "压缩串无效或已损坏，无法解压。",
+    "tooLarge": "解压结果超过 4 MB 上限，已拒绝。",
+    "ratio": "原始 {input} 字符 → 压缩后 {output} 字符。",
+    "note": "使用浏览器内置 deflate 压缩并编码为 Base64URL（无填充），不依赖服务器；解压结果上限 4 MB。",
+    "sample": "昊炀开源工具箱：永久免费、源码公开的实用工具平台。所有工具都在浏览器本地处理数据，不上传服务器；支持简体中文、繁體中文与 English 三种界面，可离线使用。\n\n昊炀开源工具箱：永久免费、源码公开的实用工具平台。所有工具都在浏览器本地处理数据，不上传服务器；支持简体中文、繁體中文与 English 三种界面，可离线使用。\n\n昊炀开源工具箱：永久免费、源码公开的实用工具平台。所有工具都在浏览器本地处理数据，不上传服务器；支持简体中文、繁體中文与 English 三种界面，可离线使用。\n\n昊炀开源工具箱：永久免费、源码公开的实用工具平台。所有工具都在浏览器本地处理数据，不上传服务器；支持简体中文、繁體中文与 English 三种界面，可离线使用。"
+  },
+  "text-effects": {
+    "name": "文字特效与竖排",
+    "description": "把输入文字转换成花体、粗体、等宽、圈号、删除线等 13 种特效样式，并支持文本倒序、上下翻转与中文竖排（CSS 预览加纯文本矩阵）。",
+    "hint": "输入文字后即可看到全部效果；竖排列宽可调，纯文本竖排按中文习惯从右到左排列，不足的位置用全角空格补齐。",
+    "placeholder": "输入文字…",
+    "sample": "昊炀 HAOYANG 2026",
+    "columns": "竖排每列字数",
+    "verticalTitle": "竖排预览",
+    "verticalText": "纯文本竖排矩阵",
+    "verticalEmpty": "输入文字后显示竖排效果",
+    "stylesTitle": "字体与符号样式",
+    "stylesNote": "以下样式直接复制 Unicode 字符，在多数聊天与社交平台可用；部分字体在不支持的设备上会显示为方框。",
+    "flipTitle": "翻转",
+    "flipLabel": "倒序",
+    "upsideLabel": "上下颠倒",
+    "copy": "复制",
+    "styles": {
+      "bold": "粗体",
+      "italic": "斜体",
+      "boldItalic": "粗斜体",
+      "script": "手写体",
+      "boldScript": "粗手写体",
+      "fraktur": "哥特体",
+      "doubleStruck": "黑板粗体",
+      "monospace": "等宽",
+      "circled": "圈号",
+      "paren": "括号数字",
+      "strike": "删除线",
+      "underline": "下划线",
+      "slash": "斜线"
+    }
   }
 }

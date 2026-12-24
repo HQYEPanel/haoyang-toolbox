@@ -18,3 +18,6 @@ export { formatXml, jsonToXml, xmlToJson } from "./xml";
 export { diffJson, type JsonDiffKind, type JsonDiffRow } from "./json-diff";
 export { buildCron, CRON_PRESETS, type CronGenFields, type CronGenOptions, type CronPreset } from "./cron-gen";
 export { formatCode, minifyCode, type CodeKind } from "./code-format";
+
+export { MODEL_LANGUAGES, jsonToModel, type ModelLanguage, type ModelOptions } from "./json-model";
+export { REGEX_CODE_LANGS, regexSnippets, type RegexCodeLang, type RegexCodeOptions } from "./regex-code";

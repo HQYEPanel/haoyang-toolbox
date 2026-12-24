@@ -3748,5 +3748,253 @@
     "description": "Hub for IP lookup, integer conversion, subnet and ranges.",
     "hint": "Jump to related IP tools from one place.",
     "note": "Each tool stays on its own page."
+  },
+  "article-format": {
+    "name": "Article Auto Format",
+    "description": "Tidy articles copied from web pages or documents: merge soft wraps, indent paragraphs, add blank lines, space CJK and Latin text, and normalize Chinese punctuation. Code fences, headings and lists stay intact.",
+    "hint": "Paste an article to format it live; toggle rules below. Code fences and lines starting with #, > or - only get punctuation and spacing cleanup.",
+    "placeholder": "Paste the article to format…",
+    "indent": "Indent paragraphs (two full-width spaces)",
+    "paragraphSpacing": "Blank line between paragraphs",
+    "cjkSpacing": "Space between CJK and Latin or digits",
+    "punctuation": "Normalize Chinese punctuation (convert ASCII marks)",
+    "empty": "Output appears here; paste an article or click Sample first.",
+    "note": "Indentation applies to plain paragraphs only; headings, quotes, lists and code fences stay as-is. Soft-wrapped CJK lines merge directly; English lines gain a space.",
+    "sample": "# Quick Tips\n\nWhen you copy articles from websites,you often get messy line breaks and mixed Chinese and English text,all in one line. This tool cleans it up:\n\n- Merge soft-wrapped lines\n- Indent paragraphs\n- Add spaces between CJK and English\n\nTry toggling the options above and see how the output changes."
+  },
+  "keyword-density": {
+    "name": "Keyword Density Checker",
+    "description": "Paste an article to see frequent terms and keyword density: 2 to 4 character sliding windows for Chinese, words for English, with stop words and short terms covered by longer ones filtered out. Enter a target keyword to get its count and density.",
+    "hint": "Type the article to see frequent terms; fill in a target keyword to also count its occurrences and density (occurrences × keyword length ÷ non-space characters).",
+    "keyword": "Target keyword (optional)",
+    "keywordPh": "e.g. design",
+    "text": "Article text",
+    "placeholder": "Paste the article text…",
+    "empty": "Output appears here; paste some text or click Sample first.",
+    "count": "Occurrences",
+    "density": "Density",
+    "totalChars": "Characters (no spaces)",
+    "topTitle": "Frequent terms (Chinese 2–4 chars / English words, at least 2 occurrences)",
+    "colWord": "Term",
+    "colCount": "Count",
+    "colLength": "Length",
+    "colDensity": "Density",
+    "noRows": "No candidate term appears twice or more; try a longer text.",
+    "note": "Density is a rough estimate: Chinese uses sliding windows without word segmentation; short terms fully covered by a longer term of the same frequency are merged (e.g. 智能 yields to 人工智能).",
+    "sampleKeyword": "design",
+    "sample": "Design is how a product feels, not just how it looks. Good design makes complex tools feel simple, and great design disappears into the task. Teams that invest in design early spend less time fixing confusion later.\n\nStill, design is not decoration: it is the result of clear thinking about users, content and constraints. Reviewing design decisions regularly keeps a product honest and easy to use."
+  },
+  "meta-audit": {
+    "name": "Meta Tag Audit",
+    "description": "Paste a web page's HTML source to check title, description, H1, canonical, viewport, charset, lang, Open Graph, Twitter Card, image alt text and JSON-LD, with per-item advice and a 0–100 score.",
+    "hint": "Copy the page source (including head and body) from DevTools and paste it below; everything is parsed locally, no network requests.",
+    "placeholder": "Paste the page HTML source…",
+    "empty": "Paste HTML to get a score and per-item checks.",
+    "colStatus": "Status",
+    "colItem": "Check",
+    "colValue": "Current value",
+    "statsLine": "{images} images ({missingAlt} missing alt) · {links} links ({externalLinks} external)",
+    "charsValue": "{n} chars",
+    "countValue": "{n}",
+    "altValue": "{missing} missing / {total} total",
+    "status": {
+      "pass": "Pass",
+      "warn": "Improve",
+      "fail": "Missing"
+    },
+    "og": {
+      "title": "Title",
+      "description": "Description",
+      "image": "Image"
+    },
+    "checks": {
+      "title": {
+        "label": "Title (title)",
+        "hint": "Aim for 10–60 characters describing the page topic."
+      },
+      "description": {
+        "label": "Description (description)",
+        "hint": "Aim for 50–160 characters summarizing the page to earn clicks."
+      },
+      "h1": {
+        "label": "Heading 1 (H1)",
+        "hint": "Exactly one H1 per page, containing the core term."
+      },
+      "canonical": {
+        "label": "Canonical link",
+        "hint": "Declare the preferred URL to avoid duplicate content."
+      },
+      "viewport": {
+        "label": "Mobile viewport",
+        "hint": "Without it mobile browsers zoom out to desktop width, hurting experience and rankings."
+      },
+      "charset": {
+        "label": "Charset",
+        "hint": "Declare utf-8 to avoid garbled text."
+      },
+      "lang": {
+        "label": "Page language (html lang)",
+        "hint": "Declare the main language for search engines and screen readers."
+      },
+      "og": {
+        "label": "Open Graph tags",
+        "hint": "Include at least og:title, og:description and og:image for richer shares."
+      },
+      "twitter": {
+        "label": "Twitter Card",
+        "hint": "Add twitter:card so shares on X (Twitter) show a card."
+      },
+      "imgAlt": {
+        "label": "Image alt text",
+        "hint": "Every content image should have descriptive alt text."
+      },
+      "jsonld": {
+        "label": "Structured data (JSON-LD)",
+        "hint": "An application/ld+json script helps rich results."
+      }
+    },
+    "note": "Checks use common SEO rules of thumb and are advisory only; score = pass 1, improve 0.5, missing 0, averaged.",
+    "sample": "<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Example Page Title That Is Long Enough</title><meta name=\"description\" content=\"This sample description shows how the meta audit checks title, description, H1 and Open Graph completeness in a page source.\"><link rel=\"canonical\" href=\"https://example.com/page\"><meta property=\"og:title\" content=\"Example\"><meta property=\"og:description\" content=\"Description\"><meta name=\"twitter:card\" content=\"summary\"></head><body><h1>Example Page</h1><img src=\"demo.png\"><a href=\"/about\">About</a></body></html>"
+  },
+  "json-entity": {
+    "name": "JSON to Entity Classes",
+    "description": "Turn JSON into C#, Java or Go entity classes: merge fields from multiple objects in arrays, mark optional fields, distinguish integers from floats, and emit accessors or struct tags.",
+    "hint": "Paste JSON and choose a target language; fields from different objects in an array are merged, and keys missing from some objects are marked optional.",
+    "language": "Target language",
+    "rootName": "Root class name",
+    "placeholder": "Paste JSON…",
+    "empty": "Generated code appears here; paste JSON or click Sample first.",
+    "invalid": "Invalid JSON. Check the syntax and try again.",
+    "tooLarge": "Input too large (limit 200 KB). Trim it and retry.",
+    "notes": {
+      "csharp": "C#: arrays use List; nested objects become separate classes; numbers map to int or double.",
+      "java": "Java: nested objects become separate public classes (split them into files named after each class); arrays use List with an automatic import.",
+      "go": "Go: fields carry json tags; optional fields get omitempty; numbers map to int or float64."
+    }
+  },
+  "regex-code": {
+    "name": "Regex to Code",
+    "description": "Enter a regular expression, flags and sample text to generate matching code for JavaScript, Python, PHP, Java or Go, with escaping and delimiters handled for you.",
+    "hint": "Enter the pattern (without surrounding slashes) and flags (g global, i case-insensitive, m multiline, s dot matches newline, u Unicode, y sticky), then pick a language.",
+    "pattern": "Regular expression",
+    "flags": "Flags",
+    "language": "Target language",
+    "sample": "Sample text",
+    "empty": "Enter a regular expression.",
+    "invalid": "Invalid regular expression. Check parentheses and escapes.",
+    "badFlags": "Flags may only contain g, i, m, s, u, y.",
+    "flagNote": "Flags follow JavaScript usage: g means global; y (sticky) has no direct equivalent in Python, PHP, Java or Go and is ignored.",
+    "goNote": "Go uses RE2 syntax, which does not support lookaround or backreferences; complex patterns need rewriting."
+  },
+  "xpath": {
+    "name": "XPath / CSS Selector Tester",
+    "description": "Paste an HTML snippet and extract elements, text and attributes with XPath or CSS selectors. Built-in presets for headings, links and images; results show instantly in your browser.",
+    "hint": "Paste HTML and enter an XPath expression or CSS selector; supports elements, attributes (for example the href of //a), text and XPath function results.",
+    "mode": "Mode",
+    "modeXpath": "XPath",
+    "modeCss": "CSS selector",
+    "expr": "Expression",
+    "placeholder": "Paste HTML…",
+    "matchCount": "{n} matches",
+    "noMatch": "No matches. Adjust the expression or check the HTML.",
+    "invalid": "Invalid expression. Check the XPath or selector syntax.",
+    "truncated": "Many results; showing the first {n} only.",
+    "colKind": "Kind",
+    "colValue": "Value",
+    "kind": {
+      "element": "Element",
+      "attr": "Attribute",
+      "text": "Text",
+      "scalar": "Value"
+    },
+    "presetHeadings": "Headings",
+    "presetLinks": "Link hrefs",
+    "presetImages": "Image srcs",
+    "presetParagraphs": "Paragraphs",
+    "presetCssLinks": "CSS links",
+    "presetCssHeadings": "CSS headings",
+    "note": "Expressions run against a local DOMParser document in your browser; scripts are not executed and no network requests are made."
+  },
+  "html-markdown": {
+    "name": "HTML / Markdown Converter",
+    "description": "Convert between HTML and Markdown in both directions: headings, paragraphs, bold, italic, links, images, lists, quotes, tables and code blocks. HTML to Markdown skips scripts and styles.",
+    "hint": {
+      "html2md": "Paste an HTML snippet or full page source; scripts, styles and extra blank lines are removed while common structures are kept.",
+      "md2html": "Paste Markdown to produce escaped, safe HTML (links allow only http, https, mailto and anchors)."
+    },
+    "mode": "Direction",
+    "modeHtml2Md": "HTML to Markdown",
+    "modeMd2Html": "Markdown to HTML",
+    "placeholder": {
+      "html2md": "Paste HTML…",
+      "md2html": "Paste Markdown…"
+    },
+    "empty": "Output appears here; paste content or click Sample first.",
+    "note": "The output can be processed further with the Markdown preview or regex tools; inline styles are not preserved by HTML to Markdown.",
+    "sampleHtml": "<h1>Haoyang Toolbox</h1><p>Welcome to the <strong>HTML and Markdown converter</strong>, with <a href=\"https://example.com/\">links</a> and <em>italics</em>.</p><ul><li>First item</li><li>Second item</li></ul><blockquote><p>Processed locally, never uploaded.</p></blockquote>",
+    "sampleMarkdown": "# Haoyang Toolbox\n\nWelcome to the **HTML and Markdown converter**, with [links](https://example.com/) and *italics*.\n\n- First item\n- Second item\n\n> Processed locally, never uploaded."
+  },
+  "run-code": {
+    "name": "Run Code Online",
+    "description": "Run HTML, CSS and JavaScript inside a browser sandbox and inspect console output; the iframe has no same-origin access, so scripts cannot touch this site's page or local storage.",
+    "hint": "Fill in HTML, CSS and JavaScript, then click Run to execute in the sandbox iframe on the right; console.log, errors and unhandled promise rejections appear in the console.",
+    "run": "Run",
+    "stop": "Stop",
+    "preview": "Preview",
+    "console": "Console",
+    "empty": "No output yet; console.log calls appear here.",
+    "note": "Code runs only in a local browser sandbox. Do not paste untrusted code; infinite loops may freeze the preview — click Stop to reset."
+  },
+  "string-compress": {
+    "name": "String Compress & Decompress",
+    "description": "Deflate text into a Base64URL string, or restore a compressed string back to text, entirely on your device. Great for turning long text into a short string that is easy to copy and paste.",
+    "mode": "Action",
+    "modeCompress": "Compress (text to Base64URL)",
+    "modeDecompress": "Decompress (Base64URL to text)",
+    "hint": {
+      "compress": "Paste the text to compress; long, repetitive text shrinks noticeably.",
+      "decompress": "Paste a Base64URL string produced by this tool to restore the original text."
+    },
+    "placeholder": {
+      "compress": "Paste text to compress…",
+      "decompress": "Paste a Base64URL payload…"
+    },
+    "invalid": "Invalid or corrupted payload; cannot decompress.",
+    "tooLarge": "Decompressed output exceeds the 4 MB limit and was rejected.",
+    "ratio": "{input} characters → {output} characters after compression.",
+    "note": "Uses the browser's built-in deflate compression encoded as Base64URL (no padding), no server involved; decompressed output is capped at 4 MB.",
+    "sample": "Haoyang Open Source Toolbox: free and open-source utilities that process everything locally in your browser, with Simplified Chinese, Traditional Chinese and English interfaces.\n\nHaoyang Open Source Toolbox: free and open-source utilities that process everything locally in your browser, with Simplified Chinese, Traditional Chinese and English interfaces.\n\nHaoyang Open Source Toolbox: free and open-source utilities that process everything locally in your browser, with Simplified Chinese, Traditional Chinese and English interfaces.\n\nHaoyang Open Source Toolbox: free and open-source utilities that process everything locally in your browser, with Simplified Chinese, Traditional Chinese and English interfaces."
+  },
+  "text-effects": {
+    "name": "Text Effects & Vertical Text",
+    "description": "Turn text into 13 fancy styles such as bold, italic, monospace, circled and strikethrough, plus reversed text, upside-down text and Chinese-style vertical layout (CSS preview and plain-text matrix).",
+    "hint": "Type text to see every effect at once; column height is adjustable, and the plain-text vertical matrix runs right to left with full-width padding.",
+    "placeholder": "Type some text…",
+    "sample": "HAOYANG 2026",
+    "columns": "Characters per column",
+    "verticalTitle": "Vertical preview",
+    "verticalText": "Plain-text vertical matrix",
+    "verticalEmpty": "Type text to preview vertical layout",
+    "stylesTitle": "Fonts and symbols",
+    "stylesNote": "These styles copy real Unicode characters that work in most chat and social apps; some fonts may render as boxes on unsupported devices.",
+    "flipTitle": "Flip",
+    "flipLabel": "Reversed",
+    "upsideLabel": "Upside down",
+    "copy": "Copy",
+    "styles": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "boldItalic": "Bold italic",
+      "script": "Script",
+      "boldScript": "Bold script",
+      "fraktur": "Fraktur",
+      "doubleStruck": "Double-struck",
+      "monospace": "Monospace",
+      "circled": "Circled",
+      "paren": "Parenthesized digits",
+      "strike": "Strikethrough",
+      "underline": "Underline",
+      "slash": "Slash"
+    }
   }
 }
