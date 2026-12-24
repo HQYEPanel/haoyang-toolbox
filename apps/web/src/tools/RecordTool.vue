@@ -12,27 +12,46 @@ const hasBlob = ref(false);
 
 let recorder: MediaRecorder | null = null;
 let stream: MediaStream | null = null;
-let chunks: Blob[] = [];
+let startSeq = 0;
 let blob: Blob | null = null;
+let blobExt = "webm";
+
+function extFromMime(mime: string): string {
+  const type = mime.toLowerCase();
+  if (type.includes("ogg")) return "ogg";
+  if (type.includes("mp4") || type.includes("aac")) return "m4a";
+  if (type.includes("mpeg")) return "mp3";
+  if (type.includes("wav")) return "wav";
+  return "webm";
+}
 
 async function start(): Promise<void> {
   error.value = "";
+  if (running.value) return;
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
     error.value = t("tools.record.unsupported");
     return;
   }
+  const seq = ++startSeq;
   try {
     const nextStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (seq !== startSeq) {
+      nextStream.getTracks().forEach((track) => track.stop());
+      return;
+    }
     stream = nextStream;
     const rec = new MediaRecorder(nextStream);
-    chunks = [];
+    const localChunks: Blob[] = [];
     rec.ondataavailable = (event) => {
-      if (event.data.size) chunks.push(event.data);
+      if (event.data.size) localChunks.push(event.data);
     };
     rec.onstop = () => {
       nextStream.getTracks().forEach((track) => track.stop());
       if (stream === nextStream) stream = null;
-      blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+      if (localChunks.length === 0) return;
+      const mime = rec.mimeType || "audio/webm";
+      blob = new Blob(localChunks, { type: mime });
+      blobExt = extFromMime(mime);
       hasBlob.value = true;
       if (url.value) URL.revokeObjectURL(url.value);
       url.value = URL.createObjectURL(blob);
@@ -41,8 +60,10 @@ async function start(): Promise<void> {
     rec.start();
     running.value = true;
   } catch {
-    error.value = t("tools.record.denied");
-    running.value = false;
+    if (seq === startSeq) {
+      error.value = t("tools.record.denied");
+      running.value = false;
+    }
   }
 }
 
@@ -54,11 +75,12 @@ function stop(): void {
 function download(): void {
   if (!blob) return;
   const link = URL.createObjectURL(blob);
-  triggerDownload(link, "recording.webm");
+  triggerDownload(link, `recording.${blobExt}`);
   window.setTimeout(() => URL.revokeObjectURL(link), 2000);
 }
 
 onUnmounted(() => {
+  startSeq += 1;
   if (recorder && recorder.state === "recording") recorder.stop();
   stream?.getTracks().forEach((track) => track.stop());
   if (url.value) URL.revokeObjectURL(url.value);

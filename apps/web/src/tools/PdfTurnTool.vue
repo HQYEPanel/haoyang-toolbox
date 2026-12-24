@@ -16,14 +16,14 @@ const busy = ref(false);
 const ready = ref(false);
 const hasFile = ref(false);
 const blob = ref<Blob | null>(null);
-let source: ArrayBuffer | Uint8Array | null = null;
+let origin: ArrayBuffer | Uint8Array | null = null;
 
 function pick(): void {
   fileInput.value?.click();
 }
 
 function loadBuffer(buffer: ArrayBuffer | Uint8Array): void {
-  source = buffer;
+  origin = buffer;
   blob.value = null;
   ready.value = false;
   error.value = "";
@@ -31,12 +31,11 @@ function loadBuffer(buffer: ArrayBuffer | Uint8Array): void {
 }
 
 async function apply(): Promise<void> {
-  if (!source) return;
+  if (!origin) return;
   busy.value = true;
   error.value = "";
   try {
-    const bytes = await rotatePdf(source, Number(angle.value));
-    source = bytes;
+    const bytes = await rotatePdf(origin, Number(angle.value));
     blob.value = pdfFileBlob(bytes);
     ready.value = true;
   } catch (err) {
@@ -86,7 +85,7 @@ function download(): void {
             class="hy-btn hy-btn--ghost"
             :disabled="!hasFile && !error"
             @click="
-              source = null;
+              origin = null;
               hasFile = false;
               ready = false;
               blob = null;

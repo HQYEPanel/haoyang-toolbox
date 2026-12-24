@@ -35,11 +35,14 @@ function loadVoices(): void {
   voiceURI.value = match?.voiceURI ?? "";
 }
 
+let utterSeq = 0;
+
 function speak(): void {
   if (!supported) return;
   const body = text.value.trim();
   if (!body) return;
   window.speechSynthesis.cancel();
+  const id = ++utterSeq;
   const utter = new SpeechSynthesisUtterance(body);
   const voice = selectedVoice.value;
   if (voice) utter.voice = voice;
@@ -47,19 +50,20 @@ function speak(): void {
   utter.rate = rateValue();
   utter.pitch = pitchValue();
   utter.onstart = () => {
-    speaking.value = true;
+    if (id === utterSeq) speaking.value = true;
   };
   utter.onend = () => {
-    speaking.value = false;
+    if (id === utterSeq) speaking.value = false;
   };
   utter.onerror = () => {
-    speaking.value = false;
+    if (id === utterSeq) speaking.value = false;
   };
   window.speechSynthesis.speak(utter);
 }
 
 function stop(): void {
   if (!supported) return;
+  utterSeq += 1;
   window.speechSynthesis.cancel();
   speaking.value = false;
 }
@@ -72,6 +76,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   if (!supported) return;
+  utterSeq += 1;
   window.speechSynthesis.removeEventListener("voiceschanged", loadVoices);
   window.speechSynthesis.cancel();
 });

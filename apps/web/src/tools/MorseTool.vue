@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onUnmounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { CopyButton } from "@haoyang/ui";
 import { decodeMorse, encodeMorse } from "@haoyang/text-tools";
@@ -22,6 +22,18 @@ function run(action: "encode" | "decode"): void {
 }
 
 let audio: AudioContext | null = null;
+let scheduled: OscillatorNode[] = [];
+
+function cancelScheduled(): void {
+  for (const osc of scheduled) {
+    try {
+      osc.stop();
+    } catch {
+      /* already stopped */
+    }
+  }
+  scheduled = [];
+}
 
 async function play(): Promise<void> {
   const code = output.value.includes(".") || output.value.includes("-") ? output.value : encodeMorse(input.value);
@@ -30,6 +42,7 @@ async function play(): Promise<void> {
     const ctx = audio ?? new AudioContext();
     audio = ctx;
     if (ctx.state === "suspended") await ctx.resume();
+    cancelScheduled();
     const unit = 0.09;
     let at = ctx.currentTime + 0.02;
     for (const ch of code) {
@@ -45,6 +58,7 @@ async function play(): Promise<void> {
         gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
         osc.start(at);
         osc.stop(at + dur + 0.02);
+        scheduled.push(osc);
         at += dur + unit;
       } else if (ch === " ") {
         at += unit * 2;
@@ -56,6 +70,12 @@ async function play(): Promise<void> {
     /* audio unavailable */
   }
 }
+
+onUnmounted(() => {
+  cancelScheduled();
+  void audio?.close();
+  audio = null;
+});
 </script>
 
 <template>

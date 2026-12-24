@@ -13,6 +13,7 @@ const fileInput = ref<HTMLInputElement | null>(null);
 const output = ref("");
 const error = ref("");
 const loading = ref(false);
+let seq = 0;
 
 function choose(): void {
   fileInput.value?.click();
@@ -21,18 +22,22 @@ function choose(): void {
 async function onFile(event: Event): Promise<void> {
   const input = event.target as HTMLInputElement;
   const file = input.files?.[0];
+  input.value = "";
   if (!file) return;
   if (file.size > LIMIT) {
+    seq += 1;
+    loading.value = false;
     error.value = t("tools.filehash.tooLarge");
     output.value = "";
-    input.value = "";
     return;
   }
+  const id = ++seq;
   loading.value = true;
   error.value = "";
   try {
     const buf = new Uint8Array(await file.arrayBuffer());
     const digest = await hashBytes(buf);
+    if (id !== seq) return;
     output.value = [
       `${t("tools.filehash.name")}  ${file.name}`,
       `${t("tools.filehash.size")}  ${file.size} (${formatBytes(file.size)})`,
@@ -42,15 +47,17 @@ async function onFile(event: Event): Promise<void> {
       `SHA-512  ${digest.sha512}`,
     ].join("\n");
   } catch {
+    if (id !== seq) return;
     error.value = t("common.tool.error", { message: "hash" });
     output.value = "";
   } finally {
-    loading.value = false;
-    input.value = "";
+    if (id === seq) loading.value = false;
   }
 }
 
 function clear(): void {
+  seq += 1;
+  loading.value = false;
   output.value = "";
   error.value = "";
 }

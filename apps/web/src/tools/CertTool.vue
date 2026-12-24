@@ -46,7 +46,7 @@ async function onFile(event: Event): Promise<void> {
   try {
     const bytes = new Uint8Array(await file.arrayBuffer());
     const text = new TextDecoder().decode(bytes);
-    pem.value = text.includes("BEGIN ") ? text : derToPem(bytes);
+    pem.value = text.trimStart().startsWith("-----BEGIN ") ? text : derToPem(bytes);
   } catch {
     pem.value = "";
     fileError.value = t("tools.cert.invalid");

@@ -100,14 +100,20 @@ function onKeyUp(event: KeyboardEvent): void {
   stop(key.midi);
 }
 
+function onBlur(): void {
+  stopAll();
+}
+
 onMounted(() => {
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
+  window.addEventListener("blur", onBlur);
 });
 
 onUnmounted(() => {
   window.removeEventListener("keydown", onKeyDown);
   window.removeEventListener("keyup", onKeyUp);
+  window.removeEventListener("blur", onBlur);
   stopAll();
   void ctxRef?.close();
   ctxRef = null;

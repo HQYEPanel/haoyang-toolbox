@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onBeforeUnmount, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { makeSamplePdf } from "@haoyang/pdf-tools";
 import { triggerDownload } from "./imageRuntime";
@@ -28,11 +28,15 @@ function fail(err: unknown): string {
   return t("common.tool.error", { message: err instanceof Error ? err.message : String(err) });
 }
 
+let showSeq = 0;
+
 async function showPage(buffer: ArrayBuffer | Uint8Array, pageNumber: number): Promise<void> {
+  const seq = ++showSeq;
   busy.value = true;
   error.value = "";
   try {
     const result = await renderPdfPage(buffer, pageNumber);
+    if (seq !== showSeq) return;
     source = buffer;
     blob = result.blob;
     total.value = result.pages;
@@ -40,6 +44,7 @@ async function showPage(buffer: ArrayBuffer | Uint8Array, pageNumber: number): P
     if (preview.value) URL.revokeObjectURL(preview.value);
     preview.value = URL.createObjectURL(result.blob);
   } catch (err) {
+    if (seq !== showSeq) return;
     source = null;
     blob = null;
     total.value = 0;
@@ -47,7 +52,7 @@ async function showPage(buffer: ArrayBuffer | Uint8Array, pageNumber: number): P
     preview.value = "";
     error.value = fail(err);
   } finally {
-    busy.value = false;
+    if (seq === showSeq) busy.value = false;
   }
 }
 
@@ -79,6 +84,10 @@ function download(): void {
   triggerDownload(url, `page-${page.value}.png`);
   window.setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
+
+onBeforeUnmount(() => {
+  if (preview.value) URL.revokeObjectURL(preview.value);
+});
 </script>
 
 <template>

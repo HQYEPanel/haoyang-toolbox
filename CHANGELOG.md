@@ -4,6 +4,22 @@
 
 ## [Unreleased]
 
+### 修复：全仓审计（第七轮 · P2 第 2 组 音频 / 录音与文件上传组件，v0.11.0 开发中）
+
+- `MorseTool`：播放后未关闭 `AudioContext`（离开页面后实例残留）→ 补 `onUnmounted` 关闭；连续点击播放会在已有时间表上叠加新一轮振荡器 → 记录已调度的振荡器并在下一次播放前取消。
+- `PianoTool`：按住键盘琴键时切换窗口，`keyup` 丢失导致音符持续发声 → 监听 `blur` 调用 `stopAll()` 并在卸载时移除。
+- `NoiseTool`：停止时只断开音源不断开增益节点 → 一并 `disconnect` 增益节点。
+- `RecordTool`：快速双击「开始」在 `getUserMedia` 等待期间会并发开启两次录音（旧麦克风流不释放）→ 加自增序号只接受最新一次打开并停止多余流；`chunks` 原为组件级共享数组，上一段录音的 `onstop` 异步回调可能读到新录音已重置的数组 → 改为每次录音的闭包局部数组；下载文件名固定 `.webm` 与部分浏览器的 `audio/ogg`、`audio/mp4` 录制格式不符 → 按 `mimeType` 推断扩展名（webm / ogg / m4a / mp3 / wav）。
+- `SpeechTool`：连续朗读或点击停止后，旧 `SpeechSynthesisUtterance` 的 `onend` / `onerror` 回调会晚到并把新朗读的 `speaking` 状态清成 false → 加朗读序号，只有最新一次的回调能改状态。
+- `CertTool`：判断输入是 PEM 还是 DER 只看文本是否包含任意 `BEGIN ` 子串（DER 证书主题含该字样时误判）→ 改为检查 `-----BEGIN ` 前缀。
+- `ExifTool`：连续选择图片时先发起、后完成的 EXIF 解析会覆盖新图结果 → 加解析序号丢弃过期结果。
+- `FileHashTool`：连选文件或计算中清空时，旧哈希结果会晚到写回 → 加序号丢弃过期结果，清空时取消在途计算；选文件后立即重置 input。
+- `ImageBase64Tool`：补图片大小上限（`IMAGE_LIMITS.compress`，超限提示「图片过大」）；`FileReader` 异步读取加序号，避免旧图 Data URL 覆盖新图。
+- `PdfImgTool`：快速翻页或重新选文件时旧页渲染结果晚到覆盖新页 → 加序号只采用最新一次渲染；组件卸载时释放预览 `blob:` URL。
+- `PdfMarkTool` / `PdfTurnTool`：每次应用都把结果写回 `source`，修改水印文字或旋转角度后再应用会叠加在上一次结果之上（无法替换/撤销）→ 保留原始缓冲，每次基于原文件重新生成。
+- 测试：新增无头 Chrome E2E `e2e_p2b.mjs` 5 项全过（文件哈希换文件与清空、图片 Base64 非法/合法/清空、录音开始停止与双击开始、PDF 水印重复应用与清空、PDF 旋转换角度再应用）；全仓单测仍 447 个。
+- 回归：batch4 / 4c / 15 / 16 / 17 的功能检查全部通过（失败项仍为历史脚本写死的首页卡片数）。
+
 ### 修复：全仓审计（第六轮 · P2 第 1 组 canvas / 图片交互组件，v0.11.0 开发中）
 
 - 共性：图片工具的 `paint()` / `render()` 在拖动参数或快速操作时并发调用 `canvasToBlob`，完成顺序不定会显示中间参数的结果，且异常成为未处理拒绝 → 12 个组件（翻转 / 边框 / 圆角 / 滤镜 / 水印 / 裁剪 / 证件照 / 旋转 / 缩放 / 拼接 / 格式转换 / 压缩）加入自增序号丢弃过期结果、`watch` 回调捕获异常；`ImageConvertTool` / `ImageCompressTool` 的 `clearAll` 同步递增序号取消在途渲染。

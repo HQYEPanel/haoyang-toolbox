@@ -33,11 +33,14 @@ function formatExifValue(value: unknown): string | null {
   return null;
 }
 
+let parseSeq = 0;
+
 const { fileInput, image, preview, error, pick, onFile, reset, showBlob } = useImageTool({
   limit: IMAGE_LIMITS.compress,
   tooLarge: () => t("tools.exif.tooLarge"),
   bad: () => t("common.tool.badImage"),
   onImage: async (_loaded, file) => {
+    const seq = ++parseSeq;
     rows.value = [];
     empty.value = false;
     showBlob(file);
@@ -45,6 +48,7 @@ const { fileInput, image, preview, error, pick, onFile, reset, showBlob } = useI
       const data = (await exifr.parse(file, { translateKeys: true, translateValues: true })) as
         | Record<string, unknown>
         | undefined;
+      if (seq !== parseSeq) return;
       if (!data || Object.keys(data).length === 0) {
         empty.value = true;
         return;
@@ -58,6 +62,7 @@ const { fileInput, image, preview, error, pick, onFile, reset, showBlob } = useI
         .slice(0, 80);
       if (rows.value.length === 0) empty.value = true;
     } catch {
+      if (seq !== parseSeq) return;
       rows.value = [];
       empty.value = true;
     }

@@ -2,13 +2,14 @@
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { CopyButton } from "@haoyang/ui";
-import { formatBytes, imageTypeLabel, isImageFile } from "@haoyang/image-tools";
+import { formatBytes, IMAGE_LIMITS, imageTypeLabel, isImageFile } from "@haoyang/image-tools";
 
 const { t } = useI18n();
 const fileInput = ref<HTMLInputElement | null>(null);
 const info = ref<{ name: string; type: string; size: number } | null>(null);
 const dataUrl = ref("");
 const error = ref("");
+let readSeq = 0;
 
 function pick(): void {
   fileInput.value?.click();
@@ -24,13 +25,20 @@ function onFile(event: Event): void {
     error.value = t("tools.image-base64.invalid");
     return;
   }
+  if (file.size > IMAGE_LIMITS.compress) {
+    error.value = t("common.tool.tooLarge");
+    return;
+  }
   error.value = "";
+  const seq = ++readSeq;
   info.value = { name: file.name, type: imageTypeLabel(file), size: file.size };
   const reader = new FileReader();
   reader.onload = () => {
+    if (seq !== readSeq) return;
     dataUrl.value = typeof reader.result === "string" ? reader.result : "";
   };
   reader.onerror = () => {
+    if (seq !== readSeq) return;
     dataUrl.value = "";
     error.value = t("tools.image-base64.readError");
   };
@@ -38,6 +46,7 @@ function onFile(event: Event): void {
 }
 
 function clearAll(): void {
+  readSeq += 1;
   info.value = null;
   dataUrl.value = "";
   error.value = "";

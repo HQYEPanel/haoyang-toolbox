@@ -28,6 +28,7 @@ function stop(): void {
     /* already stopped */
   }
   srcRef?.disconnect();
+  gainRef?.disconnect();
   srcRef = null;
   gainRef = null;
   running.value = false;
