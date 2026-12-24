@@ -712,3 +712,27 @@ export {
   type MathQuizScore,
   type MultiplicationFact,
 } from "./math-practice";
+export {
+  EXERCISES,
+  EXERCISE_CATEGORIES,
+  caloriesBurned,
+  riceEquivalentGrams,
+  searchExercises,
+  type ExerciseCategory,
+  type ExerciseItem,
+} from "./exercise-calorie";
+export {
+  decimalToFraction,
+  fractionToDecimal,
+  parseRatio,
+  simplifyFraction,
+  splitByRatio,
+  type FractionValue,
+  type RatioShare,
+} from "./ratio-fraction";
+export {
+  computeStats,
+  parseNumberList,
+  type NumberListParse,
+  type StatsResult,
+} from "./stat-calc";

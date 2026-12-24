@@ -178,3 +178,10 @@ export {
   type SensitiveWord,
 } from "./sensitive";
 export { annotatePinyin, toRubyHtml, type RubyChar } from "./pinyin-ruby";
+export {
+  buildHtmlTable,
+  escapeHtmlText,
+  parseDelimited,
+  type HtmlTableOptions,
+} from "./html-table";
+export { integerToWords, usdToWords, type UsdWordsResult } from "./usd-words";

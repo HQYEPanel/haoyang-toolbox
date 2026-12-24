@@ -23,10 +23,13 @@ const pad = ref(2);
 const parsed = computed(() => parseBatchVariables(varsInput.value));
 
 const generated = computed<{ lines: string[]; error: string }>(() => {
+  if (!template.value.trim()) return { lines: [], error: "" };
+  const startText = String(start.value ?? "").trim();
+  const startValue = startText === "" ? undefined : Number(startText);
   try {
     return {
       lines: generateBatch(template.value, parsed.value.variables, {
-        start: Number(start.value),
+        start: startValue,
         pad: Number(pad.value),
       }),
       error: "",

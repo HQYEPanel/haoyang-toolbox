@@ -25,3 +25,14 @@ export {
   type KeywordStat,
 } from "./keyword-density";
 export { auditMeta, type AuditCheck, type AuditStatus, type MetaAuditResult } from "./meta-audit";
+export {
+  buildRobotsTxt,
+  normalizeRobotsPath,
+  normalizeUserAgent,
+  parsePathList,
+  parseSitemapList,
+  robotsPreset,
+  type RobotsConfig,
+  type RobotsGroup,
+  type RobotsPresetId,
+} from "./robots-txt";

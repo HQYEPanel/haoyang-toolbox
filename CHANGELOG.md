@@ -2,6 +2,50 @@
 
 （暂无）
 
+## [0.17.0] - 2026-12-24
+
+### 审计修复：第十五轮（批次 24 代码）与第十六轮（批次 25 代码）
+
+**第十五轮 · 批次 24**
+
+- `text-tools/sensitive.ts`：`findSensitiveHits` 原来先把整段文本 `toLowerCase()` 再按小写长度推进下标，遇到小写后码元长度变化的字符（如土耳其语 `İ` → `i̇`）会下标错位、命中区间切错原文；改为按原词长度截取原文再比较小写，并补回归测试。
+- `TextBatchTool.vue`：起始序号清空时 `Number("")` 得到 0 而非默认值 1；改为空值传 `undefined` 走默认从 1 开始；模板为空时不再执行生成，避免显示「超出上限」之类的误导错误。
+
+**第十六轮 · 批次 25**
+
+- `text-tools/usd-words.ts`：`integerToWords` 对 `NaN` / `Infinity` 会抛 `RangeError`、对 `-0.5` 会返回 `ZERO`，改为统一抛 `amount`；`parseAmount` 把前导零计入 15 位上限（`0000000000000001` 被误判为超限），先去前导零再校验。
+- `text-tools/html-table.ts`：`buildHtmlTable` 用展开参数逐行压入输出行，大 CSV（如 20 万行）会因参数过多栈溢出；改为循环 push 并补 20 万行用例。
+- `life-tools/ratio-fraction.ts`：`simplifyFraction` 只校验 `Number.isInteger`（允许超过 2^53 的不安全整数）、`fractionToDecimal` 在数值 ≥ 1e21 时 `toFixed` 返回指数形式、`splitByRatio` 未拦截超出安全整数的合计分值；统一改为 `Number.isSafeInteger` / 范围校验并抛 `fraction` / `total`。
+- `file-tools/rsa.ts`：`generateRsaKeyPair` 运行时未校验模数位数，传入 1024 等非法值会交给 WebCrypto；增加 2048 / 3072 / 4096 白名单校验，否则抛 `bits`。
+- `UsdWordsTool.vue`：清空金额时不再显示「金额无效」，改为空状态提示；`RatioFractionTool.vue` 分子分母改用 `Number.isSafeInteger` 校验。
+- `RobotsTxtTool.vue`：Crawl-delay 与 Sitemap 原用 `hy-form-row`（`align-items: flex-end`）导致 Crawl-delay 掉到 Sitemap 左下角，改用两列网格 `form-row-2`。
+
+### 新增：批次 25 · 对照 v8u8.com 补全的 10 个工具
+
+对照 <http://www.v8u8.com/> 首页 6 个分类共 311 个工具（学习词典 59、实用计算 69、站长工具 88、生活服务 55、健康生活 22、休闲娱乐 18），多数已有覆盖；补齐 10 个可纯本地实现的缺失项（均按公开功能描述用 TypeScript + Vue 独立实现，未复制其页面代码、样式、图标或数据文件）：**工具 325 → 335**（文本处理 41 → 43，文件与开发 91 → 92，生活计算 140 → 143，传统文化 8 → 11，SEO 与运营 5 → 6），zh-CN 文案 4109 → 4326，单元测试 540 → 558（73 → 78 个文件）。
+
+- **robots.txt 生成**（`robots-txt`）：可视化填写 User-agent、Allow / Disallow（每行一条，自动补前导 `/`，忽略空行与 `#` 注释）、Crawl-delay（仅接受正整数，非法值提示且不输出）、Sitemap（仅保留 `http(s)` 完整网址，非法地址提示已忽略）；内置 WordPress 推荐 / 允许全部抓取 / 禁止全部抓取三个预设，实时输出，可复制或下载 `robots.txt`。
+- **HTML 表格生成**（`html-table`）：粘贴 CSV / TSV / 分号分隔文本，自动识别分隔符，支持双引号转义与引号内换行；提供首行表头、单元格换行转 `<br>`、caption 与 class 选项，所有单元格与属性均经 HTML 转义（脚本标签不会执行），各行列数不一致时按最多列补空；实时预览、代码输出与 HTML 下载。
+- **美元金额大写**（`usd-words`）：美元金额转支票英文大写，同时给出单词写法（`… DOLLARS AND FORTY-FIVE CENTS`）与分数写法（`… AND 45/100 DOLLARS`）；`BigInt` 解析避免浮点误差，支持 `$`、千分位逗号、超过两位小数四舍五入并按需进位到美元，处理 DOLLAR / DOLLARS 与 CENT / CENTS 单复数，上限 999,999,999,999,999.99。
+- **生肖配对**（`zodiac-match`）：查询两个生肖之间的六合、三合、六冲、六害、相刑关系并给出说明，选项附带 1970–2026 中的参考年份，下方为五类关系完整速查表；附民俗娱乐参考声明与农历年近似说明。
+- **中国历史朝代顺序表**（`dynasties`）：26 条朝代与并立政权（夏至中华人民共和国，含春秋战国、三国、南北朝、五代十国、辽西夏金等）的起止年份（公元前带「前」、约数标注）、都城、今地与开国君主，支持按朝代名 / 都城 / 今地 / 君主搜索。
+- **少数民族分布表**（`ethnic-groups`）：55 个少数民族的主要分布地区（省级行政区），按民族名或地区搜索过滤。
+- **运动热量消耗计算**（`exercise-calorie`）：39 种常见运动（有氧、球类、力量、水上、舒缓 5 类）的 MET 值，按 `MET × 3.5 × 体重 ÷ 200 × 分钟` 估算消耗并折算米饭克数，支持中英文搜索与分类筛选，体重 10–400 kg、时长 1–1440 分钟校验。
+- **比例与分数计算**（`ratio-fraction`）：比例分配用最大余数法取整到分，各份合计精确等于总额；比例解析支持中英文冒号、逗号、顿号与空格；另有分数化简、分数转小数（最多 12 位、去尾零）与有限小数转最简分数（最多 10 位小数，拒绝循环小数）。
+- **统计计算器**（`stat-calc`）：一列数字（空白、逗号、中文逗号、分号分隔）的总和、平均数、中位数、下 / 上四分位数、极差、样本方差与标准差，无法识别的片段单独列出并忽略。
+- **RSA 加解密**（`rsa-crypt`）：浏览器 WebCrypto 生成 2048 / 3072 / 4096 位 RSA-OAEP（SHA-256）密钥对并导出 SPKI 公钥 / PKCS#8 私钥 PEM；公钥加密输出 Base64 密文、私钥解密还原 UTF-8 文本，实时显示明文字节与单次上限（190 / 318 / 446 字节），可一键把密文填入解密框。
+
+未复刻项：典籍 / 古诗 / 词典 / 歇后语等大文本内容库，装修与装修预算类计算器，百度 / 必应 / 神马推送与图床 / 网站缩略图（需第三方接口或外部服务），爬虫模拟抓取 / 网页头部信息 / 定时刷新（受浏览器跨域限制），OCR、录音、截屏，在线翻译、今日热榜、快递查询，以及心理量表与娱乐类（谜语、脑筋急转弯、读心术等）。
+
+### 工程与验证
+
+- 模块：`seo-tools` 新增 `robots-txt.ts`；`text-tools` 新增 `html-table.ts`、`usd-words.ts`；`culture-tools` 新增 `zodiac-match.ts`、`dynasties.ts`、`ethnic-groups.ts`；`life-tools` 新增 `exercise-calorie.ts`、`ratio-fraction.ts`、`stat-calc.ts`；`file-tools` 新增 `rsa.ts`（导出名 `rsaDerToPem` / `rsaPemToDer` 避免与证书模块重名）。
+- 组件：新增 `RobotsTxtTool`、`HtmlTableTool`、`UsdWordsTool`、`ZodiacMatchTool`、`DynastiesTool`、`EthnicGroupsTool`、`ExerciseCalorieTool`、`RatioFractionTool`、`StatCalcTool`、`RsaCryptTool`。
+- 三语：新增 zh-CN 文案 217 条，zh-TW 由简繁映射与术语表生成、en-US 同步，`pnpm check:i18n` 通过（4326 条 / 335 工具）。
+- 测试：新增 `batch25.test.ts`（seo / text / culture / life / file 各一份，共 18 个用例），全仓 540 → 558 用例 / 73 → 78 文件；`pnpm verify` 全绿。
+- E2E：新增 `.work/e2e_batch25.mjs` **11/11 通过**（含 robots 预设与 Sitemap 过滤、HTML 表格 XSS 转义、RSA 真生成密钥并往返加解密）；`e2e_batch24.mjs` 回归通过。
+- 版本号同步为 0.17.0。
+
 ## [0.16.0] - 2026-12-24
 
 ### 新增：批次 24 · 对照 toolshu.com 补全的另外 10 个工具

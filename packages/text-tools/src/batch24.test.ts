@@ -87,6 +87,11 @@ describe("sensitive word detection", () => {
     const lower = findSensitiveHits("成为vip会员", buildWordList("VIP", false));
     expect(lower).toHaveLength(1);
     expect(lower[0]).toMatchObject({ word: "VIP", start: 2, end: 5 });
+    // 小写后长度变化的字符（土耳其语 İ）不能造成下标错位
+    const turkish = findSensitiveHits("去İstanbul旅游", [{ word: "İstanbul", category: "custom" }]);
+    expect(turkish).toHaveLength(1);
+    expect(turkish[0]).toMatchObject({ word: "İstanbul", category: "custom", start: 1, end: 9 });
+    expect("去İstanbul旅游".slice(turkish[0]!.start, turkish[0]!.end)).toBe("İstanbul");
     expect(findSensitiveHits("", DEFAULT_SENSITIVE_WORDS)).toEqual([]);
   });
 });

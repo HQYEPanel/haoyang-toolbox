@@ -145,3 +145,26 @@ export {
   plainEventText,
   type OnThisDayEvent,
 } from "./onthisday";
+export {
+  ZODIAC_BRANCHES,
+  ZODIAC_KEYS,
+  ZODIAC_RELATION_GROUPS,
+  ZODIAC_RELATION_ORDER,
+  zodiacFromYear,
+  zodiacRelations,
+  type ZodiacKey,
+  type ZodiacRelationGroup,
+  type ZodiacRelationKey,
+} from "./zodiac-match";
+export {
+  DYNASTIES,
+  formatDynastyPeriod,
+  formatYear,
+  searchDynasties,
+  type Dynasty,
+} from "./dynasties";
+export {
+  MINORITY_GROUPS,
+  searchMinorities,
+  type MinorityGroup,
+} from "./ethnic-groups";

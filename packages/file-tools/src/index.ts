@@ -232,3 +232,13 @@ export {
   type ShortcutCategory,
   type ShortcutItem,
 } from "./win-shortcuts";
+export {
+  generateRsaKeyPair,
+  maxPlaintextBytes,
+  rsaDecrypt,
+  rsaDerToPem,
+  rsaEncrypt,
+  rsaPemToDer,
+  type RsaKeyPairPem,
+  type RsaModulusBits,
+} from "./rsa";

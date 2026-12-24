@@ -124,37 +124,43 @@ export function buildWordList(customText: string, useDefault = true): SensitiveW
   return list;
 }
 
+interface IndexedWord extends SensitiveWord {
+  lower: string;
+}
+
 /** 按首字符分组的匹配表（英文小写），每组内按词长降序，保证最长优先。 */
-function buildIndex(words: SensitiveWord[]): Map<string, SensitiveWord[]> {
-  const index = new Map<string, SensitiveWord[]>();
+function buildIndex(words: SensitiveWord[]): Map<string, IndexedWord[]> {
+  const index = new Map<string, IndexedWord[]>();
   for (const item of words) {
     const word = item.word.trim();
     if (!word) continue;
     const first = word[0]!.toLowerCase();
     const bucket = index.get(first) ?? [];
-    bucket.push({ word, category: item.category });
+    bucket.push({ word, category: item.category, lower: word.toLowerCase() });
     index.set(first, bucket);
   }
   for (const bucket of index.values()) bucket.sort((a, b) => b.word.length - a.word.length);
   return index;
 }
 
-/** 在文本中查找敏感词命中位置（互不重叠，按 start 升序）。 */
+/**
+ * 在文本中查找敏感词命中位置（互不重叠，按 start 升序）。
+ * 比较时按原词长度截取 text 再转小写，避免个别字符（如土耳其语 İ）小写后长度变化导致下标错位。
+ */
 export function findSensitiveHits(text: string, words: SensitiveWord[]): SensitiveHit[] {
   if (!text) return [];
   const index = buildIndex(words);
-  const lower = text.toLowerCase();
   const hits: SensitiveHit[] = [];
   let i = 0;
   while (i < text.length) {
-    const bucket = index.get(lower[i] ?? "");
+    const bucket = index.get((text[i] ?? "").toLowerCase());
     let matched = false;
     if (bucket) {
       for (const item of bucket) {
-        const needle = item.word.toLowerCase();
-        if (lower.startsWith(needle, i)) {
-          hits.push({ word: item.word, category: item.category, start: i, end: i + needle.length });
-          i += needle.length;
+        const len = item.word.length;
+        if (text.slice(i, i + len).toLowerCase() === item.lower) {
+          hits.push({ word: item.word, category: item.category, start: i, end: i + len });
+          i += len;
           matched = true;
           break;
         }
