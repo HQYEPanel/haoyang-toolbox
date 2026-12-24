@@ -12,6 +12,7 @@ const videoRef = ref<HTMLVideoElement | null>(null);
 
 let stream: MediaStream | null = null;
 let blob: Blob | null = null;
+let openSeq = 0;
 
 async function openCam(): Promise<void> {
   error.value = "";
@@ -19,16 +20,28 @@ async function openCam(): Promise<void> {
     error.value = t("tools.snapshot.unsupported");
     return;
   }
+  const seq = ++openSeq;
+  let next: MediaStream;
   try {
-    stream?.getTracks().forEach((track) => track.stop());
-    const next = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
-    stream = next;
-    if (videoRef.value) {
-      videoRef.value.srcObject = next;
-      await videoRef.value.play();
-    }
+    next = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
   } catch {
-    error.value = t("tools.snapshot.denied");
+    if (seq === openSeq) error.value = t("tools.snapshot.denied");
+    return;
+  }
+  if (seq !== openSeq) {
+    next.getTracks().forEach((track) => track.stop());
+    return;
+  }
+  stream?.getTracks().forEach((track) => track.stop());
+  stream = next;
+  const video = videoRef.value;
+  if (video) {
+    video.srcObject = next;
+    try {
+      await video.play();
+    } catch {
+      /* 自动播放被拦截时忽略，不影响后续手动截取 */
+    }
   }
 }
 
@@ -57,6 +70,7 @@ async function capture(): Promise<void> {
 }
 
 function closeCam(): void {
+  openSeq += 1;
   stream?.getTracks().forEach((track) => track.stop());
   stream = null;
   if (videoRef.value) videoRef.value.srcObject = null;

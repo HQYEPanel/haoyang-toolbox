@@ -70,7 +70,8 @@
       "rechoose": "Change image",
       "working": "Working…"
     },
-    "badImage": "Could not read this image."
+    "badImage": "Could not read this image.",
+    "tooLarge": "Image too large. Choose a smaller file."
   },
   "footer": {
     "license": "Web: AGPL-3.0 · Desktop: GPL-3.0 · Shared libraries: MIT",

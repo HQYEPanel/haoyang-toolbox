@@ -65,7 +65,11 @@ async function apply(): Promise<void> {
   mosaicImageData(pixels, rx, ry, rw, rh, Number(block.value));
   ctx.putImageData(pixels, 0, 0);
   error.value = "";
-  await refresh();
+  try {
+    await refresh();
+  } catch {
+    error.value = t("common.tool.crashed");
+  }
 }
 
 function clearAll(): void {

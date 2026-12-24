@@ -34,7 +34,7 @@ function paint(): void {
   error.value = "";
 }
 
-const { fileInput, image, error, pick, onFile, reset } = useImageTool({
+const { fileInput, image, error, pick, onFile, reset: resetImage } = useImageTool({
   limit: IMAGE_LIMITS.convert,
   tooLarge: () => t("tools.imgsplit.tooLarge"),
   bad: () => t("common.tool.badImage"),
@@ -45,6 +45,12 @@ const { fileInput, image, error, pick, onFile, reset } = useImageTool({
 });
 // 模板中的 ref="fileInput" 会写入这个 ref；这里显式引用一次，避免被判定为未使用
 void fileInput;
+
+function reset(): void {
+  tiles.value = [];
+  error.value = "";
+  resetImage();
+}
 
 watch([dir, count], paint);
 

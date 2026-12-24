@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { onBeforeUnmount, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { IMAGE_LIMITS, isImageFile, joinLayout } from "@haoyang/image-tools";
 import { canvasToBlob, loadImageFile, triggerDownload } from "./imageRuntime";
@@ -32,7 +32,10 @@ function reset(): void {
   clearPreview();
 }
 
+let paintSeq = 0;
+
 async function paint(): Promise<void> {
+  const seq = ++paintSeq;
   if (images.length === 0) return;
   const sizes = images.map((image) => ({
     width: image.naturalWidth || image.width,
@@ -50,6 +53,7 @@ async function paint(): Promise<void> {
     ctx.drawImage(images[index], rect.sx, rect.sy, rect.sw, rect.sh, rect.dx, rect.dy, rect.dw, rect.dh);
   });
   const next = await canvasToBlob(canvas, "image/png");
+  if (seq !== paintSeq) return;
   if (preview.value) URL.revokeObjectURL(preview.value);
   blob = next;
   preview.value = URL.createObjectURL(next);
@@ -86,8 +90,10 @@ function download(): void {
 }
 
 watch(dir, () => {
-  if (images.length) void paint();
+  if (images.length) void paint().catch(() => {});
 });
+
+onBeforeUnmount(clearPreview);
 </script>
 
 <template>

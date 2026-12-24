@@ -36,7 +36,10 @@ const { fileInput, image, preview, error, pick, onFile, download, reset, showBlo
 // 模板中的 ref="fileInput" 会写入这个 ref；这里显式引用一次，避免被判定为未使用
 void fileInput;
 
+let paintSeq = 0;
+
 async function paint(): Promise<void> {
+  const seq = ++paintSeq;
   const source = image.value;
   if (!source) return;
   const canvas = document.createElement("canvas");
@@ -46,7 +49,9 @@ async function paint(): Promise<void> {
   if (!ctx) return;
   ctx.filter = `brightness(${values.brightness}%) contrast(${values.contrast}%) saturate(${values.saturate}%) sepia(${values.sepia}%) invert(${values.invert}%) hue-rotate(${values.hue}deg)`;
   ctx.drawImage(source, 0, 0);
-  showBlob(await canvasToBlob(canvas, "image/png"));
+  const next = await canvasToBlob(canvas, "image/png");
+  if (seq !== paintSeq || !image.value) return;
+  showBlob(next);
 }
 
 function resetFilters(): void {
@@ -54,7 +59,7 @@ function resetFilters(): void {
 }
 
 watch(values, () => {
-  if (image.value) void paint();
+  if (image.value) void paint().catch(() => {});
 });
 </script>
 

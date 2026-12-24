@@ -19,13 +19,20 @@ const { fileInput, image, preview, error, pick, onFile, reset, showBlob } = useI
     showBlob(file);
     const W = loaded.naturalWidth || loaded.width;
     const H = loaded.naturalHeight || loaded.height;
+    if (!W || !H) {
+      error.value = t("tools.qrscan.empty");
+      return;
+    }
+    const scale = Math.min(1, 1200 / Math.max(W, H));
+    const tw = Math.max(1, Math.round(W * scale));
+    const th = Math.max(1, Math.round(H * scale));
     const canvas = document.createElement("canvas");
-    canvas.width = W;
-    canvas.height = H;
+    canvas.width = tw;
+    canvas.height = th;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    ctx.drawImage(loaded, 0, 0);
-    const pixels = ctx.getImageData(0, 0, W, H);
+    ctx.drawImage(loaded, 0, 0, tw, th);
+    const pixels = ctx.getImageData(0, 0, tw, th);
     const code = jsQR(pixels.data, pixels.width, pixels.height);
     if (code?.data) {
       result.value = code.data;

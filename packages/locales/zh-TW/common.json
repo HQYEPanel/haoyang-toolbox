@@ -70,7 +70,8 @@
       "rechoose": "更換圖片",
       "working": "處理中…"
     },
-    "badImage": "無法讀取這張圖片。"
+    "badImage": "無法讀取這張圖片。",
+    "tooLarge": "圖片過大，請選擇較小的檔案。"
   },
   "footer": {
     "license": "Web 端 AGPL-3.0 · 桌面端 GPL-3.0 · 公共庫 MIT",

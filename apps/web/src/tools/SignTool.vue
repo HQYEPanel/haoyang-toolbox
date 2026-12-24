@@ -106,7 +106,7 @@ async function download(): Promise<void> {
         <button id="sign-clear" type="button" class="hy-btn hy-btn--ghost" @click="clear">
           {{ t("common.tool.actions.clear") }}
         </button>
-        <button id="sign-download" type="button" class="hy-btn hy-btn--primary" @click="download">
+        <button id="sign-download" type="button" class="hy-btn hy-btn--primary" :disabled="!hasInk" @click="download">
           {{ t("common.tool.actions.download") }}
         </button>
       </div>

@@ -44,7 +44,10 @@ const { fileInput, image, preview, error, pick, onFile, download, reset, showBlo
 // 模板中的 ref="fileInput" 会写入这个 ref；这里显式引用一次，避免被判定为未使用
 void fileInput;
 
+let paintSeq = 0;
+
 async function paint(): Promise<void> {
+  const seq = ++paintSeq;
   const source = image.value;
   if (!source) return;
   const W = source.naturalWidth || source.width;
@@ -69,7 +72,9 @@ async function paint(): Promise<void> {
     ctx.clip();
   }
   ctx.drawImage(source, cx, cy, cw, ch, 0, 0, cw, ch);
-  showBlob(await canvasToBlob(canvas, "image/png"));
+  const next = await canvasToBlob(canvas, "image/png");
+  if (seq !== paintSeq || !image.value) return;
+  showBlob(next);
 }
 
 watch(aspect, (value) => {
@@ -90,11 +95,11 @@ watch(aspect, (value) => {
   y.value = String(Math.floor((H - ch) / 2));
   w.value = String(cw);
   h.value = String(ch);
-  void paint();
+  void paint().catch(() => {});
 });
 
 watch(circle, () => {
-  if (image.value) void paint();
+  if (image.value) void paint().catch(() => {});
 });
 </script>
 

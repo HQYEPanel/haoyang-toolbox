@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import { IMAGE_LIMITS, isImageFile } from "@haoyang/image-tools";
 import { loadImageFile, triggerDownload } from "./imageRuntime";
 
 const { t } = useI18n();
@@ -12,6 +13,7 @@ const size = ref("64");
 const bg = ref("#16baaa");
 const fg = ref("#ffffff");
 const preview = ref("");
+const error = ref("");
 
 const fileInput = ref<HTMLInputElement | null>(null);
 let image: HTMLImageElement | null = null;
@@ -64,6 +66,15 @@ function onFile(event: Event): void {
   const file = input.files?.[0];
   input.value = "";
   if (!file) return;
+  if (!isImageFile(file)) {
+    error.value = t("common.tool.badImage");
+    return;
+  }
+  if (file.size > IMAGE_LIMITS.convert) {
+    error.value = t("common.tool.tooLarge");
+    return;
+  }
+  error.value = "";
   void loadImageFile(file)
     .then((loaded) => {
       image = loaded;
@@ -71,12 +82,14 @@ function onFile(event: Event): void {
     })
     .catch(() => {
       image = null;
+      error.value = t("common.tool.badImage");
       paint();
     });
 }
 
 function clearImage(): void {
   image = null;
+  error.value = "";
   paint();
 }
 
@@ -126,6 +139,7 @@ function download(): void {
         <button type="button" class="hy-btn hy-btn--ghost" @click="choose">{{ t("common.tool.actions.choose") }}</button>
         <button type="button" class="hy-btn hy-btn--ghost" @click="clearImage">{{ t("common.tool.actions.clear") }}</button>
       </div>
+      <p v-if="error" class="hy-error" role="alert">{{ error }}</p>
     </section>
 
     <section class="hy-panel">

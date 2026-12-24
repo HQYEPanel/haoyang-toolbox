@@ -32,7 +32,10 @@ function revokePreview(): void {
   }
 }
 
+let renderSeq = 0;
+
 async function render(): Promise<void> {
+  const seq = ++renderSeq;
   const image = sourceImage.value;
   if (!image) return;
   const canvas = document.createElement("canvas");
@@ -48,6 +51,7 @@ async function render(): Promise<void> {
   const rawQuality = Number(quality.value);
   const q = Number.isFinite(rawQuality) ? Math.min(1, Math.max(0.4, rawQuality)) : 0.9;
   const blob = await canvasToBlob(canvas, format.value, q);
+  if (seq !== renderSeq || !sourceImage.value) return;
   revokePreview();
   preview.value = URL.createObjectURL(blob);
   hasOutput = true;
@@ -77,6 +81,7 @@ async function onFile(event: Event): Promise<void> {
 }
 
 function clearAll(): void {
+  renderSeq += 1;
   sourceImage.value = null;
   revokePreview();
   info.value = "";

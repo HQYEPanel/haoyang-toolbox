@@ -25,7 +25,10 @@ const { fileInput, image, preview, error, pick, onFile, download, reset, showBlo
 // 模板中的 ref="fileInput" 会写入这个 ref；这里显式引用一次，避免被判定为未使用
 void fileInput;
 
+let paintSeq = 0;
+
 async function paint(source: HTMLImageElement, nextW: number, nextH: number): Promise<void> {
+  const seq = ++paintSeq;
   const w = Math.max(1, Math.min(8000, Math.round(nextW)));
   const h = Math.max(1, Math.min(8000, Math.round(nextH)));
   const canvas = document.createElement("canvas");
@@ -36,7 +39,9 @@ async function paint(source: HTMLImageElement, nextW: number, nextH: number): Pr
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(source, 0, 0, w, h);
-  showBlob(await canvasToBlob(canvas, "image/jpeg", 0.92));
+  const next = await canvasToBlob(canvas, "image/jpeg", 0.92);
+  if (seq !== paintSeq || !image.value) return;
+  showBlob(next);
   width.value = String(w);
   height.value = String(h);
   info.value = `${source.naturalWidth || source.width}×${source.naturalHeight || source.height} → ${w}×${h}`;

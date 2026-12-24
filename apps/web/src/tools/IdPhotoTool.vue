@@ -26,7 +26,10 @@ const pixels = computed(() => {
   }
 });
 
+let paintSeq = 0;
+
 async function paint(): Promise<void> {
+  const seq = ++paintSeq;
   const source = image.value;
   const size = pixels.value.result;
   if (!source || !size) return;
@@ -41,7 +44,9 @@ async function paint(): Promise<void> {
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(source, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, canvas.width, canvas.height);
-  showBlob(await canvasToBlob(canvas, "image/jpeg", 0.92));
+  const next = await canvasToBlob(canvas, "image/jpeg", 0.92);
+  if (seq !== paintSeq || !image.value) return;
+  showBlob(next);
 }
 
 const { fileInput, image, preview, error, pick, onFile, download, reset, showBlob } = useImageTool({
@@ -56,7 +61,7 @@ const { fileInput, image, preview, error, pick, onFile, download, reset, showBlo
 void fileInput;
 
 watch([id, dpi, offset], () => {
-  if (image.value) void paint();
+  if (image.value) void paint().catch(() => {});
 });
 </script>
 

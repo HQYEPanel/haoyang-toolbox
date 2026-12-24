@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { CopyButton } from "@haoyang/ui";
 import { parseHexColor, rgbToHsl } from "@haoyang/file-tools";
@@ -75,6 +75,10 @@ function onPickClick(event: MouseEvent): void {
   hex.value = `#${[pix[0] ?? 0, pix[1] ?? 0, pix[2] ?? 0].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
   error.value = "";
 }
+
+onBeforeUnmount(() => {
+  if (preview.value) URL.revokeObjectURL(preview.value);
+});
 
 async function pickScreen(): Promise<void> {
   const Ctor = (window as unknown as { EyeDropper?: new () => { open: () => Promise<{ sRGBHex: string }> } }).EyeDropper;

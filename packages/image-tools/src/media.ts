@@ -88,7 +88,8 @@ export interface MosaicInput {
 
 /** 对像素缓冲的矩形区域做马赛克（块内取平均色）；原地修改并返回块边长。 */
 export function mosaicImageData(image: MosaicInput, x: number, y: number, w: number, h: number, block: number): number {
-  const bw = Math.max(4, Math.min(80, Math.round(block)));
+  const rawBlock = Math.round(block);
+  const bw = Number.isFinite(rawBlock) ? Math.max(4, Math.min(80, rawBlock)) : 4;
   const x0 = Math.max(0, Math.floor(Math.min(x, x + w)));
   const y0 = Math.max(0, Math.floor(Math.min(y, y + h)));
   const x1 = Math.min(image.width, Math.ceil(Math.max(x, x + w)));

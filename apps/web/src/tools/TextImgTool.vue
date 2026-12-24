@@ -2,8 +2,11 @@
 import { ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { wrapByMeasure } from "@haoyang/image-tools";
+import { triggerDownload } from "./imageRuntime";
 
 const { t } = useI18n();
+
+const MAX_HEIGHT = 12000;
 
 const text = ref("你好\n点开就能用");
 const preview = ref("");
@@ -19,13 +22,15 @@ function render(): void {
   ctx.font = font;
   const lines = wrapByMeasure((value) => ctx.measureText(value).width, text.value || " ", width - padding * 2);
   canvas.width = width;
-  canvas.height = Math.max(200, padding * 2 + Math.max(1, lines.length) * lineHeight);
+  const maxLines = Math.max(1, Math.floor((MAX_HEIGHT - padding * 2) / lineHeight));
+  const shown = lines.slice(0, maxLines);
+  canvas.height = Math.max(200, padding * 2 + Math.max(1, shown.length) * lineHeight);
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "#171717";
   ctx.font = font;
   ctx.textBaseline = "top";
-  lines.forEach((line, index) => ctx.fillText(line, padding, padding + index * lineHeight));
+  shown.forEach((line, index) => ctx.fillText(line, padding, padding + index * lineHeight));
   preview.value = canvas.toDataURL("image/png");
 }
 
@@ -33,10 +38,7 @@ watch(text, render, { immediate: true });
 
 function download(): void {
   if (!preview.value) return;
-  const link = document.createElement("a");
-  link.href = preview.value;
-  link.download = "text.png";
-  link.click();
+  triggerDownload(preview.value, "text.png");
 }
 </script>
 

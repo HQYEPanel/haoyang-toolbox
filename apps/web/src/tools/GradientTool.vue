@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { CopyButton } from "@haoyang/ui";
 import { gradientCss, gradientPoints } from "@haoyang/image-tools";
+import { triggerDownload } from "./imageRuntime";
 
 const { t } = useI18n();
 
@@ -44,10 +45,7 @@ function download(): void {
   fill.addColorStop(1, toHex.value);
   ctx.fillStyle = fill;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  const link = document.createElement("a");
-  link.href = canvas.toDataURL("image/png");
-  link.download = "gradient.png";
-  link.click();
+  triggerDownload(canvas.toDataURL("image/png"), "gradient.png");
 }
 </script>
 

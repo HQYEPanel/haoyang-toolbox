@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+### 修复：全仓审计（第六轮 · P2 第 1 组 canvas / 图片交互组件，v0.11.0 开发中）
+
+- 共性：图片工具的 `paint()` / `render()` 在拖动参数或快速操作时并发调用 `canvasToBlob`，完成顺序不定会显示中间参数的结果，且异常成为未处理拒绝 → 12 个组件（翻转 / 边框 / 圆角 / 滤镜 / 水印 / 裁剪 / 证件照 / 旋转 / 缩放 / 拼接 / 格式转换 / 压缩）加入自增序号丢弃过期结果、`watch` 回调捕获异常；`ImageConvertTool` / `ImageCompressTool` 的 `clearAll` 同步递增序号取消在途渲染。
+- `ImgGridTool` / `ImgSplitTool`：点「清空」只清图片，分块结果与下载入口仍保留 → 清空时一并清空 `tiles`（切割同时清错误提示）。
+- `ImgJoinTool` / `EyeDropTool`：预览 `blob:` URL 在组件卸载时未回收 → 补 `onBeforeUnmount` 释放。
+- `SnapshotTool`：连续点击「打开摄像头」时后到的 `getUserMedia` 覆盖前者而不停止旧流（摄像头灯常亮）；失败时旧流已被提前停止导致黑屏；`video.play()` 被自动播放策略拒绝会被当成「已拒绝权限」→ 用自增序号只接受最新一次打开、成功后停旧流、关闭时递增序号取消在途打开，并单独忽略 `play()` 拒绝。
+- `QrScanTool`：超大图片直接 `getImageData` 全尺寸解码占用数十 MB 且 `jsQR` 长时间阻塞 → 最长边超过 1200px 先等比缩小再解码；宽高为 0 时给出未识别提示。
+- `TextImgTool`：超长文本把画布高度拉到浏览器上限以上，预览变成空白 → 画布高度封顶 12000px（最多约 248 行）；下载改用统一 `triggerDownload`。`GradientTool` 下载同样统一。
+- `FaviconTool`：上传不做类型与大小校验，读取失败无提示 → 校验图片类型与大小（`common.tool.tooLarge`，三语新增 1 条通用文案）并显示错误，成功或清空后清除。
+- `SignTool`：空白画布也能点下载 → 未落笔时禁用下载按钮，清空后重新禁用。
+- `ImgMosaicTool`：`apply` 中 `refresh()` 失败会成为未处理拒绝 → 捕获并提示；`mosaicImageData` 对非有限 `block` 回退为最小块 4（原先 NaN 会直接跳过全部像素计算）。
+- 测试：`image-tools/audit.test.ts` 新增马赛克块大小用例 1 个（446 → 447）；新增无头 Chrome E2E `e2e_p2a.mjs` 6 项全过（九宫格 / 切割清空、图标非法上传与恢复、签名按钮禁用状态、长文本画布封顶）。
+- 回归：batch4 / 4b / 15 / 16 / 17 的图片功能检查全部通过（失败项仍为历史脚本写死的首页卡片数）。
+
 ### 修复：全仓审计（第五轮 · P1 第 3 组 text / culture / dev / net / seo，v0.11.0 开发中）
 
 - `text-tools`：`decodeHtml` 命名实体走对象索引，`&constructor;` / `&toString;` 命中原型属性被换成函数源码 → 改为 `hasOwnProperty` 判断，未知实体保留原样；`decodeUnicode` 的 `\u{110000}` 超范围转义抛 RangeError → 超出 0x10FFFF 保持原样；`wrapText` 对 NaN 宽度每段输出空行并丢正文 → 非有限宽度回退到最小 8；`punctToChinese` 不再把英文 `<` `>` 转成书名号（`a < b` 不再变成 `a 《 b`，`punctToEnglish` 方向不变）；清理 `kin.ts` 重复 reference 与 `ascii.ts` 重复注释。

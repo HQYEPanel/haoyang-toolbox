@@ -9,7 +9,7 @@ const { t } = useI18n();
 
 const tiles = ref<string[]>([]);
 
-const { fileInput, image, error, pick, onFile, reset } = useImageTool({
+const { fileInput, image, error, pick, onFile, reset: resetImage } = useImageTool({
   limit: IMAGE_LIMITS.convert,
   tooLarge: () => t("tools.imggrid.tooLarge"),
   bad: () => t("common.tool.badImage"),
@@ -30,6 +30,11 @@ const { fileInput, image, error, pick, onFile, reset } = useImageTool({
 });
 // 模板中的 ref="fileInput" 会写入这个 ref；这里显式引用一次，避免被判定为未使用
 void fileInput;
+
+function reset(): void {
+  tiles.value = [];
+  resetImage();
+}
 
 function downloadTile(url: string, index: number): void {
   triggerDownload(url, `grid-${index + 1}.png`);
