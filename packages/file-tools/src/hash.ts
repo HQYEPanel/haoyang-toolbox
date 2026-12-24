@@ -1,4 +1,4 @@
-import { md5, md5Bytes } from "./md5";
+import { md5Bytes } from "./md5";
 
 export interface HashResult {
   md5: string;
@@ -23,8 +23,7 @@ export async function hashBytes(data: Uint8Array): Promise<HashResult> {
   return { md5: md5Bytes(data), sha1: toHex(sha1), sha256: toHex(sha256), sha512: toHex(sha512) };
 }
 
-/** 同时计算文本的 MD5、SHA-1、SHA-256、SHA-512（SHA 系列使用 WebCrypto）。 */
+/** 同时计算文本的 MD5、SHA-1、SHA-256、SHA-512（文本按 UTF-8 编码，SHA 系列使用 WebCrypto）。 */
 export async function hashText(text: string): Promise<HashResult> {
-  const result = await hashBytes(encoder.encode(text));
-  return { ...result, md5: md5(text) };
+  return hashBytes(encoder.encode(text));
 }

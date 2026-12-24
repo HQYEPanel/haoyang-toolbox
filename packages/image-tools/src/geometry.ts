@@ -37,8 +37,8 @@ export interface ImageAspect {
 
 /** 计算图片宽高、化简比例与百万像素；非法尺寸回退为 1×1。 */
 export function imageAspect(width: number, height: number): ImageAspect {
-  const w = Number.isFinite(width) && width > 0 ? Math.round(width) : 1;
-  const h = Number.isFinite(height) && height > 0 ? Math.round(height) : 1;
+  const w = Number.isFinite(width) && width > 0 ? Math.max(1, Math.round(width)) : 1;
+  const h = Number.isFinite(height) && height > 0 ? Math.max(1, Math.round(height)) : 1;
   const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
   const g = gcd(w, h);
   return { width: w, height: h, mp: (w * h) / 1_000_000, ratio: `${w / g}:${h / g}` };

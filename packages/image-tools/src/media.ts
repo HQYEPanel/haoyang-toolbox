@@ -7,6 +7,7 @@ export type WifiAuth = "WPA" | "WEP" | "nopass";
 export function wifiQrPayload(ssid: string, password: string, auth: WifiAuth, hidden: boolean): string {
   const name = ssid.trim();
   if (!name) throw new Error("ssid");
+  if (auth !== "WPA" && auth !== "WEP" && auth !== "nopass") throw new Error("auth");
   if (auth !== "nopass" && !password) throw new Error("password");
   const escape = (value: string): string => value.replace(/([\\;,:"])/g, "\\$1");
   const parts = [`T:${auth}`, `S:${escape(name)}`];

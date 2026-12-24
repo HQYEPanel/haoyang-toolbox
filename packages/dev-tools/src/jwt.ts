@@ -6,8 +6,14 @@ function padBase64(value: string): string {
 }
 
 function decodePart(part: string): Record<string, unknown> {
-  const json = new TextDecoder().decode(Uint8Array.from(atob(padBase64(part)), (ch) => ch.charCodeAt(0)));
-  const parsed = JSON.parse(json) as unknown;
+  let parsed: unknown;
+  try {
+    const binary = atob(padBase64(part));
+    const json = new TextDecoder().decode(Uint8Array.from(binary, (ch) => ch.charCodeAt(0)));
+    parsed = JSON.parse(json) as unknown;
+  } catch {
+    throw new Error("invalid");
+  }
   if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
     throw new Error("invalid");
   }
@@ -17,6 +23,7 @@ function decodePart(part: string): Record<string, unknown> {
 function claimTime(value: unknown): string {
   if (typeof value !== "number" || !Number.isFinite(value)) return "";
   const ms = value > 1e12 ? value : value * 1000;
+  if (!Number.isFinite(ms) || Math.abs(ms) > 8.64e15) return "";
   return new Date(ms).toISOString();
 }
 

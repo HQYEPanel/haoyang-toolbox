@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+### 修复：全仓审计（第三轮 · P1 文件 / PDF / 图片 / 开发纯函数，v0.11.0 开发中）
+
+- `punycode`：`punycodeEncode` 用 `String.fromCharCode` 返回码点，非 BMP 字符（如 emoji）被截断成错误代理字符 → 改为 `String.fromCodePoint`，`😀`、`a😀b` 可正常编码与回解。
+- `cert`：OID 解码只按第一个字节拆 `40 * first + second`，首个子标识符为多字节（如 `2.999.3`）时解析错误 → 按 base-128 变长整数正确解码并导出 `decodeOidValue`；`parseAsn` 增加 64 层递归上限（深层 DER 不再栈溢出）；`pemToDer` 把 `atob` 的非法长度/填充错误统一为 `cert`。
+- `docx`：数字字符引用越界（如 `&#99999999;`）会让 `fromCodePoint` 抛 RangeError → 越界保留原样；解压后超过 64 MB 拒绝；zip / 解压原始异常统一映射为 `docx`。
+- `vcard`：值中的 `\r` 未归一，`\r\n` 会在名片中注入新行 → 先归一 `\r\n?` 再转义。
+- `jwt`：非法 Base64 / JSON 的 `atob`、`JSON.parse` 错误统一为 `invalid`；`exp` 等时间戳超出 Date 范围（±8.64e15 ms）返回空串而不是抛 RangeError。
+- `json-ts`：可选属性判断用 `in`，键名为 `toString` 等原型属性时不会标 `?` → 改用 `hasOwnProperty.call`。
+- `image-tools`：`imageAspect` 对 (0, 0.5) 的正数宽高四舍五入成 0（比例出现 `0:1`）→ 至少为 1；`wifiQrPayload` 增加非法 `auth` 校验。
+- `pdf-tools`：`stampPageNumbers` 在 `start ≠ 1` 时总数仍写实际页数（起始 5、共 3 页显示 `5 / 3`）→ 总数改为 `start + pages.length - 1`。
+- `file-tools/hash`：`hashText` 重复计算一次 MD5 → 直接复用 `hashBytes`。
+- 测试：新增 `file-tools` / `image-tools` / `pdf-tools` 的 `audit.test.ts` 并扩充 `dev-tools` 审计测试，共 +11 个用例（57 → 60 个测试文件，418 → 429 个用例）；`pnpm verify` 全绿。
+- 回归：无头 Chrome 重跑 batch4 / 4b / 4c / 14 / 15 / 17 的功能检查全部通过（仅历史脚本写死首页卡片数过时）；`.work/e2e_batch4c.mjs` 的 `@cantoo/pdf-lib` 解析路径改到 `packages/pdf-tools`（该依赖已从 `apps/web` 移除）。
+
 ### 修复：全仓审计（第二轮，v0.11.0 开发中）
 
 - 正确性修复：`evalMath` 科学计数法指数被尾零正则截断（如 `1e20` 显示成 `1e+2`）；按入职日期算年假在整周年日少算一天（满 1 年算出 0.999 年、0 天）；`numberToChinese(1e12)` 输出「undefined 千亿」（上限改为严格小于 1 万亿）；`yearsOfShengxiao` 对较小基准年会返回负数年份；`weatherTheme` 把 80–82 阵雨归为 snow；`parseIpv4` 接受空段与指数写法（`1..2.3`、`1e2.1.1.1`）；15 位身份证 00–29 年误判为 2000 年后；`luhnOk` 对空串返回 true；`ipv4InCidr` 未校验 IP 字面量；`calcTqhk` 对非数字 `prepayAmount` 产出 NaN；`calcAnnualTax` / `calcRetirement` / `hasHolidayData` 用 `in` 触发原型链属性；`stripHtml` 双重解码实体且超范围数字实体抛 RangeError；`toSlug` 180 字截断后遗留尾随连字符；`normalizeEmail` 接受多个 @ 或制表符；`formatXml` 会把注释 / CDATA 中的 > < 截断；节气函数对 NaN / 非法日期输入缺少校验。

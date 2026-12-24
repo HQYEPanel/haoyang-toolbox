@@ -106,7 +106,7 @@ export async function stampPageNumbers(
   const size = 11;
   pages.forEach((page, index) => {
     const n = start + index;
-    const label = opts.withTotal ? `${n} / ${pages.length}` : String(n);
+    const label = opts.withTotal ? `${n} / ${start + pages.length - 1}` : String(n);
     const { width, height } = page.getSize();
     const textW = font.widthOfTextAtSize(label, size);
     let x = (width - textW) / 2;

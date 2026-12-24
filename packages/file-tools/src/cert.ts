@@ -38,7 +38,8 @@ function readLength(bytes: Uint8Array, offset: number): { length: number; next: 
   return { length, next: offset + 1 + count };
 }
 
-function parseAsn(bytes: Uint8Array, offset: number, limit: number): { node: Asn; next: number } {
+function parseAsn(bytes: Uint8Array, offset: number, limit: number, depth = 0): { node: Asn; next: number } {
+  if (depth > 64) throw new Error("cert");
   if (offset >= limit) throw new Error("cert");
   const tag = bytes[offset] ?? 0;
   const { length, next } = readLength(bytes, offset + 1);
@@ -48,7 +49,7 @@ function parseAsn(bytes: Uint8Array, offset: number, limit: number): { node: Asn
   if ((tag & 0x20) === 0x20) {
     let cursor = next;
     while (cursor < end) {
-      const child = parseAsn(bytes, cursor, end);
+      const child = parseAsn(bytes, cursor, end, depth + 1);
       children.push(child.node);
       cursor = child.next;
     }
@@ -68,19 +69,34 @@ function decodeValue(bytes: Uint8Array, node: Asn): string {
   return ascii(bytes, node.start, node.end);
 }
 
-function decodeOid(bytes: Uint8Array, node: Asn): string {
-  const first = bytes[node.start] ?? 0;
-  const parts = [Math.floor(first / 40), first % 40];
+/** 解码 OID 内容字节：首个子标识符是 base-128 变长整数（40 * first + second），其余按段解码。 */
+export function decodeOidValue(content: Uint8Array): string {
+  if (content.length === 0) return "";
+  let index = 0;
+  let combined = 0;
+  while (index < content.length) {
+    const byte = content[index]!;
+    combined = combined * 128 + (byte & 0x7f);
+    index += 1;
+    if ((byte & 0x80) === 0) break;
+  }
+  const first = combined < 40 ? 0 : combined < 80 ? 1 : 2;
+  const parts = [first, combined - first * 40];
   let value = 0;
-  for (let i = node.start + 1; i < node.end; i += 1) {
-    const byte = bytes[i] ?? 0;
-    value = (value << 7) | (byte & 0x7f);
+  while (index < content.length) {
+    const byte = content[index]!;
+    value = value * 128 + (byte & 0x7f);
+    index += 1;
     if ((byte & 0x80) === 0) {
       parts.push(value);
       value = 0;
     }
   }
   return parts.join(".");
+}
+
+function decodeOid(bytes: Uint8Array, node: Asn): string {
+  return decodeOidValue(bytes.subarray(node.start, node.end));
 }
 
 function nameText(bytes: Uint8Array, name: Asn): string {
@@ -120,7 +136,12 @@ export function pemToDer(raw: string): Uint8Array {
     .replace(/-----END [^-]+-----/g, "")
     .replace(/\s+/g, "");
   if (!body || body.length > 100_000 || !/^[A-Za-z0-9+/=]+$/.test(body)) throw new Error("cert");
-  const binary = atob(body);
+  let binary: string;
+  try {
+    binary = atob(body);
+  } catch {
+    throw new Error("cert");
+  }
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
   return bytes;

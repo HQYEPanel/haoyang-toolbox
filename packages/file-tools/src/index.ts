@@ -124,7 +124,7 @@ export {
 export { domainToAscii, domainToUnicode, punycodeDecode, punycodeEncode } from "./punycode";
 export { DEFAULT_MASK_TYPES, maskText, type MaskTypes } from "./text-mask";
 export { lookupMacVendor, normalizeMac, ouiCount } from "./mac-oui";
-export { derToPem, pemToDer, readCertificate, type CertificateInfo } from "./cert";
+export { decodeOidValue, derToPem, pemToDer, readCertificate, type CertificateInfo } from "./cert";
 export { docxPlainText, docxXmlToText } from "./docx";
 
 export { crc32, zipStore, type ZipEntry } from "./zip-write";

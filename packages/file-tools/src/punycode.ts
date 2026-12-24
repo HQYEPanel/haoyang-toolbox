@@ -74,7 +74,7 @@ export function punycodeEncode(input: string) {
     delta += 1;
     n += 1;
   }
-  return String.fromCharCode(...output);
+  return String.fromCodePoint(...output);
 }
 
 export function punycodeDecode(input: string) {

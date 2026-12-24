@@ -65,7 +65,7 @@ function mergeObjects(items: Record<string, unknown>[], hint: string, depth: num
   const body: string[] = [];
   const signatureParts: string[] = [];
   for (const [key, types] of keyTypes) {
-    const optional = items.some((item) => !(key in item));
+    const optional = items.some((item) => !Object.prototype.hasOwnProperty.call(item, key));
     const expr = union(types);
     signatureParts.push(`${key}${optional ? "?" : ""}:${expr}`);
     const safeKey = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(key) ? key : JSON.stringify(key);

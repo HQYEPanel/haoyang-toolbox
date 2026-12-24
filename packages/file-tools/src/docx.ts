@@ -18,7 +18,9 @@ async function inflateRaw(bytes: Uint8Array): Promise<Uint8Array> {
   const copy = new ArrayBuffer(bytes.byteLength);
   new Uint8Array(copy).set(bytes);
   const stream = new Blob([copy]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  const out = new Uint8Array(await new Response(stream).arrayBuffer());
+  if (out.length > 64 * 1024 * 1024) throw new Error("docx");
+  return out;
 }
 
 /** 按 zip 中央目录找到指定条目并解压（支持 store 与 deflate）；找不到或无 EOCD 抛 "docx"。 */
@@ -61,7 +63,10 @@ function decodeXml(text: string): string {
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
+    .replace(/&#(\d+);/g, (match: string, code: string) => {
+      const value = Number(code);
+      return Number.isFinite(value) && value >= 0 && value <= 0x10ffff ? String.fromCodePoint(value) : match;
+    })
     .replace(/&amp;/g, "&");
 }
 
@@ -81,6 +86,12 @@ export function docxXmlToText(xml: string): string {
 
 /** 读取 .docx 的 ArrayBuffer 并返回正文纯文本；不是合法 zip、缺少 document.xml 或正文为空时抛 "docx"。 */
 export async function docxPlainText(buffer: ArrayBuffer): Promise<string> {
-  const xmlBytes = await zipEntry(new Uint8Array(buffer), "word/document.xml");
+  let xmlBytes: Uint8Array;
+  try {
+    xmlBytes = await zipEntry(new Uint8Array(buffer), "word/document.xml");
+  } catch (error) {
+    if (error instanceof Error && error.message === "docx") throw error;
+    throw new Error("docx");
+  }
   return docxXmlToText(new TextDecoder().decode(xmlBytes));
 }

@@ -1,7 +1,12 @@
 /** vCard 3.0 电子名片文本生成（纯本地，不查询号码、不上传）。 */
 
 function escapeVcard(value: string): string {
-  return value.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+  return value
+    .replace(/\r\n?/g, "\n")
+    .replace(/\\/g, "\\\\")
+    .replace(/\n/g, "\\n")
+    .replace(/,/g, "\\,")
+    .replace(/;/g, "\\;");
 }
 
 /** 生成 vCard 3.0 文本（CRLF 换行）；姓名为空抛 "empty"，其余字段为空时省略。 */
