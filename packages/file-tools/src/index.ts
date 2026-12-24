@@ -201,3 +201,34 @@ export {
   type SseParser,
   type SsePending,
 } from "./sse";
+export {
+  calcCps,
+  createMoveTracker,
+  doubleClickGap,
+  mouseButtonName,
+  type MouseButtonName,
+  type MoveSnapshot,
+  type MoveTracker,
+} from "./mouse";
+export {
+  SCREEN_PATTERNS,
+  patternBackground,
+  stepPattern,
+  type ScreenPattern,
+  type ScreenPatternId,
+} from "./screen-test";
+export {
+  clipboardSnippet,
+  clipboardTextStats,
+  pickClipboardKind,
+  type ClipboardItemKind,
+  type ClipboardTextStats,
+} from "./clipboard";
+export {
+  SHORTCUT_CATEGORIES,
+  WIN_SHORTCUTS,
+  searchShortcuts,
+  shortcutKeyTokens,
+  type ShortcutCategory,
+  type ShortcutItem,
+} from "./win-shortcuts";

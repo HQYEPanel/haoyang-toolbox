@@ -155,3 +155,26 @@ export {
   type TextEffect,
 } from "./effects";
 export { htmlToMarkdown, markdownToHtml } from "./html-markdown";
+export {
+  batchCombinationCount,
+  extractTemplateVariables,
+  generateBatch,
+  parseBatchVariables,
+  type BatchOptions,
+  type BatchParseResult,
+  type BatchVariable,
+} from "./batch-text";
+export {
+  DEFAULT_SENSITIVE_WORDS,
+  SENSITIVE_CATEGORIES,
+  buildWordList,
+  findSensitiveHits,
+  markSensitiveSegments,
+  summarizeSensitiveHits,
+  type SensitiveCategory,
+  type SensitiveHit,
+  type SensitiveSegment,
+  type SensitiveSummary,
+  type SensitiveWord,
+} from "./sensitive";
+export { annotatePinyin, toRubyHtml, type RubyChar } from "./pinyin-ruby";

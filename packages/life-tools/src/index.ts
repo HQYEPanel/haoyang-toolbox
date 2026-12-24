@@ -680,3 +680,35 @@ export {
   type PlatePalette,
   type PlateScore,
 } from "./color-blind";
+export {
+  FOODS,
+  FOOD_CATEGORIES,
+  nutritionFor,
+  searchFoods,
+  type FoodCategory,
+  type FoodItem,
+  type FoodNutrition,
+} from "./food";
+export {
+  GARBAGE_CATEGORIES,
+  GARBAGE_ITEMS,
+  randomGarbage,
+  searchGarbage,
+  type GarbageCategory,
+  type GarbageItem,
+} from "./garbage";
+export {
+  MATH_MAX_OPTIONS,
+  MATH_OPS,
+  MULTIPLICATION_TABLE,
+  checkMathAnswer,
+  generateQuestion,
+  generateQuiz,
+  multiplicationRow,
+  normalizeMathInput,
+  scoreMathQuiz,
+  type MathOp,
+  type MathQuestion,
+  type MathQuizScore,
+  type MultiplicationFact,
+} from "./math-practice";
