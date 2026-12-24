@@ -64,7 +64,7 @@
 - 农历干支沿用 tyme4ts 口径：年干支以立春为界（例如 2025-01-29 春节当天 `lunarText` 为乙巳年正月初一，而 `getYearSixtyCycle` 仍为甲辰、生肖龙），与旧站展示完全一致；界面保留“月份以历法库为准”的提示。
 - 按需加载体积变大（gzip）：简繁 45.6 KB、农历 73.7 KB、拼音 142.8 KB；仅在打开对应工具时加载，首页主包仍约 74.4 KB（gzip）。
 
-## 3.1 批次 2（v0.3.0，已完成 14 个）
+### 3.1 批次 2（v0.3.0，已完成 14 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 新增能力 |
 |---|---|---|---|
@@ -106,7 +106,7 @@
 - 无头 Chrome 交互验收 **16/16 通过**：首页 36 张卡片（33 可用 + 3 规划）、搜索 `markdown` 命中 2 个、大小写、命名、行处理、提取邮箱/网址、折行、标点、表格转 Markdown、Markdown 预览（含 `<script>` 被转义且不生成 script 节点）、JSON 转 TS、CSV→JSON、JWT 解析（`HS256` 与 `exp` 时间）、YAML→JSON、SQL 格式化、Cron 10 条执行时间与非法表达式报错。
 - 体积：首页主包 221.3 KB（gzip 79.7 KB，较上批 +5 KB，来自目录与三语文案）；新增 dev 工具共享按需分包约 420.8 KB（gzip 122.7 KB，含 js-yaml / sql-formatter / cron-parser），只在打开这些工具时加载；其余新工具分包各 1–4.4 KB。
 
-## 3.2 批次 3（v0.4.0，已完成 14 个）
+### 3.2 批次 3（v0.4.0，已完成 14 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 新增能力 |
 |---|---|---|---|
@@ -147,7 +147,7 @@
 - 无头 Chrome 交互验收 **16/16 通过**：首页 50 张卡片（47 可用 + 3 规划）、搜索 IPv6、进制换算与非法输入、2 GB 字节换算、#ff0000 颜色转换、AES 加密→解密回环与缺密码提示、HMAC 与 `node:crypto` 一致、5 个合法 ULID、TOTP 6 位口令 + otpauth + 更换密钥、IP 双向转换、子网 /24 与非法输入、CIDR 展开 4 段与倒序报错、ULA 重新生成、MAC 合法性、端口范围、Basic ASCII / UTF-8 头。
 - 体积：首页主包 233.1 KB（gzip 83.6 KB，较上批 +3.9 KB，来自目录与三语文案）；新工具分包均 1–4 KB，无新增重型依赖。
 
-## 3.3 批次 4a · 图片处理（v0.5.0 开发中，已完成 8 个）
+### 3.3 批次 4a · 图片处理（v0.5.0 开发中，已完成 8 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 新增能力 |
 |---|---|---|---|
@@ -182,7 +182,7 @@
 
 剩余（批次 4b，待后续）：PDF 系列（pdfmerge、pdfsplit、imgtopdf、pdfimg、pdfpage、pdfturn、pdfmark、pdfpass、pdftxt、txtpdf）、二维码 / 条码（qr、qrscan、wifiqr、barcode）、EXIF（exif）、水印（watermark）、拼接 / 切图（imgjoin、imggrid、imgsplit）、证件照（idphoto）、打码（imgmosaic）、文字图（textimg）、支付码（payqr）等，需要引入 `pdf-lib`、`pdfjs-dist`、`jsqr`、`jsbarcode`、`exifr` 等宽松许可依赖。
 
-## 3.4 批次 4b-1 · 媒体工具（v0.6.0 开发中，已完成 11 个）
+### 3.4 批次 4b-1 · 媒体工具（v0.6.0 开发中，已完成 11 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 新增能力 |
 |---|---|---|---|
@@ -222,7 +222,7 @@
 - 无头 Chrome 真实交互验收 **14/14 通过**：首页 69 张卡片（66 可用 + 3 规划）、二维码生成 PNG（533px）、Wi-Fi 载荷与二维码、上传刚生成的二维码识别回原链接、条形码 SVG（44 段）、EAN-13 合法 / 非法输入、水印预览、EXIF 解析或空提示、九宫格 9 张、两张图拼接、长图 3 → 4 张、打码连续两次、证件照 295×413。
 - 体积：首页主包 254.8 KB（gzip 89.9 KB）；按需分包：`QrTool` 2.2 KB、`WifiQrTool` 3.6 KB、`WatermarkTool` 4.1 KB、`BarcodeTool` 65.8 KB（gzip 12.5 KB）、`QrScanTool` 132.3 KB（gzip 48.7 KB）。
 
-## 3.5 批次 4b-2 · PDF 工具（v0.7.0 开发中，已完成 10 个）
+### 3.5 批次 4b-2 · PDF 工具（v0.7.0 开发中，已完成 10 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 新增能力 |
 |---|---|---|---|
@@ -261,7 +261,7 @@
 
 剩余（批次 5 起）：生活计算 / 财税 / 农历扩展（loan、tax、compound、社保公积金、almanac、jieqi、ganzhi、workday 等）、联网查询类（部分本地校验可纯前端：idcard、bankcard、usci、plate、isbn、vin、ean、imei、fapiao、adcode、hanzi、hotline、macoui、areacode、zip 等）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask）、趣味类（22 个），以及目录 / admin / pay 不并入。
 
-## 3.6 批次 5 · 生活计算（v0.8.0 开发中，已完成 15 个）
+### 3.6 批次 5 · 生活计算（v0.8.0 开发中，已完成 15 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 公式 |
 |---|---|---|---|
@@ -303,7 +303,7 @@
 
 剩余（批次 6 起）：财税 / 社保公积金（tax、vat、gjj、shebao、taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu 等，公式需逐项复核）、农历扩展（jieqi、ganzhi、shengxiao、lunar、almanac、holiday、workday、buqi、xianxing）、联网查询类（部分本地校验可纯前端：idcard、bankcard、usci、plate、isbn、vin、ean、imei、fapiao、adcode、hanzi、hotline、macoui、areacode、zip 等）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask）、趣味类（22 个）、更多生活工具（datecalc、weeknum、timezone、water、sleep、steps、gpa、shoesize、unitprice、numfmt 等）；目录 / admin / pay 不并入。
 
-## 3.7 批次 6 · 本地校验与节气（v0.9.0 开发中，已完成 8 个）
+### 3.7 批次 6 · 本地校验与节气（v0.9.0 开发中，已完成 8 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -339,7 +339,7 @@
 
 剩余（约 189 个）：财税 / 社保公积金（vat、gjj、shebao、taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu 等）、农历扩展（ganzhi、shengxiao、lunar、almanac、holiday、workday、buqi、xianxing）、更多生活计算（datecalc、weeknum、timezone、water、sleep、steps、gpa、shoesize、unitprice、numfmt、bjtime、coord、lorem、slugify、roman、contrast、nato、binary、mime、keycode、useragent、utm 等）、联网查询类（whois、dns、http、icp、phone、zip、areacode、macoui、pubdns、iptoolbox、onthisday、kuaidi、travelid、hotline、chengyu、fapiao、adcode、hanzi、weather、ip、fx、dog、cat、bingpic 等，需桌面端或可选本地服务）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask）、趣味类 22 个；目录 / admin / pay 不并入。
 
-## 3.8 批次 7 · 财税、干支生肖与更多生活计算（v0.10.0 开发中，已完成 15 个）
+### 3.8 批次 7 · 财税、干支生肖与更多生活计算（v0.10.0 开发中，已完成 15 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 公式 |
 |---|---|---|---|
@@ -384,7 +384,7 @@
 
 剩余（174 个）：财税其余（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、pp 等）、农历扩展（lunar、almanac、holiday、workday、buqi、xianxing、cnnum、cnunit 等）、更多生活（bjtime、coord、timezone 扩展、sleep/steps 已做、gpa 已做、shoesize 已做、unit 扩展、odds 等）、实用小工具（lorem、slugify、roman、contrast、nato、binary、mime、emailnorm、obfuscate、eta、listconv、keycode、useragent、meta、safelink、codepoint、device、utm、findrep、token、palette、aspect、htmlstrip、wordfreq、until、worldclock、mailto、untrack、vcard、ics、pomodoro 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余 13 个、趣味类 22 个；目录 / admin / pay 不并入。
 
-## 3.9 批次 8 · 农历扩展、日期工具与中文小工具（v0.10.0 开发中，已完成 12 个）
+### 3.9 批次 8 · 农历扩展、日期工具与中文小工具（v0.10.0 开发中，已完成 12 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -428,7 +428,7 @@
 
 剩余（162 个）：财税其余（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、pp 等）、农历扩展剩余（lunar 旧版、buqi 经济补偿金等）、更多生活（coord、odds、unit 扩展等）、实用小工具（lorem、slugify、roman、contrast、nato、binary、mime、emailnorm、obfuscate、eta、listconv、keycode、useragent、meta、safelink、codepoint、device、utm、findrep、token、palette、aspect、htmlstrip、wordfreq、until、mailto、untrack、vcard、pomodoro 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余 13 个、趣味类 21 个；目录 / admin / pay 不并入。
 
-## 3.10 批次 9 · 实用小工具、文本与 SEO 标签（v0.10.0 开发中，已完成 16 个）
+### 3.10 批次 9 · 实用小工具、文本与 SEO 标签（v0.10.0 开发中，已完成 16 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -482,7 +482,7 @@
 
 剩余（146 个）：财税其余（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、pp 等）、农历扩展剩余（lunar 旧版、buqi 经济补偿金等）、更多生活（coord、odds、unit 扩展等）、实用小工具（findrep、token、palette、wordfreq、until、safelink、device、utm、mailto、untrack、vcard、pomodoro 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余 13 个、趣味类 21 个；目录 / admin / pay 不并入。
 
-## 3.11 批次 10 · 实用小工具、链接、时间与补遗（v0.10.0 开发中，已完成 15 个）
+### 3.11 批次 10 · 实用小工具、链接、时间与补遗（v0.10.0 开发中，已完成 15 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -533,7 +533,7 @@
 
 剩余（130 个待迁移，另 2 个不单独并入：`findrep` 已覆盖、`payqr` 需服务端短链）：财税与劳动（taxfull、bonus、otpay、courtfee、yinhuashui、qishui、cunkuan、shoufu、insure、installment、wage、leave、retire、gouzhishui、tqhk、nianjia、yanglao、jingye、jiaqi、shiyongqi、lunar 旧版等）、更多生活计算（houseshare、blood、heartrate、powerbill、parcel、shift、parking、lease、trip、acsize、tile、recipe、paint、curtain、wallpaper、wind、dew、heat、goal、luggage、due、kin、gas 等）、实用小工具（timer、stopwatch、emoji、typing、reaction、wheel、gradient、favicon、metro、noise、draw、sign、morse、piano、speech、lucky、hitokoto、ascii 等）、联网查询类（26+ 个，需桌面端或本地服务）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask、punycode 等）、趣味类 21 个；目录 / admin / pay 不并入。
 
-## 3.12 批次 11 · 财税劳动、贷款储蓄与法律估算（v0.10.0 开发中，已完成 18 个）
+### 3.12 批次 11 · 财税劳动、贷款储蓄与法律估算（v0.10.0 开发中，已完成 18 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -584,7 +584,7 @@
 
 剩余（111 个待迁移，另 2 个已覆盖：`findrep` → `text-replace`、`leave` → `nianjia`；`payqr` 需服务端短链）：更多生活计算（houseshare、blood、heartrate、powerbill、parcel、shift、parking、lease、trip、acsize、tile、recipe、heat、wind、dew、goal、curtain、wallpaper、onerm、stats、splitpct、luggage、due、kin、ovul、gas、fuel、cash、papersize、fontsize、worktime、jiaqi、contrast、passcheck、wordcount、calc、symbols、gradient）与实用小工具（timer、stopwatch、emoji、typing、reaction、wheel、favicon、metro、noise、draw、sign、ascii、piano、speech、morse、lucky、hitokoto、article、randcolor、randnum、textimg、idbg、svgph、lunar 旧版、cert、docx、payqr 等）、联网查询类 26+（需桌面端或本地服务）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask、punycode 等）、趣味类。目录 / admin / pay 不并入。
 
-## 3.13 批次 12 · 生活杂项估算（v0.10.0 开发中，已完成 16 个）
+### 3.13 批次 12 · 生活杂项估算（v0.10.0 开发中，已完成 16 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -628,7 +628,7 @@
 
 剩余（95 个待迁移，另 2 个已覆盖：`findrep` → `text-replace`、`leave` → `nianjia`；`payqr` 需服务端短链）：更多生活计算（curtain、wallpaper、onerm、stats、splitpct、luggage、due、kin、heartrate、worktime、cash、papersize、fontsize、ruler、fuel、jiaqi、contrast、passcheck、wordcount、calc、symbols、gradient 等）、实用小工具（timer、stopwatch、emoji、typing、reaction、wheel、favicon、metro、noise、draw、sign、ascii、piano、speech、morse、lucky、hitokoto、article、randcolor、randnum、textimg、idbg、svgph、lunar 旧版、cert、docx 等）、联网查询类 26+（需桌面端或本地服务）、开发辅助剩余（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask、punycode 等）、趣味类。目录 / admin / pay 不并入。
 
-## 3.14 批次 13 · 生活小工具、纸张与文本统计（v0.10.0 开发中，已完成 16 个）
+### 3.14 批次 13 · 生活小工具、纸张与文本统计（v0.10.0 开发中，已完成 16 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -673,7 +673,7 @@
 
 剩余（79 个待迁移，另 2 个已覆盖：`findrep` → `text-replace`、`leave` → `nianjia`；`payqr` 需服务端短链）：联网与查询类 26+（weather、ip、fx、dog、cat、bingpic、whois、dns、http、icp、phone、zip、areacode、macoui、pubdns、iptoolbox、ean、imei、onthisday、kuaidi、travelid、hotline、chengyu、fapiao、adcode、hanzi 等）、实用小工具（img64、symbols、calc、svgph、lunar 旧版、textimg、idbg、gradient、favicon、sign、eyedrop、fontsize、ruler、snapshot、shift、paint、cert、docx 等）、开发辅助（decode、base64、json、js、css、html、filehash、chmod、urlparse、xml、jsondiff、crongen、mask、punycode 等）、趣味类（stopwatch、timer、emoji、typing、reaction、wheel、metro、noise、draw、article、ascii、piano、speech、morse、lucky、hitokoto、record、randcolor、randnum 等）。目录 / admin / pay 不并入。
 
-## 3.15 批次 14 · 字号权限、脱敏与随机小工具（v0.10.0 开发中，已完成 8 个）
+### 3.15 批次 14 · 字号权限、脱敏与随机小工具（v0.10.0 开发中，已完成 8 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -702,7 +702,7 @@
 
 剩余 71 个：开发辅助（calc、xml、jsondiff、crongen、morse、symbols、emoji、filehash 等），图片 / 画布（svgph、gradient、favicon、textimg、idbg、sign、draw、ruler、eyedrop、snapshot、record），音频 / 互动（stopwatch、timer、typing、reaction、wheel、metro、noise、piano、speech、ascii、article），本地数据查询（areacode、zip、phone、macoui、pubdns、iptoolbox、hotline、chengyu、hanzi、adcode、fapiao、ean、imei、travelid、kuaidi 识别、cert、docx），联网 26+（桌面端 / 本地服务）；`img64`/`lunar`/`decode`/`base64`/`json`/`payqr` 待对照去重或标注已覆盖 / 不并入。
 
-## 3.16 批次 15 · 计算器、编码与互动小工具（v0.10.0 开发中，已完成 19 个）
+### 3.16 批次 15 · 计算器、编码与互动小工具（v0.10.0 开发中，已完成 19 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -752,7 +752,7 @@
 
 剩余 52 个：联网 / 查询 33（weather、ip、fx、dog、cat、bingpic、whois、dns、http、icp、phone、zip、areacode、macoui、pubdns、iptoolbox、ean、imei、onthisday、kuaidi、travelid、hotline、chengyu、fapiao、adcode、hanzi 等，需桌面端 / 本地服务或静态数据），画布 / 图片（img64、idbg、favicon、draw、sign、eyedrop、ruler、snapshot、shift、paint），音频 / 趣味（piano、speech、hitokoto、metro、record），开发辅助与其他（decode、base64、json、js、css、html、lunar、kin、cert、docx、payqr）；`payqr` 需服务端短链暂不并入，`decode`/`base64`/`json`/`img64`/`lunar` 待对照去重。
 
-## 3.17 批次 16 · 编码格式、本地查询与图片小工具（v0.10.0 开发中，已完成 21 个）
+### 3.17 批次 16 · 编码格式、本地查询与图片小工具（v0.10.0 开发中，已完成 21 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -805,7 +805,7 @@
 
 剩余 27 个：联网 / 查询 12（weather、ip、fx、dog、cat、bingpic、whois、dns、http、icp、pubdns、iptoolbox），画布 / 音频 / 互动 9（metro、draw、sign、piano、speech、record、eyedrop、ruler、snapshot），其他 6（cert、docx、payqr、hitokoto、onthisday、kuaidi）；`payqr` 需服务端短链不并入，联网类需桌面端 / 可选本地服务。
 
-## 3.18 批次 17 · 画布 / 音频互动、证书与 Word（v0.10.0 开发中，已完成 14 个）
+### 3.18 批次 17 · 画布 / 音频互动、证书与 Word（v0.10.0 开发中，已完成 14 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -848,7 +848,7 @@
 
 剩余 12 个：`weather`、`ip`、`fx`、`dog`、`cat`、`bingpic`、`whois`、`dns`、`http`、`icp`、`pubdns`、`iptoolbox`（均需第三方接口 / 服务端代理 / 非浏览器协议，留待桌面端或可选本地服务）；`payqr` 需服务端短链，不并入。
 
-## 3.19 批次 18 · 在线查询与公开 API（v0.10.0 开发中，已完成 9 个）
+### 3.19 批次 18 · 在线查询与公开 API（v0.10.0 开发中，已完成 9 个）
 
 | 新工具 id | 旧 slug | 分类 | 说明 / 规则 |
 |---|---|---|---|
@@ -893,8 +893,8 @@
 |---|---|---|
 | ~~2 · 开发辅助~~ ✅ 已完成 24 个 | 见 3.1、3.16、3.17 | 已并入 `json2ts`、`markdown`、`sql`、`yaml`、`cron`、`jwt`、`csv`、`lines`、`namestyle`、`textcase`、`extract`、`wrap`、`punct`、`mdtable`、`crongen`、`xml`、`decode`、`js`、`css`、`html`、`macoui`、`hanzi`、`kin`（`findrep` 由 `text-replace`、`base64` 由 `codec`、`json` 由 `json-format` 覆盖） |
 | ~~3 · 编码 / 网络计算~~ ✅ 已完成 14 个 | 见 3.2 | 已并入 `aes`、`hmac`、`otp`、`ulid`、`hex`、`bytes`、`rgb`、`ipnum`、`subnet`、`iprange`、`ipv6ula`、`macgen`、`randport`、`basicauth` |
-| 4 · 图片 / PDF / 媒体（基本完成） | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；剩余 textimg、payqr | payqr 需服务端短链，暂不并入 |
-| 5 · 生活计算 / 财税 / 农历扩展（进行中） | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）+ 字号权限、脱敏与随机小工具 8 个（3.15）+ 计算器、编码与互动小工具 19 个（3.16）+ 编码格式、本地查询与图片小工具 21 个（3.17）+ 画布 / 音频 / 互动 / 证书 / Word 14 个（3.18）+ 在线查询与公开 API 9 个（3.19）已完成；剩余需服务端 3 个（http、icp、bingpic） | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
+| 4 · 图片 / PDF / 媒体 ✅ 已完成 | 图片 8 个（3.3）+ 媒体 11 个（3.4）+ PDF 10 个（3.5）已完成；`textimg` 随批次 15（3.16）并入；仅剩 `payqr` | `payqr` 需服务端短链，暂不并入 |
+| 5 · 生活计算 / 财税 / 农历扩展 ✅ 已完成 | 生活计算 15 个（3.6）+ 校验与节气 8 个（3.7）+ 财税与干支/生活 15 个（3.8）+ 农历扩展与中文小工具 12 个（3.9）+ 实用小工具与 SEO 标签 16 个（3.10）+ 实用小工具、链接与时间补遗 15 个（3.11，另 `findrep` 由 `text-replace` 覆盖）+ 财税劳动、贷款储蓄与法律估算 18 个（3.12，另 `leave` 由 `nianjia` 覆盖）+ 生活杂项估算 16 个（3.13）+ 生活小工具、纸张与文本统计 16 个（3.14）+ 字号权限、脱敏与随机小工具 8 个（3.15）+ 计算器、编码与互动小工具 19 个（3.16）+ 编码格式、本地查询与图片小工具 21 个（3.17）+ 画布 / 音频 / 互动 / 证书 / Word 14 个（3.18）+ 在线查询与公开 API 9 个（3.19）已完成；剩余需服务端 3 个（http、icp、bingpic） | 金融/社保/税务类必须逐项复核公式并标注“仅供参考”；农历扩展可直接复用 `culture-tools` |
 | 6 · 需要执行环境改造（剩余 3 个） | http、icp、bingpic | `http` 需服务端读取任意站点状态码与响应头、`icp` 需跨域读取站点首页 HTML 抓取备案号、`bingpic` 的 Bing 壁纸接口不返回 CORS 头，纯静态站点无法直连；whois（RDAP）、dns（DoH）、weather（Open-Meteo）、ip（GeoJS 多源）、fx（currency-api）、dog、cat、onthisday、hitokoto 已在 3.14–3.19 改为浏览器直连公开且允许 CORS 的接口并保留降级提示 |
 | 7 · 目录 / 后台 / 支付 | public-apis 目录（1700+ 条）、admin、pay、paylink、collect、feedback | 目录可做成独立“开发者 API 目录”页面；后台、支付、反馈与“无后台、永久免费”定位不符，**不并入** |
 

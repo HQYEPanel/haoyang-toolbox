@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+### 文档：全仓审计（第十轮 · P4 文档一致性与测试复核，v0.11.0 开发中）
+
+- `README.md`：工具表列名「规划中」改为「后续规划」，图片行移除过时的「图片转 PDF 等 PDF 系列（批次 4b-2）」备注（相关 PDF 工具早已上线）；目录结构更新为 `ci / deploy / desktop` 三个工作流；`culture-tools`、`net-tools`、`file-tools`、`seo-tools` 的包描述补齐当前能力（万年历 / 星座 / 三包 / 限行 / 成语、天气映射 / DoH / RDAP / 公共 DNS、ZIP 打包 / 改名规则 / X.509 / DOCX、URL 状态检测）。
+- `docs/architecture.md`：CSP 段同步为放行 `connect-src` / `img-src https:` / `media-src blob:` 的新配置；工具链行改为三个工作流；错误处理描述更正（纯函数抛固定 code 的 `Error` 或返回结构化结果，组件负责本地化映射、不直接展示原始异常）；去掉「每个工具 1–3 KB gzip」的不实数字。
+- `docs/licensing.md`：MIT 组件行补齐 `pdf-tools`、`life-tools`、`seo-tools` 等全部 9 个工具包；标题去掉过时的 `0.3.0-dev`。
+- `CONTRIBUTING.md`：Node.js 要求由「≥ 20」更正为「≥ 22.12」（与 `.nvmrc`、`engines`、CI 一致），pnpm 写明固定 `11.2.2`；错误处理约定与架构文档对齐。
+- `SECURITY.md`：「工具默认不发起任何网络请求」更正为：离线工具不请求，联网工具仅在用户触发时直连公开接口并有页面说明。
+- `docs/merge-old-site.md`：3.x 小节由 `##` 改为 `###`（统一挂在第 3 节下）；第 4 节建议表把「图片 / PDF / 媒体（基本完成）」与「生活计算 / 财税 / 农历扩展（进行中）」更新为已完成（`textimg` 随批次 15 并入，仅剩 `payqr`）。
+- 一致性核对：README 表格分类数字 35 / 34 / 67 / 133 / 8 / 3 / 1 与 catalog 实际计数一致，每行工具名个数与标注一致；`docs/legacy-tools-inventory.md` 282 行统计（272 已并入 / 6 覆盖 / 4 未并入）与 README 一致；全部文档相对路径引用有效（仅 `@tauri-apps/cli` 与备选方案假想路径两处子串误报）；依赖版本表与各 `package.json` 一致。
+- 测试复核：60 个测试文件全部含 `expect`，无 `.skip` / `.only` / `.todo`；`pnpm verify` 全绿（447 用例）。
+
 ### 修复：全仓审计（第九轮 · P4 desktop / 工作流 / 脚本与运行时复核，v0.11.0 开发中）
 
 - `apps/desktop/src-tauri/tauri.conf.json`：窗口 CSP 只有 `default-src 'self'`，未声明 `connect-src` 与 `media-src`，且 `img-src` 不含远程 https——桌面端所有在线工具（天气 / 汇率 / DNS / Whois / 一言 / 历史上的今天 / IP 等）的请求、远程结果图片（如随机狗狗、一言封面）与录音回放（`blob:`）都会被 WebView 的 CSP 拦截 → 显式放行 `connect-src 'self' https: http:`、`img-src 'self' data: blob: https:`、`media-src 'self' blob:`，`devCsp` 同步（保留 `ws://localhost:5173` 热更新）。

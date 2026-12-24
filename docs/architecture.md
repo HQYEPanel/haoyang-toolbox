@@ -17,7 +17,7 @@
 | 工具目录与注册 | `apps/web/src/tools/catalog.ts`、`components.ts` | 元信息（分类、状态、标签、搜索词）+ id→组件懒加载 |
 | 工具算法库 | `packages/core`、`packages/text-tools`、`file-tools`、`image-tools`、`culture-tools`、`dev-tools`、`net-tools`、`life-tools`、`pdf-tools`、`seo-tools`（v0.10.0 起；后续 `ai-tools`、`media-tools`） | 纯函数：输入 → 输出 / 统计 / 结构化错误；每个库都有 vitest 单测 |
 | 语言包 | `packages/locales` | 三语 JSON（common / tools / docs）与统一导出；无逻辑 |
-| 工具链 | `scripts/`、`.github/workflows/ci.yml` | i18n 检查、图标生成、CI 校验 |
+| 工具链 | `scripts/`、`.github/workflows/`（ci / deploy / desktop） | i18n 检查、图标生成、CI 校验、Pages 部署、桌面构建 |
 
 依赖方向：`apps/web → packages/*`；`packages/<board>-tools` 只依赖自身（不依赖 core、ui 或 vue）；`packages/core` 不依赖任何 workspace 包。
 
@@ -31,19 +31,19 @@
   → CopyButton 写入剪贴板
 ```
 
-错误用返回值表达（`{ ok: false, error }` 或 `{ text, count, error }`），不向界面抛异常；界面统一用 `common.tool.error` 包装。
+错误用两种方式表达：纯函数对非法输入抛出带固定 code 的 `Error`（如 `invalid`、`tooLarge`），或返回结构化结果（`{ ok: false, error }` / `{ text, count, error }`）；组件用 try/catch 或返回值映射为三语文案（`common.tool.error` 或工具自己的错误提示），不把原始异常文本直接展示给用户。
 
 ## 4. 路由与部署
 
 - 使用 `createWebHashHistory`，`vite.config.ts` 中 `base: "./"`：同一份 `apps/web/dist` 可以直接放到任意静态托管（含子目录），也可被 Tauri 通过 `frontendDist: "../../web/dist"` 直接加载，无需服务端重写规则。
-- 工具页 `/tools/:id` 使用 `defineAsyncComponent` 按工具分包（每个工具 1–3 KB gzip）。
+- 工具页 `/tools/:id` 使用 `defineAsyncComponent` 按工具单独分包、按需加载。
 - 未知 id 或 `planned` 工具访问 `/tools/:id` 时显示“工具不存在或尚未上线”。
 
 ## 5. 桌面壳（Tauri 2）
 
 - `apps/desktop/src-tauri/tauri.conf.json`：`beforeDevCommand` 启动 `@haoyang/web` 开发服务，`beforeBuildCommand` 先构建 Web；`productName` 使用 ASCII `Haoyang Toolbox` 作为二进制/安装目录名，窗口标题为中文。
 - `capabilities/default.json` 只包含 `core:default`；后续新增能力按最小权限逐项添加。
-- CSP：`default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'`（`data:`/`blob:` 用于图片预览）。
+- CSP：`default-src 'self'; connect-src 'self' https: http:; img-src 'self' data: blob: https:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'`——`connect-src` 放行在线工具的公共接口（含 URL 检测的 http 目标）、`img-src https:` 放行远程结果图片、`media-src blob:` 放行录音回放；`devCsp` 额外保留 `ws://localhost:5173` 供热更新。
 - 图标：`assets/brand/icon-1024.png`（由 `scripts/gen-brand-icon.py` 生成）→ `pnpm desktop:icon` → `src-tauri/icons/*`。
 - 已验证：GitHub Actions `Desktop Build`（`windows-latest`）首次编译成功，产出 exe / MSI / NSIS；本机未装 Rust，`pnpm desktop:dev/build` 需在安装 Rust 的机器上执行，或手动触发该工作流。
 

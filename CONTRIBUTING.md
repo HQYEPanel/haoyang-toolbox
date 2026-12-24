@@ -4,7 +4,7 @@
 
 ## 开发环境
 
-- Node.js ≥ 20，pnpm 10+（仓库通过 `packageManager` 固定为 pnpm 11）
+- Node.js ≥ 22.12（见 `.nvmrc` 与 `package.json#engines`），pnpm 11（仓库通过 `packageManager` 固定为 pnpm 11.2.2）
 - 桌面端需要 Rust stable（≥ 1.77.2）及平台依赖，见 `apps/desktop/README.md`
 
 ```bash
@@ -31,7 +31,7 @@ pnpm verify         # i18n 检查 + 类型检查 + 单元测试 + Web 构建（�
 ## 编码约定
 
 - TypeScript 严格模式；公共包遵循 `verbatimModuleSyntax`，类型导入使用 `import type`。
-- 工具算法返回结构化结果（如 `{ ok, text, error }`），错误通过返回值表达，不向界面抛异常。
+- 工具算法对非法输入抛出带固定 code 的 `Error`（如 `invalid`、`tooLarge`）或返回结构化结果（如 `{ text, count, error }`）；组件用 try/catch 或返回值映射为三语文案，不把原始异常文本直接展示给用户。
 - 界面文案一律走 vue-i18n，不写死中文；新增文案遵守 `docs/i18n.md` 的规则（占位符 `{name}`，禁止 `|`、`@` 和未配对花括号）。
 - 不引入与功能无关的依赖；新增依赖须在 `docs/licensing.md` 登记并确认许可证兼容。
 - 保持既有代码风格（2 空格缩进、双引号、分号、尾逗号）；不提交生成物与本地配置。

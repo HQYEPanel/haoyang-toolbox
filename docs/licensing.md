@@ -6,7 +6,7 @@
 |---|---|---|
 | `apps/web`（Web 端与未来在线服务） | AGPL-3.0-only | `LICENSES/AGPL-3.0.txt` |
 | `apps/desktop`（Tauri 桌面端） | GPL-3.0-only | `LICENSES/GPL-3.0.txt` |
-| `packages/core`、`packages/ui`、`packages/locales`、`packages/text-tools`、`packages/file-tools`、`packages/image-tools`、`packages/culture-tools`、`packages/dev-tools`、`packages/net-tools` 及后续公共工具包 | MIT | `LICENSES/MIT.txt` |
+| `packages/core`、`packages/ui`、`packages/locales` 及 9 个工具包（`text-tools`、`file-tools`、`image-tools`、`culture-tools`、`dev-tools`、`net-tools`、`pdf-tools`、`life-tools`、`seo-tools`），后续新增公共包同此 | MIT | `LICENSES/MIT.txt` |
 | `docs/`、教程与文档 | CC BY-SA 4.0 | `LICENSES/CC-BY-SA-4.0.txt` |
 | 名称「昊炀」「昊炀解说」「昊炀开源工具箱」、Logo、图标 | 独立保留的品牌权利，不随代码许可证授权 | — |
 
@@ -14,7 +14,7 @@
 
 贡献者提交 PR 即表示同意其贡献按所修改组件的许可证发布；详见 `CONTRIBUTING.md`。
 
-## 2. 当前直接依赖（0.3.0-dev）
+## 2. 当前直接依赖
 
 | 依赖 | 使用位置 | 许可证 | 备注 |
 |---|---|---|---|
