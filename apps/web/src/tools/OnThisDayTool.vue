@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from "vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { parseOnThisDayFeed, pickEvenItems, type OnThisDayEvent } from "@haoyang/culture-tools";
 
@@ -15,6 +15,7 @@ const source = ref("");
 const error = ref("");
 const busy = ref(false);
 const date = ref(todayIso());
+let querySeq = 0;
 
 function todayIso(): string {
   const now = new Date();
@@ -49,6 +50,7 @@ async function fetchJson(url: string): Promise<unknown> {
 }
 
 async function load(): Promise<void> {
+  const seq = ++querySeq;
   const value = date.value.trim();
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) {
@@ -73,6 +75,7 @@ async function load(): Promise<void> {
     for (const endpoint of feedEndpoints(month, day)) {
       try {
         const payload = await fetchJson(endpoint.url);
+        if (seq !== querySeq) return;
         sawResponse = true;
         const rows = parseOnThisDayFeed(payload);
         if (!rows.length) continue;
@@ -80,14 +83,16 @@ async function load(): Promise<void> {
         source.value = endpoint.source;
         return;
       } catch {
+        if (seq !== querySeq) return;
         /* try next endpoint */
       }
     }
+    if (seq !== querySeq) return;
     events.value = [];
     source.value = "";
     error.value = sawResponse ? t("tools.onthisday.empty") : t("tools.onthisday.failed");
   } finally {
-    busy.value = false;
+    if (seq === querySeq) busy.value = false;
   }
 }
 
@@ -97,6 +102,10 @@ onMounted(() => {
 
 watch(locale, () => {
   void load();
+});
+
+onUnmounted(() => {
+  querySeq += 1;
 });
 </script>
 

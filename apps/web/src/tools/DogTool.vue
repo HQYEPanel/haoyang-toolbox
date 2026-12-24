@@ -11,8 +11,10 @@ const error = ref("");
 async function load(): Promise<void> {
   loading.value = true;
   error.value = "";
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 8000);
   try {
-    const res = await fetch("https://dog.ceo/api/breeds/image/random");
+    const res = await fetch("https://dog.ceo/api/breeds/image/random", { signal: controller.signal });
     if (!res.ok) throw new Error("dog");
     const data = (await res.json()) as { status: string; message: string };
     if (data.status !== "success" || !data.message) {
@@ -23,6 +25,7 @@ async function load(): Promise<void> {
   } catch {
     error.value = t("tools.dog.failed");
   } finally {
+    window.clearTimeout(timer);
     loading.value = false;
   }
 }

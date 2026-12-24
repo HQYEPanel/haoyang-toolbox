@@ -86,6 +86,31 @@ function formatWeekday(iso: string, index: number): string {
   return d.toLocaleDateString(locale.value, { weekday: "short", month: "numeric", day: "numeric" });
 }
 
+async function fetchWithTimeout(url: string, timeoutMs = 10000): Promise<Response> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+async function geocode(name: string, count: number): Promise<GeoResult[]> {
+  const language = locale.value.startsWith("zh") ? "zh" : "en";
+  const res = await fetchWithTimeout(
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=${count}&language=${language}`,
+    10000,
+  );
+  if (!res.ok) throw new Error("geocode");
+  try {
+    const json = (await res.json()) as { results?: GeoResult[] };
+    return Array.isArray(json.results) ? json.results : [];
+  } catch {
+    throw new Error("geocode");
+  }
+}
+
 async function fetchForecast(latitude: number, longitude: number): Promise<Forecast> {
   const params = new URLSearchParams({
     latitude: String(latitude),
@@ -98,9 +123,13 @@ async function fetchForecast(latitude: number, longitude: number): Promise<Forec
       "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_sum,precipitation_probability_max,uv_index_max",
     forecast_days: "7",
   });
-  const res = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+  const res = await fetchWithTimeout(`https://api.open-meteo.com/v1/forecast?${params}`, 10000);
   if (!res.ok) throw new Error(t("tools.weather.failed"));
-  return (await res.json()) as Forecast;
+  try {
+    return (await res.json()) as Forecast;
+  } catch {
+    throw new Error(t("tools.weather.failed"));
+  }
 }
 
 async function reverseGeocode(latitude: number, longitude: number): Promise<GeoResult> {
@@ -112,7 +141,7 @@ async function reverseGeocode(latitude: number, longitude: number): Promise<GeoR
       longitude +
       "&localityLanguage=" +
       geoLanguage();
-    const res = await fetch(url);
+    const res = await fetchWithTimeout(url, 8000);
     if (res.ok) {
       const json = (await res.json()) as {
         city?: string;
@@ -136,8 +165,11 @@ async function reverseGeocode(latitude: number, longitude: number): Promise<GeoR
   return { name: `${latitude.toFixed(2)}, ${longitude.toFixed(2)}`, country: "", latitude, longitude };
 }
 
-async function applyPlace(next: GeoResult, located: boolean): Promise<void> {
+let reqSeq = 0;
+
+async function loadPlace(next: GeoResult, located: boolean, seq: number): Promise<void> {
   const data = await fetchForecast(next.latitude, next.longitude);
+  if (seq !== reqSeq) return;
   place.value = next;
   forecast.value = data;
   fromLocate.value = located;
@@ -145,7 +177,21 @@ async function applyPlace(next: GeoResult, located: boolean): Promise<void> {
   error.value = "";
 }
 
-async function locateMe(silent: boolean): Promise<boolean> {
+async function applyPlace(next: GeoResult, located: boolean): Promise<void> {
+  const seq = ++reqSeq;
+  loading.value = true;
+  error.value = "";
+  try {
+    await loadPlace(next, located, seq);
+  } catch {
+    if (seq === reqSeq) error.value = t("tools.weather.failed");
+  } finally {
+    if (seq === reqSeq) loading.value = false;
+  }
+}
+
+async function locateMe(silent: boolean, expected?: number): Promise<boolean> {
+  const seq = expected ?? ++reqSeq;
   if (!navigator.geolocation) {
     if (!silent) error.value = t("tools.weather.locateUnsupported");
     return false;
@@ -153,80 +199,87 @@ async function locateMe(silent: boolean): Promise<boolean> {
   locating.value = true;
   if (!silent) error.value = "";
   try {
-    const position = await new Promise<GeolocationPosition>((resolve, reject) => {
-      navigator.geolocation.getCurrentPosition(resolve, reject, {
-        enableHighAccuracy: false,
-        timeout: 12000,
-        maximumAge: 10 * 60 * 1000,
+    let geo: GeoResult;
+    try {
+      const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: false,
+          timeout: 12000,
+          maximumAge: 10 * 60 * 1000,
+        });
       });
-    });
-    const { latitude, longitude } = position.coords;
-    const geo = await reverseGeocode(latitude, longitude);
-    geo.latitude = latitude;
-    geo.longitude = longitude;
-    candidates.value = [];
-    await applyPlace(geo, true);
-    return true;
-  } catch (err) {
-    if (!silent) {
-      const code = err && typeof err === "object" && "code" in err ? Number((err as GeolocationPositionError).code) : 0;
-      if (code === 1) error.value = t("tools.weather.locateDenied");
-      else if (code === 3) error.value = t("tools.weather.locateTimeout");
-      else error.value = t("tools.weather.locateFailed");
+      if (seq !== reqSeq) return false;
+      const { latitude, longitude } = position.coords;
+      geo = await reverseGeocode(latitude, longitude);
+      geo.latitude = latitude;
+      geo.longitude = longitude;
+      if (seq !== reqSeq) return false;
+    } catch (err) {
+      if (!silent && seq === reqSeq) {
+        const code = err && typeof err === "object" && "code" in err ? Number((err as GeolocationPositionError).code) : 0;
+        if (code === 1) error.value = t("tools.weather.locateDenied");
+        else if (code === 3) error.value = t("tools.weather.locateTimeout");
+        else error.value = t("tools.weather.locateFailed");
+      }
+      return false;
     }
-    return false;
+    candidates.value = [];
+    try {
+      await loadPlace(geo, true, seq);
+    } catch {
+      if (!silent && seq === reqSeq) error.value = t("tools.weather.failed");
+      return false;
+    }
+    return seq === reqSeq;
   } finally {
     locating.value = false;
   }
 }
 
 async function lookup(): Promise<void> {
+  const seq = ++reqSeq;
   loading.value = true;
   error.value = "";
   try {
-    const language = locale.value.startsWith("zh") ? "zh" : "en";
-    const geoRes = await fetch(
-      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city.value)}&count=5&language=${language}`,
-    );
-    const geoJson = (await geoRes.json()) as { results?: GeoResult[] };
-    const list = geoJson.results ?? [];
+    const list = await geocode(city.value, 5);
+    if (seq !== reqSeq) return;
     if (!list.length) throw new Error(t("tools.weather.notFound"));
     candidates.value = list;
-    await applyPlace(list[0]!, false);
+    await loadPlace(list[0]!, false, seq);
   } catch (err) {
+    if (seq !== reqSeq) return;
     forecast.value = null;
     place.value = null;
     fromLocate.value = false;
-    error.value = err instanceof Error ? err.message : t("tools.weather.failed");
+    const notFound = t("tools.weather.notFound");
+    error.value = err instanceof Error && err.message === notFound ? notFound : t("tools.weather.failed");
   } finally {
-    loading.value = false;
+    if (seq === reqSeq) loading.value = false;
   }
 }
 
 async function onLocateClick(): Promise<void> {
+  const seq = ++reqSeq;
   loading.value = true;
-  await locateMe(false);
-  loading.value = false;
+  await locateMe(false, seq);
+  if (seq === reqSeq) loading.value = false;
 }
 
 onMounted(async () => {
+  const seq = ++reqSeq;
   loading.value = true;
-  const ok = await locateMe(true);
-  if (!ok) {
-    try {
-      const language = locale.value.startsWith("zh") ? "zh" : "en";
-      const defaultCity = t("tools.weather.defaultCity");
-      const geoRes = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(defaultCity)}&count=1&language=${language}`,
-      );
-      const geoJson = (await geoRes.json()) as { results?: GeoResult[] };
-      const first = geoJson.results?.[0];
-      if (first) await applyPlace(first, false);
-    } catch {
-      /* keep empty until the user searches */
-    }
+  try {
+    const ok = await locateMe(true, seq);
+    if (ok || seq !== reqSeq) return;
+    const list = await geocode(t("tools.weather.defaultCity"), 1);
+    if (seq !== reqSeq) return;
+    const first = list[0];
+    if (first) await loadPlace(first, false, seq);
+  } catch {
+    /* keep empty until the user searches */
+  } finally {
+    if (seq === reqSeq) loading.value = false;
   }
-  loading.value = false;
 });
 
 const hourlySlice = computed<HourlyItem[]>(() => {

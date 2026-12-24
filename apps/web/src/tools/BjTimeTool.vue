@@ -11,6 +11,7 @@ const offsetMs = ref(0);
 const syncing = ref(false);
 const syncNote = ref("");
 let timer: number | undefined;
+let syncSeq = 0;
 
 onMounted(() => {
   timer = window.setInterval(() => {
@@ -29,6 +30,7 @@ const utc = computed(() => formatInZone(corrected.value, "UTC"));
 const local = computed(() => formatInZone(corrected.value, localZone));
 
 async function syncNet(): Promise<void> {
+  const seq = ++syncSeq;
   syncing.value = true;
   syncNote.value = "";
   const controller = new AbortController();
@@ -42,6 +44,7 @@ async function syncNet(): Promise<void> {
     const t1 = Date.now();
     if (!res.ok) throw new Error("net");
     const json = (await res.json()) as { unixtime?: number; datetime?: string };
+    if (seq !== syncSeq) return;
     const rtt = t1 - t0;
     const serverMs = (json.unixtime ? json.unixtime * 1000 : Date.parse(json.datetime || "")) + rtt / 2;
     if (!Number.isFinite(serverMs)) throw new Error("parse");
@@ -49,15 +52,18 @@ async function syncNet(): Promise<void> {
     offsetMs.value = delta;
     syncNote.value = t("tools.bjtime.synced", { ms: Math.round(delta), rtt: Math.round(rtt) });
   } catch {
+    if (seq !== syncSeq) return;
     const shown = formatInZone(new Date(), "Asia/Shanghai");
     syncNote.value = t("tools.bjtime.syncFail", { time: shown });
   } finally {
     window.clearTimeout(abortTimer);
-    syncing.value = false;
+    if (seq === syncSeq) syncing.value = false;
   }
 }
 
 function reset(): void {
+  syncSeq += 1;
+  syncing.value = false;
   offsetMs.value = 0;
   syncNote.value = t("tools.bjtime.reset");
 }

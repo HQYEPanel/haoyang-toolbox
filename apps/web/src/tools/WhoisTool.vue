@@ -17,6 +17,7 @@ const q = ref("example.com");
 const loading = ref(false);
 const error = ref("");
 const info = ref<WhoisInfo | null>(null);
+let runSeq = 0;
 
 const bootstrapCache: Partial<Record<"dns" | "ipv4", RdapBootstrap>> = {};
 
@@ -94,6 +95,7 @@ async function rdapUrls(kind: "domain" | "ip", target: string): Promise<string[]
 }
 
 async function run(): Promise<void> {
+  const seq = ++runSeq;
   loading.value = true;
   error.value = "";
   info.value = null;
@@ -103,31 +105,36 @@ async function run(): Promise<void> {
       target = normalizeTarget(q.value);
     } catch (err) {
       const code = err instanceof Error ? err.message : "invalid";
-      error.value = t(`tools.whois.${code}`);
+      if (seq === runSeq) error.value = t(`tools.whois.${code}`);
       return;
     }
+    if (seq !== runSeq) return;
     const urls = await rdapUrls(target.kind, target.target);
+    if (seq !== runSeq) return;
     let notFound = false;
     for (const url of urls) {
       try {
         const res = await fetchWithTimeout(url, 10000, {
           headers: { Accept: "application/rdap+json, application/json" },
         });
+        if (seq !== runSeq) return;
         if (res.status === 404) {
           notFound = true;
           continue;
         }
         if (!res.ok) continue;
         const payload = await res.json();
+        if (seq !== runSeq) return;
         info.value = parseRdap(payload, target.target);
         return;
       } catch {
+        if (seq !== runSeq) return;
         /* try next endpoint */
       }
     }
-    error.value = notFound ? t("tools.whois.notfound") : t("tools.whois.upstream");
+    if (seq === runSeq) error.value = notFound ? t("tools.whois.notfound") : t("tools.whois.upstream");
   } finally {
-    loading.value = false;
+    if (seq === runSeq) loading.value = false;
   }
 }
 </script>

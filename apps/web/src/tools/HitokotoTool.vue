@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { CopyButton } from "@haoyang/ui";
 
@@ -17,21 +17,29 @@ const error = ref("");
 
 const source = computed(() => [item.value?.from_who, item.value?.from].filter(Boolean).join(" · "));
 
+let loadSeq = 0;
+
 async function load(): Promise<void> {
+  const seq = ++loadSeq;
   loading.value = true;
   error.value = "";
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 8000);
   try {
     const lang = locale.value === "en-US" ? "en" : "zh";
-    const res = await fetch(`https://v1.hitokoto.cn/?c=d&c=i&c=k&lang=${lang}`);
+    const res = await fetch(`https://v1.hitokoto.cn/?c=d&c=i&c=k&lang=${lang}`, { signal: controller.signal });
     if (!res.ok) throw new Error("hitokoto");
     const data = (await res.json()) as Hitokoto;
     if (!data || typeof data.hitokoto !== "string" || !data.hitokoto.trim()) throw new Error("hitokoto");
+    if (seq !== loadSeq) return;
     item.value = data;
   } catch {
+    if (seq !== loadSeq) return;
     item.value = null;
     error.value = t("tools.hitokoto.failed");
   } finally {
-    loading.value = false;
+    window.clearTimeout(timer);
+    if (seq === loadSeq) loading.value = false;
   }
 }
 
@@ -41,6 +49,10 @@ onMounted(() => {
 
 watch(locale, () => {
   void load();
+});
+
+onUnmounted(() => {
+  loadSeq += 1;
 });
 </script>
 

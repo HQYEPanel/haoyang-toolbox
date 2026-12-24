@@ -12,6 +12,7 @@ const loading = ref(false);
 const error = ref("");
 const primary = ref("");
 const rows = ref<{ label: string; value: string }[] | null>(null);
+let fxSeq = 0;
 
 function swap(): void {
   const previous = from.value;
@@ -20,6 +21,7 @@ function swap(): void {
 }
 
 async function convert(): Promise<void> {
+  const seq = ++fxSeq;
   loading.value = true;
   error.value = "";
   try {
@@ -27,33 +29,48 @@ async function convert(): Promise<void> {
     if (!Number.isFinite(value) || value <= 0) throw new Error(t("tools.fx.invalidAmount"));
     const base = from.value.toLowerCase();
     const quote = to.value.toLowerCase();
+    const fromCode = from.value;
+    const toCode = to.value;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 10000);
     let res: Response;
     try {
-      res = await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${base}.json`);
+      res = await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${base}.json`, {
+        signal: controller.signal,
+      });
+    } catch {
+      throw new Error(t("tools.fx.fetchFailed"));
+    } finally {
+      window.clearTimeout(timer);
+    }
+    if (!res.ok) throw new Error(t("tools.fx.fetchFailed"));
+    let payload: unknown;
+    try {
+      payload = await res.json();
     } catch {
       throw new Error(t("tools.fx.fetchFailed"));
     }
-    if (!res.ok) throw new Error(t("tools.fx.fetchFailed"));
-    const payload = await res.json();
     let quoteData: ReturnType<typeof parseFxRate>;
     try {
       quoteData = parseFxRate(payload, base, quote);
     } catch {
       throw new Error(t("tools.fx.pairUnavailable"));
     }
-    primary.value = `${(value * quoteData.rate).toFixed(4)} ${to.value}`;
+    if (seq !== fxSeq) return;
+    primary.value = `${(value * quoteData.rate).toFixed(4)} ${toCode}`;
     rows.value = [
-      { label: t("tools.fx.amount"), value: `${value} ${from.value}` },
-      { label: t("tools.fx.rate"), value: `1 ${from.value} = ${quoteData.rate} ${to.value}` },
-      { label: t("tools.fx.pair"), value: `${from.value}/${to.value}` },
+      { label: t("tools.fx.amount"), value: `${value} ${fromCode}` },
+      { label: t("tools.fx.rate"), value: `1 ${fromCode} = ${quoteData.rate} ${toCode}` },
+      { label: t("tools.fx.pair"), value: `${fromCode}/${toCode}` },
       { label: t("tools.fx.dateLabel"), value: quoteData.date },
     ];
   } catch (err) {
+    if (seq !== fxSeq) return;
     primary.value = "";
     rows.value = null;
     error.value = err instanceof Error ? err.message : t("tools.fx.failed");
   } finally {
-    loading.value = false;
+    if (seq === fxSeq) loading.value = false;
   }
 }
 </script>

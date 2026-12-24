@@ -11,8 +11,10 @@ const error = ref("");
 async function load(): Promise<void> {
   loading.value = true;
   error.value = "";
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 8000);
   try {
-    const res = await fetch("https://catfact.ninja/fact");
+    const res = await fetch("https://catfact.ninja/fact", { signal: controller.signal });
     if (!res.ok) throw new Error("cat");
     const data = (await res.json()) as { fact?: string };
     if (!data.fact) throw new Error("cat");
@@ -20,6 +22,7 @@ async function load(): Promise<void> {
   } catch {
     error.value = t("tools.cat.failed");
   } finally {
+    window.clearTimeout(timer);
     loading.value = false;
   }
 }

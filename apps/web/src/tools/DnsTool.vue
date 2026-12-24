@@ -18,6 +18,7 @@ const dnsType = ref<DnsType>("A");
 const loading = ref(false);
 const error = ref("");
 const output = ref("");
+let runSeq = 0;
 
 function normalizeName(raw: string): string {
   const value = raw.trim();
@@ -37,6 +38,7 @@ function normalizeName(raw: string): string {
 }
 
 async function run(): Promise<void> {
+  const seq = ++runSeq;
   loading.value = true;
   error.value = "";
   output.value = "";
@@ -46,7 +48,7 @@ async function run(): Promise<void> {
       target = normalizeName(name.value);
     } catch (err) {
       const code = err instanceof Error ? err.message : "invalid";
-      error.value = t(`tools.dns.${code}`);
+      if (seq === runSeq) error.value = t(`tools.dns.${code}`);
       return;
     }
     const endpoints = dohEndpoints(target, dnsType.value);
@@ -62,6 +64,7 @@ async function run(): Promise<void> {
         });
         if (!res.ok) continue;
         const payload = await res.json();
+        if (seq !== runSeq) return;
         const parsed = parseDohJson(payload);
         output.value = parsed.records.length ? formatDnsRecords(parsed.records) : t("tools.dns.empty");
         return;
@@ -71,9 +74,9 @@ async function run(): Promise<void> {
         window.clearTimeout(timer);
       }
     }
-    error.value = t("tools.dns.failed");
+    if (seq === runSeq) error.value = t("tools.dns.failed");
   } finally {
-    loading.value = false;
+    if (seq === runSeq) loading.value = false;
   }
 }
 </script>
