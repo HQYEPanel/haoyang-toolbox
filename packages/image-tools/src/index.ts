@@ -67,3 +67,27 @@ export { gradientCss, gradientPoints, type GradientPoints } from "./gradient";
 export { svgPlaceholder } from "./svg";
 export { wrapByMeasure } from "./text-wrap";
 export { colorDistance, parseHexRgb, replaceBackground, type Rgb } from "./recolor";
+export {
+  buildPngTextChunk,
+  buildPngWithText,
+  parsePng,
+  parseTextEntryLines,
+  pngCrc32,
+  pngDpi,
+  PNG_SIGNATURE,
+  type PngChunkInfo,
+  type PngInfo,
+  type PngTextEntry,
+} from "./png-meta";
+export { decodeGif, lzwDecode, type GifDecoded, type GifFrame } from "./gif";
+export {
+  AVATAR_COLORS,
+  pixelAvatar,
+  pixelAvatarSvg,
+  rasterizeAvatar,
+  type AvatarOptions,
+  type AvatarResult,
+  type AvatarSvgOptions,
+  type AvatarSymmetry,
+} from "./pixel-avatar";
+export { parseSvgSize, svgExportSize, type SvgExportSize, type SvgSize } from "./svg-view";

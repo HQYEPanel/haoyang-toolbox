@@ -71,9 +71,10 @@ export function analyzeResponseHeaders(raw: string): HeaderAnalysis {
   const encodings = contentEncoding
     .split(",")
     .map((item) => item.trim().toLowerCase())
-    .filter((item) => item && item !== "identity");
+    .filter((item, index, list) => item && item !== "identity" && list.indexOf(item) === index);
   const contentLengthText = get("content-length").trim();
-  const contentLength = /^\d+$/.test(contentLengthText) ? Number(contentLengthText) : null;
+  const contentLengthValue = /^\d+$/.test(contentLengthText) ? Number(contentLengthText) : Number.NaN;
+  const contentLength = Number.isSafeInteger(contentLengthValue) ? contentLengthValue : null;
   const vary = get("vary");
   const statusMatch = /^HTTP\/\S+\s+(\d{3}(?:\s+.*)?)$/im.exec(raw.replace(/\r\n?/g, "\n"));
 

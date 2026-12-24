@@ -11,7 +11,7 @@ const result = computed<{ ntfs: number; fat32: number; cylinders: number; error:
   const raw = String(gb.value ?? "").trim();
   if (!raw) return null;
   const value = Number(raw);
-  if (!Number.isFinite(value) || value <= 0 || value > 10_485_760) {
+  if (!Number.isInteger(value) || value < 1 || value > 10_485_760) {
     return { ntfs: 0, fat32: 0, cylinders: 0, error: t("tools.partition.invalid") };
   }
   try {
@@ -37,9 +37,9 @@ const result = computed<{ ntfs: number; fat32: number; cylinders: number; error:
           v-model="gb"
           class="hy-input"
           type="number"
-          min="0.1"
-          step="0.01"
-          inputmode="decimal"
+          min="1"
+          step="1"
+          inputmode="numeric"
           :placeholder="t('tools.partition.placeholder')"
         />
       </div>

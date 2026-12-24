@@ -30,6 +30,11 @@ describe("gzip response header check", () => {
     expect(br.compressed).toBe(true);
     expect(br.encodings).toEqual(["br"]);
     expect(br.varyAcceptEncoding).toBe(true);
+
+    // 重复编码去重；超出安全整数的 Content-Length 视为无效。
+    const dup = analyzeResponseHeaders("HTTP/1.1 200 OK\nContent-Encoding: gzip, GZIP\nContent-Length: 99999999999999999999");
+    expect(dup.encodings).toEqual(["gzip"]);
+    expect(dup.contentLength).toBeNull();
   });
 
   it("reports uncompressed responses and handles folded headers", () => {
@@ -55,7 +60,10 @@ describe("fingerprint hashing", () => {
     expect(fingerprintHash("hello")).toMatch(/^[0-9a-f]{16}$/);
     expect(fingerprintHash("hello")).not.toBe(fingerprintHash("Hello"));
     expect(combineFingerprint(["a", "b"])).not.toBe(combineFingerprint(["b", "a"]));
-    expect(combineFingerprint(["x", "y"])).toBe(fingerprintHash("x\u241fy"));
+    expect(combineFingerprint(["x", "y"])).toBe(fingerprintHash("1:x|1:y"));
+    // 单个值里带有旧分隔符时也不能与多段值碰撞。
+    expect(combineFingerprint(["a\u241fb"])).not.toBe(combineFingerprint(["a", "b"]));
+    expect(combineFingerprint(["a|1:b"])).not.toBe(combineFingerprint(["a", "b"]));
   });
 });
 
@@ -84,6 +92,10 @@ describe("disk integer partition", () => {
     expect(() => calcPartition(-5)).toThrow("invalid");
     expect(() => calcPartition(Number.NaN)).toThrow("invalid");
     expect(() => calcPartition(10485761)).toThrow("invalid");
+    // 非整数（尤其是小于 1 的小数）会让 FAT32 经验公式得到负数，必须拒绝。
+    expect(() => calcPartition(0.5)).toThrow("invalid");
+    expect(() => calcPartition(1.5)).toThrow("invalid");
+    expect(calcPartition(10485760).fat32).toBeGreaterThan(0);
   });
 });
 
@@ -92,9 +104,11 @@ describe("User-Agent generator", () => {
     expect(buildUserAgent({ os: "win10x64", browser: "chrome" })).toBe(
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.86 Safari/537.36",
     );
-    expect(buildUserAgent({ os: "win10x64", browser: "edge", version: "130.0.2849.68" })).toContain(
-      "Chrome/130.0.2849.68 Safari/537.36 Edg/130.0.2849.68",
-    );
+    const edge = buildUserAgent({ os: "win10x64", browser: "edge", version: "130.0.2849.68" });
+    // Chrome 令牌用主版本 .0.0.0，真实版本号只出现在 Edg 令牌里。
+    expect(edge).toContain("Chrome/130.0.0.0 Safari/537.36 Edg/130.0.2849.68");
+    const edgeAndroid = buildUserAgent({ os: "android", browser: "edge", version: "131.0.2903.70" });
+    expect(edgeAndroid).toContain("Chrome/131.0.0.0 Mobile Safari/537.36 EdgA/131.0.2903.70");
     expect(buildUserAgent({ os: "win7x64", browser: "firefox", version: "128.0" })).toBe(
       "Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0",
     );

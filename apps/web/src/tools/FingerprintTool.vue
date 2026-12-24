@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { CopyButton } from "@haoyang/ui";
 import { combineFingerprint, fingerprintHash } from "@haoyang/dev-tools";
@@ -15,6 +15,7 @@ interface FingerRow {
 const rows = ref<FingerRow[]>([]);
 const overall = ref("");
 const loading = ref(true);
+let collectSeq = 0;
 
 const summary = computed(() =>
   [overall.value ? `overall: ${overall.value}` : "", ...rows.value.map((row) => `${row.label}: ${row.value}`)]
@@ -85,7 +86,14 @@ async function audioFingerprint(): Promise<string> {
     osc.connect(comp);
     comp.connect(ctx.destination);
     osc.start(0);
-    const buffer = await ctx.startRendering();
+    // 个别环境（无音频设备 / 受限 iframe）的 startRendering 可能一直不返回，超时后放弃该维度。
+    let timer = 0;
+    const buffer = await Promise.race([
+      ctx.startRendering(),
+      new Promise<never>((_, reject) => {
+        timer = window.setTimeout(() => reject(new Error("timeout")), 3000);
+      }),
+    ]).finally(() => window.clearTimeout(timer));
     const data = buffer.getChannelData(0);
     let text = "";
     for (let i = 0; i < data.length; i += 1) text += `${Math.round((data[i] ?? 0) * 1000)},`;
@@ -135,6 +143,7 @@ function fontFingerprint(): { hash: string; list: string[] } {
 }
 
 async function collect(): Promise<void> {
+  const mine = ++collectSeq;
   loading.value = true;
   const nav = navigator as Navigator & {
     deviceMemory?: number;
@@ -159,6 +168,7 @@ async function collect(): Promise<void> {
   const webgl = webglFingerprint();
   const fonts = fontFingerprint();
   const audio = await audioFingerprint();
+  if (mine !== collectSeq) return;
 
   overall.value = combineFingerprint([
     navigator.userAgent,
@@ -196,11 +206,16 @@ async function collect(): Promise<void> {
     { key: "audioHash", label: t("tools.fingerprint.audioHash"), value: audio || "—" },
     { key: "fontHash", label: t("tools.fingerprint.fontHash"), value: fonts.hash || "—" },
   ];
+  if (mine !== collectSeq) return;
   loading.value = false;
 }
 
 onMounted(() => {
   void collect();
+});
+
+onBeforeUnmount(() => {
+  collectSeq += 1;
 });
 </script>
 

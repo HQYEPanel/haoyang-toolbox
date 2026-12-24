@@ -2,6 +2,44 @@
 
 （暂无）
 
+## [0.15.0] - 2026-12-24
+
+### 修复：全仓审计（第十四轮 · 批次 22 新增代码复核）
+
+- `dev-tools/fingerprint`：`combineFingerprint` 用固定分隔符 `\u241f` 直接拼接，单个特征值若包含该分隔符就会与多段值得到相同摘要 → 改为长度前缀编码（`长度:值` 用 `|` 连接），并补两项碰撞断言。
+- `dev-tools/partition`：只校验 `0 < gb`，小于 1 的小数会让 FAT32 经验公式算出负数（如 0.001 GB 得到 −2 MB），非整数容量也不符合「整数分区」语义 → 限定 1–10485760 的整数；界面改为 `min=1 step=1 inputmode=numeric` 并校验 `Number.isInteger`，三语错误提示同步为「1 到 10485760 之间的整数容量」。
+- `dev-tools/gzip-check`：`Content-Length` 超出安全整数时 `Number()` 得到不精确值或 `Infinity` 仍被显示为长度 → 用 `Number.isSafeInteger` 校验，不合法返回 null；重复的 `Content-Encoding`（如 `gzip, GZIP`）未去重 → 归一化后按首次出现去重。
+- `dev-tools/ua-generator`：Edge 的 UA 把 Chrome 令牌也写成完整版本号，与真实 Edge（Chrome 为主版本 `.0.0.0`）不符，Android Edge 后缀也误用桌面端的 `Edg/` → Windows / macOS 改为 `Chrome/主版本.0.0.0 … Edg/版本`，Android 改为 `… Chrome/主版本.0.0.0 Mobile Safari/537.36 EdgA/版本`。
+- `GzipCheckTool`：`res.body.cancel()` 返回的 Promise 未接住（可能产生未处理拒绝），组件卸载时也未中止进行中的探测 → 改为 `.catch(() => undefined)`，`onBeforeUnmount` 递增序号并中止当前 `AbortController`。
+- `FingerprintTool`：`OfflineAudioContext.startRendering()` 在无音频设备或受限环境可能永不 resolve，导致一直停在「正在采集」；异步采集也缺少过期与卸载保护 → 音频维度 3 秒超时放弃，采集按自增序号丢弃过期结果，卸载时作废进行中的采集。
+- 回归：批次 22 的 E2E 断言同步更新（分区分区整数校验、首页卡片数下限），**7/7 通过**；全仓 `pnpm verify` 全绿。
+
+### 新增：批次 23 · 对照 toolshu.com 补全的 10 个工具
+
+对照 <https://toolshu.com/> 首页与 7 个分类页列出的约 189 个在线工具逐一比对：多数已由现有 305 个工具覆盖（日期、生肖、个税、单位换算、计算器、邮政编码、垃圾分类以外的查询类、Emoji、特殊符号、黄历、抽签、花体、密码、转盘、按键测试、行政区划、身份证、亲戚称呼、PDF 全套、文本替换、中英标点、电子签名、音标之外的语文/数学类、历朝、成语、简繁、人民币大写、坐标、进制、UUID、WebSocket、XML/JS/CSS 格式化、图片压缩/裁剪/转换/EXIF/水印/二维码/条形码/九宫格/拼图/ICO/占位图/文字转图片等）；补齐 10 个缺失且实用、并可纯本地实现的工具（均按公开功能描述用 TypeScript + Vue 独立实现，未复制其页面代码、样式、图标或数据文件）：**工具 305 → 315**（图片处理 34 → 38，文件与开发 85 → 87，生活计算 133 → 137），zh-CN 文案 3640 → 3884，单元测试 505 → 524（67 → 70 个文件）。
+
+- **PNG 信息查看与编辑**（`png-info`）：解析签名、IHDR、PLTE、pHYs（换算 DPI）、gAMA、tIME、acTL、iCCP 与 tEXt / iTXt / zTXt 文本块并逐块校验 CRC；`关键字=内容` 编辑后导出新 PNG，中文写入 iTXt（UTF-8），其余数据块（含像素数据）按原字节保留。
+- **GIF 拆帧**（`gif-split`）：GIF87a / GIF89a 解析、LZW 变长码解码、调色板与透明索引、隔行扫描、NETSCAPE 循环次数，按处置方式（保留 / 清除背景 / 还原上一帧）逐帧合成到完整画布；每帧导出透明 PNG，可打包 ZIP 一次下载（ZIP 复用 file-tools 的 STORE 写入器）；限制 200 帧 / 3000 万像素防内存滥用。
+- **像素头像生成**（`pixel-avatar`）：种子文字经 FNV-1a 32 位哈希与 mulberry32 生成左右对称 / 四向对称 / 不对称的 5–11 格像素矩阵，内置 12 种前景色与 5 种浅色背景，可自定义颜色，输出 128–1024 px PNG 与 SVG。
+- **SVG 在线预览**（`svg-view`）：粘贴或上传 SVG 实时预览（以 `<img>` 加载，不执行脚本），解析 width / height / viewBox（支持仅一边尺寸按比例推导，百分比回退 viewBox，缺省 300×150），按 1× / 2× / 3× 导出 PNG（上限 8192 px）。
+- **目录树生成**（`directory-tree`）：多行路径（`/` 或 `\` 分隔、行尾 `/` 表示空目录、`#` 注释）构建目录树，目录在前、同级按字符编码排序；输出制表符（`├──` / `└──`）或 ASCII 线条的树形文本，以及 Markdown 嵌套列表；冲突路径计入忽略数，上限 20000 个节点。
+- **SSE 调试与解析**（`sse`）：按 WHATWG 规范的增量解析器（多行 `data` 换行合并、`event` 缺省 message、`id` 沿用、`retry` 仅数字、注释行、空行派发、末尾残留不派发）；支持粘贴解析，也支持用 `fetch` 流式连接 SSE 地址实时显示事件（可断开，最多保留 200 条）。
+- **化学元素周期表**（`periodic-table`）：118 种元素（序号、符号、中英文名、相对原子质量、类别、周期、族），18 列主表 + 镧系 / 锕系独立两行，10 类配色图例与分类筛选，支持中文名、英文名、符号、序号搜索，点击查看详情。
+- **世界各国首都查询**（`world-capitals`）：本地整理约 190 个国家和地区的首都、中英文名、ISO 两位代码与大洲，支持中英文搜索、大洲筛选与两位地区缩写标识。
+- **英语音标表**（`ipa-chart`）：48 个 DJ 音标（20 个元音：12 单元音 + 8 双元音；28 个辅音：爆破 6、摩擦 9、破擦 6、鼻音 3、边音 1、近音 3），每项带例词与中文释义，点击卡片用浏览器语音合成朗读例词，可按元音 / 辅音筛选。
+- **色盲色弱测试**（`color-blind`）：5×7 点阵数字 + 抖动网格圆点生成 6 张类石原氏色觉检查图（6 组亮度相近的红绿 / 黄蓝调色板、5% 与 2% 噪点），逐题输入或跳过，给出得分、评语与逐题对照；注明仅供自测、不能替代医学诊断。
+
+未复刻的 toolshu.com 功能与原因：视频 / 音频处理 14 项（需 FFmpeg 或重编码）、OCR / 验证码识别 / 条码识别 / DICOM（需模型或专业解析器）、录屏 / 局域网传输 / 安卓投屏 / 大模型对话 / FFmpeg 在线 / M3U8 播放器（需原生能力、外部服务或大体积依赖）、优惠券聚合、QQ 群 / QQ 头像等第三方接口类，以及游戏娱乐 17 项（数独、2048、贪吃蛇、扫雷等网页小游戏，不属于工具属性）。
+
+### 工程与验证
+
+- 模块：`image-tools` 新增 `png-meta.ts`、`gif.ts`、`pixel-avatar.ts`、`svg-view.ts`；`file-tools` 新增 `directory-tree.ts`、`sse.ts`；`life-tools` 新增 `periodic-table.ts`、`world-capitals.ts`、`ipa.ts`、`color-blind.ts`。
+- 组件：新增 `PngInfoTool`、`GifSplitTool`、`PixelAvatarTool`、`SvgViewTool`、`DirectoryTreeTool`、`SseTool`、`PeriodicTableTool`、`WorldCapitalsTool`、`IpaChartTool`、`ColorBlindTool` 共 10 个。
+- 三语：新增 zh-CN 文案 244 条，zh-TW 由简繁映射与术语表生成、en-US 同步，`pnpm check:i18n` 通过（3884 条 / 315 工具）。
+- 测试：新增 `image-tools/batch23.test.ts`、`file-tools/batch23.test.ts`、`life-tools/batch23.test.ts`（19 个用例），全仓 505 → 524 用例 / 67 → 70 文件；`pnpm verify` 全绿。
+- E2E：新增 `.work/e2e_batch23.mjs` **12/12 通过**（首页 315 卡片 + 10 个工具的上传 / 交互 / 错误分支，含 SSE 模拟流式读取与断开）；批次 22 的 `e2e_batch22.mjs` 回归 **7/7 通过**。
+- 版本号同步为 0.15.0。
+
 ## [0.14.0] - 2026-12-24
 
 ### 新增：批次 22 · 对照 gongjux.com 补全的 4 个工具

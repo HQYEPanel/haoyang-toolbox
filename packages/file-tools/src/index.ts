@@ -183,3 +183,21 @@ export {
   type SymMode,
 } from "./sym-cipher";
 export { buildUrlShortcut, normalizeShortcutUrl, shortcutFileName, type ShortcutInput } from "./shortcut";
+export {
+  buildDirectoryTree,
+  renderTreeMarkdown,
+  renderTreeText,
+  treeToPaths,
+  type DirectoryTreeResult,
+  type TreeItem,
+  type TreeStyle,
+} from "./directory-tree";
+export {
+  createSseParser,
+  formatSseEvent,
+  parseSseStream,
+  type SseEvent,
+  type SseParseResult,
+  type SseParser,
+  type SsePending,
+} from "./sse";

@@ -56,6 +56,12 @@ export function browsersForOs(os: UaOs): UaBrowser[] {
   return SUPPORTED[os] ?? [];
 }
 
+/** Chromium 系浏览器的 Chrome 令牌：Edge 的 Chrome 版本固定为主版本号 .0.0.0，真实版本号放在 Edg / EdgA 令牌里。 */
+function chromeToken(version: string): string {
+  const major = version.split(".")[0] ?? "";
+  return /^\d+$/.test(major) ? `${major}.0.0.0` : version;
+}
+
 /** 拼装 User-Agent；不支持的平台 / 浏览器组合抛 "combo"，空版本抛 "version"。 */
 export function buildUserAgent(options: UaBuildOptions): string {
   const { os, browser } = options;
@@ -77,8 +83,9 @@ export function buildUserAgent(options: UaBuildOptions): string {
     if (browser === "firefox") {
       return `Mozilla/5.0 (Android 14; Mobile; rv:${version}) Gecko/${version} Firefox/${version}`;
     }
-    const suffix = browser === "edge" ? ` Edg/${version}` : "";
-    return `Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${version} Mobile Safari/537.36${suffix}`;
+    const suffix = browser === "edge" ? ` EdgA/${version}` : "";
+    const token = browser === "edge" ? chromeToken(version) : version;
+    return `Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${token} Mobile Safari/537.36${suffix}`;
   }
   if (os === "macos") {
     if (browser === "safari") {
@@ -88,7 +95,8 @@ export function buildUserAgent(options: UaBuildOptions): string {
       return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:${version}) Gecko/20100101 Firefox/${version}`;
     }
     const suffix = browser === "edge" ? ` Edg/${version}` : "";
-    return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${version} Safari/537.36${suffix}`;
+    const chrome = browser === "edge" ? chromeToken(version) : version;
+    return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chrome} Safari/537.36${suffix}`;
   }
 
   const token = WIN_TOKENS[os];
@@ -97,7 +105,8 @@ export function buildUserAgent(options: UaBuildOptions): string {
     return `Mozilla/5.0 (${token}; rv:${version}) Gecko/20100101 Firefox/${version}`;
   }
   const suffix = browser === "edge" ? ` Edg/${version}` : "";
-  return `Mozilla/5.0 (${token}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${version} Safari/537.36${suffix}`;
+  const chrome = browser === "edge" ? chromeToken(version) : version;
+  return `Mozilla/5.0 (${token}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chrome} Safari/537.36${suffix}`;
 }
 
 /** 随机挑选一个受支持的平台 / 浏览器 / 版本组合生成 UA。 */

@@ -20,13 +20,14 @@ const BYTES_PER_CYLINDER = 512 * 255 * 63;
 const MIB = 1024 * 1024;
 const MAX_GB = 10_485_760;
 
-/** 计算整数分区大小（MB）；gb 必须为 0 < gb ≤ 10485760 的有限数，否则抛 "invalid"。 */
+/** 计算整数分区大小（MB）；gb 必须为 1 ≤ gb ≤ 10485760 的整数，否则抛 "invalid"。 */
 export function calcPartition(gb: number): PartitionResult {
-  if (!Number.isFinite(gb) || gb <= 0 || gb > MAX_GB) throw new Error("invalid");
+  if (!Number.isSafeInteger(gb) || gb < 1 || gb > MAX_GB) throw new Error("invalid");
   const targetMiB = gb * 1024;
   const cylinders = Math.ceil((targetMiB * MIB) / BYTES_PER_CYLINDER - 1e-9);
   const bytes = cylinders * BYTES_PER_CYLINDER;
   const ntfs = Math.ceil(bytes / MIB);
-  const fat32 = Math.ceil((gb - 1) * 4 + 1024 * gb);
+  // 经验公式仅对整数 GB 成立；gb < 1 时会产生负数，已在入口拒绝。
+  const fat32 = (gb - 1) * 4 + 1024 * gb;
   return { gb, ntfs, fat32, cylinders, bytes };
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onBeforeUnmount, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { analyzeResponseHeaders } from "@haoyang/dev-tools";
 
@@ -18,6 +18,12 @@ const probe = ref<{
   note: string;
 } | null>(null);
 let probeSeq = 0;
+let activeController: AbortController | null = null;
+
+onBeforeUnmount(() => {
+  probeSeq += 1;
+  activeController?.abort();
+});
 
 const headersInput = ref("");
 const headerResult = computed(() => (headersInput.value.trim() ? analyzeResponseHeaders(headersInput.value) : null));
@@ -50,6 +56,7 @@ async function runProbe(): Promise<void> {
   const mine = ++probeSeq;
   probing.value = true;
   const controller = new AbortController();
+  activeController = controller;
   const timer = window.setTimeout(() => controller.abort(), 8000);
   try {
     const res = await fetch(target, {
@@ -59,11 +66,8 @@ async function runProbe(): Promise<void> {
       redirect: "follow",
       signal: controller.signal,
     });
-    try {
-      void res.body?.cancel();
-    } catch {
-      /* 响应体可能不可取消，忽略 */
-    }
+    // 只需响应头，主动取消正文流以释放连接；cancel() 返回的 Promise 也要接住。
+    res.body?.cancel().catch(() => undefined);
     if (mine !== probeSeq) return;
     const lines: string[] = [`HTTP/1.1 ${res.status} ${res.statusText}`];
     res.headers.forEach((value, key) => lines.push(`${key}: ${value}`));
@@ -83,6 +87,7 @@ async function runProbe(): Promise<void> {
     probeError.value = controller.signal.aborted ? t("tools.gzip-check.errTimeout") : t("tools.gzip-check.errFetch");
   } finally {
     window.clearTimeout(timer);
+    if (activeController === controller) activeController = null;
     if (mine === probeSeq) probing.value = false;
   }
 }

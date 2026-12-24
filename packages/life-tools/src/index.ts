@@ -646,3 +646,37 @@ export {
 } from "./express";
 export { pxPerMm } from "./plans";
 export { FX_CODES, parseFxRate, type FxQuote } from "./fx";
+export {
+  ELEMENTS,
+  ELEMENT_CATEGORIES,
+  actinides,
+  findElementConflicts,
+  lanthanides,
+  mainTableElements,
+  searchElements,
+  type ElementCategory,
+  type ElementInfo,
+} from "./periodic-table";
+export {
+  COUNTRIES,
+  CONTINENT_KEYS,
+  flagEmoji,
+  searchCountries,
+  type Continent,
+  type CountryInfo,
+} from "./world-capitals";
+export { IPA_ITEMS, IPA_KIND_ORDER, ipaCount, ipaGroups, type IpaGroup, type IpaItem, type IpaKind } from "./ipa";
+export {
+  PLATE_NUMBERS,
+  PLATE_PALETTES,
+  digitMask,
+  generatePlate,
+  normalizePlateAnswer,
+  pickPlateRound,
+  scorePlateTest,
+  type ColorDot,
+  type PlateAnswerDetail,
+  type PlateOptions,
+  type PlatePalette,
+  type PlateScore,
+} from "./color-blind";

@@ -20,5 +20,6 @@ export function fingerprintHash(input: string): string {
 
 /** 把多个特征值按顺序拼接后求整体指纹（顺序固定，保证同一组值得到同一摘要）。 */
 export function combineFingerprint(parts: string[]): string {
-  return fingerprintHash(parts.join("\u241f"));
+  // 长度前缀编码：即使单个特征值里含有分隔符，也不会与多段值混淆。
+  return fingerprintHash(parts.map((part) => `${part.length}:${part}`).join("|"));
 }
