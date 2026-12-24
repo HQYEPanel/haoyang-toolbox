@@ -36,3 +36,19 @@ export {
   type HttpPortRow,
   type HttpStatusRow,
 } from "./http-ref";
+
+export { analyzeResponseHeaders, parseHeaderBlock, type HeaderAnalysis, type HeaderLine } from "./gzip-check";
+export { combineFingerprint, fingerprintHash } from "./fingerprint";
+export { calcPartition, type PartitionFs, type PartitionResult } from "./partition";
+export {
+  UA_BROWSER_KEYS,
+  UA_OS_KEYS,
+  UA_VERSIONS,
+  browsersForOs,
+  buildUserAgent,
+  randomUserAgent,
+  type UaBrowser,
+  type UaBuildOptions,
+  type UaOs,
+  type UaRandomResult,
+} from "./ua-generator";

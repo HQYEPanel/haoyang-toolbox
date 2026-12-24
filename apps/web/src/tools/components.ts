@@ -303,4 +303,8 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "php-format": defineAsyncComponent(() => import("./PhpFormatTool.vue")),
   "http-ref": defineAsyncComponent(() => import("./HttpRefTool.vue")),
   shortcut: defineAsyncComponent(() => import("./ShortcutTool.vue")),
+  "gzip-check": defineAsyncComponent(() => import("./GzipCheckTool.vue")),
+  fingerprint: defineAsyncComponent(() => import("./FingerprintTool.vue")),
+  "ua-generator": defineAsyncComponent(() => import("./UaGeneratorTool.vue")),
+  partition: defineAsyncComponent(() => import("./PartitionTool.vue")),
 };

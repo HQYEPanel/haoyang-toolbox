@@ -2,6 +2,24 @@
 
 （暂无）
 
+## [0.14.0] - 2026-12-24
+
+### 新增：批次 22 · 对照 gongjux.com 补全的 4 个工具
+
+对照 https://gongjux.com/ 首页列出的 27 个工具逐一比对：23 个已由现有工具覆盖（favicon、圆角图片、手机号段、二维码识别、HTTP 状态码 / URL 状态检测、颜色转换、身份证校验、单位换算、时间戳、屏幕直尺、人民币大写、文本对比、文本去重、字数统计、拼音、大小写、简繁、Base64 / URL、随机密码、MD5 哈希、图片转 Base64 等）；补齐 4 个缺失工具（均按公开功能描述用 TypeScript + Vue 独立实现，未复制其页面代码、样式或资源）：**工具 301 → 305**（文件与开发 81 → 85），zh-CN 文案 3549 → 3640，单元测试 498 → 505。
+
+- **gzip 压缩检测**（`gzip-check`）：解析粘贴的 HTTP 响应头（状态行、Content-Encoding、Vary、Content-Length、Transfer-Encoding 等，识别 gzip / x-gzip / br / deflate / zstd），另提供 URL 探测（8 秒超时；跨域读不到 Content-Encoding 时给出明确说明）。
+- **浏览器指纹检测**（`fingerprint`）：本机采集 UA / 平台 / 语言 / 时区 / 屏幕 / 核心数 / 内存 / 触控 / Cookie / 电池 / WebGL 信息，计算 Canvas、WebGL、音频、字体哈希与 64 位 FNV-1a 综合指纹，不请求外部 IP、不上传数据。
+- **UserAgent 生成**（`ua-generator`）：8 种平台（Windows 10/11、8.1、7、macOS、Android、iOS）× Chrome / Edge / Firefox / Safari 受支持组合，支持版本选择与随机生成。
+- **硬盘整数分区**（`partition`）：NTFS 按 255 磁头 × 63 扇区 × 512 字节柱面对齐、FAT32 按 (G−1)×4 + 1024×G 经验公式，给出 1–10485760 GB 整数分区的 MB 数与柱面数，并提示 C 盘隐藏分区。
+
+### 工程与验证
+
+- 模块：`dev-tools` 新增 `gzip-check.ts`、`fingerprint.ts`、`ua-generator.ts`、`partition.ts`。
+- 测试：新增 `dev-tools/batch22.test.ts`（7 个用例），全仓 498 → 505 用例 / 67 文件；`pnpm verify` 全绿（i18n 3640 条 / 305 工具）。
+- E2E：新增 `.work/e2e_batch22.mjs` **7/7 通过**（gzip 响应头与 URL 探测、指纹哈希与刷新、UA 多平台 / 随机、分区数值与校验）。
+- 版本号 16 处同步为 0.14.0。
+
 ## [0.13.0] - 2026-12-24
 
 ### 新增：批次 21 · 站长与开发工具（10 个）
