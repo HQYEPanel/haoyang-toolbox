@@ -4,14 +4,20 @@
 
 ## [Unreleased]
 
-### 修复：全仓审计（第十二轮 · P3 薄组件抽查第 2 批，v0.11.0 开发中）
+（暂无）
+
+## [0.11.0] - 2026-12-24
+
+首个完整公开发布（汇总批次 2 至批次 19 与十二轮全仓审计）：**281 个可用工具**、全部可用无规划中卡片、三语（zh-CN / zh-TW / en-US）、447 个单元测试 / 60 个文件、Web 静态部署与 Tauri 2 桌面壳。
+
+### 修复：全仓审计（第十二轮 · P3 薄组件抽查第 2 批）
 
 - `RandColorTool`：模板空态使用 `tools.randcolor.summary`，但三语工具文案缺少该键，页面初始直接显示原始 key → 补齐三语 `summary`（另补 `BloodTool` 防御分支引用的 `blood.invalid`），zh-CN 文案 3201 → 3203。
 - `PaceTool`：配速输入框在「算配速」模式下已隐藏，脚本仍无条件 `parsePace(pace)`，此前在其他模式清空过配速输入后切回算配速会误报「请填写有效的距离、用时或配速」→ 仅在非算配速模式解析配速，与 `calcPace` 语义一致。
 - 本轮逐行抽查 70 个中规模薄组件（格式转换、编码、文本、生活计算、干支节气、网络小工具等），其余 116 个更薄组件完成全量静态键校验；确认格式转换 / 编码 / 文本 / 计算组件均为「computed 调已审纯函数 + 本地化错误提示」模式，未再发现缺陷。
 - 验证：`pnpm verify` 全绿（i18n 3203 条 / 281 工具、typecheck、447 用例 / 60 文件、Web 构建）；新增无头 Chrome E2E `.work/e2e_p3b.mjs` 4/4 通过（随机颜色初始提示本地化与生成、血型结果渲染、配速隐藏输入不再阻断算配速）。
 
-### 修复：全仓审计（第十一轮 · P3 薄组件抽查，v0.11.0 开发中）
+### 修复：全仓审计（第十一轮 · P3 薄组件抽查）
 
 - `WorkdayTool`：所选起始日期年份没有内置放假安排表（如 2027）时，面板回退显示最后有数据年份（2026）的放假与调休列表且不标注年份，容易被当成本年安排 → 不再回退，显示已有「该年份暂无内置放假安排表」提示。
 - `AesTool`：加密 / 解密进行中点「清空」，在途任务完成后仍会把结果写回 → 加任务序号丢弃过期结果，清空时取消在途任务并复位 busy。
@@ -22,7 +28,7 @@
 - 测试：新增无头 Chrome E2E `e2e_p3a.mjs` 3 项全过（工作日 2027 空提示且 2026 正常、打字完成后拒绝多余字符、日期加减空数量提示无效）；全仓单测仍 447 个用例；`pnpm verify` 全绿。
 - 回归：batch3 15/16、batch7 14/16、batch8 13/15、batch15 19/20 的功能检查全部通过（失败项仍为历史脚本写死的首页卡片数与依赖「今天」的日期断言）。
 
-### 文档：全仓审计（第十轮 · P4 文档一致性与测试复核，v0.11.0 开发中）
+### 文档：全仓审计（第十轮 · P4 文档一致性与测试复核）
 
 - `README.md`：工具表列名「规划中」改为「后续规划」，图片行移除过时的「图片转 PDF 等 PDF 系列（批次 4b-2）」备注（相关 PDF 工具早已上线）；目录结构更新为 `ci / deploy / desktop` 三个工作流；`culture-tools`、`net-tools`、`file-tools`、`seo-tools` 的包描述补齐当前能力（万年历 / 星座 / 三包 / 限行 / 成语、天气映射 / DoH / RDAP / 公共 DNS、ZIP 打包 / 改名规则 / X.509 / DOCX、URL 状态检测）。
 - `docs/architecture.md`：CSP 段同步为放行 `connect-src` / `img-src https:` / `media-src blob:` 的新配置；工具链行改为三个工作流；错误处理描述更正（纯函数抛固定 code 的 `Error` 或返回结构化结果，组件负责本地化映射、不直接展示原始异常）；去掉「每个工具 1–3 KB gzip」的不实数字。
@@ -33,7 +39,7 @@
 - 一致性核对：README 表格分类数字 35 / 34 / 67 / 133 / 8 / 3 / 1 与 catalog 实际计数一致，每行工具名个数与标注一致；`docs/legacy-tools-inventory.md` 282 行统计（272 已并入 / 6 覆盖 / 4 未并入）与 README 一致；全部文档相对路径引用有效（仅 `@tauri-apps/cli` 与备选方案假想路径两处子串误报）；依赖版本表与各 `package.json` 一致。
 - 测试复核：60 个测试文件全部含 `expect`，无 `.skip` / `.only` / `.todo`；`pnpm verify` 全绿（447 用例）。
 
-### 修复：全仓审计（第九轮 · P4 desktop / 工作流 / 脚本与运行时复核，v0.11.0 开发中）
+### 修复：全仓审计（第九轮 · P4 desktop / 工作流 / 脚本与运行时复核）
 
 - `apps/desktop/src-tauri/tauri.conf.json`：窗口 CSP 只有 `default-src 'self'`，未声明 `connect-src` 与 `media-src`，且 `img-src` 不含远程 https——桌面端所有在线工具（天气 / 汇率 / DNS / Whois / 一言 / 历史上的今天 / IP 等）的请求、远程结果图片（如随机狗狗、一言封面）与录音回放（`blob:`）都会被 WebView 的 CSP 拦截 → 显式放行 `connect-src 'self' https: http:`、`img-src 'self' data: blob: https:`、`media-src 'self' blob:`，`devCsp` 同步（保留 `ws://localhost:5173` 热更新）。
 - `.github/workflows/deploy.yml`：Pages 并发组 `cancel-in-progress: true` 会在新 push 时打断正在进行的 `deploy-pages` 部署 → 改为 `false`（与 GitHub Pages 官方模板一致，排队而不是取消）。
@@ -43,7 +49,7 @@
 - 文档：`apps/desktop/README.md` 补充 CSP 放行项与维护说明。
 - 验证：`pnpm verify` 全绿（i18n 3201 条 / 281 工具、typecheck、447 个单测 / 60 个文件、Web 构建）；`python -m py_compile scripts/gen-brand-icon.py` 通过；单测与文案数字不变。
 
-### 修复：全仓审计（第八轮 · P2 第 3 组 联网请求组件，v0.11.0 开发中）
+### 修复：全仓审计（第八轮 · P2 第 3 组 联网请求组件）
 
 - `CatTool` / `DogTool`：请求没有超时，接口挂起时按钮永久禁用且一直加载 → 8 秒超时中止并提示失败；`HitokotoTool` 同样补 8 秒超时，并加加载序号避免快速切换语言时旧响应覆盖新语言结果、卸载后不再写状态。
 - `FxTool`：请求没有超时；接口返回非 JSON（如 200 的 HTML 错误页）时外层 catch 把 `SyntaxError` 原文（英文）直接展示给用户 → 加 10 秒超时；JSON 解析失败映射为本地化「获取汇率失败」；发起请求前固定 `from` / `to` 代码，请求期间改选择框不再导致结果文案错位；加序号丢弃过期结果。
@@ -55,7 +61,7 @@
 - 测试：新增无头 Chrome E2E `e2e_p2c.mjs` 4 项全过（汇率接口返回 HTML 显示本地化错误、猫咪接口挂起 8 秒后中止并恢复按钮、天气候选点击慢/快乱序、北京时间校时中重置取消在途校准）；全仓单测仍 447 个。
 - 回归：batch15 / 16 / 17 / 18 的功能检查全部通过（失败项仍为历史脚本写死的首页卡片数）。
 
-### 修复：全仓审计（第七轮 · P2 第 2 组 音频 / 录音与文件上传组件，v0.11.0 开发中）
+### 修复：全仓审计（第七轮 · P2 第 2 组 音频 / 录音与文件上传组件）
 
 - `MorseTool`：播放后未关闭 `AudioContext`（离开页面后实例残留）→ 补 `onUnmounted` 关闭；连续点击播放会在已有时间表上叠加新一轮振荡器 → 记录已调度的振荡器并在下一次播放前取消。
 - `PianoTool`：按住键盘琴键时切换窗口，`keyup` 丢失导致音符持续发声 → 监听 `blur` 调用 `stopAll()` 并在卸载时移除。
@@ -71,7 +77,7 @@
 - 测试：新增无头 Chrome E2E `e2e_p2b.mjs` 5 项全过（文件哈希换文件与清空、图片 Base64 非法/合法/清空、录音开始停止与双击开始、PDF 水印重复应用与清空、PDF 旋转换角度再应用）；全仓单测仍 447 个。
 - 回归：batch4 / 4c / 15 / 16 / 17 的功能检查全部通过（失败项仍为历史脚本写死的首页卡片数）。
 
-### 修复：全仓审计（第六轮 · P2 第 1 组 canvas / 图片交互组件，v0.11.0 开发中）
+### 修复：全仓审计（第六轮 · P2 第 1 组 canvas / 图片交互组件）
 
 - 共性：图片工具的 `paint()` / `render()` 在拖动参数或快速操作时并发调用 `canvasToBlob`，完成顺序不定会显示中间参数的结果，且异常成为未处理拒绝 → 12 个组件（翻转 / 边框 / 圆角 / 滤镜 / 水印 / 裁剪 / 证件照 / 旋转 / 缩放 / 拼接 / 格式转换 / 压缩）加入自增序号丢弃过期结果、`watch` 回调捕获异常；`ImageConvertTool` / `ImageCompressTool` 的 `clearAll` 同步递增序号取消在途渲染。
 - `ImgGridTool` / `ImgSplitTool`：点「清空」只清图片，分块结果与下载入口仍保留 → 清空时一并清空 `tiles`（切割同时清错误提示）。
@@ -85,7 +91,7 @@
 - 测试：`image-tools/audit.test.ts` 新增马赛克块大小用例 1 个（446 → 447）；新增无头 Chrome E2E `e2e_p2a.mjs` 6 项全过（九宫格 / 切割清空、图标非法上传与恢复、签名按钮禁用状态、长文本画布封顶）。
 - 回归：batch4 / 4b / 15 / 16 / 17 的图片功能检查全部通过（失败项仍为历史脚本写死的首页卡片数）。
 
-### 修复：全仓审计（第五轮 · P1 第 3 组 text / culture / dev / net / seo，v0.11.0 开发中）
+### 修复：全仓审计（第五轮 · P1 第 3 组 text / culture / dev / net / seo）
 
 - `text-tools`：`decodeHtml` 命名实体走对象索引，`&constructor;` / `&toString;` 命中原型属性被换成函数源码 → 改为 `hasOwnProperty` 判断，未知实体保留原样；`decodeUnicode` 的 `\u{110000}` 超范围转义抛 RangeError → 超出 0x10FFFF 保持原样；`wrapText` 对 NaN 宽度每段输出空行并丢正文 → 非有限宽度回退到最小 8；`punctToChinese` 不再把英文 `<` `>` 转成书名号（`a < b` 不再变成 `a 《 b`，`punctToEnglish` 方向不变）；清理 `kin.ts` 重复 reference 与 `ascii.ts` 重复注释。
 - `culture-tools`：`plainEventText` 对越界数字实体（`&#999999999;` / `&#x110000;`）抛 RangeError → 保留原样；`tailsForWeekday` 传入 1–5 之外的星期返回 undefined → 抛 `invalid`。
@@ -95,7 +101,7 @@
 - 测试：扩充 text / culture / net / dev 审计用例 +17（429 → 446，60 个测试文件）；`pnpm verify` 全绿。
 - 回归：无头 Chrome 重跑 batch2 / 8 / 15 / 16 / 17 / 18 的功能检查全部通过（失败项仍为历史脚本写死的首页卡片数与 batch8 依赖「今天」的日期漂移）。
 
-### 修复：全仓审计（第四轮 · P1 第 2 组 life-tools，v0.11.0 开发中）
+### 修复：全仓审计（第四轮 · P1 第 2 组 life-tools）
 
 - `ageParts`：月末借位后 days 可能为负（如 2000-01-31 → 2000-03-01 得 -1 天）→ 按完整年月取锚点（29/30/31 日按当月最后一天对齐）再算天数。
 - `addWorkdays`：逐日循环在超大输入（如 1_000_000 个工作日）会卡死页面 → 整周折叠的常数级实现，结果与逐日参考实现逐一比对等价。
@@ -109,7 +115,7 @@
 - 测试：`life-tools/audit.test.ts` 增加 6 个用例（含 addWorkdays 与逐日参考实现的 21 天 × 61 值对照）；429 → 435 用例；`pnpm verify` 全绿。
 - 回归：无头 Chrome 重跑 batch5 / 7 / 10 / 16 的功能检查全部通过（仅历史脚本写死首页卡片数、`weeknum` 写死「星期三」过时）。
 
-### 修复：全仓审计（第三轮 · P1 文件 / PDF / 图片 / 开发纯函数，v0.11.0 开发中）
+### 修复：全仓审计（第三轮 · P1 文件 / PDF / 图片 / 开发纯函数）
 
 - `punycode`：`punycodeEncode` 用 `String.fromCharCode` 返回码点，非 BMP 字符（如 emoji）被截断成错误代理字符 → 改为 `String.fromCodePoint`，`😀`、`a😀b` 可正常编码与回解。
 - `cert`：OID 解码只按第一个字节拆 `40 * first + second`，首个子标识符为多字节（如 `2.999.3`）时解析错误 → 按 base-128 变长整数正确解码并导出 `decodeOidValue`；`parseAsn` 增加 64 层递归上限（深层 DER 不再栈溢出）；`pemToDer` 把 `atob` 的非法长度/填充错误统一为 `cert`。
@@ -123,7 +129,7 @@
 - 测试：新增 `file-tools` / `image-tools` / `pdf-tools` 的 `audit.test.ts` 并扩充 `dev-tools` 审计测试，共 +11 个用例（57 → 60 个测试文件，418 → 429 个用例）；`pnpm verify` 全绿。
 - 回归：无头 Chrome 重跑 batch4 / 4b / 4c / 14 / 15 / 17 的功能检查全部通过（仅历史脚本写死首页卡片数过时）；`.work/e2e_batch4c.mjs` 的 `@cantoo/pdf-lib` 解析路径改到 `packages/pdf-tools`（该依赖已从 `apps/web` 移除）。
 
-### 修复：全仓审计（第二轮，v0.11.0 开发中）
+### 修复：全仓审计（第二轮）
 
 - 正确性修复：`evalMath` 科学计数法指数被尾零正则截断（如 `1e20` 显示成 `1e+2`）；按入职日期算年假在整周年日少算一天（满 1 年算出 0.999 年、0 天）；`numberToChinese(1e12)` 输出「undefined 千亿」（上限改为严格小于 1 万亿）；`yearsOfShengxiao` 对较小基准年会返回负数年份；`weatherTheme` 把 80–82 阵雨归为 snow；`parseIpv4` 接受空段与指数写法（`1..2.3`、`1e2.1.1.1`）；15 位身份证 00–29 年误判为 2000 年后；`luhnOk` 对空串返回 true；`ipv4InCidr` 未校验 IP 字面量；`calcTqhk` 对非数字 `prepayAmount` 产出 NaN；`calcAnnualTax` / `calcRetirement` / `hasHolidayData` 用 `in` 触发原型链属性；`stripHtml` 双重解码实体且超范围数字实体抛 RangeError；`toSlug` 180 字截断后遗留尾随连字符；`normalizeEmail` 接受多个 @ 或制表符；`formatXml` 会把注释 / CDATA 中的 > < 截断；节气函数对 NaN / 非法日期输入缺少校验。
 - 组件：`CopyButton` 连续点击时旧的复位定时器会提前清掉新状态，且卸载后未清理定时器。
@@ -131,7 +137,7 @@
 - 测试：新增 5 个 `audit.test.ts`（15 个用例），全仓用例 403 → 418（57 个测试文件）；`pnpm verify` 全绿（i18n 3200 / 281 工具、typecheck、418 tests、build）。
 - 回归：无头 Chrome 重跑 e2e_batch8 / 9 / 11 / 15 / 18 / 19 的功能检查全部通过（历史脚本中首页卡片数、当日默认日期等写死断言已过时，不计为回归）；batch19 34/34。
 
-### 新增：批次 19 · 规划工具落地（3 个工具，v0.11.0 开发中）
+### 新增：批次 19 · 规划工具落地（3 个工具）
 
 - 实现原「规划中」的 3 个工具，工具目录 281 项全部可用（规划中 0 个）：
   - `file-rename` 文件批量改名：模板变量 `name` / `ext` / `n`（用半角花括号包裹）、查找替换（普通 / 正则 / 忽略大小写）、大小写转换、起始 / 步进 / 补零、保留扩展名、重名自动追加 `-2`、实时预览，纯前端 STORE 模式 ZIP 打包下载（单文件 100 MB、总计 300 MB 上限）。

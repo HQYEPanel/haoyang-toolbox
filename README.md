@@ -2,13 +2,15 @@
 
 [![CI](https://github.com/HQYEPanel/haoyang-toolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/HQYEPanel/haoyang-toolbox/actions/workflows/ci.yml)
 [![Deploy Web](https://github.com/HQYEPanel/haoyang-toolbox/actions/workflows/deploy.yml/badge.svg)](https://github.com/HQYEPanel/haoyang-toolbox/actions/workflows/deploy.yml)
+[![Release](https://img.shields.io/github/v/release/HQYEPanel/haoyang-toolbox)](https://github.com/HQYEPanel/haoyang-toolbox/releases)
+[![Release](https://img.shields.io/github/v/release/HQYEPanel/haoyang-toolbox)](https://github.com/HQYEPanel/haoyang-toolbox/releases)
 [![License](https://img.shields.io/badge/license-AGPL--3.0%20%2F%20GPL--3.0%20%2F%20MIT-blue.svg)](#许可与品牌)
 
 **在线使用：<https://hqyepanel.github.io/haoyang-toolbox/>**
 
 永久免费、源码公开的实用工具平台。以「昊炀解说」为内容与个人品牌，以「昊炀开源工具箱」为长期产品：**Web + Windows + macOS、简体中文 / 繁體中文 / English、本地处理优先**。
 
-> 当前状态：M1 基础架构 + 旧工具站批次 1（v0.2.0）、批次 2（v0.3.0）、批次 3（v0.4.0）、批次 4a（v0.5.0）、批次 4b-1（v0.6.0）、批次 4b-2（v0.7.0）、批次 5（v0.8.0）、批次 6（v0.9.0）、批次 7 至批次 18（v0.10.0 开发中）、批次 19 规划工具落地（v0.11.0 开发中）。**281 个可用工具**、无规划中卡片，三语、单元测试、CI、许可证与文档齐全。
+> 当前状态：**v0.11.0**（2026-12-24 发布）—— M1 基础架构 + 旧工具站批次 1 至批次 19 合并 + 十二轮全仓审计。**281 个可用工具**、无规划中卡片，三语、单元测试、CI、许可证与文档齐全。
 
 ## 当前状态
 
@@ -128,7 +130,7 @@ haoyang-toolbox/
 
 ## 与旧资料的关系
 
-- `E:\Cursor\public-api-tools`（旧 Next.js 工具站，282 个工具，MIT）：**批次 1（13 个，v0.2.0）、批次 2（14 个，v0.3.0）、批次 3（14 个，v0.4.0）、批次 4a（8 个，v0.5.0）、批次 4b-1（11 个，v0.6.0）、批次 4b-2（10 个，v0.7.0）、批次 5（15 个，v0.8.0）、批次 6（8 个，v0.9.0）、批次 7（15 个）、批次 8（12 个）、批次 9（16 个）、批次 10（15 个）、批次 11（18 个）、批次 12（16 个）、批次 13（16 个）、批次 14（8 个）、批次 15（19 个）、批次 16（21 个）、批次 17（14 个）与批次 18（9 个，v0.10.0 开发中）已源码级并入**，共 272 个；另有 6 个由现有工具覆盖、4 个需服务端或短链未并入，见 `docs/merge-old-site.md` 与 `docs/legacy-tools-inventory.md`。旧站本身保持原样，未做修改。
+- `E:\Cursor\public-api-tools`（旧 Next.js 工具站，282 个工具，MIT）：**批次 1（13 个，v0.2.0）、批次 2（14 个，v0.3.0）、批次 3（14 个，v0.4.0）、批次 4a（8 个，v0.5.0）、批次 4b-1（11 个，v0.6.0）、批次 4b-2（10 个，v0.7.0）、批次 5（15 个，v0.8.0）、批次 6（8 个，v0.9.0）、批次 7（15 个）、批次 8（12 个）、批次 9（16 个）、批次 10（15 个）、批次 11（18 个）、批次 12（16 个）、批次 13（16 个）、批次 14（8 个）、批次 15（19 个）、批次 16（21 个）、批次 17（14 个）与批次 18（9 个）已源码级并入**，共 272 个；另有 6 个由现有工具覆盖、4 个需服务端或短链未并入，见 `docs/merge-old-site.md` 与 `docs/legacy-tools-inventory.md`。旧站本身保持原样，未做修改。
 - `D:\360极速浏览器X下载\我爱工具网源码`（ThinkPHP 5.1 工具站，163 个模板、153 个工具链接）：许可不明且为 PHP 服务端架构，**不合并源码**，仅作功能对照参考，详见 `docs/other-sources-review.md`。
 - `cms-collect-publisher/`（Python 采集/发布骨架）与 `opencmsbox/PLAN.md`（在工作区 `E:\.workbuddy\2026-12-23-08-20-38\`）是更早的预研与原型，**不并入**本 TypeScript monorepo；采集、发布、网站管理等重桌面能力将在档案的「Windows / macOS 桌面工具」阶段另行评估。
 - 本仓库的规格以《昊炀开源工具箱_项目对话整理档案.md》第 15 节为准：Vue 3 + TypeScript + Vite + Tauri 2 + Rust，第一阶段尽量无后端。
