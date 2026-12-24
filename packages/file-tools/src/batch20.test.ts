@@ -18,4 +18,12 @@ describe("compressText / decompressText", () => {
     await expect(decompressText("")).rejects.toThrow("invalid");
     await expect(decompressText("AAAA")).rejects.toThrow("invalid");
   });
+
+  it("ignores whitespace when decoding and enforces the output limit", async () => {
+    const packed = await compressText("昊炀".repeat(20));
+    const wrapped = `${packed.slice(0, 10)}\n${packed.slice(10)}`;
+    expect(await decompressText(wrapped)).toBe("昊炀".repeat(20));
+    const huge = await compressText("a".repeat(4 * 1024 * 1024 + 1024));
+    await expect(decompressText(huge)).rejects.toThrow("tooLarge");
+  });
 });

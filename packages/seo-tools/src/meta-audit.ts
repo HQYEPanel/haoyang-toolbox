@@ -42,14 +42,14 @@ function decodeEntities(text: string): string {
   return text.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (match, body: string) => {
     if (body.startsWith("#x") || body.startsWith("#X")) {
       const code = parseInt(body.slice(2), 16);
-      return Number.isFinite(code) && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
     }
     if (body.startsWith("#")) {
       const code = Number(body.slice(1));
-      return Number.isFinite(code) && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
     }
-    const named = NAMED_ENTITIES[body.toLowerCase()];
-    return named === undefined ? match : named;
+    const key = body.toLowerCase();
+    return Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, key) ? NAMED_ENTITIES[key]! : match;
   });
 }
 
@@ -59,10 +59,26 @@ function parseAttributes(source: string): Record<string, string> {
   let m: RegExpExecArray | null;
   while ((m = re.exec(source))) {
     const name = m[1].toLowerCase();
-    if (name in attrs) continue;
+    if (Object.prototype.hasOwnProperty.call(attrs, name)) continue;
     attrs[name] = decodeEntities((m[2] ?? m[3] ?? m[4] ?? "").trim());
   }
   return attrs;
+}
+
+/** 返回指定标签的全部属性源串；引号内的 > 不会截断标签。 */
+function tagSources(source: string, tag: string): string[] {
+  const re = new RegExp(`<${tag}\\b((?:"[^"]*"|'[^']*'|[^'">])*)>`, "gi");
+  const out: string[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(source))) out.push(m[1] ?? "");
+  return out;
+}
+
+/** 去掉注释与脚本 / 样式等非正文块，避免其中的伪标签参与统计。 */
+function stripNonContent(source: string): string {
+  return source
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<(script|style|noscript|template)\b(?:"[^"]*"|'[^']*'|[^'">])*>[\s\S]*?<\/\1\s*>/gi, "");
 }
 
 function charLength(text: string): number {
@@ -71,7 +87,8 @@ function charLength(text: string): number {
 
 function hostOf(url: string): string {
   try {
-    return new URL(url).host;
+    const absolute = url.startsWith("//") ? `https:${url}` : url;
+    return new URL(absolute).host.toLowerCase();
   } catch {
     return "";
   }
@@ -95,13 +112,12 @@ function checkDescription(description: string): AuditCheck {
 export function auditMeta(html: string): MetaAuditResult {
   const source = html ?? "";
 
-  const titleMatch = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(source);
-  const title = titleMatch ? decodeEntities(titleMatch[1]).replace(/\s+/g, " ").trim() : "";
+  const titleOpen = /<title\b[^>]*>/i.exec(source);
+  const titleRest = titleOpen ? source.slice(titleOpen.index + titleOpen[0].length) : "";
+  const titleClose = titleRest ? /^([\s\S]*?)<\/title\s*>/i.exec(titleRest) : null;
+  const title = titleClose ? decodeEntities(titleClose[1]).replace(/\s+/g, " ").trim() : "";
 
-  const metas: Record<string, string>[] = [];
-  const metaRe = /<meta\b([^>]*?)\/?>/gi;
-  let m: RegExpExecArray | null;
-  while ((m = metaRe.exec(source))) metas.push(parseAttributes(m[1] ?? ""));
+  const metas: Record<string, string>[] = tagSources(source, "meta").map(parseAttributes);
 
   const metaContent = (key: string): string => {
     const lower = key.toLowerCase();
@@ -119,14 +135,12 @@ export function auditMeta(html: string): MetaAuditResult {
   const charsetFromEquiv = /charset\s*=\s*([\w-]+)/i.exec(httpEquiv)?.[1] ?? "";
   const charset = (charsetMeta || charsetFromEquiv).trim();
 
-  const htmlTag = /<html\b([^>]*)>/i.exec(source);
-  const lang = htmlTag ? (parseAttributes(htmlTag[1] ?? "").lang ?? "").trim() : "";
+  const htmlAttrSource = tagSources(source, "html")[0];
+  const lang = htmlAttrSource ? (parseAttributes(htmlAttrSource).lang ?? "").trim() : "";
 
   const canonicalLink = (() => {
-    const linkRe = /<link\b([^>]*?)\/?>/gi;
-    let mm: RegExpExecArray | null;
-    while ((mm = linkRe.exec(source))) {
-      const attrs = parseAttributes(mm[1] ?? "");
+    for (const attrSource of tagSources(source, "link")) {
+      const attrs = parseAttributes(attrSource);
       if ((attrs.rel ?? "").toLowerCase().split(/\s+/).includes("canonical")) return (attrs.href ?? "").trim();
     }
     return "";
@@ -134,11 +148,13 @@ export function auditMeta(html: string): MetaAuditResult {
 
   const viewport = metaContent("viewport").trim();
 
-  const h1Count = (source.match(/<h1\b/gi) ?? []).length;
-  const imgTags = source.match(/<img\b[^>]*>/gi) ?? [];
+  // 统计类检查先剥离注释 / 脚本 / 样式，避免其中的伪标签被计入
+  const visible = stripNonContent(source);
+  const h1Count = (visible.match(/<h1\b/gi) ?? []).length;
+  const imgTags = tagSources(visible, "img");
   let missingAlt = 0;
-  for (const tag of imgTags) {
-    const attrs = parseAttributes(tag.replace(/^<img\b/i, "").replace(/\/?>$/, ""));
+  for (const attrSource of imgTags) {
+    const attrs = parseAttributes(attrSource);
     if (!(attrs.alt ?? "").trim()) missingAlt += 1;
   }
 
@@ -146,15 +162,18 @@ export function auditMeta(html: string): MetaAuditResult {
   const ogDescription = metaContent("og:description").trim();
   const ogImage = metaContent("og:image").trim();
   const twitterCard = metaContent("twitter:card").trim();
-  const jsonLdCount = (source.match(/<script\b[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>/gi) ?? []).length;
+  let jsonLdCount = 0;
+  for (const attrSource of tagSources(source, "script")) {
+    const type = (parseAttributes(attrSource).type ?? "").split(";")[0].trim().toLowerCase();
+    if (type === "application/ld+json") jsonLdCount += 1;
+  }
 
   // 链接统计：以 canonical / og:url 的 host 作为站内基准；无基准时 http(s) 外链全部记为外部
   const baseHost = hostOf(canonicalLink) || hostOf(metaContent("og:url").trim());
   let links = 0;
   let externalLinks = 0;
-  const anchorRe = /<a\b([^>]*)>/gi;
-  while ((m = anchorRe.exec(source))) {
-    const href = (parseAttributes(m[1] ?? "").href ?? "").trim();
+  for (const attrSource of tagSources(visible, "a")) {
+    const href = (parseAttributes(attrSource).href ?? "").trim();
     if (!href) continue;
     links += 1;
     if (/^https?:\/\//i.test(href) || href.startsWith("//")) {

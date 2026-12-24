@@ -157,18 +157,18 @@ function typeHasArray(node: TypeNode): boolean {
   return false;
 }
 
-function csType(node: TypeNode): string {
+function csType(node: TypeNode, optional = false): string {
   switch (node.kind) {
     case "scalar":
       switch (node.scalar) {
         case "string":
           return "string";
         case "int":
-          return "int";
+          return optional ? "int?" : "int";
         case "double":
-          return "double";
+          return optional ? "double?" : "double";
         case "bool":
-          return "bool";
+          return optional ? "bool?" : "bool";
         default:
           return "object";
       }
@@ -194,8 +194,10 @@ function generateCsharp(root: TypeNode, objects: TypeNode[]): string {
     lines.push(`public class ${node.name}`, "{");
     const used = new Set<string>();
     for (const field of node.fields) {
-      const prop = csName(field.key, used);
-      const type = csType(field.type);
+      let prop = csName(field.key, used);
+      // C# 不允许成员与所在类同名（CS0542）
+      if (prop === node.name) prop = uniqueName(`${prop}Value`, used);
+      const type = csType(field.type, field.optional);
       lines.push(`    public ${type} ${prop} { get; set; }`);
     }
     lines.push("}", "");
@@ -207,18 +209,18 @@ function generateCsharp(root: TypeNode, objects: TypeNode[]): string {
   return `${lines.join("\n").trimEnd()}\n`;
 }
 
-function javaType(node: TypeNode): string {
+function javaType(node: TypeNode, optional = false): string {
   switch (node.kind) {
     case "scalar":
       switch (node.scalar) {
         case "string":
           return "String";
         case "int":
-          return "int";
+          return optional ? "Integer" : "int";
         case "double":
-          return "double";
+          return optional ? "Double" : "double";
         case "bool":
-          return "boolean";
+          return optional ? "Boolean" : "boolean";
         default:
           return "Object";
       }
@@ -246,7 +248,7 @@ function generateJava(root: TypeNode, objects: TypeNode[]): string {
     const fields = node.fields.map((field) => ({
       field,
       name: javaName(field.key, used),
-      type: javaType(field.type),
+      type: javaType(field.type, field.optional),
     }));
     for (const item of fields) {
       lines.push(`    private ${item.type} ${item.name};`);
@@ -295,6 +297,13 @@ function goType(node: TypeNode): string {
   }
 }
 
+function goStructTag(key: string, optional: boolean): string {
+  const name = `${key.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}${optional ? ",omitempty" : ""}`;
+  const text = `json:"${name}"`;
+  // 含反引号时无法用原始字符串标签，改用双引号字符串字面量
+  return text.includes("`") ? JSON.stringify(text) : `\`${text}\``;
+}
+
 function generateGo(root: TypeNode, objects: TypeNode[]): string {
   const blocks: string[] = [];
   for (const node of objects) {
@@ -304,9 +313,7 @@ function generateGo(root: TypeNode, objects: TypeNode[]): string {
     for (const field of node.fields) {
       let fieldName = uniqueName(toPascal(field.key), used);
       if (fieldName === "Field") fieldName = uniqueName("FieldValue", used);
-      const tagKey = field.key.replace(/`/g, "");
-      const tag = field.optional ? `json:"${tagKey},omitempty"` : `json:"${tagKey}"`;
-      body.push(`\t${fieldName} ${goType(field.type)} \`${tag}\``);
+      body.push(`\t${fieldName} ${goType(field.type)} ${goStructTag(field.key, field.optional)}`);
     }
     blocks.push(body.length > 0 ? `type ${node.name} struct {\n${body.join("\n")}\n}\n` : `type ${node.name} struct {\n}\n`);
   }

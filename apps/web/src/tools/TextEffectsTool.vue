@@ -34,7 +34,11 @@ const styleRows = computed(() =>
 );
 const flipped = computed(() => flipText(input.value));
 const upside = computed(() => upsideDown(input.value));
-const vertical = computed(() => toVertical(input.value, Number(columns.value)));
+const perColumn = computed(() => {
+  const raw = String(columns.value ?? "").trim();
+  return raw === "" ? 12 : Number(raw);
+});
+const vertical = computed(() => toVertical(input.value, perColumn.value));
 
 function fillSample(): void {
   input.value = t("tools.text-effects.sample");

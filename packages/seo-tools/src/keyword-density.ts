@@ -137,17 +137,21 @@ export function analyzeKeywordDensity(text: string, options: DensityOptions = {}
     .map(([word, info]) => ({ word, count: info.count, length: info.length }))
     .filter((row) => row.count >= minCount);
 
-  // 若某个更长的词包含该短词且出现次数不少于它，则丢弃短词（例如「智能」被「人工智能」覆盖）
-  const kept = candidates.filter((row) => {
-    if (row.length >= 4) return true;
-    return !candidates.some(
-      (other) =>
-        other.length > row.length &&
-        other.count >= row.count &&
-        other.word.includes(row.word) &&
-        !(other.count === row.count && other.word === row.word),
-    );
-  });
+  // 若某个更长的词包含该短词且出现次数不少于它，则丢弃短词（例如「智能」被「人工智能」覆盖）。
+  // 预先把长词的连续子串登记为「覆盖它的最高频次」，把两两 includes 比较降为线性。
+  const cover = new Map<string, number>();
+  for (const row of candidates) {
+    if (row.length <= 2) continue;
+    const chars = [...row.word];
+    for (let len = 2; len < row.length; len += 1) {
+      for (let i = 0; i + len <= chars.length; i += 1) {
+        const sub = chars.slice(i, i + len).join("");
+        const best = cover.get(sub) ?? 0;
+        if (row.count > best) cover.set(sub, row.count);
+      }
+    }
+  }
+  const kept = candidates.filter((row) => row.length >= 4 || (cover.get(row.word) ?? 0) < row.count);
 
   const rows: DensityRow[] = kept
     .map((row) => ({

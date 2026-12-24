@@ -63,6 +63,21 @@ describe("jsonToModel", () => {
     expect(() => jsonToModel("{bad", { language: "go" })).toThrow("invalid");
     expect(jsonToModel("{}", { language: "go" })).toContain("type Root struct {\n}");
   });
+
+  it("handles optional scalars, root-name collisions and Go tag escaping", () => {
+    const optJava = jsonToModel('[{"a":1},{"b":2}]', { language: "java" });
+    expect(optJava).toContain("private Integer a;");
+    expect(optJava).toContain("private Integer b;");
+    const optCs = jsonToModel('[{"a":1,"ok":true},{"b":2}]', { language: "csharp" });
+    expect(optCs).toContain("public int? A { get; set; }");
+    expect(optCs).toContain("public bool? Ok { get; set; }");
+    const csRoot = jsonToModel('{"Root":1}', { language: "csharp", rootName: "Root" });
+    expect(csRoot).toContain("public int RootValue { get; set; }");
+    const goTag = jsonToModel('{"a\\"b":1,"c\\\\d":2,"e`f":3}', { language: "go" });
+    expect(goTag).toContain('json:"a\\"b"');
+    expect(goTag).toContain('json:"c\\\\d"');
+    expect(goTag).toContain('"json:\\"e`f\\""');
+  });
 });
 
 describe("regexSnippets", () => {
@@ -86,9 +101,23 @@ describe("regexSnippets", () => {
 
   it("escapes delimiters and quotes and validates inputs", () => {
     expect(regexSnippets({ pattern: "a/b", lang: "javascript" })).toContain("const re = /a\\/b/g;");
-    expect(regexSnippets({ pattern: 'a"b', lang: "python" })).toContain('re.compile("a\\"b")');
+    expect(regexSnippets({ pattern: 'a"b', lang: "python" })).toContain("re.compile(r'a\"b')");
     expect(() => regexSnippets({ pattern: "", lang: "go" })).toThrow("empty");
     expect(() => regexSnippets({ pattern: "a", flags: "z", lang: "go" })).toThrow("flags");
     expect(() => regexSnippets({ pattern: "(", lang: "java" })).toThrow("invalid");
+  });
+
+  it("escapes line breaks for JS literals and chooses safe Python/Go literals", () => {
+    const js = regexSnippets({ pattern: "a\nb", lang: "javascript" });
+    expect(js).toContain("const re = /a\\nb/g;");
+    expect(js).not.toContain("const re = /a\nb/g;");
+    const py = regexSnippets({ pattern: "a\nb", lang: "python" });
+    expect(py).toContain('re.compile("a\\nb")');
+    const pyQuote = regexSnippets({ pattern: "a'b\"c", lang: "python" });
+    expect(pyQuote).toContain('re.compile("a\'b\\"c")');
+    const go = regexSnippets({ pattern: "a\rb", lang: "go" });
+    expect(go).toContain('regexp.MustCompile("a\\rb")');
+    const goTick = regexSnippets({ pattern: "a`b", lang: "go" });
+    expect(goTick).toContain('regexp.MustCompile("a`b")');
   });
 });

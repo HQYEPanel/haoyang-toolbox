@@ -14,7 +14,7 @@ function toBase64Url(bytes: Uint8Array): string {
 }
 
 function fromBase64Url(text: string): Uint8Array {
-  const clean = text.trim();
+  const clean = text.replace(/\s+/g, "");
   if (!clean || !/^[A-Za-z0-9_-]+$/.test(clean) || clean.length % 4 === 1) throw new Error("invalid");
   const padded = clean.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (clean.length % 4)) % 4);
   let binary: string;
@@ -56,7 +56,11 @@ export async function decompressText(input: string): Promise<string> {
       if (value) {
         total += value.byteLength;
         if (total > MAX_OUTPUT_BYTES) {
-          await reader.cancel();
+          try {
+            await reader.cancel();
+          } catch {
+            /* 取消失败不应掩盖超限错误 */
+          }
           throw new Error("tooLarge");
         }
         chunks.push(value);

@@ -60,8 +60,11 @@ async function fillSample(): Promise<void> {
     return;
   }
   try {
-    input.value = await compressText(sample);
+    const packed = await compressText(sample);
+    if (mode.value !== "decompress") return;
+    input.value = packed;
   } catch {
+    if (mode.value !== "decompress") return;
     input.value = "";
     error.value = t("tools.string-compress.invalid");
   }

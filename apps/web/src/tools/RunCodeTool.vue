@@ -81,7 +81,8 @@ function onMessage(event: MessageEvent): void {
   if (!frame || event.source !== frame.contentWindow) return;
   const level = data.level === "info" || data.level === "warn" || data.level === "error" ? data.level : "log";
   logSeq += 1;
-  logs.value.push({ id: logSeq, level, text: String(data.text ?? "") });
+  const text = String(data.text ?? "");
+  logs.value.push({ id: logSeq, level, text: text.length > 4000 ? `${text.slice(0, 4000)}…` : text });
   if (logs.value.length > 200) logs.value.splice(0, logs.value.length - 200);
 }
 

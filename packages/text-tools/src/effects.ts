@@ -215,7 +215,8 @@ export function toVertical(text: string, perColumn = 12): string {
   const columns: string[][] = [];
   for (let i = 0; i < chars.length; i += size) columns.push(chars.slice(i, i + size));
   const ordered = [...columns].reverse();
-  const height = Math.max(...columns.map((col) => col.length));
+  let height = 0;
+  for (const col of columns) height = Math.max(height, col.length);
   const rows: string[] = [];
   for (let r = 0; r < height; r += 1) {
     rows.push(ordered.map((col) => col[r] ?? "\u3000").join(""));

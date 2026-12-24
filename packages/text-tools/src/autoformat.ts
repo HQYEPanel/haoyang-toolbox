@@ -5,7 +5,7 @@
 
 const CJK = "\\u3400-\\u4dbf\\u4e00-\\u9fff\\uf900-\\ufaff";
 const CJK_RE = new RegExp(`[${CJK}]`);
-const SPECIAL_LINE_RE = /^(?:#{1,6}\s|>|[-*+]\s|\d{1,3}[.)、]\s)/;
+const SPECIAL_LINE_RE = /^(?:#{1,6}\s|>|[-*+]\s|\d{1,3}[.)、]\s|\||(?:-{3,}|\*{3,}|_{3,})$)/;
 const FENCE_END_RE = /^(?:`{3,}|~{3,})$/;
 
 export interface ArticleFormatOptions {
@@ -69,6 +69,9 @@ function restyle(line: string, opts: ArticleFormatOptions): string {
   let s = line;
   if (opts.punctuation) s = toCjkPunctuation(s);
   if (opts.cjkSpacing) s = addCjkSpacing(s);
+  if (opts.punctuation || opts.cjkSpacing) {
+    s = s.replace(new RegExp(`([，。！？；：])\\s+(?=[${CJK}])`, "g"), "$1");
+  }
   return s;
 }
 
@@ -78,6 +81,7 @@ function splitBlocks(lines: string[]): Block[] {
   const blocks: Block[] = [];
   let inCode = false;
   let fenceChar: "`" | "~" | "" = "";
+  let fenceLen = 0;
   let codeLines: string[] = [];
   let buffer: string[] = [];
 
@@ -93,10 +97,11 @@ function splitBlocks(lines: string[]): Block[] {
     const trimmed = line.trim();
     if (inCode) {
       codeLines.push(line);
-      if (FENCE_END_RE.test(trimmed) && trimmed[0] === fenceChar) {
+      if (FENCE_END_RE.test(trimmed) && trimmed[0] === fenceChar && trimmed.length >= fenceLen) {
         blocks.push({ kind: "code", lines: codeLines });
         inCode = false;
         fenceChar = "";
+        fenceLen = 0;
         codeLines = [];
       }
       continue;
@@ -105,6 +110,8 @@ function splitBlocks(lines: string[]): Block[] {
       flushParagraph();
       inCode = true;
       fenceChar = trimmed[0] as "`" | "~";
+      fenceLen = 0;
+      while (fenceLen < trimmed.length && trimmed[fenceLen] === fenceChar) fenceLen += 1;
       codeLines = [line];
       continue;
     }

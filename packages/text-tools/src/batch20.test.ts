@@ -32,6 +32,14 @@ describe("formatArticle", () => {
     const out = formatArticle("\uFEFF一\r\n二\r\n\r\n三", { indent: false, cjkSpacing: false, punctuation: false });
     expect(out).toBe("一二\n\n三\n");
   });
+
+  it("respects fence length, keeps table rows and trims spaces after full-width punctuation", () => {
+    const input = "````md\n```\ninner\n```\n````\n\n| a | b |\n| --- | --- |\n\n中文, 中文";
+    const out = formatArticle(input, { indent: false });
+    expect(out).toContain("````md\n```\ninner\n```\n````");
+    expect(out).toContain("| a | b |\n| --- | --- |");
+    expect(out.endsWith("中文，中文\n")).toBe(true);
+  });
 });
 
 describe("text effects", () => {
@@ -59,6 +67,7 @@ describe("text effects", () => {
     expect(toVertical("", 10)).toBe("");
     expect(toVertical("abc", Number.NaN)).toBe("a\nb\nc");
     expect(toVertical("abc", 1)).toBe("cba");
+    expect(() => toVertical("字".repeat(150000), 1)).not.toThrow();
   });
 });
 
@@ -92,5 +101,18 @@ describe("htmlToMarkdown", () => {
   it("reuses the safe markdown renderer in the reverse direction", () => {
     expect(markdownToHtml("# T\n\n**b**")).toContain("<h1>T</h1>");
     expect(markdownToHtml("[x](javascript:alert(1))")).not.toContain("javascript:");
+  });
+
+  it("sanitizes unsafe URLs, wraps tricky targets and finds nested body", () => {
+    expect(htmlToMarkdown('<a href="JavaScript:alert(1)">点</a>')).toBe("点\n");
+    expect(htmlToMarkdown("<a href='java\tscript:alert(1)'>点</a>")).toBe("点\n");
+    expect(htmlToMarkdown('<a href="data:text/html,<script>">点</a>')).toBe("点\n");
+    expect(htmlToMarkdown('<img src="data:text/html,x" alt="图">')).toBe("图\n");
+    expect(htmlToMarkdown('<img src="data:image/png;base64,AAAA" alt="图">')).toBe("![图](data:image/png;base64,AAAA)\n");
+    expect(htmlToMarkdown('<a href="https://example.com/a(b)">x</a>')).toBe("[x](<https://example.com/a(b)>)\n");
+    expect(htmlToMarkdown('<img src="https://example.com/a b.png" alt="a]b">')).toBe(
+      "![a\\]b](<https://example.com/a b.png>)\n",
+    );
+    expect(htmlToMarkdown("<html><body><p>正文</p></body></html>")).toBe("正文\n");
   });
 });

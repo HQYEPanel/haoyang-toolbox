@@ -33,7 +33,7 @@ function parseAttrs(source: string): Record<string, string> {
   while ((m = re.exec(source))) {
     const name = m[1].toLowerCase();
     const value = m[2] ?? m[3] ?? m[4] ?? "";
-    if (!(name in attrs)) attrs[name] = decodeHtml(value);
+    if (!Object.prototype.hasOwnProperty.call(attrs, name)) attrs[name] = decodeHtml(value);
   }
   return attrs;
 }
@@ -114,6 +114,27 @@ function inline(nodes: HNode[]): string {
 function wrapCode(text: string): string {
   const ticks = text.includes("`") ? "``" : "`";
   return `${ticks}${text}${ticks}`;
+}
+
+const CONTROL_RE = /[\u0000-\u001f\u007f]/g;
+const SAFE_IMAGE_DATA_RE = /^data:image\/(?:png|jpe?g|gif|webp|avif);base64,/i;
+
+/** 过滤可执行或嵌入脚本的链接目标；data: 仅允许 img 使用位图 base64。 */
+function safeUrl(raw: string, allowImageData = false): string {
+  const cleaned = raw.replace(CONTROL_RE, "").trim();
+  if (!cleaned) return "";
+  const lower = cleaned.toLowerCase();
+  if (lower.startsWith("javascript:") || lower.startsWith("vbscript:")) return "";
+  if (lower.startsWith("data:")) {
+    return allowImageData && SAFE_IMAGE_DATA_RE.test(cleaned) ? cleaned : "";
+  }
+  return cleaned;
+}
+
+/** Markdown 链接目标：含空白或括号时用尖括号包裹，避免被截断。 */
+function mdUrl(url: string): string {
+  if (/[\s()<>]/.test(url)) return `<${url.replace(/</g, "%3C").replace(/>/g, "%3E")}>`;
+  return url;
 }
 
 function renderList(node: ElementNode, ordered: boolean): string {
@@ -217,16 +238,16 @@ function renderNode(node: HNode): string {
       return `\n\n\`\`\`\n${code}\n\`\`\`\n\n`;
     }
     case "a": {
-      const href = (node.attrs.href ?? "").trim();
+      const href = safeUrl(node.attrs.href ?? "");
       const text = inline(node.children).replace(/\s+/g, " ").trim();
-      if (!href || href.startsWith("javascript:")) return text;
-      return `[${text || href}](${href})`;
+      if (!href) return text;
+      return `[${text || href}](${mdUrl(href)})`;
     }
     case "img": {
-      const src = (node.attrs.src ?? "").trim();
-      const alt = (node.attrs.alt ?? "").trim();
+      const src = safeUrl(node.attrs.src ?? "", true);
+      const alt = (node.attrs.alt ?? "").replace(/\s+/g, " ").trim().replace(/[\[\]]/g, "\\$&");
       if (!src) return alt;
-      return `![${alt}](${src})`;
+      return `![${alt}](${mdUrl(src)})`;
     }
     case "ul":
       return renderList(node, false);
@@ -276,11 +297,21 @@ function renderNode(node: HNode): string {
   }
 }
 
+function findBody(nodes: HNode[]): ElementNode | null {
+  for (const node of nodes) {
+    if (node.type !== "el") continue;
+    if (node.tag === "body") return node;
+    const found = findBody(node.children);
+    if (found) return found;
+  }
+  return null;
+}
+
 /** 把 HTML 片段（或整页）转成 Markdown 文本；结果以单个换行结尾，空输入返回空串。 */
 export function htmlToMarkdown(html: string): string {
   if (!html.trim()) return "";
   let nodes = parseHtml(html);
-  const body = nodes.find((n): n is ElementNode => n.type === "el" && n.tag === "body");
+  const body = findBody(nodes);
   if (body) nodes = body.children;
   let out = inline(nodes);
   out = out

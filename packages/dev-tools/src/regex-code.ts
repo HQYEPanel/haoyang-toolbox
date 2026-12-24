@@ -35,6 +35,22 @@ function escapeRegexLiteral(pattern: string): string {
       out += "\\/";
       continue;
     }
+    if (ch === "\n") {
+      out += "\\n";
+      continue;
+    }
+    if (ch === "\r") {
+      out += "\\r";
+      continue;
+    }
+    if (ch === "\u2028") {
+      out += "\\u2028";
+      continue;
+    }
+    if (ch === "\u2029") {
+      out += "\\u2029";
+      continue;
+    }
     out += ch;
   }
   return out;
@@ -45,12 +61,18 @@ function phpSingleQuoted(value: string): string {
 }
 
 function pythonPatternLiteral(pattern: string): string {
-  if (!pattern.includes('"') && !pattern.endsWith("\\")) return `r"${pattern}"`;
+  // Python 原始字符串不能以奇数个反斜杠结尾，也不能跨行；同时含单双引号时退回普通字符串
+  const singleLine = !/[\r\n]/.test(pattern);
+  if (singleLine && !pattern.endsWith("\\")) {
+    if (!pattern.includes('"')) return `r"${pattern}"`;
+    if (!pattern.includes("'")) return `r'${pattern}'`;
+  }
   return JSON.stringify(pattern);
 }
 
 function goPatternLiteral(pattern: string): string {
-  if (!pattern.includes("`")) return `\`${pattern}\``;
+  // Go 原始字符串不能包含反引号，且规范规定原始字符串中的回车会被丢弃
+  if (!pattern.includes("`") && !pattern.includes("\r")) return `\`${pattern}\``;
   return JSON.stringify(pattern);
 }
 

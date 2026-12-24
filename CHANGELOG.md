@@ -4,7 +4,20 @@
 
 ## [Unreleased]
 
-（暂无）
+### 修复：全仓审计（第十三轮 · 批次 20 新增代码复核）
+
+- `text-tools/autoformat`：代码围栏结束行未校验长度，4 个反引号开启的围栏会被内部 3 个反引号提前关闭 → 结束围栏需同字符且长度不少于开启行；Markdown 表格行与水平线不再被当作普通段落合并缩进；全角标点后紧跟中文时的多余空格被清理。
+- `text-tools/html-markdown`：`javascript:` 链接只做了大小写敏感前缀判断，`JavaScript:`、含控制字符的 `java\tscript:`、`data:` 与 `img src` 均未过滤 → 统一 `safeUrl` 清洗（`data:` 仅放行 img 的位图 base64），链接目标含空格 / 括号时用尖括号包裹，alt 中的方括号转义；`parseAttrs` 改用 `hasOwnProperty` 判断，避免原型属性名被丢弃；`body` 递归查找，整页 HTML 也能定位正文。
+- `text-tools/effects`：`toVertical` 用 `Math.max(...columns)` 求高度，长文本 + 列宽 1（约 15 万列）触发 `Maximum call stack size exceeded` → 改为循环求最大值。
+- `file-tools/compress`：解压超过 4 MB 时 `reader.cancel()` 若抛错会把 `tooLarge` 覆盖为 `invalid` → 忽略取消失败后再抛出；Base64URL 解码忽略空白（支持换行粘贴）。
+- `seo-tools/meta-audit`：属性值含 `>`（如 `content="1 > 0"`）时整条 meta / img / a / link 被正则截断 → 新增引号感知的 `tagSources`；统计前剥离注释与 `script` / `style` / `noscript` / `template`，脚本里的伪标签不再计入；`decodeEntities` 与 `parseAttributes` 改用 `hasOwnProperty`（`&constructor;` 不再变成函数源码）；JSON-LD 识别支持 `type` 带参数与属性顺序变化；`hostOf` 支持协议相对 URL 并统一小写比较。
+- `seo-tools/keyword-density`：长词覆盖短词的过滤为 O(候选数²) 的 `includes` 两两比较，高频长文会明显卡顿 → 预先把长词子串登记为最高覆盖频次，降为线性。
+- `dev-tools/json-model`：Go 结构体 json 标签未转义字段名中的引号 / 反斜杠（生成非法代码），含反引号时改用双引号字符串标签；C# 属性名与类名同名会触发 CS0542 → 追加 `Value`；C# / Java 的可选基本类型分别生成为 `int?` / `Integer` 等可空类型。
+- `dev-tools/regex-code`：JS 正则字面量中的换行与 U+2028 / U+2029 生成非法代码 → 转义为 `\n` / `\r` / `\u2028` / `\u2029`；Python 原始字符串不能跨行或落在 `"` 上（含单双引号、换行时回退 JSON 字符串或改用单引号原始串）；Go 原始字符串不能含反引号且回车会被丢弃，改用双引号字符串。
+- 组件：`TextEffectsTool` 清空列数输入时 `Number("")` 变 0（每列 1 字）→ 回退默认 12；`StringCompressTool` 解压模式示例在异步压缩完成前切换模式会写入错误内容 → 完成后校验模式；`RunCodeTool` 单条控制台日志超过 4000 字符时截断，避免超长日志撑爆页面。
+- 测试：批次 20 测试新增 7 个用例（全仓 475 → 482），覆盖围栏长度 / 表格保留、超长竖排栈溢出、URL 清洗与尖括号包裹、解压超限、属性内 `>` 与脚本块剥离、短词高频保留、可选类型 / Go 标签转义、跨行正则字面量。
+
+（下一版本发布前继续在此追加）
 
 ## [0.12.0] - 2026-12-24
 

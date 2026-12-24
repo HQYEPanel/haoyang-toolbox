@@ -30,6 +30,12 @@ describe("keyword density", () => {
     expect(many.rows.length).toBeLessThanOrEqual(5);
     expect(many.rows.some((row) => row.word === "苹果")).toBe(true);
   });
+
+  it("keeps short words that appear more often than their longer supersets", () => {
+    const rows = analyzeKeywordDensity("机器 机器学习 机器 机器学习 机器").rows;
+    expect(rows.find((row) => row.word === "机器")?.count).toBe(5);
+    expect(rows.find((row) => row.word === "机器学习")?.count).toBe(2);
+  });
 });
 
 describe("auditMeta", () => {
@@ -75,5 +81,28 @@ describe("auditMeta", () => {
     const empty = auditMeta("");
     expect(empty.checks.find((item) => item.id === "title")?.status).toBe("fail");
     expect(empty.checks.find((item) => item.id === "imgAlt")?.status).toBe("pass");
+  });
+
+  it("handles > in attributes, ignores script blocks and resolves prototype entity names", () => {
+    const description = "1 > 0 的说明文字，用来测试属性里的尖括号不会截断标签。";
+    const html = [
+      '<html lang="zh-CN"><head><title>A &amp; B &constructor;</title>',
+      `<meta name="description" content="${description}">`,
+      '<script>var s = "<h1>x</h1><img src=a>";</script>',
+      '<script type="application/ld+json; charset=utf-8">{}</script>',
+      "</head><body><h1>真标题</h1>",
+      '<img src="a.png" alt="ok > fine"><a href="//EXAMPLE.com/x">x</a>',
+      '<link rel="canonical" href="https://example.com/page">',
+      "</body></html>",
+    ].join("");
+    const result = auditMeta(html);
+    const byId = Object.fromEntries(result.checks.map((item) => [item.id, item]));
+    expect(byId.title.detail).toBe("A & B &constructor;");
+    expect(byId.description.value).toBe(String([...description].length));
+    expect(byId.h1).toMatchObject({ status: "pass", value: "1" });
+    expect(byId.imgAlt).toMatchObject({ status: "pass", value: "0/1" });
+    expect(byId.jsonld).toMatchObject({ status: "pass", value: "1" });
+    expect(result.stats.links).toBe(1);
+    expect(result.stats.externalLinks).toBe(0);
   });
 });
