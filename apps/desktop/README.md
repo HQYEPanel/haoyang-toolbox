@@ -25,4 +25,5 @@ pnpm desktop:build    # 打包安装包（Windows: EXE/MSI；macOS: DMG/APP）
 
 - `productName` 使用 ASCII 的 `Haoyang Toolbox` 作为可执行文件名和安装目录，窗口标题仍为“昊炀开源工具箱”，避免非 ASCII 二进制名在部分打包链路上出问题。
 - 当前仅授予 `core:default` 权限；后续增加本地文件读写、软件盒子下载等功能时，按最小授权原则在 `capabilities/default.json` 中逐项添加。
+- 窗口 CSP（`src-tauri/tauri.conf.json`）在 `default-src 'self'` 之外显式放行：`connect-src 'self' https: http:`（在线工具的公共接口请求，含 URL 检测的 http 链接）、`img-src 'self' data: blob: https:`（在线图片、Canvas 预览）、`media-src 'self' blob:`（录音回放）；新增其他外部资源类型或收紧域名时需同步修改 `csp` / `devCsp`。
 - 许可证：GPL-3.0-only（见仓库根目录 `LICENSES/GPL-3.0.txt`）。

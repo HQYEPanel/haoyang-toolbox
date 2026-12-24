@@ -60,7 +60,6 @@ def render() -> bytearray:
     rows = bytearray()
     cx = cy = SIZE / 2.0
     half = SIZE / 2.0 - MARGIN
-    cx = cy = SIZE / 2.0
 
     h_x0 = min(r[0] for r in H_RECTS) - 2
     h_x1 = max(r[2] for r in H_RECTS) + 2

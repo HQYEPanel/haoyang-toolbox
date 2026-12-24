@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### 修复：全仓审计（第九轮 · P4 desktop / 工作流 / 脚本与运行时复核，v0.11.0 开发中）
+
+- `apps/desktop/src-tauri/tauri.conf.json`：窗口 CSP 只有 `default-src 'self'`，未声明 `connect-src` 与 `media-src`，且 `img-src` 不含远程 https——桌面端所有在线工具（天气 / 汇率 / DNS / Whois / 一言 / 历史上的今天 / IP 等）的请求、远程结果图片（如随机狗狗、一言封面）与录音回放（`blob:`）都会被 WebView 的 CSP 拦截 → 显式放行 `connect-src 'self' https: http:`、`img-src 'self' data: blob: https:`、`media-src 'self' blob:`，`devCsp` 同步（保留 `ws://localhost:5173` 热更新）。
+- `.github/workflows/deploy.yml`：Pages 并发组 `cancel-in-progress: true` 会在新 push 时打断正在进行的 `deploy-pages` 部署 → 改为 `false`（与 GitHub Pages 官方模板一致，排队而不是取消）。
+- `scripts/gen-brand-icon.py`：删除 `render()` 中重复的一行 `cx = cy = SIZE / 2.0`；重新运行生成脚本，输出的 `assets/brand/icon-1024.png` 与已提交文件逐字节一致（15249 字节）。
+- 运行时复核：逐行检查 `apps/web/src/tools/*.ts`（`catalog.ts`、`components.ts`、`qrRuntime.ts`、`pdfRuntime.ts`、`imageRuntime.ts`、`useImageTool.ts`）；脚本校验工具目录 281 项 = 组件注册 281 项 = 组件文件 281 个，无重复、无漏注册、无孤儿组件；`qrPngDataUrl` 小尺寸下限与缩放计算正确。
+- 全仓组件模式复查（281 个工具组件 + 3 个视图）：`setInterval` / `requestAnimationFrame` / `addEventListener` / `URL.createObjectURL` / `AudioContext` 未清理、`target="_blank"` 缺 `rel`、`alert`/`console`、`v-html`、模板硬编码中文文本节点均为 0；26 个 `setTimeout` 逐一核对均为 2–12 秒的 `revokeObjectURL` / `abort` 短命定时器；`TimerTool` 两处 `id="timer-toggle"` 位于 `v-if` / `v-else` 互斥分支，不是重复 id。
+- 文档：`apps/desktop/README.md` 补充 CSP 放行项与维护说明。
+- 验证：`pnpm verify` 全绿（i18n 3201 条 / 281 工具、typecheck、447 个单测 / 60 个文件、Web 构建）；`python -m py_compile scripts/gen-brand-icon.py` 通过；单测与文案数字不变。
+
 ### 修复：全仓审计（第八轮 · P2 第 3 组 联网请求组件，v0.11.0 开发中）
 
 - `CatTool` / `DogTool`：请求没有超时，接口挂起时按钮永久禁用且一直加载 → 8 秒超时中止并提示失败；`HitokotoTool` 同样补 8 秒超时，并加加载序号避免快速切换语言时旧响应覆盖新语言结果、卸载后不再写状态。
