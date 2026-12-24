@@ -12,10 +12,16 @@ export function toRmbUpper(raw: string): string {
   const negative = Boolean(match[1]);
   const intPart = (match[2] ?? "0").replace(/^0+(?=\d)/, "");
   if (intPart.length > 12) throw new Error("tooBig");
-  const yuan = Number(intPart);
-  if (!Number.isSafeInteger(yuan)) throw new Error("tooBig");
+  const yuanRaw = Number(intPart);
+  if (!Number.isSafeInteger(yuanRaw)) throw new Error("tooBig");
   const frac = ((match[3] ?? "") + "00").slice(0, 3);
-  const fen = Math.round(Number(`0.${frac}`) * 100);
+  let fen = Math.round(Number(`0.${frac}`) * 100);
+  let yuan = yuanRaw;
+  if (fen >= 100) {
+    yuan += 1;
+    fen = 0;
+    if (yuan > 999_999_999_999) throw new Error("tooBig");
+  }
   const jiao = Math.floor(fen / 10);
   const leftoverFen = fen % 10;
 

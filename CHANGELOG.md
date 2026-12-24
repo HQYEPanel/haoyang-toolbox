@@ -10,7 +10,8 @@
 - `culture-tools`：`plainEventText` 对越界数字实体（`&#999999999;` / `&#x110000;`）抛 RangeError → 保留原样；`tailsForWeekday` 传入 1–5 之外的星期返回 undefined → 抛 `invalid`。
 - `net-tools`：`classifyIp` 把 `256.1.1.1` 判为 IPv4、任意含冒号字符串判为 IPv6 → 校验 IPv4 每段 ≤ 255 与 IPv6 字符集 / 压缩规则。
 - `dev-tools`：`nextCronDates` 未校验 count（非法值静默返回空、超大值长时间循环）→ 要求正整数并限制上限 200；`code-format` 中 JS 正则字面量被当作注释或除号（`/\/\//` 被截断、压缩时丢失内容）→ 增加正则状态机；`minifyJs` 不再把 `a - -b` / `a + +b` 合并成 `a--b` / `a++b`；CSS 美化与压缩保护引号内字符串（`content:"x;y"` 不再断行或丢空格）；HTML 分词支持属性引号内的 `>`（`title="1 > 0"` 不再截断标签）。
-- 测试：扩充 text / culture / net / dev 审计用例 +16（429 → 445，60 个测试文件）；`pnpm verify` 全绿。
+- `text-tools/rmb`：`toRmbUpper("1.999")` 分位四舍五入到 100 时未进位，`DIGIT[10]` 为 undefined 输出「壹undefined角」→ 进位到整数元（`1.999` → 贰元整，超上限仍报 `tooBig`）。
+- 测试：扩充 text / culture / net / dev 审计用例 +17（429 → 446，60 个测试文件）；`pnpm verify` 全绿。
 - 回归：无头 Chrome 重跑 batch2 / 8 / 15 / 16 / 17 / 18 的功能检查全部通过（失败项仍为历史脚本写死的首页卡片数与 batch8 依赖「今天」的日期漂移）。
 
 ### 修复：全仓审计（第四轮 · P1 第 2 组 life-tools，v0.11.0 开发中）

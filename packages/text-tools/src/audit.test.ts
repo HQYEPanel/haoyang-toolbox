@@ -3,6 +3,7 @@ import { normalizeEmail, stripHtml, toSlug } from "./misc";
 import { decodeHtml, decodeUnicode } from "./escape";
 import { punctToChinese } from "./punct";
 import { wrapText } from "./wrap";
+import { toRmbUpper } from "./rmb";
 
 describe("html entity decoding", () => {
   it("decodes entities once and keeps out-of-range numeric entities intact", () => {
@@ -54,5 +55,16 @@ describe("wrapText non-finite width", () => {
   it("falls back to the minimum width instead of producing empty lines", () => {
     expect(wrapText("一二三四五六七八九十", Number.NaN)).toBe("一二三四五六七八\n九十");
     expect(wrapText("abc", Number.POSITIVE_INFINITY)).toBe("abc");
+  });
+});
+
+describe("rmb uppercase rounding carry", () => {
+  it("carries over to the next yuan when fen rounds to 100", () => {
+    expect(toRmbUpper("1.999")).toBe("贰元整");
+    expect(toRmbUpper("0.999")).toBe("壹元整");
+    expect(() => toRmbUpper("999999999999.999")).toThrow("tooBig");
+    expect(toRmbUpper("1.005")).toBe("壹元零壹分");
+    expect(toRmbUpper("1234.56")).toBe("壹仟贰佰叁拾肆元伍角陆分");
+    expect(toRmbUpper("12,345.67")).toBe("壹万贰仟叁佰肆拾伍元陆角柒分");
   });
 });
