@@ -252,3 +252,75 @@ export const ORAL_TMAX_SPEC: FormulaSpec = {
     return { tmaxH };
   },
 };
+
+export const PK_BIOAVAILABILITY_SPEC: FormulaSpec = {
+  id: "pk-bioavailability",
+  fields: [
+    { key: "aucOral", defaultValue: "40" },
+    { key: "aucIv", defaultValue: "100" },
+    { key: "doseOral", defaultValue: "200" },
+    { key: "doseIv", defaultValue: "100" },
+  ],
+  outputs: [
+    { key: "bioavailabilityPercent", unit: "%" },
+    { key: "bioavailabilityFraction" },
+  ],
+  compute: (raw) => {
+    const aucOral = inputNumber(raw, "aucOral");
+    const aucIv = inputNumber(raw, "aucIv");
+    const doseOral = inputNumber(raw, "doseOral");
+    const doseIv = inputNumber(raw, "doseIv");
+    requirePositive(aucOral, aucIv, doseOral, doseIv);
+    // 绝对生物利用度：F = (AUC_oral·Dose_iv)/(AUC_iv·Dose_oral)
+    const bioavailabilityFraction = (aucOral * doseIv) / (aucIv * doseOral);
+    const bioavailabilityPercent = bioavailabilityFraction * 100;
+    ensureFinite(bioavailabilityFraction, bioavailabilityPercent);
+    return { bioavailabilityPercent, bioavailabilityFraction };
+  },
+};
+
+export const PK_MRT_SPEC: FormulaSpec = {
+  id: "pk-mrt",
+  fields: [{ key: "halfLifeH", defaultValue: "8" }],
+  outputs: [
+    { key: "eliminationRate", unit: "h⁻¹" },
+    { key: "mrtH", unit: "h" },
+  ],
+  compute: (raw) => {
+    const halfLifeH = inputNumber(raw, "halfLifeH");
+    requirePositive(halfLifeH);
+    const eliminationRate = Math.LN2 / halfLifeH;
+    // 一室模型静注：MRT = 1/k
+    const mrtH = 1 / eliminationRate;
+    ensureFinite(eliminationRate, mrtH);
+    return { eliminationRate, mrtH };
+  },
+};
+
+export const PK_AVERAGE_CONCENTRATION_SPEC: FormulaSpec = {
+  id: "pk-average-concentration",
+  fields: [
+    { key: "doseMg", defaultValue: "100" },
+    { key: "bioavailabilityPercent", defaultValue: "50" },
+    { key: "clearanceLPerH", defaultValue: "5" },
+    { key: "intervalH", defaultValue: "12" },
+  ],
+  outputs: [
+    { key: "averageConcMgL", unit: "mg/L" },
+    { key: "dosingRateMgPerH", unit: "mg/h" },
+  ],
+  compute: (raw) => {
+    const doseMg = inputNumber(raw, "doseMg");
+    const bioavailabilityPercent = inputNumber(raw, "bioavailabilityPercent");
+    const clearanceLPerH = inputNumber(raw, "clearanceLPerH");
+    const intervalH = inputNumber(raw, "intervalH");
+    requirePositive(doseMg, clearanceLPerH, intervalH);
+    if (bioavailabilityPercent <= 0 || bioavailabilityPercent > 100) throw new Error("input");
+    const fraction = bioavailabilityPercent / 100;
+    // 稳态平均浓度 C_avg = F·Dose/(CL·τ)
+    const dosingRateMgPerH = (fraction * doseMg) / intervalH;
+    const averageConcMgL = dosingRateMgPerH / clearanceLPerH;
+    ensureFinite(averageConcMgL, dosingRateMgPerH);
+    return { averageConcMgL, dosingRateMgPerH };
+  },
+};

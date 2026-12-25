@@ -6538,5 +6538,553 @@
       "photonEnergyEv": "Photon energy E",
       "keMaxEv": "Maximum kinetic energy"
     }
+  },
+  "archie-water-saturation": {
+    "name": "Archie Water Saturation",
+    "description": "Compute water saturation from formation factor coefficient, porosity, formation water and formation resistivity.",
+    "hint": "Sw = [(a·Rw)/(φ^m·Rt)]^(1/n) with porosity φ as a decimal in 0–1; clean sandstones use a ≈ 1, m ≈ 2 and n = 2.",
+    "fields": {
+      "a": "Formation factor coefficient a",
+      "m": "Cementation exponent m",
+      "rw": "Formation water resistivity Rw (Ω·m)",
+      "phi": "Effective porosity φ (0–1)",
+      "rt": "True formation resistivity Rt (Ω·m)",
+      "n": "Saturation exponent n"
+    },
+    "outputs": {
+      "sw": "Water saturation Sw",
+      "swPercent": "Water saturation (%)"
+    }
+  },
+  "decay-age": {
+    "name": "Radiometric Decay Age",
+    "description": "Compute closed-system radiometric age from parent half-life and daughter-to-parent ratio.",
+    "hint": "t = t½·ln(1 + D/P)/ln2; the default half-life 1.25×10⁹ years is illustrative and should be replaced with the isotope pair in use.",
+    "fields": {
+      "halfLifeYears": "Parent half-life t½ (years)",
+      "daughterToParent": "Daughter-to-parent ratio D/P"
+    },
+    "outputs": {
+      "ageYears": "Age (years)",
+      "ageMa": "Age (million years)",
+      "decayConstantPerYear": "Decay constant λ (year⁻¹)"
+    }
+  },
+  "geothermal-gradient": {
+    "name": "Geothermal Gradient & Heat Flow",
+    "description": "Compute geothermal gradient from temperature difference and depth, then heat flow with thermal conductivity.",
+    "hint": "G = ΔT/Δz and q = k·G; steady one-dimensional conduction, neglecting radiogenic heat and groundwater convection.",
+    "fields": {
+      "topTempC": "Shallow temperature (°C)",
+      "bottomTempC": "Deep temperature (°C)",
+      "depthM": "Depth interval Δz (m)",
+      "conductivity": "Rock thermal conductivity k (W/(m·K))"
+    },
+    "outputs": {
+      "gradientCPerKm": "Geothermal gradient (°C/km)",
+      "heatFlowMwM2": "Heat flow q (mW/m²)"
+    }
+  },
+  "lithostatic-pressure": {
+    "name": "Lithostatic & Hydrostatic Pressure",
+    "description": "Compute lithostatic and hydrostatic pressure from depth, overburden rock density and fluid density.",
+    "hint": "σv = ρr·g·h and Ph = ρw·g·h with g = 9.80665 m/s²; hydrostatic pressure follows the hydrostatic gradient with depth.",
+    "fields": {
+      "depthM": "Depth h (m)",
+      "rockDensity": "Overburden rock density ρr (kg/m³)",
+      "waterDensity": "Fluid density ρw (kg/m³)"
+    },
+    "outputs": {
+      "lithostaticMpa": "Lithostatic pressure (MPa)",
+      "hydrostaticMpa": "Hydrostatic pressure (MPa)"
+    }
+  },
+  "effective-stress": {
+    "name": "Effective Stress (Terzaghi)",
+    "description": "Compute effective stress from total stress and pore pressure using Terzaghi's principle.",
+    "hint": "σ′ = σ − u (Terzaghi effective stress); an error is shown when pore pressure exceeds total stress.",
+    "fields": {
+      "totalStressMpa": "Total stress σ (MPa)",
+      "porePressureMpa": "Pore pressure u (MPa)"
+    },
+    "outputs": {
+      "effectiveMpa": "Effective stress σ′ (MPa)"
+    }
+  },
+  "critical-angle": {
+    "name": "Critical Angle of Refraction",
+    "description": "Compute the critical angle and its sine from upper and lower layer velocities.",
+    "hint": "sinθc = v1/v2 exists only when traveling from the slower layer into the faster one; equal velocities give 90° and v1 > v2 is rejected.",
+    "fields": {
+      "upperVelocity": "Upper layer velocity v1 (km/s)",
+      "lowerVelocity": "Lower layer velocity v2 (km/s)"
+    },
+    "outputs": {
+      "criticalAngleDeg": "Critical angle θc (°)",
+      "sinCritical": "Sine of critical angle"
+    }
+  },
+  "seismic-skin-depth": {
+    "name": "EM Skin Depth",
+    "description": "Compute electromagnetic skin depth from resistivity and frequency.",
+    "hint": "δ = √(ρ/(π·f·μ0)) with μ0 = 4π×10⁻⁷ H/m; lower frequencies penetrate deeper, e.g. about 5 km at 1 Hz and 100 Ω·m.",
+    "fields": {
+      "resistivityOhmM": "Resistivity ρ (Ω·m)",
+      "frequencyHz": "Frequency f (Hz)"
+    },
+    "outputs": {
+      "skinDepthM": "Skin depth δ (m)",
+      "skinDepthKm": "Skin depth (km)"
+    }
+  },
+  "wenner-resistivity": {
+    "name": "Wenner Apparent Resistivity",
+    "description": "Compute apparent resistivity for a Wenner array from electrode spacing and measured resistance.",
+    "hint": "ρa = 2π·a·R for a symmetric Wenner four-electrode array; spacing and resistance must be positive.",
+    "fields": {
+      "spacingM": "Electrode spacing a (m)",
+      "resistanceOhm": "Measured resistance R (Ω)"
+    },
+    "outputs": {
+      "apparentResistivityOhmM": "Apparent resistivity ρa (Ω·m)"
+    }
+  },
+  "stokes-settling": {
+    "name": "Stokes Settling Velocity",
+    "description": "Compute free settling velocity and Reynolds number of a spherical particle from densities, diameter and viscosity.",
+    "hint": "v = (ρp − ρf)·g·d²/(18η) is strictly valid only for particle Reynolds numbers below 1; larger Re values are estimates.",
+    "fields": {
+      "particleDensity": "Particle density ρp (kg/m³)",
+      "fluidDensity": "Fluid density ρf (kg/m³)",
+      "diameterM": "Particle diameter d (m)",
+      "viscosityPaS": "Dynamic viscosity η (Pa·s)"
+    },
+    "outputs": {
+      "settlingVelocityMs": "Settling velocity (m/s)",
+      "settlingMmPerS": "Settling velocity (mm/s)",
+      "reynolds": "Particle Reynolds number Re"
+    }
+  },
+  "magnitude-energy": {
+    "name": "Earthquake Magnitude & Energy",
+    "description": "Estimate radiated seismic energy and TNT equivalent from Richter magnitude.",
+    "hint": "log10 E = 4.8 + 1.5M with E in joules and 1 ton TNT = 4.184×10⁹ J; each magnitude unit adds about 31.6× energy.",
+    "fields": {
+      "magnitude": "Richter magnitude M"
+    },
+    "outputs": {
+      "energyJ": "Radiated energy E (J)",
+      "tntTons": "TNT equivalent (tons)"
+    }
+  },
+  "vpd": {
+    "name": "Vapor Pressure Deficit (VPD)",
+    "description": "Compute saturation vapor pressure, actual vapor pressure and vapor pressure deficit from air temperature and relative humidity.",
+    "hint": "es = 0.6108·exp(17.27T/(T + 237.3)) kPa and VPD = es·(1 − RH/100); relative humidity must be within (0, 100].",
+    "fields": {
+      "airTempC": "Air temperature T (°C)",
+      "relativeHumidityPercent": "Relative humidity RH (%)"
+    },
+    "outputs": {
+      "esKpa": "Saturation vapor pressure es (kPa)",
+      "eaKpa": "Actual vapor pressure ea (kPa)",
+      "vpdKpa": "Vapor pressure deficit (kPa)"
+    }
+  },
+  "gdd": {
+    "name": "Growing Degree Days (GDD)",
+    "description": "Compute daily growing degree days from maximum, minimum and base temperatures.",
+    "hint": "GDD = max(0, (Tmax + Tmin)/2 − Tbase); maximum temperature must not be below minimum temperature.",
+    "fields": {
+      "tMax": "Daily maximum Tmax (°C)",
+      "tMin": "Daily minimum Tmin (°C)",
+      "tBase": "Base temperature Tbase (°C)"
+    },
+    "outputs": {
+      "gdd": "Daily GDD (°C·d)",
+      "meanTempC": "Mean temperature (°C)"
+    }
+  },
+  "soil-moisture": {
+    "name": "Soil Moisture Conversion",
+    "description": "Convert gravimetric water content to volumetric water content, porosity and degree of saturation.",
+    "hint": "θv = θg·ρb/ρw with ρw = 1 g/cm³ and porosity = 1 − ρb/ρs; bulk density must be below particle density.",
+    "fields": {
+      "gravimetric": "Gravimetric water content θg (g/g)",
+      "bulkDensity": "Bulk density ρb (g/cm³)",
+      "particleDensity": "Particle density ρs (g/cm³)"
+    },
+    "outputs": {
+      "volumetric": "Volumetric water content θv (m³/m³)",
+      "porosity": "Total porosity",
+      "saturationPercent": "Degree of saturation (%)"
+    }
+  },
+  "irrigation-water": {
+    "name": "Irrigation Water Requirement",
+    "description": "Compute crop water demand, net and gross irrigation volumes from reference ET, crop coefficient, area and efficiency.",
+    "hint": "ETc = ET0·Kc, net volume = ETc × area × 10 m³ and gross volume = net volume / efficiency; efficiency is 0–100%.",
+    "fields": {
+      "et0MmPerDay": "Reference ET ET0 (mm/d)",
+      "kc": "Crop coefficient Kc",
+      "areaHa": "Irrigated area (ha)",
+      "efficiencyPercent": "Irrigation efficiency (%)"
+    },
+    "outputs": {
+      "etcMmPerDay": "Crop water demand ETc (mm/d)",
+      "netM3PerDay": "Net irrigation volume (m³/d)",
+      "grossM3PerDay": "Gross irrigation volume (m³/d)"
+    }
+  },
+  "par-dli": {
+    "name": "Daily Light Integral (DLI)",
+    "description": "Compute daily light integral and PAR irradiance from PPFD and photoperiod.",
+    "hint": "DLI = PPFD × seconds of light / 10⁶; PAR irradiance uses 4.57 μmol/J; photoperiod must be within 0–24 hours.",
+    "fields": {
+      "ppfd": "PPFD (μmol/(m²·s))",
+      "lightHours": "Photoperiod (h)"
+    },
+    "outputs": {
+      "dli": "Daily light integral (mol/(m²·d))",
+      "parWm2": "PAR irradiance (W/m²)"
+    }
+  },
+  "dew-point": {
+    "name": "Dew Point",
+    "description": "Compute dew point temperature from air temperature and relative humidity.",
+    "hint": "Invert the Magnus formula: γ = ln(RH/100) + 17.27T/(T + 237.3) and Td = 237.3γ/(17.27 − γ); RH = 100% gives dew point equal to air temperature.",
+    "fields": {
+      "airTempC": "Air temperature T (°C)",
+      "relativeHumidityPercent": "Relative humidity RH (%)"
+    },
+    "outputs": {
+      "dewPointC": "Dew point Td (°C)"
+    }
+  },
+  "wind-chill": {
+    "name": "Wind Chill",
+    "description": "Compute Canadian wind chill temperature from air temperature and wind speed.",
+    "hint": "Twc = 13.12 + 0.6215T − 11.37v^0.16 + 0.3965T·v^0.16; valid for temperatures at or below 10 °C and winds above 4.8 km/h, otherwise an approximation.",
+    "fields": {
+      "airTempC": "Air temperature T (°C)",
+      "windKmh": "Wind speed v (km/h)"
+    },
+    "outputs": {
+      "windChillC": "Wind chill (°C)"
+    }
+  },
+  "runoff-cn": {
+    "name": "SCS Curve Number Runoff",
+    "description": "Estimate potential retention and direct runoff depth from curve number and rainfall.",
+    "hint": "S = 25400/CN − 254, initial abstraction Ia = 0.2S and Q = (P − Ia)²/(P + 0.8S); no runoff when P ≤ Ia; CN must be in (0, 100].",
+    "fields": {
+      "curveNumber": "Curve number CN",
+      "rainfallMm": "Rainfall P (mm)"
+    },
+    "outputs": {
+      "storageMm": "Potential retention S (mm)",
+      "runoffMm": "Direct runoff depth Q (mm)"
+    }
+  },
+  "harmonic-oscillator": {
+    "name": "Harmonic Oscillator Levels",
+    "description": "Compute quantum harmonic oscillator energy levels from quantum number and frequency.",
+    "hint": "En = (n + 1/2)·h·f for non-negative integer n; n = 0 gives the ground-state zero-point energy.",
+    "fields": {
+      "n": "Quantum number n",
+      "frequencyThz": "Frequency f (THz)"
+    },
+    "outputs": {
+      "energyJ": "Energy level En (J)",
+      "energyEv": "Energy level (eV)"
+    }
+  },
+  "square-well-transition": {
+    "name": "Square-Well Transition",
+    "description": "Compute transition energy gap and wavelength for an infinite square well from width and quantum numbers.",
+    "hint": "En = n²h²/(8mL²) and λ = hc/(E2 − E1); n2 must be a positive integer greater than n1 and m is the electron mass.",
+    "fields": {
+      "lengthNm": "Well width L (nm)",
+      "nFrom": "Initial quantum number n1",
+      "nTo": "Final quantum number n2"
+    },
+    "outputs": {
+      "energyGapEv": "Transition energy gap (eV)",
+      "wavelengthNm": "Transition wavelength λ (nm)"
+    }
+  },
+  "rabi-oscillation": {
+    "name": "Rabi Oscillation",
+    "description": "Compute effective Rabi frequency and excited-state population from on-resonance Rabi frequency, detuning and pulse time.",
+    "hint": "f_eff = √(f0² + Δf²) and P = (f0/f_eff)²·sin²(π·f_eff·t); at 10 MHz and 0.025 μs this is a resonant π/2 pulse with probability 0.5.",
+    "fields": {
+      "rabiMhz": "Resonant Rabi frequency f0 (MHz)",
+      "detuningMhz": "Detuning Δf (MHz)",
+      "timeUs": "Interaction time t (μs)"
+    },
+    "outputs": {
+      "effectiveRabiMhz": "Effective Rabi frequency (MHz)",
+      "probability": "Excited-state probability P"
+    }
+  },
+  "larmor-frequency": {
+    "name": "Larmor Frequency",
+    "description": "Compute Larmor frequency and angular frequency from magnetic flux density and gyromagnetic ratio.",
+    "hint": "f = (γ/2π)·B and ω = 2πf; the default γ/2π = 42.577478518 MHz/T is for ¹H, about 127.7 MHz at 3 T.",
+    "fields": {
+      "fieldT": "Magnetic flux density B (T)",
+      "gyromagneticMhzPerT": "Gyromagnetic ratio γ/2π (MHz/T)"
+    },
+    "outputs": {
+      "frequencyMhz": "Larmor frequency (MHz)",
+      "angularRadS": "Angular frequency ω (rad/s)"
+    }
+  },
+  "effectiveness-ntu": {
+    "name": "Counterflow ε-NTU",
+    "description": "Compute heat exchanger effectiveness from number of transfer units and capacity ratio.",
+    "hint": "Counterflow: ε = (1 − e^(−NTU(1 − Cr)))/(1 − Cr·e^(−NTU(1 − Cr))); at Cr = 1 the limit is NTU/(1 + NTU); Cr must be within 0–1.",
+    "fields": {
+      "ntu": "Number of transfer units NTU",
+      "capacityRatio": "Capacity ratio Cr"
+    },
+    "outputs": {
+      "effectiveness": "Effectiveness ε"
+    }
+  },
+  "dew-pressure": {
+    "name": "Binary Dew Pressure",
+    "description": "Compute dew pressure and equilibrium liquid composition from vapor composition and pure-component vapor pressures.",
+    "hint": "1/P = y1/P1sat + y2/P2sat and x1 = y1·P/P1sat (Raoult's law); y1 must be within (0, 1).",
+    "fields": {
+      "y1": "Light component vapor mole fraction y1",
+      "p1SatKpa": "Component 1 vapor pressure (kPa)",
+      "p2SatKpa": "Component 2 vapor pressure (kPa)"
+    },
+    "outputs": {
+      "dewPressureKpa": "Dew pressure P (kPa)",
+      "liquidX1Percent": "Equilibrium liquid x1 (%)"
+    }
+  },
+  "langmuir-adsorption": {
+    "name": "Langmuir Adsorption",
+    "description": "Compute equilibrium adsorption capacity and surface coverage from saturation capacity, affinity constant and concentration.",
+    "hint": "qe = qmax·K·C/(1 + K·C) and coverage = K·C/(1 + K·C); assumes homogeneous monolayer adsorption.",
+    "fields": {
+      "qMax": "Saturation capacity qmax (mg/g)",
+      "kLangmuir": "Affinity constant K (L/mg)",
+      "concentration": "Equilibrium concentration C (mg/L)"
+    },
+    "outputs": {
+      "qeMgPerG": "Equilibrium uptake qe (mg/g)",
+      "coveragePercent": "Surface coverage (%)"
+    }
+  },
+  "mixing-streams": {
+    "name": "Adiabatic Mixing of Two Streams",
+    "description": "Compute total flow, composition and temperature after adiabatically mixing two streams.",
+    "hint": "Mixed composition and temperature are flow-weighted averages; flows cannot both be zero and mass fractions must be within 0–1.",
+    "fields": {
+      "flow1": "Stream 1 flow (kg/s)",
+      "fraction1": "Stream 1 mass fraction",
+      "temp1C": "Stream 1 temperature (°C)",
+      "flow2": "Stream 2 flow (kg/s)",
+      "fraction2": "Stream 2 mass fraction",
+      "temp2C": "Stream 2 temperature (°C)"
+    },
+    "outputs": {
+      "totalFlow": "Total flow (kg/s)",
+      "mixedFraction": "Mixed mass fraction",
+      "mixedTempC": "Mixed temperature (°C)"
+    }
+  },
+  "pk-bioavailability": {
+    "name": "Absolute Bioavailability",
+    "description": "Compute absolute bioavailability from oral and intravenous AUC and doses.",
+    "hint": "F = (AUCoral·Doseiv)/(AUCiv·Doseoral); AUC units must match between routes and so must dose units.",
+    "fields": {
+      "aucOral": "Oral AUC",
+      "aucIv": "Intravenous AUC",
+      "doseOral": "Oral dose",
+      "doseIv": "Intravenous dose"
+    },
+    "outputs": {
+      "bioavailabilityPercent": "Bioavailability F (%)",
+      "bioavailabilityFraction": "Bioavailability (fraction)"
+    }
+  },
+  "pk-mrt": {
+    "name": "Mean Residence Time (MRT)",
+    "description": "Compute one-compartment IV mean residence time and elimination rate constant from half-life.",
+    "hint": "One-compartment IV bolus: k = ln2/t½ and MRT = 1/k; multi-compartment MRT requires AUMC/AUC.",
+    "fields": {
+      "halfLifeH": "Elimination half-life t½ (h)"
+    },
+    "outputs": {
+      "eliminationRate": "Elimination rate constant k (h⁻¹)",
+      "mrtH": "Mean residence time MRT (h)"
+    }
+  },
+  "pk-average-concentration": {
+    "name": "Average Steady-State Concentration",
+    "description": "Compute average steady-state plasma concentration and dosing rate from dose, bioavailability, clearance and interval.",
+    "hint": "Cavg = F·Dose/(CL·τ); assumes linear pharmacokinetics and steady state.",
+    "fields": {
+      "doseMg": "Dose (mg)",
+      "bioavailabilityPercent": "Bioavailability F (%)",
+      "clearanceLPerH": "Clearance CL (L/h)",
+      "intervalH": "Dosing interval τ (h)"
+    },
+    "outputs": {
+      "averageConcMgL": "Average concentration Cavg (mg/L)",
+      "dosingRateMgPerH": "Average dosing rate (mg/h)"
+    }
+  },
+  "hall-petch": {
+    "name": "Hall-Petch Strengthening",
+    "description": "Estimate polycrystalline yield strength from lattice friction stress, strengthening coefficient and mean grain diameter.",
+    "hint": "σy = σ0 + k·d^(−1/2) with d converted from μm to m; applies to conventional coarse-grained metals.",
+    "fields": {
+      "sigma0Mpa": "Lattice friction stress σ0 (MPa)",
+      "hallPetchK": "Strengthening coefficient k (MPa·m^0.5)",
+      "grainSizeUm": "Mean grain diameter d (μm)"
+    },
+    "outputs": {
+      "yieldStrengthMpa": "Yield strength σy (MPa)"
+    }
+  },
+  "lever-rule": {
+    "name": "Lever Rule",
+    "description": "Compute phase fractions from overall alloy composition and the compositions of the two phases.",
+    "hint": "fα = (Cβ − C0)/(Cβ − Cα) and fβ = 1 − fα; requires Cα < Cβ with C0 between them.",
+    "fields": {
+      "c0": "Overall composition C0",
+      "cAlpha": "Phase α composition Cα",
+      "cBeta": "Phase β composition Cβ"
+    },
+    "outputs": {
+      "fractionAlphaPercent": "Phase α fraction (%)",
+      "fractionBetaPercent": "Phase β fraction (%)"
+    }
+  },
+  "sheet-resistance": {
+    "name": "Sheet Resistance",
+    "description": "Compute sheet resistance from resistivity and film thickness.",
+    "hint": "R□ = ρ/t; copper at 35 μm is about 0.486 mΩ/sq; cm→m and μm→m conversions are applied.",
+    "fields": {
+      "resistivityOhmCm": "Resistivity ρ (Ω·cm)",
+      "thicknessUm": "Film thickness t (μm)"
+    },
+    "outputs": {
+      "sheetResistanceOhm": "Sheet resistance R□ (Ω/sq)",
+      "sheetResistanceMilliOhm": "Sheet resistance (mΩ/sq)"
+    }
+  },
+  "diffusion-length": {
+    "name": "Diffusion Length",
+    "description": "Compute characteristic one-dimensional diffusion length from diffusivity and time.",
+    "hint": "L = √(D·t); characteristic 1D diffusion length, zero for zero time.",
+    "fields": {
+      "diffusivityM2S": "Diffusivity D (m²/s)",
+      "timeS": "Time t (s)"
+    },
+    "outputs": {
+      "lengthM": "Diffusion length L (m)",
+      "lengthUm": "Diffusion length (μm)"
+    }
+  },
+  "gc-skew": {
+    "name": "GC Content & Skew",
+    "description": "Report GC content, GC skew and length of a DNA sequence.",
+    "hint": "GC% = (G + C)/N and GC skew = (G − C)/(G + C); U is treated as T, whitespace and digits ignored, only A/C/G/T accepted.",
+    "fields": {
+      "sequence": "DNA sequence (text)"
+    },
+    "outputs": {
+      "gcPercent": "GC content (%)",
+      "gcSkewPercent": "GC skew (%)",
+      "length": "Sequence length (nt)"
+    }
+  },
+  "motif-search": {
+    "name": "Motif Search",
+    "description": "Find occurrences and first position of a DNA motif in a sequence.",
+    "hint": "Overlapping matches are counted and positions are 1-based; both sequence and motif accept only A/C/G/T (U as T), case-insensitive.",
+    "fields": {
+      "sequence": "DNA sequence (text)",
+      "motif": "Motif to find (text)"
+    },
+    "outputs": {
+      "count": "Occurrence count",
+      "firstPosition": "First position (1-based, 0 if absent)"
+    }
+  },
+  "protein-extinction": {
+    "name": "Protein Extinction & Concentration",
+    "description": "Compute extinction coefficient, estimated molecular weight and concentration from protein sequence and A280 absorbance.",
+    "hint": "ε280 = 5500·nW + 1490·nY + 125·nC (reduced, cystine ignored), MW ≈ 110 Da per residue and c = A280·MW/ε; errors when no W/Y/C is present.",
+    "fields": {
+      "sequence": "Protein sequence (single letter, text)",
+      "a280": "Absorbance at 280 nm A280 (10 mm path)"
+    },
+    "outputs": {
+      "extinctionCoeff": "Extinction coefficient ε280 (M⁻¹·cm⁻¹)",
+      "estMwDa": "Estimated molecular weight (Da)",
+      "concentrationMgPerMl": "Protein concentration (mg/mL)"
+    }
+  },
+  "codon-usage": {
+    "name": "Codon Usage",
+    "description": "Report codon count, stop codon count and GC content at third codon positions for a coding DNA sequence.",
+    "hint": "Sequence must be split into triplets (length divisible by 3); counts TAA/TAG/TGA stops and GC at wobble positions; U as T.",
+    "fields": {
+      "sequence": "Coding DNA sequence (text)"
+    },
+    "outputs": {
+      "codonCount": "Codon count",
+      "stopCodons": "Stop codon count",
+      "gc3Percent": "GC3 content (%)"
+    }
+  },
+  "dynamic-pressure": {
+    "name": "Dynamic Pressure",
+    "description": "Compute dynamic pressure from flight velocity and air density.",
+    "hint": "q = ½·ρ·v²; standard sea-level air density is 1.225 kg/m³.",
+    "fields": {
+      "velocityMs": "Flight velocity v (m/s)",
+      "densityKgM3": "Air density ρ (kg/m³)"
+    },
+    "outputs": {
+      "qPa": "Dynamic pressure q (Pa)",
+      "qKpa": "Dynamic pressure (kPa)"
+    }
+  },
+  "mach-number": {
+    "name": "Mach Number & Speed of Sound",
+    "description": "Compute local speed of sound and Mach number from static temperature and heat capacity ratio.",
+    "hint": "a = √(γRT) with R = 287.05 J/(kg·K) for air and M = v/a; γ must be within (1, 2], 1.4 for air.",
+    "fields": {
+      "velocityMs": "Flight velocity v (m/s)",
+      "tempK": "Static temperature T (K)",
+      "gamma": "Heat capacity ratio γ"
+    },
+    "outputs": {
+      "speedOfSoundMs": "Speed of sound a (m/s)",
+      "mach": "Mach number M"
+    }
+  },
+  "stagnation-temperature": {
+    "name": "Stagnation Temperature",
+    "description": "Compute isentropic stagnation temperature from static temperature, Mach number and heat capacity ratio.",
+    "hint": "Isentropic stagnation: T0 = T·(1 + (γ − 1)/2·M²); M = 0 gives total temperature equal to static temperature.",
+    "fields": {
+      "tempK": "Static temperature T (K)",
+      "mach": "Mach number M",
+      "gamma": "Heat capacity ratio γ"
+    },
+    "outputs": {
+      "stagnationK": "Stagnation temperature T0 (K)",
+      "stagnationC": "Stagnation temperature (°C)"
+    }
   }
 }

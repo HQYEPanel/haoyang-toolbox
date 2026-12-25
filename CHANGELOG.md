@@ -2,6 +2,29 @@
 
 （暂无）
 
+## [0.23.0] - 2026-12-25
+
+### 新增：批次 30 · 第三批 40 个数据驱动公式计算器
+
+- 沿用 `FormulaSpec` 框架，新增 `formulas-geology.ts`、`formulas-agronomy.ts` 两个模块，并在航空航天、生物学、化学工程、材料、药代动力学、量子物理模块追加 40 个 spec；`formula-specs.ts` 注册表由 72 个扩展到 **112 个**公式工具（科学计算 92 → 132），全部共用 `FormulaTool.vue`。地质与农业为本次新覆盖的领域。
+- 新增 40 个工具：
+  - 地球与地质：阿尔奇含水饱和度 `archie-water-saturation`、放射性定年年龄 `decay-age`、地温梯度与大地热流 `geothermal-gradient`、静岩压力与静水压力 `lithostatic-pressure`、有效应力 `effective-stress`、折射临界角 `critical-angle`、电磁趋肤深度 `seismic-skin-depth`、温纳视电阻率 `wenner-resistivity`、斯托克斯沉降速度 `stokes-settling`、地震震级与能量 `magnitude-energy`。
+  - 农业与微气候：饱和水汽压差 VPD `vpd`、有效积温 GDD `gdd`、土壤含水量换算 `soil-moisture`、灌溉需水量 `irrigation-water`、光量子通量 DLI `par-dli`、露点温度 `dew-point`、风寒指数 `wind-chill`、SCS-CN 径流估算 `runoff-cn`。
+  - 量子物理：谐振子能级 `harmonic-oscillator`、势阱跃迁波长 `square-well-transition`、拉比振荡概率 `rabi-oscillation`、拉莫尔频率 `larmor-frequency`。
+  - 化学工程：逆流换热器 ε-NTU `effectiveness-ntu`、二元理想溶液露点压力 `dew-pressure`、Langmuir 吸附 `langmuir-adsorption`、两股物料绝热混合 `mixing-streams`。
+  - 药代动力学：绝对生物利用度 `pk-bioavailability`、平均滞留时间 MRT `pk-mrt`、稳态平均血药浓度 `pk-average-concentration`。
+  - 材料：霍尔-佩奇细晶强化 `hall-petch`、杠杆定律 `lever-rule`、方块电阻 `sheet-resistance`、扩散特征长度 `diffusion-length`。
+  - 生物学：GC 含量与偏斜 `gc-skew`、序列基序查找 `motif-search`、蛋白消光系数与浓度 `protein-extinction`、密码子使用统计 `codon-usage`。
+  - 航空航天：动压计算 `dynamic-pressure`、马赫数与声速 `mach-number`、总温计算 `stagnation-temperature`。
+- 测试：新增 `science-formulas30.test.ts`（13 组用例），覆盖 40 个公式的默认值、边界与错误态；累计 619 用例 / 84 文件。
+- 词条：三语新增约 308 条（zh-CN 5295 → 5603），zh-TW 由繁简映射与术语表生成，并将「爲 / 巖 / 蕩 / 溼」统一规范为「為 / 岩 / 盪 / 濕」。
+
+### 验证
+
+- `pnpm verify` 全绿（**467 工具 / 5603 条 zh-CN 文案 / 619 用例 / 84 文件**）。
+- E2E：`e2e_batch30.mjs` **9/9 通过**（首页 467 卡、科学计算 132 个、40 个新工具默认输出与标签、14 个代表值精确匹配、阿尔奇 / 径流 / ε-NTU / 基序 / 方块电阻交互与错误态）；批次 28、29 回归通过。
+- CI / Deploy Web / Desktop Build 全绿，线上 hash 与本地一致；版本号同步为 0.23.0。
+
 ## [0.22.0] - 2026-12-25
 
 ### 新增：批次 29 · 第二批 42 个数据驱动公式计算器

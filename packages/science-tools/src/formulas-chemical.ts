@@ -216,3 +216,113 @@ export const PRANDTL_NUMBER_SPEC: FormulaSpec = {
     return { prandtl };
   },
 };
+
+export const EFFECTIVENESS_NTU_SPEC: FormulaSpec = {
+  id: "effectiveness-ntu",
+  fields: [
+    { key: "ntu", defaultValue: "2.5" },
+    { key: "capacityRatio", defaultValue: "0.5" },
+  ],
+  outputs: [{ key: "effectiveness" }],
+  compute: (raw) => {
+    const ntu = inputNumber(raw, "ntu");
+    const capacityRatio = inputNumber(raw, "capacityRatio");
+    requirePositive(ntu);
+    if (capacityRatio < 0 || capacityRatio > 1) throw new Error("input");
+    // 逆流换热器 ε-NTU；Cr = 1 时取极限 NTU/(1 + NTU)
+    let effectiveness: number;
+    if (Math.abs(1 - capacityRatio) < 1e-9) {
+      effectiveness = ntu / (1 + ntu);
+    } else {
+      const expTerm = Math.exp(-ntu * (1 - capacityRatio));
+      effectiveness = (1 - expTerm) / (1 - capacityRatio * expTerm);
+    }
+    ensureFinite(effectiveness);
+    return { effectiveness };
+  },
+};
+
+export const DEW_PRESSURE_SPEC: FormulaSpec = {
+  id: "dew-pressure",
+  fields: [
+    { key: "y1", defaultValue: "0.4" },
+    { key: "p1SatKpa", defaultValue: "100" },
+    { key: "p2SatKpa", defaultValue: "40" },
+  ],
+  outputs: [
+    { key: "dewPressureKpa", unit: "kPa" },
+    { key: "liquidX1Percent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const y1 = inputNumber(raw, "y1");
+    const p1SatKpa = inputNumber(raw, "p1SatKpa");
+    const p2SatKpa = inputNumber(raw, "p2SatKpa");
+    requirePositive(p1SatKpa, p2SatKpa);
+    if (y1 <= 0 || y1 >= 1) throw new Error("input");
+    // 理想溶液露点：1/P = y₁/P₁ˢᵃᵗ + y₂/P₂ˢᵃᵗ，液相 x₁ = y₁·P/P₁ˢᵃᵗ
+    const dewPressureKpa = 1 / (y1 / p1SatKpa + (1 - y1) / p2SatKpa);
+    const liquidX1Percent = ((y1 * dewPressureKpa) / p1SatKpa) * 100;
+    ensureFinite(dewPressureKpa, liquidX1Percent);
+    return { dewPressureKpa, liquidX1Percent };
+  },
+};
+
+export const LANGMUIR_ADSORPTION_SPEC: FormulaSpec = {
+  id: "langmuir-adsorption",
+  fields: [
+    { key: "qMax", defaultValue: "100" },
+    { key: "kLangmuir", defaultValue: "0.5" },
+    { key: "concentration", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "qeMgPerG", unit: "mg/g" },
+    { key: "coveragePercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const qMax = inputNumber(raw, "qMax");
+    const kLangmuir = inputNumber(raw, "kLangmuir");
+    const concentration = inputNumber(raw, "concentration");
+    requirePositive(qMax);
+    requireNonNegative(kLangmuir, concentration);
+    // Langmuir 等温式：q_e = q_max·K·C/(1 + K·C)
+    const kc = kLangmuir * concentration;
+    const qeMgPerG = (qMax * kc) / (1 + kc);
+    const coveragePercent = (kc / (1 + kc)) * 100;
+    ensureFinite(qeMgPerG, coveragePercent);
+    return { qeMgPerG, coveragePercent };
+  },
+};
+
+export const MIXING_STREAMS_SPEC: FormulaSpec = {
+  id: "mixing-streams",
+  fields: [
+    { key: "flow1", defaultValue: "100" },
+    { key: "fraction1", defaultValue: "0.2" },
+    { key: "temp1C", defaultValue: "80" },
+    { key: "flow2", defaultValue: "50" },
+    { key: "fraction2", defaultValue: "0.5" },
+    { key: "temp2C", defaultValue: "20" },
+  ],
+  outputs: [
+    { key: "totalFlow", unit: "kg/s" },
+    { key: "mixedFraction" },
+    { key: "mixedTempC", unit: "°C" },
+  ],
+  compute: (raw) => {
+    const flow1 = inputNumber(raw, "flow1");
+    const fraction1 = inputNumber(raw, "fraction1");
+    const temp1C = inputNumber(raw, "temp1C");
+    const flow2 = inputNumber(raw, "flow2");
+    const fraction2 = inputNumber(raw, "fraction2");
+    const temp2C = inputNumber(raw, "temp2C");
+    requireNonNegative(flow1, flow2);
+    const totalFlow = flow1 + flow2;
+    if (totalFlow <= 0) throw new Error("input");
+    if (fraction1 < 0 || fraction1 > 1 || fraction2 < 0 || fraction2 > 1) throw new Error("input");
+    // 绝热混合：按流量加权求组成与温度
+    const mixedFraction = (flow1 * fraction1 + flow2 * fraction2) / totalFlow;
+    const mixedTempC = (flow1 * temp1C + flow2 * temp2C) / totalFlow;
+    ensureFinite(mixedFraction, mixedTempC);
+    return { totalFlow, mixedFraction, mixedTempC };
+  },
+};

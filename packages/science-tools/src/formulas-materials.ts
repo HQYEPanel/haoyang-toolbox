@@ -1,6 +1,6 @@
 /** 材料与晶体类公式计算器（热膨胀、晶胞理论密度、混合法则、立方晶面间距）。 */
 
-import { ensureFinite, inputNumber, requirePositive, type FormulaSpec } from "./formula-core";
+import { ensureFinite, inputNumber, requireNonNegative, requirePositive, type FormulaSpec } from "./formula-core";
 
 const AVOGADRO = 6.02214076e23;
 
@@ -97,5 +97,95 @@ export const CUBIC_SPACING_SPEC: FormulaSpec = {
     const spacingNm = spacingA / 10;
     ensureFinite(spacingA, spacingNm);
     return { spacingA, spacingNm };
+  },
+};
+
+export const HALL_PETCH_SPEC: FormulaSpec = {
+  id: "hall-petch",
+  fields: [
+    { key: "sigma0Mpa", defaultValue: "100" },
+    { key: "hallPetchK", defaultValue: "0.5" },
+    { key: "grainSizeUm", defaultValue: "10" },
+  ],
+  outputs: [{ key: "yieldStrengthMpa", unit: "MPa" }],
+  compute: (raw) => {
+    const sigma0Mpa = inputNumber(raw, "sigma0Mpa");
+    const hallPetchK = inputNumber(raw, "hallPetchK");
+    const grainSizeUm = inputNumber(raw, "grainSizeUm");
+    requirePositive(grainSizeUm);
+    // 霍尔-佩奇关系：σ_y = σ₀ + k·d^(−1/2)，d 换算为米
+    const yieldStrengthMpa = sigma0Mpa + hallPetchK / Math.sqrt(grainSizeUm * 1e-6);
+    ensureFinite(yieldStrengthMpa);
+    return { yieldStrengthMpa };
+  },
+};
+
+export const LEVER_RULE_SPEC: FormulaSpec = {
+  id: "lever-rule",
+  fields: [
+    { key: "c0", defaultValue: "0.4" },
+    { key: "cAlpha", defaultValue: "0.1" },
+    { key: "cBeta", defaultValue: "0.8" },
+  ],
+  outputs: [
+    { key: "fractionAlphaPercent", unit: "%" },
+    { key: "fractionBetaPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const c0 = inputNumber(raw, "c0");
+    const cAlpha = inputNumber(raw, "cAlpha");
+    const cBeta = inputNumber(raw, "cBeta");
+    if (cAlpha >= cBeta) throw new Error("input");
+    if (c0 < cAlpha || c0 > cBeta) throw new Error("input");
+    // 杠杆定律：f_α = (C_β − C₀)/(C_β − C_α)，f_β = 1 − f_α
+    const fractionAlphaPercent = ((cBeta - c0) / (cBeta - cAlpha)) * 100;
+    const fractionBetaPercent = 100 - fractionAlphaPercent;
+    ensureFinite(fractionAlphaPercent, fractionBetaPercent);
+    return { fractionAlphaPercent, fractionBetaPercent };
+  },
+};
+
+export const SHEET_RESISTANCE_SPEC: FormulaSpec = {
+  id: "sheet-resistance",
+  fields: [
+    { key: "resistivityOhmCm", defaultValue: "1.7e-6" },
+    { key: "thicknessUm", defaultValue: "35" },
+  ],
+  outputs: [
+    { key: "sheetResistanceOhm", unit: "Ω/□" },
+    { key: "sheetResistanceMilliOhm", unit: "mΩ/□" },
+  ],
+  compute: (raw) => {
+    const resistivityOhmCm = inputNumber(raw, "resistivityOhmCm");
+    const thicknessUm = inputNumber(raw, "thicknessUm");
+    requirePositive(resistivityOhmCm, thicknessUm);
+    // 方块电阻 R□ = ρ/t（Ω·cm 转 Ω·m，μm 转 m）
+    const sheetResistanceOhm = (resistivityOhmCm * 1e-2) / (thicknessUm * 1e-6);
+    const sheetResistanceMilliOhm = sheetResistanceOhm * 1000;
+    ensureFinite(sheetResistanceOhm, sheetResistanceMilliOhm);
+    return { sheetResistanceOhm, sheetResistanceMilliOhm };
+  },
+};
+
+export const DIFFUSION_LENGTH_SPEC: FormulaSpec = {
+  id: "diffusion-length",
+  fields: [
+    { key: "diffusivityM2S", defaultValue: "1e-12" },
+    { key: "timeS", defaultValue: "3600" },
+  ],
+  outputs: [
+    { key: "lengthM", unit: "m" },
+    { key: "lengthUm", unit: "μm" },
+  ],
+  compute: (raw) => {
+    const diffusivityM2S = inputNumber(raw, "diffusivityM2S");
+    const timeS = inputNumber(raw, "timeS");
+    requirePositive(diffusivityM2S);
+    requireNonNegative(timeS);
+    // 特征扩散长度 L = √(D·t)
+    const lengthM = Math.sqrt(diffusivityM2S * timeS);
+    const lengthUm = lengthM * 1e6;
+    ensureFinite(lengthM, lengthUm);
+    return { lengthM, lengthUm };
   },
 };

@@ -6538,5 +6538,553 @@
       "photonEnergyEv": "光子能量 E",
       "keMaxEv": "光电子最大初动能"
     }
+  },
+  "archie-water-saturation": {
+    "name": "阿尔奇含水饱和度",
+    "description": "由地层因素系数、孔隙度、地层水与地层电阻率计算含水饱和度。",
+    "hint": "S_w = [(a·R_w)/(φ^m·R_t)]^(1/n)；φ 以小数输入（0–1），纯净砂岩 a ≈ 1、m ≈ 2，饱和度指数 n 通常取 2。",
+    "fields": {
+      "a": "地层因素系数 a",
+      "m": "胶结指数 m",
+      "rw": "地层水电阻率 R_w（Ω·m）",
+      "phi": "有效孔隙度 φ（0–1）",
+      "rt": "地层电阻率 R_t（Ω·m）",
+      "n": "饱和度指数 n"
+    },
+    "outputs": {
+      "sw": "含水饱和度 S_w",
+      "swPercent": "含水饱和度（%）"
+    }
+  },
+  "decay-age": {
+    "name": "放射性定年年龄",
+    "description": "由母核半衰期与子母体比值计算封闭体系的放射性定年年龄。",
+    "hint": "t = t½·ln(1 + D/P)/ln2；D/P 为子体与母体含量比，默认半衰期 1.25×10⁹ 年为示意值，实际按所用同位素体系替换。",
+    "fields": {
+      "halfLifeYears": "母核半衰期 t½（年）",
+      "daughterToParent": "子体与母体比值 D/P"
+    },
+    "outputs": {
+      "ageYears": "年龄（年）",
+      "ageMa": "年龄（百万年）",
+      "decayConstantPerYear": "衰变常数 λ（年⁻¹）"
+    }
+  },
+  "geothermal-gradient": {
+    "name": "地温梯度与大地热流",
+    "description": "由深度差与温差计算地温梯度，并结合热导率求大地热流。",
+    "hint": "G = ΔT/Δz，q = k·G；适用于一维稳态热传导，忽略放射性生热与地下水对流。",
+    "fields": {
+      "topTempC": "浅部温度（°C）",
+      "bottomTempC": "深部温度（°C）",
+      "depthM": "深度差 Δz（m）",
+      "conductivity": "岩石热导率 k（W/(m·K)）"
+    },
+    "outputs": {
+      "gradientCPerKm": "地温梯度（°C/km）",
+      "heatFlowMwM2": "大地热流 q（mW/m²）"
+    }
+  },
+  "lithostatic-pressure": {
+    "name": "静岩压力与静水压力",
+    "description": "由深度、上覆岩石密度与流体密度计算静岩压力与静水压力。",
+    "hint": "σ_v = ρ_r·g·h，P_h = ρ_w·g·h，g = 9.80665 m/s²；静水压力沿静水梯度随深度增加。",
+    "fields": {
+      "depthM": "深度 h（m）",
+      "rockDensity": "上覆岩石密度 ρ_r（kg/m³）",
+      "waterDensity": "流体密度 ρ_w（kg/m³）"
+    },
+    "outputs": {
+      "lithostaticMpa": "静岩压力（MPa）",
+      "hydrostaticMpa": "静水压力（MPa）"
+    }
+  },
+  "effective-stress": {
+    "name": "有效应力",
+    "description": "由总应力与孔隙压力按太沙基原理计算有效应力。",
+    "hint": "σ′ = σ − u（太沙基有效应力原理）；孔隙压力大于总应力时报错。",
+    "fields": {
+      "totalStressMpa": "总应力 σ（MPa）",
+      "porePressureMpa": "孔隙压力 u（MPa）"
+    },
+    "outputs": {
+      "effectiveMpa": "有效应力 σ′（MPa）"
+    }
+  },
+  "critical-angle": {
+    "name": "折射临界角",
+    "description": "由上下层波速计算折射临界角与临界角正弦。",
+    "hint": "sinθ_c = v₁/v₂，仅当由低速层射向高速层时存在；v₁ 等于 v₂ 时为 90°，v₁ 大于 v₂ 时报错。",
+    "fields": {
+      "upperVelocity": "上层波速 v₁（km/s）",
+      "lowerVelocity": "下层波速 v₂（km/s）"
+    },
+    "outputs": {
+      "criticalAngleDeg": "临界角 θ_c（°）",
+      "sinCritical": "临界角正弦"
+    }
+  },
+  "seismic-skin-depth": {
+    "name": "电磁趋肤深度",
+    "description": "由介质电阻率与频率计算电磁法趋肤深度。",
+    "hint": "δ = √(ρ/(π·f·μ₀))，μ₀ = 4π×10⁻⁷ H/m；频率越低穿透越深，默认 1 Hz、100 Ω·m 约 5 km。",
+    "fields": {
+      "resistivityOhmM": "电阻率 ρ（Ω·m）",
+      "frequencyHz": "频率 f（Hz）"
+    },
+    "outputs": {
+      "skinDepthM": "趋肤深度 δ（m）",
+      "skinDepthKm": "趋肤深度（km）"
+    }
+  },
+  "wenner-resistivity": {
+    "name": "温纳视电阻率",
+    "description": "由电极间距与测量电阻计算温纳四极装置的视电阻率。",
+    "hint": "ρ_a = 2π·a·R，适用于温纳对称四极装置；要求极距与电阻均为正。",
+    "fields": {
+      "spacingM": "电极间距 a（m）",
+      "resistanceOhm": "测量电阻 R（Ω）"
+    },
+    "outputs": {
+      "apparentResistivityOhmM": "视电阻率 ρ_a（Ω·m）"
+    }
+  },
+  "stokes-settling": {
+    "name": "斯托克斯沉降速度",
+    "description": "由颗粒与流体密度、粒径及黏度计算球形颗粒的自由沉降速度与雷诺数。",
+    "hint": "v = (ρ_p − ρ_f)·g·d²/(18η)；仅当颗粒雷诺数小于 1 时严格成立，Re 较大时结果仅供估算。",
+    "fields": {
+      "particleDensity": "颗粒密度 ρ_p（kg/m³）",
+      "fluidDensity": "流体密度 ρ_f（kg/m³）",
+      "diameterM": "颗粒直径 d（m）",
+      "viscosityPaS": "流体动力黏度 η（Pa·s）"
+    },
+    "outputs": {
+      "settlingVelocityMs": "沉降速度（m/s）",
+      "settlingMmPerS": "沉降速度（mm/s）",
+      "reynolds": "颗粒雷诺数 Re"
+    }
+  },
+  "magnitude-energy": {
+    "name": "地震震级与能量",
+    "description": "由里氏震级估算地震释放的能量与 TNT 当量。",
+    "hint": "log₁₀E = 4.8 + 1.5M（E 单位 J），1 吨 TNT = 4.184×10⁹ J；震级每增 1 级能量约增 31.6 倍。",
+    "fields": {
+      "magnitude": "里氏震级 M"
+    },
+    "outputs": {
+      "energyJ": "释放能量 E（J）",
+      "tntTons": "TNT 当量（吨）"
+    }
+  },
+  "vpd": {
+    "name": "饱和水汽压差 VPD",
+    "description": "由气温与相对湿度计算饱和水汽压、实际水汽压与水汽压差。",
+    "hint": "e_s = 0.6108·exp(17.27T/(T + 237.3))（kPa），VPD = e_s·(1 − RH/100)；相对湿度须在 (0, 100] 之间。",
+    "fields": {
+      "airTempC": "气温 T（°C）",
+      "relativeHumidityPercent": "相对湿度 RH（%）"
+    },
+    "outputs": {
+      "esKpa": "饱和水汽压 e_s（kPa）",
+      "eaKpa": "实际水汽压 e_a（kPa）",
+      "vpdKpa": "水汽压差 VPD（kPa）"
+    }
+  },
+  "gdd": {
+    "name": "有效积温 GDD",
+    "description": "由日最高温、日最低温与基点温度计算单日有效积温。",
+    "hint": "GDD = max(0, (T_max + T_min)/2 − T_base)；日最高温须不低于日最低温。",
+    "fields": {
+      "tMax": "日最高温 T_max（°C）",
+      "tMin": "日最低温 T_min（°C）",
+      "tBase": "基点温度 T_base（°C）"
+    },
+    "outputs": {
+      "gdd": "单日有效积温（°C·d）",
+      "meanTempC": "日平均温度（°C）"
+    }
+  },
+  "soil-moisture": {
+    "name": "土壤含水量换算",
+    "description": "由重量含水率、土壤容重与土粒密度计算体积含水率、孔隙度与孔隙充水度。",
+    "hint": "θ_v = θ_g·ρ_b/ρ_w（ρ_w = 1 g/cm³），孔隙度 = 1 − ρ_b/ρ_s；容重须小于土粒密度。",
+    "fields": {
+      "gravimetric": "重量含水率 θ_g（g/g）",
+      "bulkDensity": "土壤容重 ρ_b（g/cm³）",
+      "particleDensity": "土粒密度 ρ_s（g/cm³）"
+    },
+    "outputs": {
+      "volumetric": "体积含水率 θ_v（m³/m³）",
+      "porosity": "总孔隙度",
+      "saturationPercent": "孔隙充水度（%）"
+    }
+  },
+  "irrigation-water": {
+    "name": "灌溉需水量",
+    "description": "由参考蒸散量、作物系数、面积与灌溉效率计算作物需水量、净水量与毛水量。",
+    "hint": "ET_c = ET₀·K_c，净水量 = ET_c × 面积 × 10（m³），毛水量 = 净水量 / 利用效率；效率为 0–100%。",
+    "fields": {
+      "et0MmPerDay": "参考蒸散 ET₀（mm/d）",
+      "kc": "作物系数 K_c",
+      "areaHa": "灌溉面积（ha）",
+      "efficiencyPercent": "灌溉水利用效率（%）"
+    },
+    "outputs": {
+      "etcMmPerDay": "作物需水量 ET_c（mm/d）",
+      "netM3PerDay": "净灌溉水量（m³/d）",
+      "grossM3PerDay": "毛灌溉水量（m³/d）"
+    }
+  },
+  "par-dli": {
+    "name": "光量子通量 DLI",
+    "description": "由光合有效光量子通量密度与光照时长计算日光积分与 PAR 辐照度。",
+    "hint": "DLI = PPFD × 光照秒数 / 10⁶；PAR 辐照度按 4.57 μmol/J 折算；光照时长须在 0–24 小时之间。",
+    "fields": {
+      "ppfd": "光量子通量密度 PPFD（μmol/(m²·s)）",
+      "lightHours": "每日光照时长（h）"
+    },
+    "outputs": {
+      "dli": "日光积分 DLI（mol/(m²·d)）",
+      "parWm2": "PAR 辐照度（W/m²）"
+    }
+  },
+  "dew-point": {
+    "name": "露点温度",
+    "description": "由气温与相对湿度计算露点温度。",
+    "hint": "由 Magnus 公式反解：γ = ln(RH/100) + 17.27T/(T + 237.3)，T_d = 237.3γ/(17.27 − γ)；RH = 100% 时露点等于气温。",
+    "fields": {
+      "airTempC": "气温 T（°C）",
+      "relativeHumidityPercent": "相对湿度 RH（%）"
+    },
+    "outputs": {
+      "dewPointC": "露点温度 T_d（°C）"
+    }
+  },
+  "wind-chill": {
+    "name": "风寒指数",
+    "description": "由气温与风速计算加拿大风寒温度。",
+    "hint": "T_wc = 13.12 + 0.6215T − 11.37v^0.16 + 0.3965T·v^0.16；适用于气温不高于 10 °C 且风速大于 4.8 km/h，超出时结果为近似值。",
+    "fields": {
+      "airTempC": "气温 T（°C）",
+      "windKmh": "风速 v（km/h）"
+    },
+    "outputs": {
+      "windChillC": "风寒温度（°C）"
+    }
+  },
+  "runoff-cn": {
+    "name": "SCS-CN 径流估算",
+    "description": "由径流曲线数与降雨量估算潜在滞蓄量与地表径流深。",
+    "hint": "S = 25400/CN − 254，初损 I_a = 0.2S，Q = (P − I_a)²/(P + 0.8S)；P 不超过初损时径流为 0，CN 取 (0, 100]。",
+    "fields": {
+      "curveNumber": "径流曲线数 CN",
+      "rainfallMm": "降雨量 P（mm）"
+    },
+    "outputs": {
+      "storageMm": "潜在滞蓄量 S（mm）",
+      "runoffMm": "地表径流深 Q（mm）"
+    }
+  },
+  "harmonic-oscillator": {
+    "name": "谐振子能级",
+    "description": "由量子数与振动频率计算量子谐振子能级能量。",
+    "hint": "E_n = (n + 1/2)·h·f，n 为非负整数；n = 0 时为基态零点能。",
+    "fields": {
+      "n": "量子数 n",
+      "frequencyThz": "振动频率 f（THz）"
+    },
+    "outputs": {
+      "energyJ": "能级能量 E_n（J）",
+      "energyEv": "能级能量（eV）"
+    }
+  },
+  "square-well-transition": {
+    "name": "势阱跃迁波长",
+    "description": "由无限深势阱宽度与跃迁前后量子数计算能级差与跃迁波长。",
+    "hint": "无限深势阱 E_n = n²h²/(8mL²)，λ = hc/(E₂ − E₁)；n₂ 须为大于 n₁ 的正整数，m 取电子质量。",
+    "fields": {
+      "lengthNm": "势阱宽度 L（nm）",
+      "nFrom": "初态量子数 n₁",
+      "nTo": "末态量子数 n₂"
+    },
+    "outputs": {
+      "energyGapEv": "跃迁能量差（eV）",
+      "wavelengthNm": "跃迁波长 λ（nm）"
+    }
+  },
+  "rabi-oscillation": {
+    "name": "拉比振荡概率",
+    "description": "由共振拉比频率、失谐与作用时间计算有效拉比频率与上态跃迁概率。",
+    "hint": "f_eff = √(f₀² + Δf²)，P = (f₀/f_eff)²·sin²(π·f_eff·t)；默认 10 MHz 下 0.025 μs 为共振 π/2 脉冲，概率为 0.5。",
+    "fields": {
+      "rabiMhz": "共振拉比频率 f₀（MHz）",
+      "detuningMhz": "失谐 Δf（MHz）",
+      "timeUs": "作用时间 t（μs）"
+    },
+    "outputs": {
+      "effectiveRabiMhz": "有效拉比频率（MHz）",
+      "probability": "上态跃迁概率 P"
+    }
+  },
+  "larmor-frequency": {
+    "name": "拉莫尔频率",
+    "description": "由磁感应强度与旋磁比计算拉莫尔频率与角频率。",
+    "hint": "f = (γ/2π)·B，ω = 2πf；默认 γ/2π = 42.577478518 MHz/T（¹H），3 T 时约 127.7 MHz。",
+    "fields": {
+      "fieldT": "磁感应强度 B（T）",
+      "gyromagneticMhzPerT": "旋磁比 γ/2π（MHz/T）"
+    },
+    "outputs": {
+      "frequencyMhz": "拉莫尔频率（MHz）",
+      "angularRadS": "角频率 ω（rad/s）"
+    }
+  },
+  "effectiveness-ntu": {
+    "name": "逆流换热器 ε-NTU",
+    "description": "由传热单元数与热容比计算逆流换热器的换热效能。",
+    "hint": "逆流：ε = (1 − e^(−NTU(1−C_r)))/(1 − C_r·e^(−NTU(1−C_r)))；C_r = 1 时取极限 NTU/(1 + NTU)，C_r 须在 0–1 之间。",
+    "fields": {
+      "ntu": "传热单元数 NTU",
+      "capacityRatio": "热容比 C_r"
+    },
+    "outputs": {
+      "effectiveness": "换热效能 ε"
+    }
+  },
+  "dew-pressure": {
+    "name": "二元理想溶液露点压力",
+    "description": "由气相组成与两组分饱和蒸气压计算露点压力与平衡液相组成。",
+    "hint": "1/P = y₁/P₁ˢᵃᵗ + y₂/P₂ˢᵃᵗ，x₁ = y₁·P/P₁ˢᵃᵗ；拉乌尔定律，y₁ 须在 (0, 1) 之间。",
+    "fields": {
+      "y1": "气相轻组分摩尔分数 y₁",
+      "p1SatKpa": "组分 1 饱和蒸气压（kPa）",
+      "p2SatKpa": "组分 2 饱和蒸气压（kPa）"
+    },
+    "outputs": {
+      "dewPressureKpa": "露点压力 P（kPa）",
+      "liquidX1Percent": "平衡液相 x₁（%）"
+    }
+  },
+  "langmuir-adsorption": {
+    "name": "Langmuir 吸附",
+    "description": "由饱和吸附量、吸附平衡常数与平衡浓度计算平衡吸附量与表面覆盖率。",
+    "hint": "q_e = q_max·K·C/(1 + K·C)，覆盖率 = K·C/(1 + K·C)；单层均匀吸附假设。",
+    "fields": {
+      "qMax": "饱和吸附量 q_max（mg/g）",
+      "kLangmuir": "吸附平衡常数 K（L/mg）",
+      "concentration": "平衡浓度 C（mg/L）"
+    },
+    "outputs": {
+      "qeMgPerG": "平衡吸附量 q_e（mg/g）",
+      "coveragePercent": "表面覆盖率（%）"
+    }
+  },
+  "mixing-streams": {
+    "name": "两股物料绝热混合",
+    "description": "由两股物料的流量、组成与温度计算混合后的总流量、组成与温度。",
+    "hint": "按流量加权求混合组成与温度；两股流量不能同时为 0，质量分数须在 0–1 之间。",
+    "fields": {
+      "flow1": "物流 1 流量（kg/s）",
+      "fraction1": "物流 1 质量分数",
+      "temp1C": "物流 1 温度（°C）",
+      "flow2": "物流 2 流量（kg/s）",
+      "fraction2": "物流 2 质量分数",
+      "temp2C": "物流 2 温度（°C）"
+    },
+    "outputs": {
+      "totalFlow": "总流量（kg/s）",
+      "mixedFraction": "混合后质量分数",
+      "mixedTempC": "混合后温度（°C）"
+    }
+  },
+  "pk-bioavailability": {
+    "name": "绝对生物利用度",
+    "description": "由口服与静脉的 AUC 及剂量计算绝对生物利用度。",
+    "hint": "F = (AUC_oral·Dose_iv)/(AUC_iv·Dose_oral)；口服与静脉的 AUC 单位需一致，剂量单位需一致。",
+    "fields": {
+      "aucOral": "口服 AUC",
+      "aucIv": "静脉 AUC",
+      "doseOral": "口服剂量",
+      "doseIv": "静脉剂量"
+    },
+    "outputs": {
+      "bioavailabilityPercent": "生物利用度 F（%）",
+      "bioavailabilityFraction": "生物利用度（小数）"
+    }
+  },
+  "pk-mrt": {
+    "name": "平均滞留时间 MRT",
+    "description": "由消除半衰期计算一室模型静注的平均滞留时间与消除速率常数。",
+    "hint": "一室模型静注：k = ln2/t½，MRT = 1/k；多室模型 MRT 需由 AUMC/AUC 计算。",
+    "fields": {
+      "halfLifeH": "消除半衰期 t½（h）"
+    },
+    "outputs": {
+      "eliminationRate": "消除速率常数 k（h⁻¹）",
+      "mrtH": "平均滞留时间 MRT（h）"
+    }
+  },
+  "pk-average-concentration": {
+    "name": "稳态平均血药浓度",
+    "description": "由剂量、生物利用度、清除率与给药间隔计算稳态平均血药浓度与给药速率。",
+    "hint": "C_avg = F·Dose/(CL·τ)；假设线性药代动力学并已达稳态。",
+    "fields": {
+      "doseMg": "给药剂量（mg）",
+      "bioavailabilityPercent": "生物利用度 F（%）",
+      "clearanceLPerH": "清除率 CL（L/h）",
+      "intervalH": "给药间隔 τ（h）"
+    },
+    "outputs": {
+      "averageConcMgL": "稳态平均浓度 C_avg（mg/L）",
+      "dosingRateMgPerH": "平均给药速率（mg/h）"
+    }
+  },
+  "hall-petch": {
+    "name": "霍尔-佩奇细晶强化",
+    "description": "由晶格摩擦应力、强化系数与平均晶粒直径估算多晶材料屈服强度。",
+    "hint": "σ_y = σ₀ + k·d^(−1/2)，d 由 μm 换算为 m；适用于常规粗晶金属材料。",
+    "fields": {
+      "sigma0Mpa": "晶格摩擦应力 σ₀（MPa）",
+      "hallPetchK": "强化系数 k（MPa·m^0.5）",
+      "grainSizeUm": "平均晶粒直径 d（μm）"
+    },
+    "outputs": {
+      "yieldStrengthMpa": "屈服强度 σ_y（MPa）"
+    }
+  },
+  "lever-rule": {
+    "name": "杠杆定律",
+    "description": "由合金总成分与两相成分计算各相的质量分数。",
+    "hint": "f_α = (C_β − C₀)/(C_β − C_α)，f_β = 1 − f_α；需 C_α < C_β 且 C₀ 位于两相之间。",
+    "fields": {
+      "c0": "合金总成分 C₀",
+      "cAlpha": "相 α 成分 C_α",
+      "cBeta": "相 β 成分 C_β"
+    },
+    "outputs": {
+      "fractionAlphaPercent": "α 相分数（%）",
+      "fractionBetaPercent": "β 相分数（%）"
+    }
+  },
+  "sheet-resistance": {
+    "name": "方块电阻",
+    "description": "由电阻率与薄膜厚度计算方块电阻（Ω/□）。",
+    "hint": "R□ = ρ/t；铜在 35 μm 厚时约 0.486 mΩ/□；单位已做 cm→m 与 μm→m 换算。",
+    "fields": {
+      "resistivityOhmCm": "电阻率 ρ（Ω·cm）",
+      "thicknessUm": "薄膜厚度 t（μm）"
+    },
+    "outputs": {
+      "sheetResistanceOhm": "方块电阻 R□（Ω/□）",
+      "sheetResistanceMilliOhm": "方块电阻（mΩ/□）"
+    }
+  },
+  "diffusion-length": {
+    "name": "扩散特征长度",
+    "description": "由扩散系数与时间计算一维扩散的特征长度。",
+    "hint": "L = √(D·t)；一维扩散的特征长度，时间 0 时输出 0。",
+    "fields": {
+      "diffusivityM2S": "扩散系数 D（m²/s）",
+      "timeS": "时间 t（s）"
+    },
+    "outputs": {
+      "lengthM": "扩散长度 L（m）",
+      "lengthUm": "扩散长度（μm）"
+    }
+  },
+  "gc-skew": {
+    "name": "GC 含量与偏斜",
+    "description": "统计 DNA 序列的 GC 含量、GC 偏斜与序列长度。",
+    "hint": "GC% = (G + C)/N，GC 偏斜 = (G − C)/(G + C)；U 按 T 处理、忽略空白数字，仅接受 A/C/G/T。",
+    "fields": {
+      "sequence": "DNA 序列（文本）"
+    },
+    "outputs": {
+      "gcPercent": "GC 含量（%）",
+      "gcSkewPercent": "GC 偏斜（%）",
+      "length": "序列长度（nt）"
+    }
+  },
+  "motif-search": {
+    "name": "序列基序查找",
+    "description": "在 DNA 序列中查找指定基序的出现次数与首次出现位置。",
+    "hint": "允许重叠匹配，位置从 1 开始计数；基序与序列均只接受 A/C/G/T（U 按 T），不区分大小写。",
+    "fields": {
+      "sequence": "DNA 序列（文本）",
+      "motif": "查找基序（文本）"
+    },
+    "outputs": {
+      "count": "出现次数",
+      "firstPosition": "首次位置（1 起始，未找到为 0）"
+    }
+  },
+  "protein-extinction": {
+    "name": "蛋白消光系数与浓度",
+    "description": "由蛋白序列与 280 nm 吸光度计算消光系数、估算分子量与质量浓度。",
+    "hint": "ε₂₈₀ = 5500·nW + 1490·nY + 125·nC（还原态，忽略胱氨酸），MW ≈ 110 Da × 残基数，c = A₂₈₀·MW/ε；无 W/Y/C 时报错。",
+    "fields": {
+      "sequence": "蛋白质序列（单字母，文本）",
+      "a280": "280 nm 吸光度 A₂₈₀（10 mm 光程）"
+    },
+    "outputs": {
+      "extinctionCoeff": "消光系数 ε₂₈₀（M⁻¹·cm⁻¹）",
+      "estMwDa": "估算分子量（Da）",
+      "concentrationMgPerMl": "蛋白浓度（mg/mL）"
+    }
+  },
+  "codon-usage": {
+    "name": "密码子使用统计",
+    "description": "统计 DNA 编码序列的密码子数、终止密码子数与第三位 GC 含量。",
+    "hint": "按三联体切分（长度须为 3 的倍数），统计终止密码子 TAA/TAG/TGA 与密码子第三位 GC 比例；U 按 T 处理。",
+    "fields": {
+      "sequence": "DNA 编码序列（文本）"
+    },
+    "outputs": {
+      "codonCount": "密码子数",
+      "stopCodons": "终止密码子数",
+      "gc3Percent": "第三位 GC 含量（%）"
+    }
+  },
+  "dynamic-pressure": {
+    "name": "动压计算",
+    "description": "由飞行速度与大气密度计算动压。",
+    "hint": "q = ½·ρ·v²；海平面标准大气密度 1.225 kg/m³。",
+    "fields": {
+      "velocityMs": "飞行速度 v（m/s）",
+      "densityKgM3": "大气密度 ρ（kg/m³）"
+    },
+    "outputs": {
+      "qPa": "动压 q（Pa）",
+      "qKpa": "动压（kPa）"
+    }
+  },
+  "mach-number": {
+    "name": "马赫数与声速",
+    "description": "由静温与比热比计算当地声速和飞行马赫数。",
+    "hint": "a = √(γ·R·T)（空气 R = 287.05 J/(kg·K)），M = v/a；γ 须在 (1, 2] 之间，空气取 1.4。",
+    "fields": {
+      "velocityMs": "飞行速度 v（m/s）",
+      "tempK": "静温 T（K）",
+      "gamma": "比热比 γ"
+    },
+    "outputs": {
+      "speedOfSoundMs": "当地声速 a（m/s）",
+      "mach": "马赫数 M"
+    }
+  },
+  "stagnation-temperature": {
+    "name": "总温计算",
+    "description": "由静温、马赫数与比热比计算等熵滞止总温。",
+    "hint": "等熵滞止：T₀ = T·(1 + (γ − 1)/2·M²)；M = 0 时总温等于静温。",
+    "fields": {
+      "tempK": "静温 T（K）",
+      "mach": "马赫数 M",
+      "gamma": "比热比 γ"
+    },
+    "outputs": {
+      "stagnationK": "总温 T₀（K）",
+      "stagnationC": "总温（°C）"
+    }
   }
 }

@@ -1,6 +1,6 @@
 /** 航空航天类公式计算器（圆轨道速度、轨道周期、齐奥尔科夫斯基公式、活力公式）。 */
 
-import { ensureFinite, inputNumber, requirePositive, type FormulaSpec } from "./formula-core";
+import { ensureFinite, inputNumber, requireNonNegative, requirePositive, type FormulaSpec } from "./formula-core";
 
 const EARTH_MU = "398600.4418";
 /** 标准重力加速度（m/s²） */
@@ -176,5 +176,78 @@ export const PLANE_CHANGE_SPEC: FormulaSpec = {
     const deltaV = 2 * speed * Math.sin((angleDeg * Math.PI) / 360);
     ensureFinite(deltaV);
     return { deltaV };
+  },
+};
+
+export const DYNAMIC_PRESSURE_SPEC: FormulaSpec = {
+  id: "dynamic-pressure",
+  fields: [
+    { key: "velocityMs", defaultValue: "250" },
+    { key: "densityKgM3", defaultValue: "1.225" },
+  ],
+  outputs: [
+    { key: "qPa", unit: "Pa" },
+    { key: "qKpa", unit: "kPa" },
+  ],
+  compute: (raw) => {
+    const velocityMs = inputNumber(raw, "velocityMs");
+    const densityKgM3 = inputNumber(raw, "densityKgM3");
+    requirePositive(velocityMs, densityKgM3);
+    // 动压 q = ½ρv²
+    const qPa = 0.5 * densityKgM3 * velocityMs * velocityMs;
+    const qKpa = qPa / 1000;
+    ensureFinite(qPa, qKpa);
+    return { qPa, qKpa };
+  },
+};
+
+export const MACH_NUMBER_SPEC: FormulaSpec = {
+  id: "mach-number",
+  fields: [
+    { key: "velocityMs", defaultValue: "250" },
+    { key: "tempK", defaultValue: "288.15" },
+    { key: "gamma", defaultValue: "1.4" },
+  ],
+  outputs: [
+    { key: "speedOfSoundMs", unit: "m/s" },
+    { key: "mach" },
+  ],
+  compute: (raw) => {
+    const velocityMs = inputNumber(raw, "velocityMs");
+    const tempK = inputNumber(raw, "tempK");
+    const gamma = inputNumber(raw, "gamma");
+    requirePositive(velocityMs, tempK);
+    if (gamma <= 1 || gamma > 2) throw new Error("input");
+    // 理想气体声速 a = √(γRT)，空气 R = 287.05 J/(kg·K)
+    const speedOfSoundMs = Math.sqrt(gamma * 287.05 * tempK);
+    const mach = velocityMs / speedOfSoundMs;
+    ensureFinite(speedOfSoundMs, mach);
+    return { speedOfSoundMs, mach };
+  },
+};
+
+export const STAGNATION_TEMPERATURE_SPEC: FormulaSpec = {
+  id: "stagnation-temperature",
+  fields: [
+    { key: "tempK", defaultValue: "250" },
+    { key: "mach", defaultValue: "2" },
+    { key: "gamma", defaultValue: "1.4" },
+  ],
+  outputs: [
+    { key: "stagnationK", unit: "K" },
+    { key: "stagnationC", unit: "°C" },
+  ],
+  compute: (raw) => {
+    const tempK = inputNumber(raw, "tempK");
+    const mach = inputNumber(raw, "mach");
+    const gamma = inputNumber(raw, "gamma");
+    requirePositive(tempK);
+    requireNonNegative(mach);
+    if (gamma <= 1 || gamma > 2) throw new Error("input");
+    // 等熵滞止温度：T₀ = T·(1 + (γ − 1)/2·M²)
+    const stagnationK = tempK * (1 + ((gamma - 1) / 2) * mach * mach);
+    const stagnationC = stagnationK - 273.15;
+    ensureFinite(stagnationK, stagnationC);
+    return { stagnationK, stagnationC };
   },
 };

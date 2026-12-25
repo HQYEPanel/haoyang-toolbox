@@ -192,3 +192,102 @@ export const PHOTOELECTRIC_ENERGY_SPEC: FormulaSpec = {
     return { photonEnergyEv, keMaxEv };
   },
 };
+
+export const HARMONIC_OSCILLATOR_SPEC: FormulaSpec = {
+  id: "harmonic-oscillator",
+  fields: [
+    { key: "n", defaultValue: "1" },
+    { key: "frequencyThz", defaultValue: "100" },
+  ],
+  outputs: [
+    { key: "energyJ", unit: "J" },
+    { key: "energyEv", unit: "eV" },
+  ],
+  compute: (raw) => {
+    const n = inputNumber(raw, "n");
+    const frequencyThz = inputNumber(raw, "frequencyThz");
+    requirePositive(frequencyThz);
+    if (!Number.isInteger(n) || n < 0) throw new Error("input");
+    // 谐振子能级：E_n = (n + 1/2)·h·f
+    const energyJ = (n + 0.5) * PLANCK * frequencyThz * 1e12;
+    const energyEv = energyJ / ELECTRON_CHARGE;
+    ensureFinite(energyJ, energyEv);
+    return { energyJ, energyEv };
+  },
+};
+
+export const SQUARE_WELL_TRANSITION_SPEC: FormulaSpec = {
+  id: "square-well-transition",
+  fields: [
+    { key: "lengthNm", defaultValue: "1" },
+    { key: "nFrom", defaultValue: "1" },
+    { key: "nTo", defaultValue: "2" },
+  ],
+  outputs: [
+    { key: "energyGapEv", unit: "eV" },
+    { key: "wavelengthNm", unit: "nm" },
+  ],
+  compute: (raw) => {
+    const lengthNm = inputNumber(raw, "lengthNm");
+    const nFrom = inputNumber(raw, "nFrom");
+    const nTo = inputNumber(raw, "nTo");
+    requirePositive(lengthNm);
+    if (!Number.isInteger(nFrom) || !Number.isInteger(nTo) || nFrom < 1 || nTo <= nFrom) throw new Error("input");
+    const massElectron = 9.1093837e-31;
+    const lengthM = lengthNm * 1e-9;
+    // 无限深势阱：E_n = n²h²/(8mL²)
+    const unitEnergy = (PLANCK * PLANCK) / (8 * massElectron * lengthM * lengthM);
+    const gapJ = (nTo * nTo - nFrom * nFrom) * unitEnergy;
+    const energyGapEv = gapJ / ELECTRON_CHARGE;
+    const wavelengthNm = ((PLANCK * C_LIGHT) / gapJ) * 1e9;
+    ensureFinite(energyGapEv, wavelengthNm);
+    return { energyGapEv, wavelengthNm };
+  },
+};
+
+export const RABI_OSCILLATION_SPEC: FormulaSpec = {
+  id: "rabi-oscillation",
+  fields: [
+    { key: "rabiMhz", defaultValue: "10" },
+    { key: "detuningMhz", defaultValue: "0" },
+    { key: "timeUs", defaultValue: "0.025" },
+  ],
+  outputs: [
+    { key: "effectiveRabiMhz", unit: "MHz" },
+    { key: "probability" },
+  ],
+  compute: (raw) => {
+    const rabiMhz = inputNumber(raw, "rabiMhz");
+    const detuningMhz = inputNumber(raw, "detuningMhz");
+    const timeUs = inputNumber(raw, "timeUs");
+    requirePositive(rabiMhz);
+    requireNonNegative(timeUs);
+    // 有效拉比频率 f_eff = √(f₀² + Δf²)；跃迁概率 P = (f₀/f_eff)²·sin²(π·f_eff·t)
+    const effective = Math.hypot(rabiMhz, detuningMhz);
+    const probability = Math.pow(rabiMhz / effective, 2) * Math.pow(Math.sin(Math.PI * effective * timeUs), 2);
+    ensureFinite(effective, probability);
+    return { effectiveRabiMhz: effective, probability };
+  },
+};
+
+export const LARMOR_FREQUENCY_SPEC: FormulaSpec = {
+  id: "larmor-frequency",
+  fields: [
+    { key: "fieldT", defaultValue: "3" },
+    { key: "gyromagneticMhzPerT", defaultValue: "42.577478518" },
+  ],
+  outputs: [
+    { key: "frequencyMhz", unit: "MHz" },
+    { key: "angularRadS", unit: "rad/s" },
+  ],
+  compute: (raw) => {
+    const fieldT = inputNumber(raw, "fieldT");
+    const gyromagneticMhzPerT = inputNumber(raw, "gyromagneticMhzPerT");
+    requirePositive(fieldT, gyromagneticMhzPerT);
+    // 拉莫尔频率 f = (γ/2π)·B；默认 γ/2π 为 ¹H 的 42.577478518 MHz/T
+    const frequencyMhz = gyromagneticMhzPerT * fieldT;
+    const angularRadS = 2 * Math.PI * frequencyMhz * 1e6;
+    ensureFinite(frequencyMhz, angularRadS);
+    return { frequencyMhz, angularRadS };
+  },
+};
