@@ -291,3 +291,76 @@ export const LARMOR_FREQUENCY_SPEC: FormulaSpec = {
     return { frequencyMhz, angularRadS };
   },
 };
+
+export const THERMAL_WAVELENGTH_SPEC: FormulaSpec = {
+  id: "thermal-wavelength",
+  fields: [
+    { key: "tempK", defaultValue: "300" },
+    { key: "massKg", defaultValue: "9.1093837e-31" },
+  ],
+  outputs: [
+    { key: "wavelengthM", unit: "m" },
+    { key: "wavelengthNm", unit: "nm" },
+  ],
+  compute: (raw) => {
+    const tempK = inputNumber(raw, "tempK");
+    const massKg = inputNumber(raw, "massKg");
+    requirePositive(tempK, massKg);
+    const kB = 1.380649e-23;
+    // 热德布罗意波长：λ = h/√(2π·m·k_B·T)
+    const wavelengthM = PLANCK / Math.sqrt(2 * Math.PI * massKg * kB * tempK);
+    const wavelengthNm = wavelengthM * 1e9;
+    ensureFinite(wavelengthM, wavelengthNm);
+    return { wavelengthM, wavelengthNm };
+  },
+};
+
+export const TUNNELING_TRANSMISSION_SPEC: FormulaSpec = {
+  id: "tunneling-transmission",
+  fields: [
+    { key: "barrierEv", defaultValue: "1" },
+    { key: "energyEv", defaultValue: "0.5" },
+    { key: "widthNm", defaultValue: "1" },
+    { key: "massKg", defaultValue: "9.1093837e-31" },
+  ],
+  outputs: [{ key: "transmission" }],
+  compute: (raw) => {
+    const barrierEv = inputNumber(raw, "barrierEv");
+    const energyEv = inputNumber(raw, "energyEv");
+    const widthNm = inputNumber(raw, "widthNm");
+    const massKg = inputNumber(raw, "massKg");
+    requirePositive(barrierEv, widthNm, massKg);
+    requireNonNegative(energyEv);
+    if (energyEv >= barrierEv) throw new Error("input");
+    const hbar = PLANCK / (2 * Math.PI);
+    // 矩形势垒 WKB 近似：T ≈ exp(−2κL)，κ = √(2m(V − E))/ħ
+    const deltaJ = (barrierEv - energyEv) * ELECTRON_CHARGE;
+    const kappa = Math.sqrt(2 * massKg * deltaJ) / hbar;
+    const transmission = Math.exp(-2 * kappa * widthNm * 1e-9);
+    ensureFinite(transmission);
+    return { transmission };
+  },
+};
+
+export const FERMI_ENERGY_SPEC: FormulaSpec = {
+  id: "fermi-energy",
+  fields: [{ key: "densityM3", defaultValue: "8.5e28" }],
+  outputs: [
+    { key: "fermiEnergyEv", unit: "eV" },
+    { key: "fermiTemperatureK", unit: "K" },
+  ],
+  compute: (raw) => {
+    const densityM3 = inputNumber(raw, "densityM3");
+    requirePositive(densityM3);
+    const hbar = PLANCK / (2 * Math.PI);
+    const massElectron = 9.1093837e-31;
+    const kB = 1.380649e-23;
+    // 自由电子气：E_F = ħ²(3π²n)^(2/3)/(2m)，T_F = E_F/k_B
+    const kf = Math.pow(3 * Math.PI * Math.PI * densityM3, 1 / 3);
+    const fermiEnergyJ = (hbar * hbar * kf * kf) / (2 * massElectron);
+    const fermiEnergyEv = fermiEnergyJ / ELECTRON_CHARGE;
+    const fermiTemperatureK = fermiEnergyJ / kB;
+    ensureFinite(fermiEnergyJ, fermiEnergyEv, fermiTemperatureK);
+    return { fermiEnergyEv, fermiTemperatureK };
+  },
+};

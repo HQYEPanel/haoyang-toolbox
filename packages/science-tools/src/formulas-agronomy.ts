@@ -195,3 +195,214 @@ export const RUNOFF_CN_SPEC: FormulaSpec = {
     return { storageMm, runoffMm };
   },
 };
+
+export const ABSOLUTE_HUMIDITY_SPEC: FormulaSpec = {
+  id: "absolute-humidity",
+  fields: [
+    { key: "airTempC", defaultValue: "25" },
+    { key: "relativeHumidityPercent", defaultValue: "60" },
+  ],
+  outputs: [{ key: "absoluteHumidityGm3", unit: "g/m³" }],
+  compute: (raw) => {
+    const airTempC = inputNumber(raw, "airTempC");
+    const rh = inputNumber(raw, "relativeHumidityPercent");
+    if (airTempC <= -100) throw new Error("input");
+    if (rh <= 0 || rh > 100) throw new Error("input");
+    const esKpa = 0.6108 * Math.exp((17.27 * airTempC) / (airTempC + 237.3));
+    const eaKpa = (esKpa * rh) / 100;
+    // 理想气体：ρ_v = 216.7·e(hPa)/T(K) = 2167·e(kPa)/T(K)（g/m³）
+    const absoluteHumidityGm3 = (2167 * eaKpa) / (airTempC + 273.15);
+    ensureFinite(absoluteHumidityGm3);
+    return { absoluteHumidityGm3 };
+  },
+};
+
+export const PLANT_DENSITY_SPEC: FormulaSpec = {
+  id: "plant-density",
+  fields: [
+    { key: "rowSpacingCm", defaultValue: "50" },
+    { key: "plantSpacingCm", defaultValue: "25" },
+  ],
+  outputs: [
+    { key: "plantsPerHa", format: "integer" },
+    { key: "plantsPerMu", format: "integer" },
+  ],
+  compute: (raw) => {
+    const rowSpacingCm = inputNumber(raw, "rowSpacingCm");
+    const plantSpacingCm = inputNumber(raw, "plantSpacingCm");
+    requirePositive(rowSpacingCm, plantSpacingCm);
+    // 1 ha = 10⁸ cm²；株距×行距为一个株位；1 ha = 15 亩
+    const plantsPerHa = 1e8 / (rowSpacingCm * plantSpacingCm);
+    const plantsPerMu = plantsPerHa / 15;
+    if (!Number.isFinite(plantsPerHa)) throw new Error("input");
+    return { plantsPerHa, plantsPerMu };
+  },
+};
+
+export const SEED_RATE_SPEC: FormulaSpec = {
+  id: "seed-rate",
+  fields: [
+    { key: "targetPlantsPerHa", defaultValue: "80000" },
+    { key: "thousandKernelWeightG", defaultValue: "40" },
+    { key: "germinationPercent", defaultValue: "90" },
+    { key: "purityPercent", defaultValue: "98" },
+  ],
+  outputs: [
+    { key: "seedRateKgHa", unit: "kg/ha" },
+    { key: "seedRateKgMu", unit: "kg/亩" },
+  ],
+  compute: (raw) => {
+    const targetPlantsPerHa = inputNumber(raw, "targetPlantsPerHa");
+    const thousandKernelWeightG = inputNumber(raw, "thousandKernelWeightG");
+    const germinationPercent = inputNumber(raw, "germinationPercent");
+    const purityPercent = inputNumber(raw, "purityPercent");
+    requirePositive(targetPlantsPerHa, thousandKernelWeightG);
+    if (germinationPercent <= 0 || germinationPercent > 100) throw new Error("input");
+    if (purityPercent <= 0 || purityPercent > 100) throw new Error("input");
+    // 播种量(kg/ha) = 目标株数 × 千粒重(g) / [10⁶ × 发芽率 × 净度]
+    const seedRateKgHa =
+      (targetPlantsPerHa * thousandKernelWeightG) / (1e6 * (germinationPercent / 100) * (purityPercent / 100));
+    const seedRateKgMu = seedRateKgHa / 15;
+    ensureFinite(seedRateKgHa, seedRateKgMu);
+    return { seedRateKgHa, seedRateKgMu };
+  },
+};
+
+export const FERTILIZER_NPK_SPEC: FormulaSpec = {
+  id: "fertilizer-npk",
+  fields: [
+    { key: "nKgPerHa", defaultValue: "120" },
+    { key: "p2o5KgPerHa", defaultValue: "60" },
+    { key: "k2oKgPerHa", defaultValue: "90" },
+    { key: "blendNPercent", defaultValue: "15" },
+    { key: "blendP2O5Percent", defaultValue: "15" },
+    { key: "blendK2OPercent", defaultValue: "15" },
+  ],
+  outputs: [
+    { key: "blendKgPerHa", unit: "kg/ha" },
+    { key: "suppliedNKgPerHa", unit: "kg/ha" },
+    { key: "suppliedP2O5KgPerHa", unit: "kg/ha" },
+    { key: "suppliedK2OKgPerHa", unit: "kg/ha" },
+  ],
+  compute: (raw) => {
+    const n = inputNumber(raw, "nKgPerHa");
+    const p = inputNumber(raw, "p2o5KgPerHa");
+    const k = inputNumber(raw, "k2oKgPerHa");
+    const bN = inputNumber(raw, "blendNPercent");
+    const bP = inputNumber(raw, "blendP2O5Percent");
+    const bK = inputNumber(raw, "blendK2OPercent");
+    requireNonNegative(n, p, k);
+    if (n + p + k <= 0) throw new Error("input");
+    if (bN < 0 || bP < 0 || bK < 0 || bN > 100 || bP > 100 || bK > 100) throw new Error("input");
+    // 单一复合肥满足最缺的养分：用量 = max(各养分需求 / 该养分含量)
+    const rates: number[] = [];
+    if (n > 0) {
+      if (bN <= 0) throw new Error("input");
+      rates.push(n / (bN / 100));
+    }
+    if (p > 0) {
+      if (bP <= 0) throw new Error("input");
+      rates.push(p / (bP / 100));
+    }
+    if (k > 0) {
+      if (bK <= 0) throw new Error("input");
+      rates.push(k / (bK / 100));
+    }
+    const blendKgPerHa = Math.max(...rates);
+    const suppliedNKgPerHa = blendKgPerHa * (bN / 100);
+    const suppliedP2O5KgPerHa = blendKgPerHa * (bP / 100);
+    const suppliedK2OKgPerHa = blendKgPerHa * (bK / 100);
+    ensureFinite(blendKgPerHa, suppliedNKgPerHa, suppliedP2O5KgPerHa, suppliedK2OKgPerHa);
+    return { blendKgPerHa, suppliedNKgPerHa, suppliedP2O5KgPerHa, suppliedK2OKgPerHa };
+  },
+};
+
+export const EVAPORATION_PAN_SPEC: FormulaSpec = {
+  id: "evaporation-pan",
+  fields: [
+    { key: "panEvaporationMm", defaultValue: "6" },
+    { key: "panCoefficient", defaultValue: "0.8" },
+  ],
+  outputs: [{ key: "et0MmPerDay", unit: "mm/d" }],
+  compute: (raw) => {
+    const panEvaporationMm = inputNumber(raw, "panEvaporationMm");
+    const panCoefficient = inputNumber(raw, "panCoefficient");
+    requireNonNegative(panEvaporationMm);
+    requirePositive(panCoefficient);
+    // 蒸发皿换算：ET₀ = E_pan × K_p
+    const et0MmPerDay = panEvaporationMm * panCoefficient;
+    ensureFinite(et0MmPerDay);
+    return { et0MmPerDay };
+  },
+};
+
+export const SOIL_WATER_DEFICIT_SPEC: FormulaSpec = {
+  id: "soil-water-deficit",
+  fields: [
+    { key: "rootDepthCm", defaultValue: "40" },
+    { key: "fieldCapacity", defaultValue: "0.3" },
+    { key: "currentMoisture", defaultValue: "0.2" },
+  ],
+  outputs: [
+    { key: "deficitMm", unit: "mm" },
+    { key: "waterQuotaM3Ha", unit: "m³/ha" },
+  ],
+  compute: (raw) => {
+    const rootDepthCm = inputNumber(raw, "rootDepthCm");
+    const fieldCapacity = inputNumber(raw, "fieldCapacity");
+    const currentMoisture = inputNumber(raw, "currentMoisture");
+    requirePositive(rootDepthCm);
+    if (fieldCapacity < 0 || fieldCapacity > 1 || currentMoisture < 0 || currentMoisture > 1) throw new Error("input");
+    if (currentMoisture > fieldCapacity) throw new Error("input");
+    // 水分亏缺（mm）= 根区深度(mm) × (田间持水量 − 当前含水率)；1 mm·ha = 10 m³
+    const deficitMm = rootDepthCm * 10 * (fieldCapacity - currentMoisture);
+    const waterQuotaM3Ha = deficitMm * 10;
+    ensureFinite(deficitMm, waterQuotaM3Ha);
+    return { deficitMm, waterQuotaM3Ha };
+  },
+};
+
+export const RESPIRATION_Q10_SPEC: FormulaSpec = {
+  id: "respiration-q10",
+  fields: [
+    { key: "referenceTempC", defaultValue: "20" },
+    { key: "tempC", defaultValue: "30" },
+    { key: "q10", defaultValue: "2" },
+    { key: "referenceRate", defaultValue: "5" },
+  ],
+  outputs: [
+    { key: "emissionRate" },
+    { key: "temperatureFactor" },
+  ],
+  compute: (raw) => {
+    const referenceTempC = inputNumber(raw, "referenceTempC");
+    const tempC = inputNumber(raw, "tempC");
+    const q10 = inputNumber(raw, "q10");
+    const referenceRate = inputNumber(raw, "referenceRate");
+    requirePositive(q10);
+    requireNonNegative(referenceRate);
+    // Q10 温度响应：R(T) = R_ref·Q10^((T − T_ref)/10)
+    const temperatureFactor = Math.pow(q10, (tempC - referenceTempC) / 10);
+    const emissionRate = referenceRate * temperatureFactor;
+    ensureFinite(temperatureFactor, emissionRate);
+    return { emissionRate, temperatureFactor };
+  },
+};
+
+export const GDD_STAGE_DAYS_SPEC: FormulaSpec = {
+  id: "gdd-stage-days",
+  fields: [
+    { key: "requiredGdd", defaultValue: "1200" },
+    { key: "dailyGdd", defaultValue: "15" },
+  ],
+  outputs: [{ key: "daysToStage", unit: "d" }],
+  compute: (raw) => {
+    const requiredGdd = inputNumber(raw, "requiredGdd");
+    const dailyGdd = inputNumber(raw, "dailyGdd");
+    requirePositive(requiredGdd, dailyGdd);
+    // 到期天数 = 阶段所需积温 / 日均有效积温
+    const daysToStage = requiredGdd / dailyGdd;
+    ensureFinite(daysToStage);
+    return { daysToStage };
+  },
+};

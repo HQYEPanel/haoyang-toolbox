@@ -7086,5 +7086,555 @@
       "stagnationK": "Stagnation temperature T0 (K)",
       "stagnationC": "Stagnation temperature (°C)"
     }
+  },
+  "bouguer-slab": {
+    "name": "Bouguer Slab Correction",
+    "description": "Compute the Bouguer infinite-slab gravity correction from rock density and slab thickness.",
+    "hint": "Δg = 2π·G·ρ·t with G = 6.6743×10⁻¹¹ m³/(kg·s²); the result is converted to mGal (1 mGal = 10⁻⁵ m/s²) and doubles with thickness.",
+    "fields": {
+      "densityKgM3": "Slab density ρ (kg/m³)",
+      "thicknessM": "Slab thickness t (m)"
+    },
+    "outputs": {
+      "slabCorrectionMgal": "Bouguer slab correction Δg (mGal)"
+    }
+  },
+  "porosity-density": {
+    "name": "Porosity from Density",
+    "description": "Compute density porosity from bulk density and matrix density.",
+    "hint": "φ = 1 − ρb/ρm; bulk density cannot exceed matrix density (an error is raised) and equal densities give zero porosity.",
+    "fields": {
+      "bulkDensity": "Bulk density ρb (g/cm³)",
+      "matrixDensity": "Matrix density ρm (g/cm³)"
+    },
+    "outputs": {
+      "porosityPercent": "Porosity φ (%)"
+    }
+  },
+  "darcy-velocity": {
+    "name": "Darcy & Seepage Velocity",
+    "description": "Compute hydraulic gradient, Darcy velocity and seepage velocity from conductivity, head difference, flow length and effective porosity.",
+    "hint": "i = Δh/L, q = K·i (Darcy velocity) and v = q/ne (seepage velocity); effective porosity must be within (0, 1].",
+    "fields": {
+      "hydraulicConductivity": "Hydraulic conductivity K (m/s)",
+      "headDifference": "Head difference Δh (m)",
+      "lengthM": "Flow length L (m)",
+      "effectivePorosity": "Effective porosity ne"
+    },
+    "outputs": {
+      "hydraulicGradient": "Hydraulic gradient i",
+      "darcyVelocityMs": "Darcy velocity q (m/s)",
+      "seepageVelocityMs": "Seepage velocity v (m/s)"
+    }
+  },
+  "slope-factor": {
+    "name": "Infinite Slope Factor of Safety",
+    "description": "Compute the factor of safety of a dry infinite slope from cohesion, unit weight, depth, slope angle and friction angle.",
+    "hint": "FS = c/(γ·z·sinβ·cosβ) + tanφ/tanβ; dry, no groundwater; slope and friction angles must be strictly within 0°–90°; zero cohesion leaves tanφ/tanβ.",
+    "fields": {
+      "cohesionKpa": "Cohesion c (kPa)",
+      "unitWeightKnM3": "Unit weight γ (kN/m³)",
+      "depthM": "Failure depth z (m)",
+      "slopeAngleDeg": "Slope angle β (°)",
+      "frictionAngleDeg": "Friction angle φ (°)"
+    },
+    "outputs": {
+      "factorOfSafety": "Factor of safety FS"
+    }
+  },
+  "hydraulic-conductivity": {
+    "name": "Aquifer Transmissivity",
+    "description": "Compute aquifer transmissivity from hydraulic conductivity and aquifer thickness.",
+    "hint": "T = K·b, reported in both m²/s and m²/d (1 day = 86400 s).",
+    "fields": {
+      "conductivityMs": "Hydraulic conductivity K (m/s)",
+      "thicknessM": "Aquifer thickness b (m)"
+    },
+    "outputs": {
+      "transmissivityM2S": "Transmissivity T (m²/s)",
+      "transmissivityM2Day": "Transmissivity T (m²/d)"
+    }
+  },
+  "refraction-depth": {
+    "name": "Seismic Refraction Depth",
+    "description": "Compute refractor depth and critical angle from upper and lower layer velocities and intercept time.",
+    "hint": "θc = arcsin(v1/v2) and h = ti·v1/(2·cosθc); refraction exists only when the upper velocity is lower than the lower one, otherwise an error is raised.",
+    "fields": {
+      "upperVelocity": "Upper layer velocity v1 (km/s)",
+      "lowerVelocity": "Lower layer velocity v2 (km/s)",
+      "interceptTimeMs": "Intercept time ti (ms)"
+    },
+    "outputs": {
+      "depthM": "Refractor depth h (m)",
+      "criticalAngleDeg": "Critical angle θc (°)"
+    }
+  },
+  "pwave-velocity": {
+    "name": "Elastic Wave Velocities & Poisson Ratio",
+    "description": "Compute P-wave and S-wave velocities and Poisson's ratio from bulk modulus, shear modulus and density.",
+    "hint": "Vp = √((K + 4G/3)/ρ), Vs = √(G/ρ) and ν = (Vp² − 2Vs²)/(2(Vp² − Vs²)); isotropic linear elastic assumption, moduli in GPa.",
+    "fields": {
+      "bulkModulusGpa": "Bulk modulus K (GPa)",
+      "shearModulusGpa": "Shear modulus G (GPa)",
+      "densityKgM3": "Density ρ (kg/m³)"
+    },
+    "outputs": {
+      "vpMs": "P-wave velocity Vp (m/s)",
+      "vsMs": "S-wave velocity Vs (m/s)",
+      "poissonRatio": "Poisson's ratio ν"
+    }
+  },
+  "geotherm-temperature": {
+    "name": "Geotherm Temperature",
+    "description": "Estimate temperature along a linear geotherm from surface temperature, gradient and depth.",
+    "hint": "T(z) = T0 + G·z with G in °C/km and z in m; zero depth returns the surface temperature and results are shown in both °C and K.",
+    "fields": {
+      "surfaceTempC": "Surface temperature T0 (°C)",
+      "gradientCPerKm": "Geothermal gradient G (°C/km)",
+      "depthM": "Depth z (m)"
+    },
+    "outputs": {
+      "temperatureC": "Temperature T (°C)",
+      "temperatureK": "Temperature (K)"
+    }
+  },
+  "kozeny-permeability": {
+    "name": "Kozeny-Carman Permeability",
+    "description": "Estimate porous-medium permeability from grain diameter and porosity.",
+    "hint": "k = d²·φ³/[180(1 − φ)²] with grain size in mm converted to m; 1 D = 9.869233×10⁻¹³ m²; valid for uniform spherical grains.",
+    "fields": {
+      "grainDiameterMm": "Grain diameter d (mm)",
+      "porosity": "Porosity φ (0–1)"
+    },
+    "outputs": {
+      "permeabilityM2": "Permeability k (m²)",
+      "permeabilityDarcy": "Permeability (D)"
+    }
+  },
+  "seismic-moment": {
+    "name": "Seismic Moment & Moment Magnitude",
+    "description": "Compute seismic moment and moment magnitude from shear modulus, rupture area and average slip.",
+    "hint": "M0 = μ·A·D (N·m) and Mw = (2/3)·(log10 M0 − 9.1); a 10× slip increase raises magnitude by 2/3.",
+    "fields": {
+      "shearModulusGpa": "Shear modulus μ (GPa)",
+      "areaKm2": "Rupture area A (km²)",
+      "slipM": "Average slip D (m)"
+    },
+    "outputs": {
+      "seismicMomentNm": "Seismic moment M0 (N·m)",
+      "momentMagnitude": "Moment magnitude Mw"
+    }
+  },
+  "absolute-humidity": {
+    "name": "Absolute Humidity",
+    "description": "Compute absolute humidity (vapor density) from air temperature and relative humidity.",
+    "hint": "Saturation vapor pressure comes from the Tetens formula and ρv = 2167·ea(kPa)/T(K) in g/m³; saturated air at 25 °C holds about 23.0 g/m³.",
+    "fields": {
+      "airTempC": "Air temperature T (°C)",
+      "relativeHumidityPercent": "Relative humidity RH (%)"
+    },
+    "outputs": {
+      "absoluteHumidityGm3": "Absolute humidity (g/m³)"
+    }
+  },
+  "plant-density": {
+    "name": "Planting Density",
+    "description": "Compute plants per hectare and per mu from row spacing and plant spacing.",
+    "hint": "Plants/ha = 10⁸/(row × plant) with spacings in cm and 1 ha = 15 mu.",
+    "fields": {
+      "rowSpacingCm": "Row spacing (cm)",
+      "plantSpacingCm": "Plant spacing (cm)"
+    },
+    "outputs": {
+      "plantsPerHa": "Plants per hectare",
+      "plantsPerMu": "Plants per mu"
+    }
+  },
+  "seed-rate": {
+    "name": "Seed Rate",
+    "description": "Estimate seeding rate from target plant population, thousand-kernel weight, germination and purity.",
+    "hint": "Seed rate (kg/ha) = plants × thousand-kernel weight (g) / [10⁶ × germination × purity] with 1 ha = 15 mu; percentages must be within (0, 100].",
+    "fields": {
+      "targetPlantsPerHa": "Target plants per ha",
+      "thousandKernelWeightG": "Thousand-kernel weight (g)",
+      "germinationPercent": "Germination rate (%)",
+      "purityPercent": "Purity (%)"
+    },
+    "outputs": {
+      "seedRateKgHa": "Seed rate (kg/ha)",
+      "seedRateKgMu": "Seed rate (kg/mu)"
+    }
+  },
+  "fertilizer-npk": {
+    "name": "NPK Blend & Nutrient Supply",
+    "description": "Compute fertilizer blend rate and supplied nutrients from target N, P2O5, K2O requirements and blend analysis.",
+    "hint": "Rate = max(requirement / nutrient fraction) with percentages in 15-15-15 form; an error is raised when a required nutrient is absent from the blend.",
+    "fields": {
+      "nKgPerHa": "Target N (kg/ha)",
+      "p2o5KgPerHa": "Target P2O5 (kg/ha)",
+      "k2oKgPerHa": "Target K2O (kg/ha)",
+      "blendNPercent": "Blend N (%)",
+      "blendP2O5Percent": "Blend P2O5 (%)",
+      "blendK2OPercent": "Blend K2O (%)"
+    },
+    "outputs": {
+      "blendKgPerHa": "Blend application rate (kg/ha)",
+      "suppliedNKgPerHa": "Supplied N (kg/ha)",
+      "suppliedP2O5KgPerHa": "Supplied P2O5 (kg/ha)",
+      "suppliedK2OKgPerHa": "Supplied K2O (kg/ha)"
+    }
+  },
+  "evaporation-pan": {
+    "name": "Pan Evaporation to ET0",
+    "description": "Convert pan evaporation to reference evapotranspiration using a pan coefficient.",
+    "hint": "ET0 = Ep·Kp in mm/d; pan coefficients typically range 0.6–0.9 depending on surroundings and wind.",
+    "fields": {
+      "panEvaporationMm": "Pan evaporation Ep (mm/d)",
+      "panCoefficient": "Pan coefficient Kp"
+    },
+    "outputs": {
+      "et0MmPerDay": "Reference ET ET0 (mm/d)"
+    }
+  },
+  "soil-water-deficit": {
+    "name": "Soil Water Deficit & Irrigation Quota",
+    "description": "Compute soil water deficit depth and irrigation quota from root-zone depth, field capacity and current volumetric water content.",
+    "hint": "Deficit (mm) = root depth (mm) × (field capacity − current water content) and quota = deficit × 10 m³/ha; current content cannot exceed field capacity.",
+    "fields": {
+      "rootDepthCm": "Root-zone depth (cm)",
+      "fieldCapacity": "Field capacity (volumetric, 0–1)",
+      "currentMoisture": "Current water content (volumetric, 0–1)"
+    },
+    "outputs": {
+      "deficitMm": "Deficit depth (mm)",
+      "waterQuotaM3Ha": "Irrigation quota (m³/ha)"
+    }
+  },
+  "respiration-q10": {
+    "name": "Q10 Temperature Response",
+    "description": "Compute temperature-adjusted respiration rate from reference temperature, actual temperature, Q10 and reference rate.",
+    "hint": "R(T) = Rref·Q10^((T − Tref)/10); rate multiplies by Q10 per 10 °C rise and the factor is 1 at the reference temperature.",
+    "fields": {
+      "referenceTempC": "Reference temperature Tref (°C)",
+      "tempC": "Actual temperature T (°C)",
+      "q10": "Temperature coefficient Q10",
+      "referenceRate": "Reference rate Rref"
+    },
+    "outputs": {
+      "emissionRate": "Emission rate R (same unit as reference rate)",
+      "temperatureFactor": "Temperature factor"
+    }
+  },
+  "gdd-stage-days": {
+    "name": "GDD to Stage Days",
+    "description": "Estimate days to reach a crop stage from required thermal time and average daily GDD.",
+    "hint": "Days = required GDD / average daily GDD; both inputs must be positive and actual timing varies with temperature fluctuations.",
+    "fields": {
+      "requiredGdd": "Required GDD (°C·d)",
+      "dailyGdd": "Average daily GDD (°C·d/d)"
+    },
+    "outputs": {
+      "daysToStage": "Days to reach stage (d)"
+    }
+  },
+  "avrami-fraction": {
+    "name": "Avrami Fraction Transformed",
+    "description": "Compute isothermal phase transformation fraction from rate constant, Avrami exponent and time.",
+    "hint": "X = 1 − exp(−K·tⁿ) with n typically 1–4 (interface- or diffusion-controlled); zero rate constant gives zero fraction.",
+    "fields": {
+      "rateConstant": "Rate constant K",
+      "exponent": "Avrami exponent n",
+      "timeS": "Time t (s)"
+    },
+    "outputs": {
+      "fraction": "Transformed fraction X",
+      "percent": "Transformed fraction (%)"
+    }
+  },
+  "drude-conductivity": {
+    "name": "Drude Conductivity",
+    "description": "Compute conductivity and resistivity from carrier density and relaxation time using the Drude model.",
+    "hint": "σ = n·e²·τ/me and ρ = 1/σ; carrier density in m⁻³, relaxation time in fs (10⁻¹⁵ s), electron mass 9.1093837×10⁻³¹ kg.",
+    "fields": {
+      "carrierDensityM3": "Carrier density n (m⁻³)",
+      "relaxationTimeFs": "Relaxation time τ (fs)"
+    },
+    "outputs": {
+      "conductivitySm": "Conductivity σ (S/m)",
+      "resistivityOhmM": "Resistivity ρ (Ω·m)"
+    }
+  },
+  "hall-carrier-density": {
+    "name": "Hall Carrier Density",
+    "description": "Compute Hall coefficient and carrier density from Hall voltage, sample thickness, current and magnetic flux density.",
+    "hint": "RH = VH·d/(I·B) and n = 1/(q·RH) with elementary charge q; single-carrier approximation, all inputs must be positive.",
+    "fields": {
+      "hallVoltageV": "Hall voltage VH (V)",
+      "thicknessM": "Sample thickness d (m)",
+      "currentA": "Current I (A)",
+      "bFieldT": "Magnetic flux density B (T)"
+    },
+    "outputs": {
+      "hallCoefficient": "Hall coefficient RH (m³/C)",
+      "carrierDensityM3": "Carrier density n (m⁻³)"
+    }
+  },
+  "thermal-diffusivity": {
+    "name": "Thermal Diffusivity",
+    "description": "Compute thermal diffusivity from thermal conductivity, density and specific heat.",
+    "hint": "α = k/(ρ·cp) in m²/s and mm²/s (1 mm²/s = 10⁻⁶ m²/s); all three inputs must be positive.",
+    "fields": {
+      "conductivity": "Thermal conductivity k (W/(m·K))",
+      "density": "Density ρ (kg/m³)",
+      "specificHeat": "Specific heat cp (J/(kg·K))"
+    },
+    "outputs": {
+      "diffusivityM2S": "Thermal diffusivity α (m²/s)",
+      "diffusivityMm2S": "Thermal diffusivity (mm²/s)"
+    }
+  },
+  "griffith-stress": {
+    "name": "Griffith Fracture Stress",
+    "description": "Estimate brittle fracture stress from Young's modulus, surface energy and crack size.",
+    "hint": "σf = √(2Eγ/(πa)) with crack half-length a converted from μm to m (plane-stress Griffith criterion); surface energy must be positive.",
+    "fields": {
+      "youngModulusGpa": "Young's modulus E (GPa)",
+      "surfaceEnergyJm2": "Surface energy γ (J/m²)",
+      "flawSizeUm": "Crack half-length a (μm)"
+    },
+    "outputs": {
+      "fractureStressMpa": "Fracture stress σf (MPa)"
+    }
+  },
+  "resolved-shear-stress": {
+    "name": "Schmid Resolved Shear Stress",
+    "description": "Compute Schmid factor and resolved shear stress from applied stress and slip-system angles.",
+    "hint": "τ = σ·cosφ·cosλ with Schmid factor m = cosφ·cosλ (max 0.5); φ is the angle to the slip-plane normal and λ to the slip direction, both within (0°, 90°].",
+    "fields": {
+      "sigmaMpa": "Applied stress σ (MPa)",
+      "phiDeg": "Angle to slip-plane normal φ (°)",
+      "lambdaDeg": "Angle to slip direction λ (°)"
+    },
+    "outputs": {
+      "schmidFactor": "Schmid factor m",
+      "resolvedShearMpa": "Resolved shear stress τ (MPa)"
+    }
+  },
+  "n50-contig": {
+    "name": "Assembly N50",
+    "description": "Compute contig count, total length, N50 and largest contig from a list of contig lengths.",
+    "hint": "Add lengths from largest to smallest; N50 is the length when the cumulative sum reaches half the total; separate with commas, semicolons or whitespace using positive integers.",
+    "fields": {
+      "lengths": "Contig lengths (text)"
+    },
+    "outputs": {
+      "contigCount": "Contig count",
+      "totalLength": "Total length (bp)",
+      "n50": "N50 (bp)",
+      "largest": "Largest contig (bp)"
+    }
+  },
+  "restriction-site": {
+    "name": "Restriction Site Finder",
+    "description": "Count and list recognition sites of 10 common restriction enzymes in a DNA sequence.",
+    "hint": "Covers EcoRI, BamHI, HindIII, NotI, XhoI, PstI, SalI, KpnI, SacI and SmaI matched on one strand 5′→3′ with overlap allowed; empty text when nothing matches.",
+    "fields": {
+      "sequence": "DNA sequence (text)"
+    },
+    "outputs": {
+      "siteCount": "Total sites",
+      "enzymesFound": "Matched enzymes"
+    }
+  },
+  "sequence-entropy": {
+    "name": "DNA Sequence Entropy",
+    "description": "Compute Shannon information entropy (base 2, in bits) of a DNA sequence from base frequencies.",
+    "hint": "H = −Σ pi·log2(pi) with base frequencies pi; a single-base sequence has entropy 0 and equal base frequencies reach 2 bits; only A/C/G/T accepted.",
+    "fields": {
+      "sequence": "DNA sequence (text)"
+    },
+    "outputs": {
+      "entropyBits": "Entropy H (bit)",
+      "totalBases": "Total bases"
+    }
+  },
+  "hardy-weinberg": {
+    "name": "Hardy-Weinberg Allele Frequencies",
+    "description": "Compute allele frequencies and expected genotype counts at equilibrium from observed genotype counts.",
+    "hint": "p = (2·AA + Aa)/(2N) and q = 1 − p; expected AA = Np², Aa = 2Npq and aa = Nq²; counts must be non-negative integers with N > 0.",
+    "fields": {
+      "countAA": "AA individuals",
+      "countAa": "Aa individuals",
+      "countaa": "aa individuals"
+    },
+    "outputs": {
+      "pFrequency": "Allele frequency p",
+      "qFrequency": "Allele frequency q",
+      "expectedAA": "Expected AA",
+      "expectedAa": "Expected Aa",
+      "expectedaa": "Expected aa"
+    }
+  },
+  "protein-charge": {
+    "name": "Protein Net Charge & pI",
+    "description": "Compute net charge, isoelectric point and charged residue counts from a protein sequence and pH.",
+    "hint": "Uses typical pKa values (N-term 7.5, C-term 3.55; D 4.05, E 4.45, H 5.98, C 9.0, Y 10.0, K 10.0, R 12.0) and bisection over pH 0–14; only the 20 standard amino-acid letters are accepted.",
+    "fields": {
+      "sequence": "Protein sequence (single letter, text)",
+      "ph": "pH (0–14)"
+    },
+    "outputs": {
+      "netCharge": "Net charge Q",
+      "isoelectricPoint": "Isoelectric point pI",
+      "positiveResidues": "Basic residues (K/R/H)",
+      "negativeResidues": "Acidic residues (D/E)"
+    }
+  },
+  "codon-frame-count": {
+    "name": "Frame-aligned Codon Count",
+    "description": "Count occurrences of a given codon in the reading frame of a coding sequence together with total codons.",
+    "hint": "Triplets start at position 1 and only frame-aligned exact matches are counted; sequence length must be a multiple of 3 and the codon must have 3 bases (U as T).",
+    "fields": {
+      "sequence": "Coding DNA sequence (text)",
+      "codon": "Target codon (3 bases)"
+    },
+    "outputs": {
+      "codonMatches": "Matching codons",
+      "totalCodons": "Total codons"
+    }
+  },
+  "schmidt-number": {
+    "name": "Schmidt Number",
+    "description": "Compute the Schmidt number from dynamic viscosity, density and mass diffusivity.",
+    "hint": "Sc = μ/(ρ·D), the ratio of momentum diffusivity to mass diffusivity; all three inputs must be positive.",
+    "fields": {
+      "dynamicViscosityPaS": "Dynamic viscosity μ (Pa·s)",
+      "densityKgM3": "Fluid density ρ (kg/m³)",
+      "massDiffusivityM2S": "Mass diffusivity D (m²/s)"
+    },
+    "outputs": {
+      "schmidt": "Schmidt number Sc"
+    }
+  },
+  "peclet-number": {
+    "name": "Peclet Number",
+    "description": "Compute the Peclet number from velocity, characteristic length and diffusivity.",
+    "hint": "Pe = v·L/D, the ratio of advection to diffusion; zero velocity gives zero Pe, length and diffusivity must be positive.",
+    "fields": {
+      "velocityMs": "Velocity v (m/s)",
+      "lengthM": "Characteristic length L (m)",
+      "diffusivityM2S": "Diffusivity D (m²/s)"
+    },
+    "outputs": {
+      "peclet": "Peclet number Pe"
+    }
+  },
+  "damkohler-number": {
+    "name": "Damköhler Number & CSTR Conversion",
+    "description": "Compute Damköhler number and CSTR conversion for a first-order reaction from rate constant, reactor volume and flow rate.",
+    "hint": "Da = k·V/Q and X = Da/(1 + Da) for an isothermal, constant-volume, first-order CSTR; zero rate constant gives zero conversion.",
+    "fields": {
+      "rateConstant": "Rate constant k (h⁻¹)",
+      "reactorVolumeL": "Reactor volume V (L)",
+      "flowLPerH": "Volumetric flow Q (L/h)"
+    },
+    "outputs": {
+      "damkohler": "Damköhler number Da",
+      "conversionPercent": "Conversion X (%)"
+    }
+  },
+  "sensible-heat": {
+    "name": "Sensible Heat Duty",
+    "description": "Compute heating or cooling sensible duty from mass flow, specific heat and temperature change.",
+    "hint": "Q = m·cp·ΔT reported in kW and kJ/h; negative ΔT means heat release (negative duty); keep flow and specific-heat units consistent.",
+    "fields": {
+      "massFlowKgPerH": "Mass flow (kg/h)",
+      "specificHeatKjKgK": "Specific heat cp (kJ/(kg·K))",
+      "deltaTK": "Temperature change ΔT (K)"
+    },
+    "outputs": {
+      "dutyKw": "Heat duty (kW)",
+      "dutyKjPerH": "Heat duty (kJ/h)"
+    }
+  },
+  "pk-vss": {
+    "name": "Steady-State Volume Vss",
+    "description": "Compute steady-state volume of distribution from clearance and mean residence time.",
+    "hint": "Vss = CL·MRT; both inputs must be positive and MRT can be estimated as 1/k from the elimination half-life in a one-compartment model.",
+    "fields": {
+      "clearanceLPerH": "Clearance CL (L/h)",
+      "mrtH": "Mean residence time MRT (h)"
+    },
+    "outputs": {
+      "vssL": "Steady-state volume Vss (L)"
+    }
+  },
+  "pk-auc-extrapolated": {
+    "name": "AUC Extrapolated",
+    "description": "Compute AUC extrapolated to infinity and tail fraction from observed AUC, last concentration and half-life.",
+    "hint": "AUC0→∞ = AUC0→t + Clast/k with k = ln2/t½; a tail fraction above 20% usually indicates insufficient sampling time.",
+    "fields": {
+      "aucObs": "Observed AUC0→t (mg·h/L)",
+      "lastConcentration": "Last concentration Clast (mg/L)",
+      "halfLifeH": "Elimination half-life t½ (h)"
+    },
+    "outputs": {
+      "extrapolatedAuc": "Extrapolated total AUC (mg·h/L)",
+      "tailAuc": "Tail AUC (mg·h/L)",
+      "tailPercent": "Tail fraction (%)"
+    }
+  },
+  "pk-relative-bioavailability": {
+    "name": "Relative Bioavailability",
+    "description": "Compute dose-adjusted relative bioavailability from test and reference AUC and doses.",
+    "hint": "Frel = (AUCtest·Doseref)/(AUCref·Dosetest) × 100% for comparing formulations or routes; all four inputs must be positive.",
+    "fields": {
+      "aucTest": "Test AUC",
+      "doseTest": "Test dose",
+      "aucRef": "Reference AUC",
+      "doseRef": "Reference dose"
+    },
+    "outputs": {
+      "relativePercent": "Relative bioavailability Frel (%)"
+    }
+  },
+  "thermal-wavelength": {
+    "name": "Thermal de Broglie Wavelength",
+    "description": "Compute thermal de Broglie wavelength from temperature and particle mass.",
+    "hint": "λ = h/√(2π·m·kB·T) with kB = 1.380649×10⁻²³ J/K; the default particle is the electron (9.1093837×10⁻³¹ kg), about 4.30 nm at 300 K.",
+    "fields": {
+      "tempK": "Temperature T (K)",
+      "massKg": "Particle mass m (kg)"
+    },
+    "outputs": {
+      "wavelengthM": "Thermal wavelength λ (m)",
+      "wavelengthNm": "Thermal wavelength λ (nm)"
+    }
+  },
+  "tunneling-transmission": {
+    "name": "Rectangular Barrier Tunneling",
+    "description": "Compute WKB transmission probability from barrier height, particle energy, barrier width and mass.",
+    "hint": "T ≈ exp(−2κL) with κ = √(2m(V − E))/ħ; requires 0 ≤ E < V and positive width and mass; E ≥ V is rejected as the approximation no longer applies.",
+    "fields": {
+      "barrierEv": "Barrier height V (eV)",
+      "energyEv": "Particle energy E (eV)",
+      "widthNm": "Barrier width L (nm)",
+      "massKg": "Particle mass m (kg)"
+    },
+    "outputs": {
+      "transmission": "Transmission probability T"
+    }
+  },
+  "fermi-energy": {
+    "name": "Fermi Energy & Fermi Temperature",
+    "description": "Compute zero-temperature Fermi energy and Fermi temperature from free-electron number density.",
+    "hint": "EF = ħ²(3π²n)^(2/3)/(2me) and TF = EF/kB; copper's electron density of about 8.5×10²⁸ m⁻³ gives roughly 7.05 eV.",
+    "fields": {
+      "densityM3": "Electron number density n (m⁻³)"
+    },
+    "outputs": {
+      "fermiEnergyEv": "Fermi energy EF (eV)",
+      "fermiTemperatureK": "Fermi temperature TF (K)"
+    }
   }
 }

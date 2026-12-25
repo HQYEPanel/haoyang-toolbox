@@ -7086,5 +7086,555 @@
       "stagnationK": "總溫 T₀（K）",
       "stagnationC": "總溫（°C）"
     }
+  },
+  "bouguer-slab": {
+    "name": "布格板校正",
+    "description": "由地殼巖石密度與板厚度計算布格無限大平板的重力校正值。",
+    "hint": "Δg = 2π·G·ρ·t，G = 6.6743×10⁻¹¹ m³/(kg·s²)；結果換算爲 mGal（1 mGal = 10⁻⁵ m/s²），厚度加倍校正加倍。",
+    "fields": {
+      "densityKgM3": "板密度 ρ（kg/m³）",
+      "thicknessM": "板厚度 t（m）"
+    },
+    "outputs": {
+      "slabCorrectionMgal": "布格板校正 Δg（mGal）"
+    }
+  },
+  "porosity-density": {
+    "name": "巖石孔隙度（密度法）",
+    "description": "由巖石體積密度與骨架密度計算密度孔隙度。",
+    "hint": "φ = 1 − ρ_b/ρ_m；體積密度不能大於骨架密度（否則報錯），兩者相等時孔隙度爲 0。",
+    "fields": {
+      "bulkDensity": "體積密度 ρ_b（g/cm³）",
+      "matrixDensity": "骨架密度 ρ_m（g/cm³）"
+    },
+    "outputs": {
+      "porosityPercent": "孔隙度 φ（%）"
+    }
+  },
+  "darcy-velocity": {
+    "name": "達西流速與滲流速度",
+    "description": "由滲透系數、水頭差、滲流長度與有效孔隙度計算水力梯度、達西流速與實際滲流速度。",
+    "hint": "i = Δh/L，q = K·i（達西流速），v = q/n_e（實際滲流速度）；有效孔隙度須在 (0, 1] 之間。",
+    "fields": {
+      "hydraulicConductivity": "滲透系數 K（m/s）",
+      "headDifference": "水頭差 Δh（m）",
+      "lengthM": "滲流長度 L（m）",
+      "effectivePorosity": "有效孔隙度 n_e"
+    },
+    "outputs": {
+      "hydraulicGradient": "水力梯度 i",
+      "darcyVelocityMs": "達西流速 q（m/s）",
+      "seepageVelocityMs": "實際滲流速度 v（m/s）"
+    }
+  },
+  "slope-factor": {
+    "name": "無限邊坡安全系數",
+    "description": "由黏聚力、重度、坡深、坡角與內摩擦角計算幹燥無限邊坡的安全系數。",
+    "hint": "FS = c/(γ·z·sinβ·cosβ) + tanφ/tanβ；幹燥無地下水假設，坡角與內摩擦角須在 0°–90° 之間（不含端點），黏聚力爲 0 時退化爲 tanφ/tanβ。",
+    "fields": {
+      "cohesionKpa": "黏聚力 c（kPa）",
+      "unitWeightKnM3": "巖土重度 γ（kN/m³）",
+      "depthM": "潛在滑面深度 z（m）",
+      "slopeAngleDeg": "坡角 β（°）",
+      "frictionAngleDeg": "內摩擦角 φ（°）"
+    },
+    "outputs": {
+      "factorOfSafety": "安全系數 FS"
+    }
+  },
+  "hydraulic-conductivity": {
+    "name": "含水層導水系數",
+    "description": "由滲透系數與含水層厚度計算導水系數。",
+    "hint": "T = K·b，結果同時給出 m²/s 與 m²/d（1 d = 86400 s）。",
+    "fields": {
+      "conductivityMs": "滲透系數 K（m/s）",
+      "thicknessM": "含水層厚度 b（m）"
+    },
+    "outputs": {
+      "transmissivityM2S": "導水系數 T（m²/s）",
+      "transmissivityM2Day": "導水系數 T（m²/d）"
+    }
+  },
+  "refraction-depth": {
+    "name": "折射地震介面深度",
+    "description": "由上下層波速與截距時間計算折射介面深度與臨界角。",
+    "hint": "θ_c = arcsin(v₁/v₂)，h = t_i·v₁/(2·cosθ_c)；僅當上層速度小於下層速度時存在折射波，否則報錯。",
+    "fields": {
+      "upperVelocity": "上層速度 v₁（km/s）",
+      "lowerVelocity": "下層速度 v₂（km/s）",
+      "interceptTimeMs": "截距時間 t_i（ms）"
+    },
+    "outputs": {
+      "depthM": "介面深度 h（m）",
+      "criticalAngleDeg": "臨界角 θ_c（°）"
+    }
+  },
+  "pwave-velocity": {
+    "name": "彈性波速度與泊松比",
+    "description": "由體積模量、剪切模量與密度計算縱波速度、橫波速度與泊松比。",
+    "hint": "V_p = √((K + 4G/3)/ρ)，V_s = √(G/ρ)，ν = (V_p² − 2V_s²)/(2(V_p² − V_s²))；各向同性線彈性假設，模量單位 GPa。",
+    "fields": {
+      "bulkModulusGpa": "體積模量 K（GPa）",
+      "shearModulusGpa": "剪切模量 G（GPa）",
+      "densityKgM3": "密度 ρ（kg/m³）"
+    },
+    "outputs": {
+      "vpMs": "縱波速度 V_p（m/s）",
+      "vsMs": "橫波速度 V_s（m/s）",
+      "poissonRatio": "泊松比 ν"
+    }
+  },
+  "geotherm-temperature": {
+    "name": "地溫隨深度估算",
+    "description": "由地表溫度、地溫梯度與深度計算線性地溫曲線上的溫度。",
+    "hint": "T(z) = T₀ + G·z，G 單位 °C/km、z 單位 m；深度爲 0 時返回地表溫度，結果同時給出攝氏與開氏溫度。",
+    "fields": {
+      "surfaceTempC": "地表溫度 T₀（°C）",
+      "gradientCPerKm": "地溫梯度 G（°C/km）",
+      "depthM": "深度 z（m）"
+    },
+    "outputs": {
+      "temperatureC": "地溫 T（°C）",
+      "temperatureK": "地溫（K）"
+    }
+  },
+  "kozeny-permeability": {
+    "name": "Kozeny-Carman 滲透率估算",
+    "description": "由顆粒粒徑與孔隙度估算多孔介質的滲透率。",
+    "hint": "k = d²·φ³/[180(1 − φ)²]，粒徑單位 mm 需換算爲 m；1 D = 9.869233×10⁻¹³ m²。僅適用於均勻球形顆粒堆積。",
+    "fields": {
+      "grainDiameterMm": "顆粒粒徑 d（mm）",
+      "porosity": "孔隙度 φ（0–1）"
+    },
+    "outputs": {
+      "permeabilityM2": "滲透率 k（m²）",
+      "permeabilityDarcy": "滲透率（D）"
+    }
+  },
+  "seismic-moment": {
+    "name": "地震矩與矩震級",
+    "description": "由剪切模量、破裂面積與平均滑動量計算地震矩與矩震級。",
+    "hint": "M₀ = μ·A·D（N·m），M_w = (2/3)·(log₁₀M₀ − 9.1)；滑動量增至 10 倍時震級增加 2/3。",
+    "fields": {
+      "shearModulusGpa": "剪切模量 μ（GPa）",
+      "areaKm2": "破裂面積 A（km²）",
+      "slipM": "平均滑動量 D（m）"
+    },
+    "outputs": {
+      "seismicMomentNm": "地震矩 M₀（N·m）",
+      "momentMagnitude": "矩震級 M_w"
+    }
+  },
+  "absolute-humidity": {
+    "name": "空氣絕對溼度",
+    "description": "由氣溫與相對溼度計算空氣絕對溼度（水汽密度）。",
+    "hint": "先由 Tetens 公式求飽和水汽壓，再按 ρ_v = 2167·e_a(kPa)/T(K) 計算（g/m³）；25 °C 飽和空氣約 23.0 g/m³。",
+    "fields": {
+      "airTempC": "氣溫 T（°C）",
+      "relativeHumidityPercent": "相對溼度 RH（%）"
+    },
+    "outputs": {
+      "absoluteHumidityGm3": "絕對溼度（g/m³）"
+    }
+  },
+  "plant-density": {
+    "name": "種植密度換算",
+    "description": "由行距與株距計算每公頃與每畝的種植株數。",
+    "hint": "株數/ha = 10⁸/(行距×株距)（cm²），1 ha = 15 畝；株距與行距單位均爲 cm。",
+    "fields": {
+      "rowSpacingCm": "行距（cm）",
+      "plantSpacingCm": "株距（cm）"
+    },
+    "outputs": {
+      "plantsPerHa": "每公頃株數（株/ha）",
+      "plantsPerMu": "每畝株數（株/畝）"
+    }
+  },
+  "seed-rate": {
+    "name": "播種量估算",
+    "description": "由目標株數、千粒重、發芽率與淨度計算播種量。",
+    "hint": "播種量(kg/ha) = 目標株數 × 千粒重(g)/[10⁶ × 發芽率 × 淨度]，1 ha = 15 畝；發芽率與淨度按百分數輸入（0–100]。",
+    "fields": {
+      "targetPlantsPerHa": "目標株數（株/ha）",
+      "thousandKernelWeightG": "千粒重（g）",
+      "germinationPercent": "發芽率（%）",
+      "purityPercent": "淨度（%）"
+    },
+    "outputs": {
+      "seedRateKgHa": "播種量（kg/ha）",
+      "seedRateKgMu": "播種量（kg/畝）"
+    }
+  },
+  "fertilizer-npk": {
+    "name": "復合肥用量與養分供給",
+    "description": "由目標 N、P₂O₅、K₂O 需求量與復合肥配比計算肥料用量及各養分實際供給量。",
+    "hint": "用量 = max(各養分需求/該養分含量)；配比按 15-15-15 形式輸入百分數。若某養分需求大於 0 但復合肥中含量爲 0，則無法滿足並報錯。",
+    "fields": {
+      "nKgPerHa": "目標純 N（kg/ha）",
+      "p2o5KgPerHa": "目標 P₂O₅（kg/ha）",
+      "k2oKgPerHa": "目標 K₂O（kg/ha）",
+      "blendNPercent": "復合肥 N 含量（%）",
+      "blendP2O5Percent": "復合肥 P₂O₅ 含量（%）",
+      "blendK2OPercent": "復合肥 K₂O 含量（%）"
+    },
+    "outputs": {
+      "blendKgPerHa": "復合肥用量（kg/ha）",
+      "suppliedNKgPerHa": "供給純 N（kg/ha）",
+      "suppliedP2O5KgPerHa": "供給 P₂O₅（kg/ha）",
+      "suppliedK2OKgPerHa": "供給 K₂O（kg/ha）"
+    }
+  },
+  "evaporation-pan": {
+    "name": "蒸發皿換算參考蒸散",
+    "description": "由蒸發皿蒸發量與皿系數換算參考作物蒸散量 ET₀。",
+    "hint": "ET₀ = E_pan × K_p，單位 mm/d；皿系數通常取 0.6–0.9，隨周圍環境與風速調整。",
+    "fields": {
+      "panEvaporationMm": "蒸發皿蒸發量 E_pan（mm/d）",
+      "panCoefficient": "皿系數 K_p"
+    },
+    "outputs": {
+      "et0MmPerDay": "參考蒸散量 ET₀（mm/d）"
+    }
+  },
+  "soil-water-deficit": {
+    "name": "土壤水分虧缺與灌水定額",
+    "description": "由根區深度、田間持水量與當前含水率計算虧缺水層深度與灌水定額。",
+    "hint": "虧缺(mm) = 根區深度(mm) × (田間持水量 − 當前體積含水率)，灌水定額 = 虧缺 × 10 m³/ha；當前含水率不能超過田間持水量。",
+    "fields": {
+      "rootDepthCm": "根區深度（cm）",
+      "fieldCapacity": "田間持水量（體積，0–1）",
+      "currentMoisture": "當前含水率（體積，0–1）"
+    },
+    "outputs": {
+      "deficitMm": "虧缺水層深度（mm）",
+      "waterQuotaM3Ha": "灌水定額（m³/ha）"
+    }
+  },
+  "respiration-q10": {
+    "name": "Q10 溫度響應",
+    "description": "由參考溫度、實際溫度、Q10 與參考速率計算溫度修正後的呼吸排放速率。",
+    "hint": "R(T) = R_ref·Q10^((T − T_ref)/10)；溫度每升高 10 °C 速率乘以 Q10，溫度等於參考溫度時倍率爲 1。",
+    "fields": {
+      "referenceTempC": "參考溫度 T_ref（°C）",
+      "tempC": "實際溫度 T（°C）",
+      "q10": "溫度系數 Q10",
+      "referenceRate": "參考速率 R_ref"
+    },
+    "outputs": {
+      "emissionRate": "排放速率 R（與參考速率同單位）",
+      "temperatureFactor": "溫度倍率"
+    }
+  },
+  "gdd-stage-days": {
+    "name": "積溫折算生育期天數",
+    "description": "由階段所需積溫與日均有效積溫估算到達該階段所需天數。",
+    "hint": "天數 = 階段所需積溫 / 日均有效積溫；兩輸入均須爲正，實際天數受溫度波動影響會有偏差。",
+    "fields": {
+      "requiredGdd": "階段所需積溫（°C·d）",
+      "dailyGdd": "日均有效積溫（°C·d/d）"
+    },
+    "outputs": {
+      "daysToStage": "到達階段所需天數（d）"
+    }
+  },
+  "avrami-fraction": {
+    "name": "Avrami 相變分數",
+    "description": "由速率常數、Avrami 指數與時間計算等溫相變轉變分數。",
+    "hint": "X = 1 − exp(−K·tⁿ)，Avrami 指數 n 通常 1–4（介面控制/擴散控制）；速率常數爲 0 時轉變分數爲 0。",
+    "fields": {
+      "rateConstant": "速率常數 K",
+      "exponent": "Avrami 指數 n",
+      "timeS": "時間 t（s）"
+    },
+    "outputs": {
+      "fraction": "轉變分數 X",
+      "percent": "轉變分數（%）"
+    }
+  },
+  "drude-conductivity": {
+    "name": "Drude 自由電子電導率",
+    "description": "由載流子濃度與弛豫時間按 Drude 模型計算電導率與電阻率。",
+    "hint": "σ = n·e²·τ/m_e，ρ = 1/σ；載流子濃度單位 m⁻³、弛豫時間單位 fs（10⁻¹⁵ s），電子質量取 9.1093837×10⁻³¹ kg。",
+    "fields": {
+      "carrierDensityM3": "載流子濃度 n（m⁻³）",
+      "relaxationTimeFs": "弛豫時間 τ（fs）"
+    },
+    "outputs": {
+      "conductivitySm": "電導率 σ（S/m）",
+      "resistivityOhmM": "電阻率 ρ（Ω·m）"
+    }
+  },
+  "hall-carrier-density": {
+    "name": "霍爾效應載流子濃度",
+    "description": "由霍爾電壓、樣品厚度、電流與磁感應強度計算霍爾系數與載流子濃度。",
+    "hint": "R_H = V_H·d/(I·B)，n = 1/(q·R_H)；單載流子近似，q 爲元電荷；要求四個輸入均爲正。",
+    "fields": {
+      "hallVoltageV": "霍爾電壓 V_H（V）",
+      "thicknessM": "樣品厚度 d（m）",
+      "currentA": "電流 I（A）",
+      "bFieldT": "磁感應強度 B（T）"
+    },
+    "outputs": {
+      "hallCoefficient": "霍爾系數 R_H（m³/C）",
+      "carrierDensityM3": "載流子濃度 n（m⁻³）"
+    }
+  },
+  "thermal-diffusivity": {
+    "name": "熱擴散率",
+    "description": "由導熱系數、密度與比熱容計算材料的熱擴散率。",
+    "hint": "α = k/(ρ·c_p)，單位 m²/s 與 mm²/s（1 mm²/s = 10⁻⁶ m²/s）；三個輸入均須爲正。",
+    "fields": {
+      "conductivity": "導熱系數 k（W/(m·K)）",
+      "density": "密度 ρ（kg/m³）",
+      "specificHeat": "比熱容 c_p（J/(kg·K)）"
+    },
+    "outputs": {
+      "diffusivityM2S": "熱擴散率 α（m²/s）",
+      "diffusivityMm2S": "熱擴散率（mm²/s）"
+    }
+  },
+  "griffith-stress": {
+    "name": "Griffith 斷裂應力",
+    "description": "由楊氏模量、表面能與裂紋尺寸估算脆性材料的斷裂應力。",
+    "hint": "σ_f = √(2Eγ/(πa))，a 爲裂紋半長（μm 換算爲 m）；平面應力 Griffith 準則，要求表面能大於 0。",
+    "fields": {
+      "youngModulusGpa": "楊氏模量 E（GPa）",
+      "surfaceEnergyJm2": "表面能 γ（J/m²）",
+      "flawSizeUm": "裂紋半長 a（μm）"
+    },
+    "outputs": {
+      "fractureStressMpa": "斷裂應力 σ_f（MPa）"
+    }
+  },
+  "resolved-shear-stress": {
+    "name": "Schmid 分切應力",
+    "description": "由外加應力與滑移系幾何角度計算 Schmid 因子與分切應力。",
+    "hint": "τ = σ·cosφ·cosλ，Schmid 因子 m = cosφ·cosλ（最大 0.5）；φ 爲載荷與滑移面法線夾角、λ 爲載荷與滑移方向夾角，須在 (0°, 90°]。",
+    "fields": {
+      "sigmaMpa": "軸向應力 σ（MPa）",
+      "phiDeg": "載荷與滑移面法線夾角 φ（°）",
+      "lambdaDeg": "載荷與滑移方向夾角 λ（°）"
+    },
+    "outputs": {
+      "schmidFactor": "Schmid 因子 m",
+      "resolvedShearMpa": "分切應力 τ（MPa）"
+    }
+  },
+  "n50-contig": {
+    "name": "基因組組裝 N50",
+    "description": "由 contig 長度列表計算序列條數、總長、N50 與最長序列。",
+    "hint": "將長度從大到小累加，累計達到總長一半時的序列長度即爲 N50；長度用英文或中文逗號、分號、空白分隔，須爲正整數。",
+    "fields": {
+      "lengths": "contig 長度列表（文字）"
+    },
+    "outputs": {
+      "contigCount": "序列條數",
+      "totalLength": "總長度（bp）",
+      "n50": "N50（bp）",
+      "largest": "最長序列（bp）"
+    }
+  },
+  "restriction-site": {
+    "name": "限制酶位點查找",
+    "description": "在 DNA 序列中統計 10 種常用限制酶識別位點的數量與分布。",
+    "hint": "內建 EcoRI、BamHI、HindIII、NotI、XhoI、PstI、SalI、KpnI、SacI、SmaI 十種酶切位點，按 5′→3′ 單鏈匹配並允許重疊；無命中時酶列表爲空。",
+    "fields": {
+      "sequence": "DNA 序列（文字）"
+    },
+    "outputs": {
+      "siteCount": "位點總數",
+      "enzymesFound": "命中酶列表"
+    }
+  },
+  "sequence-entropy": {
+    "name": "DNA 序列資訊熵",
+    "description": "由鹼基組成計算序列的香農資訊熵（以 2 爲底，單位 bit）。",
+    "hint": "H = −Σ p_i·log₂(p_i)，p_i 爲各鹼基頻率；僅含單一鹼基時熵爲 0，四種鹼基等頻時最大爲 2 bit。要求序列只含 A/C/G/T。",
+    "fields": {
+      "sequence": "DNA 序列（文字）"
+    },
+    "outputs": {
+      "entropyBits": "資訊熵 H（bit）",
+      "totalBases": "鹼基總數"
+    }
+  },
+  "hardy-weinberg": {
+    "name": "Hardy-Weinberg 等位基因頻率",
+    "description": "由三種基因型個體數計算等位基因頻率與平衡狀態下的期望基因型數。",
+    "hint": "p = (2·AA + Aa)/(2N)，q = 1 − p；期望 AA = Np²、Aa = 2Npq、aa = Nq²。個體數須爲非負整數且總數大於 0。",
+    "fields": {
+      "countAA": "AA 個體數",
+      "countAa": "Aa 個體數",
+      "countaa": "aa 個體數"
+    },
+    "outputs": {
+      "pFrequency": "等位基因頻率 p",
+      "qFrequency": "等位基因頻率 q",
+      "expectedAA": "期望 AA 數",
+      "expectedAa": "期望 Aa 數",
+      "expectedaa": "期望 aa 數"
+    }
+  },
+  "protein-charge": {
+    "name": "蛋白淨電荷與等電點",
+    "description": "由蛋白序列與 pH 計算淨電荷、等電點與正負殘基數。",
+    "hint": "採用常用近似 pKa（N 端 7.5、C 端 3.55；D 4.05、E 4.45、H 5.98、C 9.0、Y 10.0、K 10.0、R 12.0），pI 在 0–14 上二分求解；序列僅接受 20 種標準氨基酸單字母。",
+    "fields": {
+      "sequence": "蛋白質序列（單字母，文字）",
+      "ph": "pH（0–14）"
+    },
+    "outputs": {
+      "netCharge": "淨電荷 Q",
+      "isoelectricPoint": "等電點 pI",
+      "positiveResidues": "鹼性殘基（K/R/H）數",
+      "negativeResidues": "酸性殘基（D/E）數"
+    }
+  },
+  "codon-frame-count": {
+    "name": "閱讀框內密碼子計數",
+    "description": "按三聯體閱讀框統計編碼序列中指定密碼子的出現次數與密碼子總數。",
+    "hint": "從序列第 1 位起每 3 個鹼基爲一個密碼子，僅統計與閱讀框對齊的完全匹配；序列長度須爲 3 的倍數，密碼子須爲 3 個鹼基（U 按 T）。",
+    "fields": {
+      "sequence": "DNA 編碼序列（文字）",
+      "codon": "目標密碼子（3 個鹼基）"
+    },
+    "outputs": {
+      "codonMatches": "匹配次數",
+      "totalCodons": "密碼子總數"
+    }
+  },
+  "schmidt-number": {
+    "name": "施密特數",
+    "description": "由動力黏度、密度與質量擴散系數計算施密特數。",
+    "hint": "Sc = μ/(ρ·D)，表示動量擴散與質量擴散之比；三個輸入均須爲正。",
+    "fields": {
+      "dynamicViscosityPaS": "動力黏度 μ（Pa·s）",
+      "densityKgM3": "流體密度 ρ（kg/m³）",
+      "massDiffusivityM2S": "質量擴散系數 D（m²/s）"
+    },
+    "outputs": {
+      "schmidt": "施密特數 Sc"
+    }
+  },
+  "peclet-number": {
+    "name": "佩克萊數",
+    "description": "由流速、特徵長度與擴散系數計算佩克萊數。",
+    "hint": "Pe = v·L/D，表示對流與擴散之比；流速可爲 0（此時 Pe 爲 0），長度與擴散系數須爲正。",
+    "fields": {
+      "velocityMs": "流速 v（m/s）",
+      "lengthM": "特徵長度 L（m）",
+      "diffusivityM2S": "擴散系數 D（m²/s）"
+    },
+    "outputs": {
+      "peclet": "佩克萊數 Pe"
+    }
+  },
+  "damkohler-number": {
+    "name": "Damköhler 數與 CSTR 轉化率",
+    "description": "由一級反應速率常數、反應器體積與流量計算 Damköhler 數與連續攪拌釜轉化率。",
+    "hint": "Da = k·V/Q，X = Da/(1 + Da)；假設等溫、恆容、一級反應 CSTR；速率常數爲 0 時轉化率爲 0。",
+    "fields": {
+      "rateConstant": "速率常數 k（h⁻¹）",
+      "reactorVolumeL": "反應器體積 V（L）",
+      "flowLPerH": "體積流量 Q（L/h）"
+    },
+    "outputs": {
+      "damkohler": "Damköhler 數 Da",
+      "conversionPercent": "轉化率 X（%）"
+    }
+  },
+  "sensible-heat": {
+    "name": "顯熱負荷計算",
+    "description": "由質量流量、比熱容與溫升計算加熱或冷卻的顯熱負荷。",
+    "hint": "Q = ṁ·c_p·ΔT，結果給出 kW 與 kJ/h；ΔT 爲負表示放熱（負負荷），兩股流量的單位需與比熱容一致。",
+    "fields": {
+      "massFlowKgPerH": "質量流量 ṁ（kg/h）",
+      "specificHeatKjKgK": "比熱容 c_p（kJ/(kg·K)）",
+      "deltaTK": "溫差 ΔT（K）"
+    },
+    "outputs": {
+      "dutyKw": "熱負荷（kW）",
+      "dutyKjPerH": "熱負荷（kJ/h）"
+    }
+  },
+  "pk-vss": {
+    "name": "穩態分布容積 Vss",
+    "description": "由清除率與平均滯留時間計算穩態分布容積。",
+    "hint": "V_ss = CL·MRT；要求清除率與 MRT 均爲正，MRT 可由消除半衰期按一室模型 1/k 估算。",
+    "fields": {
+      "clearanceLPerH": "清除率 CL（L/h）",
+      "mrtH": "平均滯留時間 MRT（h）"
+    },
+    "outputs": {
+      "vssL": "穩態分布容積 V_ss（L）"
+    }
+  },
+  "pk-auc-extrapolated": {
+    "name": "AUC 末端外推",
+    "description": "由觀測 AUC、末次濃度與消除半衰期計算外推至無窮的 AUC 與尾部佔比。",
+    "hint": "AUC_0→∞ = AUC_0→t + C_last/k，k = ln2/t½；末端佔比超過 20% 時通常提示採樣時間不足。",
+    "fields": {
+      "aucObs": "觀測 AUC_0→t（mg·h/L）",
+      "lastConcentration": "末次血藥濃度 C_last（mg/L）",
+      "halfLifeH": "消除半衰期 t½（h）"
+    },
+    "outputs": {
+      "extrapolatedAuc": "外推總 AUC（mg·h/L）",
+      "tailAuc": "末端外推面積（mg·h/L）",
+      "tailPercent": "末端佔比（%）"
+    }
+  },
+  "pk-relative-bioavailability": {
+    "name": "相對生物利用度",
+    "description": "由受試與參比制劑的 AUC 與劑量計算劑量校正的相對生物利用度。",
+    "hint": "F_rel = (AUC_test·Dose_ref)/(AUC_ref·Dose_test) × 100%；用於不同制劑或給藥途徑之間的比較，四個輸入均須爲正。",
+    "fields": {
+      "aucTest": "受試制劑 AUC",
+      "doseTest": "受試制劑劑量",
+      "aucRef": "參比制劑 AUC",
+      "doseRef": "參比制劑劑量"
+    },
+    "outputs": {
+      "relativePercent": "相對生物利用度 F_rel（%）"
+    }
+  },
+  "thermal-wavelength": {
+    "name": "熱德布羅意波長",
+    "description": "由溫度與粒子質量計算熱德布羅意波長。",
+    "hint": "λ = h/√(2π·m·k_B·T)，k_B = 1.380649×10⁻²³ J/K；預設粒子爲電子（9.1093837×10⁻³¹ kg），300 K 時約 4.30 nm。",
+    "fields": {
+      "tempK": "溫度 T（K）",
+      "massKg": "粒子質量 m（kg）"
+    },
+    "outputs": {
+      "wavelengthM": "熱波長 λ（m）",
+      "wavelengthNm": "熱波長 λ（nm）"
+    }
+  },
+  "tunneling-transmission": {
+    "name": "矩形勢壘隧穿機率",
+    "description": "由勢壘高度、粒子能量、勢壘寬度與質量計算 WKB 近似下的透射機率。",
+    "hint": "T ≈ exp(−2κL)，κ = √(2m(V − E))/ħ；要求 0 ≤ E < V，寬度與質量爲正，E ≥ V 時該近似不適用並報錯。",
+    "fields": {
+      "barrierEv": "勢壘高度 V（eV）",
+      "energyEv": "粒子能量 E（eV）",
+      "widthNm": "勢壘寬度 L（nm）",
+      "massKg": "粒子質量 m（kg）"
+    },
+    "outputs": {
+      "transmission": "透射機率 T"
+    }
+  },
+  "fermi-energy": {
+    "name": "費米能與費米溫度",
+    "description": "由自由電子數密度計算零溫費米能與費米溫度。",
+    "hint": "E_F = ħ²(3π²n)^(2/3)/(2m_e)，T_F = E_F/k_B；銅的電子密度約 8.5×10²⁸ m⁻³，對應約 7.05 eV。",
+    "fields": {
+      "densityM3": "電子數密度 n（m⁻³）"
+    },
+    "outputs": {
+      "fermiEnergyEv": "費米能 E_F（eV）",
+      "fermiTemperatureK": "費米溫度 T_F（K）"
+    }
   }
 }

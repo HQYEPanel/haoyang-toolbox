@@ -349,3 +349,217 @@ export const CODON_USAGE_SPEC: FormulaSpec = {
     return { codonCount: codons, stopCodons, gc3Percent };
   },
 };
+
+export const N50_CONTIG_SPEC: FormulaSpec = {
+  id: "n50-contig",
+  fields: [{ key: "lengths", defaultValue: "1200,900,600,300,200", kind: "text" }],
+  outputs: [
+    { key: "contigCount", format: "integer" },
+    { key: "totalLength", format: "integer" },
+    { key: "n50", format: "integer" },
+    { key: "largest", format: "integer" },
+  ],
+  compute: (raw) => {
+    const tokens = inputText(raw, "lengths").split(/[,，;；\s]+/).filter(Boolean);
+    if (tokens.length === 0) throw new Error("input");
+    const lengths: number[] = [];
+    for (const token of tokens) {
+      const value = Number(token);
+      if (!Number.isSafeInteger(value) || value <= 0) throw new Error("input");
+      lengths.push(value);
+    }
+    lengths.sort((a, b) => b - a);
+    let totalLength = 0;
+    for (const value of lengths) totalLength += value;
+    if (!Number.isSafeInteger(totalLength)) throw new Error("toolarge");
+    const half = totalLength / 2;
+    let cumulative = 0;
+    let n50 = 0;
+    for (const value of lengths) {
+      cumulative += value;
+      if (cumulative >= half) {
+        n50 = value;
+        break;
+      }
+    }
+    return { contigCount: lengths.length, totalLength, n50, largest: lengths[0]! };
+  },
+};
+
+const RESTRICTION_ENZYMES: ReadonlyArray<{ name: string; site: string }> = [
+  { name: "EcoRI", site: "GAATTC" },
+  { name: "BamHI", site: "GGATCC" },
+  { name: "HindIII", site: "AAGCTT" },
+  { name: "NotI", site: "GCGGCCGC" },
+  { name: "XhoI", site: "CTCGAG" },
+  { name: "PstI", site: "CTGCAG" },
+  { name: "SalI", site: "GTCGAC" },
+  { name: "KpnI", site: "GGTACC" },
+  { name: "SacI", site: "GAGCTC" },
+  { name: "SmaI", site: "CCCGGG" },
+];
+
+export const RESTRICTION_SITE_SPEC: FormulaSpec = {
+  id: "restriction-site",
+  fields: [{ key: "sequence", defaultValue: "GAATTCGGATCCGAATTC", kind: "text" }],
+  outputs: [
+    { key: "siteCount", format: "integer" },
+    { key: "enzymesFound" },
+  ],
+  compute: (raw) => {
+    const seq = dnaText(raw, "sequence");
+    let siteCount = 0;
+    const found: string[] = [];
+    for (const enzyme of RESTRICTION_ENZYMES) {
+      let count = 0;
+      for (let pos = seq.indexOf(enzyme.site); pos >= 0; pos = seq.indexOf(enzyme.site, pos + 1)) {
+        count += 1;
+      }
+      if (count > 0) {
+        siteCount += count;
+        found.push(`${enzyme.name}×${count}`);
+      }
+    }
+    return { siteCount, enzymesFound: found.join(", ") };
+  },
+};
+
+export const SEQUENCE_ENTROPY_SPEC: FormulaSpec = {
+  id: "sequence-entropy",
+  fields: [{ key: "sequence", defaultValue: "ATGCGATCGATCG", kind: "text" }],
+  outputs: [
+    { key: "entropyBits", unit: "bit" },
+    { key: "totalBases", format: "integer" },
+  ],
+  compute: (raw) => {
+    const seq = dnaText(raw, "sequence");
+    const counts = new Map<string, number>();
+    for (const ch of seq) counts.set(ch, (counts.get(ch) ?? 0) + 1);
+    let entropyBits = 0;
+    for (const count of counts.values()) {
+      const p = count / seq.length;
+      entropyBits -= p * Math.log2(p);
+    }
+    ensureFinite(entropyBits);
+    return { entropyBits, totalBases: seq.length };
+  },
+};
+
+export const HARDY_WEINBERG_SPEC: FormulaSpec = {
+  id: "hardy-weinberg",
+  fields: [
+    { key: "countAA", defaultValue: "40" },
+    { key: "countAa", defaultValue: "40" },
+    { key: "countaa", defaultValue: "20" },
+  ],
+  outputs: [
+    { key: "pFrequency" },
+    { key: "qFrequency" },
+    { key: "expectedAA" },
+    { key: "expectedAa" },
+    { key: "expectedaa" },
+  ],
+  compute: (raw) => {
+    const countAA = inputNumber(raw, "countAA");
+    const countAa = inputNumber(raw, "countAa");
+    const countaa = inputNumber(raw, "countaa");
+    for (const value of [countAA, countAa, countaa]) {
+      if (!Number.isInteger(value) || value < 0) throw new Error("input");
+    }
+    const total = countAA + countAa + countaa;
+    if (total <= 0) throw new Error("input");
+    // 等位基因频率：p = (2·AA + Aa)/(2N)，q = 1 − p；平衡预期 AA = Np²，Aa = 2Npq，aa = Nq²
+    const pFrequency = (2 * countAA + countAa) / (2 * total);
+    const qFrequency = 1 - pFrequency;
+    const expectedAA = total * pFrequency * pFrequency;
+    const expectedAa = total * 2 * pFrequency * qFrequency;
+    const expectedaa = total * qFrequency * qFrequency;
+    ensureFinite(pFrequency, qFrequency, expectedAA, expectedAa, expectedaa);
+    return { pFrequency, qFrequency, expectedAA, expectedAa, expectedaa };
+  },
+};
+
+const PROTEIN_PKA_ACID: Record<string, number> = { D: 4.05, E: 4.45, C: 9.0, Y: 10.0 };
+// 组氨酸侧链为碱性（质子化带正电、去质子化中性），不进入酸侧电荷列表
+const PROTEIN_PKA_BASE: Record<string, number> = { K: 10.0, R: 12.0, H: 5.98 };
+const PROTEIN_PKA_N_TERM = 7.5;
+const PROTEIN_PKA_C_TERM = 3.55;
+const STANDARD_AA_RE = /^[ACDEFGHIKLMNPQRSTVWY]+$/;
+const POSITIVE_AA = new Set(["K", "R", "H"]);
+const NEGATIVE_AA = new Set(["D", "E"]);
+
+/** 给定 pH 下的蛋白净电荷（N 端 7.5、C 端 3.55、侧链 pKa 采用常用近似值）。 */
+function proteinNetCharge(seq: string, ph: number): number {
+  let positive = 1 / (1 + Math.pow(10, ph - PROTEIN_PKA_N_TERM));
+  let negative = 1 / (1 + Math.pow(10, PROTEIN_PKA_C_TERM - ph));
+  for (const ch of seq) {
+    const acid = PROTEIN_PKA_ACID[ch];
+    const base = PROTEIN_PKA_BASE[ch];
+    if (base !== undefined) positive += 1 / (1 + Math.pow(10, ph - base));
+    else if (acid !== undefined) negative += 1 / (1 + Math.pow(10, acid - ph));
+  }
+  return positive - negative;
+}
+
+export const PROTEIN_CHARGE_SPEC: FormulaSpec = {
+  id: "protein-charge",
+  fields: [
+    { key: "sequence", defaultValue: "AKDERH", kind: "text" },
+    { key: "ph", defaultValue: "7" },
+  ],
+  outputs: [
+    { key: "netCharge" },
+    { key: "isoelectricPoint" },
+    { key: "positiveResidues", format: "integer" },
+    { key: "negativeResidues", format: "integer" },
+  ],
+  compute: (raw) => {
+    const seq = inputText(raw, "sequence").replace(/\s+/g, "").toUpperCase();
+    if (!STANDARD_AA_RE.test(seq)) throw new Error("input");
+    const ph = inputNumber(raw, "ph");
+    if (ph < 0 || ph > 14) throw new Error("input");
+    const netCharge = proteinNetCharge(seq, ph);
+    // 等电点：净电荷为 0 的 pH，在 [0, 14] 上二分
+    let low = 0;
+    let high = 14;
+    for (let i = 0; i < 60; i += 1) {
+      const mid = (low + high) / 2;
+      if (proteinNetCharge(seq, mid) > 0) low = mid;
+      else high = mid;
+    }
+    const isoelectricPoint = (low + high) / 2;
+    let positiveResidues = 0;
+    let negativeResidues = 0;
+    for (const ch of seq) {
+      if (POSITIVE_AA.has(ch)) positiveResidues += 1;
+      if (NEGATIVE_AA.has(ch)) negativeResidues += 1;
+    }
+    ensureFinite(netCharge, isoelectricPoint);
+    return { netCharge, isoelectricPoint, positiveResidues, negativeResidues };
+  },
+};
+
+export const CODON_FRAME_COUNT_SPEC: FormulaSpec = {
+  id: "codon-frame-count",
+  fields: [
+    { key: "sequence", defaultValue: "ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG", kind: "text" },
+    { key: "codon", defaultValue: "ATG", kind: "text" },
+  ],
+  outputs: [
+    { key: "codonMatches", format: "integer" },
+    { key: "totalCodons", format: "integer" },
+  ],
+  compute: (raw) => {
+    const seq = dnaText(raw, "sequence");
+    const codon = dnaText(raw, "codon");
+    if (codon.length !== 3) throw new Error("input");
+    if (seq.length % 3 !== 0) throw new Error("input");
+    let codonMatches = 0;
+    let totalCodons = 0;
+    for (let i = 0; i + 3 <= seq.length; i += 3) {
+      totalCodons += 1;
+      if (seq.slice(i, i + 3) === codon) codonMatches += 1;
+    }
+    return { codonMatches, totalCodons };
+  },
+};

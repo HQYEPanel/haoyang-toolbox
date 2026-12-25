@@ -236,3 +236,254 @@ export const MAGNITUDE_ENERGY_SPEC: FormulaSpec = {
     return { energyJ, tntTons };
   },
 };
+
+const GRAV = 6.6743e-11;
+
+export const BOUGUER_SLAB_SPEC: FormulaSpec = {
+  id: "bouguer-slab",
+  fields: [
+    { key: "densityKgM3", defaultValue: "2670" },
+    { key: "thicknessM", defaultValue: "100" },
+  ],
+  outputs: [{ key: "slabCorrectionMgal", unit: "mGal" }],
+  compute: (raw) => {
+    const densityKgM3 = inputNumber(raw, "densityKgM3");
+    const thicknessM = inputNumber(raw, "thicknessM");
+    requirePositive(densityKgM3, thicknessM);
+    // 无限大水平板重力校正：Δg = 2π·G·ρ·t（m/s² 换算为 mGal：×10⁵）
+    const slabCorrectionMgal = 2 * Math.PI * GRAV * densityKgM3 * thicknessM * 1e5;
+    ensureFinite(slabCorrectionMgal);
+    return { slabCorrectionMgal };
+  },
+};
+
+export const POROSITY_DENSITY_SPEC: FormulaSpec = {
+  id: "porosity-density",
+  fields: [
+    { key: "bulkDensity", defaultValue: "2.35" },
+    { key: "matrixDensity", defaultValue: "2.65" },
+  ],
+  outputs: [{ key: "porosityPercent", unit: "%" }],
+  compute: (raw) => {
+    const bulkDensity = inputNumber(raw, "bulkDensity");
+    const matrixDensity = inputNumber(raw, "matrixDensity");
+    requirePositive(bulkDensity, matrixDensity);
+    if (bulkDensity > matrixDensity) throw new Error("input");
+    // 密度孔隙度：φ = 1 − ρ_b/ρ_m
+    const porosityPercent = (1 - bulkDensity / matrixDensity) * 100;
+    ensureFinite(porosityPercent);
+    return { porosityPercent };
+  },
+};
+
+export const DARCY_VELOCITY_SPEC: FormulaSpec = {
+  id: "darcy-velocity",
+  fields: [
+    { key: "hydraulicConductivity", defaultValue: "1e-5" },
+    { key: "headDifference", defaultValue: "2" },
+    { key: "lengthM", defaultValue: "100" },
+    { key: "effectivePorosity", defaultValue: "0.2" },
+  ],
+  outputs: [
+    { key: "hydraulicGradient" },
+    { key: "darcyVelocityMs", unit: "m/s" },
+    { key: "seepageVelocityMs", unit: "m/s" },
+  ],
+  compute: (raw) => {
+    const k = inputNumber(raw, "hydraulicConductivity");
+    const headDifference = inputNumber(raw, "headDifference");
+    const lengthM = inputNumber(raw, "lengthM");
+    const effectivePorosity = inputNumber(raw, "effectivePorosity");
+    requirePositive(k, lengthM);
+    if (effectivePorosity <= 0 || effectivePorosity > 1) throw new Error("input");
+    // 达西定律：q = K·i，i = Δh/L；实际渗流速度 v = q/n_e
+    const hydraulicGradient = headDifference / lengthM;
+    const darcyVelocityMs = k * hydraulicGradient;
+    const seepageVelocityMs = darcyVelocityMs / effectivePorosity;
+    ensureFinite(hydraulicGradient, darcyVelocityMs, seepageVelocityMs);
+    return { hydraulicGradient, darcyVelocityMs, seepageVelocityMs };
+  },
+};
+
+export const SLOPE_FACTOR_SPEC: FormulaSpec = {
+  id: "slope-factor",
+  fields: [
+    { key: "cohesionKpa", defaultValue: "10" },
+    { key: "unitWeightKnM3", defaultValue: "18" },
+    { key: "depthM", defaultValue: "5" },
+    { key: "slopeAngleDeg", defaultValue: "30" },
+    { key: "frictionAngleDeg", defaultValue: "30" },
+  ],
+  outputs: [{ key: "factorOfSafety" }],
+  compute: (raw) => {
+    const cohesionKpa = inputNumber(raw, "cohesionKpa");
+    const unitWeightKnM3 = inputNumber(raw, "unitWeightKnM3");
+    const depthM = inputNumber(raw, "depthM");
+    const slopeAngleDeg = inputNumber(raw, "slopeAngleDeg");
+    const frictionAngleDeg = inputNumber(raw, "frictionAngleDeg");
+    requireNonNegative(cohesionKpa);
+    requirePositive(unitWeightKnM3, depthM);
+    if (slopeAngleDeg <= 0 || slopeAngleDeg >= 90) throw new Error("input");
+    if (frictionAngleDeg < 0 || frictionAngleDeg >= 90) throw new Error("input");
+    const beta = (slopeAngleDeg * Math.PI) / 180;
+    const phi = (frictionAngleDeg * Math.PI) / 180;
+    // 无限边坡（干燥、无地下水）：FS = c/(γ·z·sinβ·cosβ) + tanφ/tanβ
+    const cohesiveTerm = cohesionKpa / (unitWeightKnM3 * depthM * Math.sin(beta) * Math.cos(beta));
+    const frictionTerm = Math.tan(phi) / Math.tan(beta);
+    const factorOfSafety = cohesiveTerm + frictionTerm;
+    ensureFinite(factorOfSafety);
+    return { factorOfSafety };
+  },
+};
+
+export const HYDRAULIC_CONDUCTIVITY_SPEC: FormulaSpec = {
+  id: "hydraulic-conductivity",
+  fields: [
+    { key: "conductivityMs", defaultValue: "1e-5" },
+    { key: "thicknessM", defaultValue: "20" },
+  ],
+  outputs: [
+    { key: "transmissivityM2S", unit: "m²/s" },
+    { key: "transmissivityM2Day", unit: "m²/d" },
+  ],
+  compute: (raw) => {
+    const conductivityMs = inputNumber(raw, "conductivityMs");
+    const thicknessM = inputNumber(raw, "thicknessM");
+    requirePositive(conductivityMs, thicknessM);
+    // 导水系数 T = K·b
+    const transmissivityM2S = conductivityMs * thicknessM;
+    const transmissivityM2Day = transmissivityM2S * 86400;
+    ensureFinite(transmissivityM2S, transmissivityM2Day);
+    return { transmissivityM2S, transmissivityM2Day };
+  },
+};
+
+export const REFRACTION_DEPTH_SPEC: FormulaSpec = {
+  id: "refraction-depth",
+  fields: [
+    { key: "upperVelocity", defaultValue: "2" },
+    { key: "lowerVelocity", defaultValue: "4" },
+    { key: "interceptTimeMs", defaultValue: "200" },
+  ],
+  outputs: [
+    { key: "depthM", unit: "m" },
+    { key: "criticalAngleDeg", unit: "°" },
+  ],
+  compute: (raw) => {
+    const upperVelocity = inputNumber(raw, "upperVelocity");
+    const lowerVelocity = inputNumber(raw, "lowerVelocity");
+    const interceptTimeMs = inputNumber(raw, "interceptTimeMs");
+    requirePositive(upperVelocity, lowerVelocity);
+    requireNonNegative(interceptTimeMs);
+    if (upperVelocity >= lowerVelocity) throw new Error("input");
+    // 折射法：t_i = 2h·cosθ_c/v₁ → h = t_i·v₁/(2·cosθ_c)，θ_c = asin(v₁/v₂)
+    const sinCritical = upperVelocity / lowerVelocity;
+    const criticalAngleDeg = (Math.asin(sinCritical) * 180) / Math.PI;
+    const cosCritical = Math.sqrt(1 - sinCritical * sinCritical);
+    const depthM = ((interceptTimeMs / 1000) * upperVelocity * 1000) / (2 * cosCritical);
+    ensureFinite(depthM, criticalAngleDeg);
+    return { depthM, criticalAngleDeg };
+  },
+};
+
+export const PWAVE_VELOCITY_SPEC: FormulaSpec = {
+  id: "pwave-velocity",
+  fields: [
+    { key: "bulkModulusGpa", defaultValue: "45" },
+    { key: "shearModulusGpa", defaultValue: "30" },
+    { key: "densityKgM3", defaultValue: "2700" },
+  ],
+  outputs: [
+    { key: "vpMs", unit: "m/s" },
+    { key: "vsMs", unit: "m/s" },
+    { key: "poissonRatio" },
+  ],
+  compute: (raw) => {
+    const bulkModulusGpa = inputNumber(raw, "bulkModulusGpa");
+    const shearModulusGpa = inputNumber(raw, "shearModulusGpa");
+    const densityKgM3 = inputNumber(raw, "densityKgM3");
+    requirePositive(bulkModulusGpa, shearModulusGpa, densityKgM3);
+    const k = bulkModulusGpa * 1e9;
+    const g = shearModulusGpa * 1e9;
+    // 各向同性弹性体：V_p = √((K + 4G/3)/ρ)，V_s = √(G/ρ)，ν = (V_p² − 2V_s²)/(2(V_p² − V_s²))
+    const vpMs = Math.sqrt((k + (4 * g) / 3) / densityKgM3);
+    const vsMs = Math.sqrt(g / densityKgM3);
+    const vp2 = vpMs * vpMs;
+    const vs2 = vsMs * vsMs;
+    const poissonRatio = (vp2 - 2 * vs2) / (2 * (vp2 - vs2));
+    ensureFinite(vpMs, vsMs, poissonRatio);
+    return { vpMs, vsMs, poissonRatio };
+  },
+};
+
+export const GEOTHERM_TEMPERATURE_SPEC: FormulaSpec = {
+  id: "geotherm-temperature",
+  fields: [
+    { key: "surfaceTempC", defaultValue: "15" },
+    { key: "gradientCPerKm", defaultValue: "25" },
+    { key: "depthM", defaultValue: "2000" },
+  ],
+  outputs: [
+    { key: "temperatureC", unit: "°C" },
+    { key: "temperatureK", unit: "K" },
+  ],
+  compute: (raw) => {
+    const surfaceTempC = inputNumber(raw, "surfaceTempC");
+    const gradientCPerKm = inputNumber(raw, "gradientCPerKm");
+    const depthM = inputNumber(raw, "depthM");
+    requireNonNegative(depthM);
+    // 线性地温曲线：T(z) = T₀ + G·z
+    const temperatureC = surfaceTempC + (gradientCPerKm * depthM) / 1000;
+    const temperatureK = temperatureC + 273.15;
+    ensureFinite(temperatureC, temperatureK);
+    return { temperatureC, temperatureK };
+  },
+};
+
+export const KOZENY_PERMEABILITY_SPEC: FormulaSpec = {
+  id: "kozeny-permeability",
+  fields: [
+    { key: "grainDiameterMm", defaultValue: "0.2" },
+    { key: "porosity", defaultValue: "0.3" },
+  ],
+  outputs: [
+    { key: "permeabilityM2", unit: "m²" },
+    { key: "permeabilityDarcy", unit: "D" },
+  ],
+  compute: (raw) => {
+    const grainDiameterMm = inputNumber(raw, "grainDiameterMm");
+    const porosity = inputNumber(raw, "porosity");
+    requirePositive(grainDiameterMm);
+    if (porosity <= 0 || porosity >= 1) throw new Error("input");
+    // Kozeny-Carman：k = d²·φ³/[180(1 − φ)²]，1 D = 9.869233×10⁻¹³ m²
+    const d = grainDiameterMm * 1e-3;
+    const permeabilityM2 = (d * d * Math.pow(porosity, 3)) / (180 * Math.pow(1 - porosity, 2));
+    const permeabilityDarcy = permeabilityM2 / 9.869233e-13;
+    ensureFinite(permeabilityM2, permeabilityDarcy);
+    return { permeabilityM2, permeabilityDarcy };
+  },
+};
+
+export const SEISMIC_MOMENT_SPEC: FormulaSpec = {
+  id: "seismic-moment",
+  fields: [
+    { key: "shearModulusGpa", defaultValue: "30" },
+    { key: "areaKm2", defaultValue: "100" },
+    { key: "slipM", defaultValue: "2" },
+  ],
+  outputs: [
+    { key: "seismicMomentNm", unit: "N·m" },
+    { key: "momentMagnitude" },
+  ],
+  compute: (raw) => {
+    const shearModulusGpa = inputNumber(raw, "shearModulusGpa");
+    const areaKm2 = inputNumber(raw, "areaKm2");
+    const slipM = inputNumber(raw, "slipM");
+    requirePositive(shearModulusGpa, areaKm2, slipM);
+    // M₀ = μ·A·D；矩震级 M_w = (2/3)·(log₁₀M₀ − 9.1)（M₀ 单位 N·m）
+    const seismicMomentNm = shearModulusGpa * 1e9 * (areaKm2 * 1e6) * slipM;
+    const momentMagnitude = (2 / 3) * (Math.log10(seismicMomentNm) - 9.1);
+    ensureFinite(seismicMomentNm, momentMagnitude);
+    return { seismicMomentNm, momentMagnitude };
+  },
+};

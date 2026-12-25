@@ -189,3 +189,151 @@ export const DIFFUSION_LENGTH_SPEC: FormulaSpec = {
     return { lengthM, lengthUm };
   },
 };
+
+export const AVRAMI_FRACTION_SPEC: FormulaSpec = {
+  id: "avrami-fraction",
+  fields: [
+    { key: "rateConstant", defaultValue: "0.001" },
+    { key: "exponent", defaultValue: "2" },
+    { key: "timeS", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "fraction" },
+    { key: "percent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const rateConstant = inputNumber(raw, "rateConstant");
+    const exponent = inputNumber(raw, "exponent");
+    const timeS = inputNumber(raw, "timeS");
+    requireNonNegative(rateConstant);
+    requirePositive(exponent);
+    requireNonNegative(timeS);
+    // Avrami 相变动力学：X = 1 − exp(−K·tⁿ)
+    const exponentTerm = rateConstant * Math.pow(timeS, exponent);
+    if (!Number.isFinite(exponentTerm)) throw new Error("toolarge");
+    const fraction = 1 - Math.exp(-exponentTerm);
+    ensureFinite(fraction);
+    return { fraction, percent: fraction * 100 };
+  },
+};
+
+export const DRUDE_CONDUCTIVITY_SPEC: FormulaSpec = {
+  id: "drude-conductivity",
+  fields: [
+    { key: "carrierDensityM3", defaultValue: "1e28" },
+    { key: "relaxationTimeFs", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "conductivitySm", unit: "S/m" },
+    { key: "resistivityOhmM", unit: "Ω·m" },
+  ],
+  compute: (raw) => {
+    const carrierDensityM3 = inputNumber(raw, "carrierDensityM3");
+    const relaxationTimeFs = inputNumber(raw, "relaxationTimeFs");
+    requirePositive(carrierDensityM3, relaxationTimeFs);
+    // Drude 模型：σ = n·e²·τ/m_e（τ 由 fs 换算为 s）
+    const electronMass = 9.1093837e-31;
+    const electronCharge = 1.602176634e-19;
+    const tau = relaxationTimeFs * 1e-15;
+    const conductivitySm = (carrierDensityM3 * electronCharge * electronCharge * tau) / electronMass;
+    const resistivityOhmM = 1 / conductivitySm;
+    ensureFinite(conductivitySm, resistivityOhmM);
+    return { conductivitySm, resistivityOhmM };
+  },
+};
+
+export const HALL_CARRIER_DENSITY_SPEC: FormulaSpec = {
+  id: "hall-carrier-density",
+  fields: [
+    { key: "hallVoltageV", defaultValue: "0.001" },
+    { key: "thicknessM", defaultValue: "0.001" },
+    { key: "currentA", defaultValue: "0.001" },
+    { key: "bFieldT", defaultValue: "0.5" },
+  ],
+  outputs: [
+    { key: "hallCoefficient", unit: "m³/C" },
+    { key: "carrierDensityM3", unit: "m⁻³" },
+  ],
+  compute: (raw) => {
+    const hallVoltageV = inputNumber(raw, "hallVoltageV");
+    const thicknessM = inputNumber(raw, "thicknessM");
+    const currentA = inputNumber(raw, "currentA");
+    const bFieldT = inputNumber(raw, "bFieldT");
+    requirePositive(hallVoltageV, thicknessM, currentA, bFieldT);
+    // 霍尔系数 R_H = V_H·d/(I·B)；载流子浓度 n = 1/(q·R_H)（单载流子近似）
+    const hallCoefficient = (hallVoltageV * thicknessM) / (currentA * bFieldT);
+    const carrierDensityM3 = 1 / (1.602176634e-19 * hallCoefficient);
+    ensureFinite(hallCoefficient, carrierDensityM3);
+    return { hallCoefficient, carrierDensityM3 };
+  },
+};
+
+export const THERMAL_DIFFUSIVITY_SPEC: FormulaSpec = {
+  id: "thermal-diffusivity",
+  fields: [
+    { key: "conductivity", defaultValue: "50" },
+    { key: "density", defaultValue: "7800" },
+    { key: "specificHeat", defaultValue: "500" },
+  ],
+  outputs: [
+    { key: "diffusivityM2S", unit: "m²/s" },
+    { key: "diffusivityMm2S", unit: "mm²/s" },
+  ],
+  compute: (raw) => {
+    const conductivity = inputNumber(raw, "conductivity");
+    const density = inputNumber(raw, "density");
+    const specificHeat = inputNumber(raw, "specificHeat");
+    requirePositive(conductivity, density, specificHeat);
+    // 热扩散率 α = k/(ρ·c_p)
+    const diffusivityM2S = conductivity / (density * specificHeat);
+    const diffusivityMm2S = diffusivityM2S * 1e6;
+    ensureFinite(diffusivityM2S, diffusivityMm2S);
+    return { diffusivityM2S, diffusivityMm2S };
+  },
+};
+
+export const GRIFFITH_STRESS_SPEC: FormulaSpec = {
+  id: "griffith-stress",
+  fields: [
+    { key: "youngModulusGpa", defaultValue: "70" },
+    { key: "surfaceEnergyJm2", defaultValue: "1" },
+    { key: "flawSizeUm", defaultValue: "10" },
+  ],
+  outputs: [{ key: "fractureStressMpa", unit: "MPa" }],
+  compute: (raw) => {
+    const youngModulusGpa = inputNumber(raw, "youngModulusGpa");
+    const surfaceEnergyJm2 = inputNumber(raw, "surfaceEnergyJm2");
+    const flawSizeUm = inputNumber(raw, "flawSizeUm");
+    requirePositive(youngModulusGpa, surfaceEnergyJm2, flawSizeUm);
+    // Griffith 断裂应力：σ_f = √(2Eγ/(πa))，a 为裂纹半长
+    const fractureStressPa = Math.sqrt((2 * youngModulusGpa * 1e9 * surfaceEnergyJm2) / (Math.PI * flawSizeUm * 1e-6));
+    const fractureStressMpa = fractureStressPa / 1e6;
+    ensureFinite(fractureStressMpa);
+    return { fractureStressMpa };
+  },
+};
+
+export const RESOLVED_SHEAR_STRESS_SPEC: FormulaSpec = {
+  id: "resolved-shear-stress",
+  fields: [
+    { key: "sigmaMpa", defaultValue: "100" },
+    { key: "phiDeg", defaultValue: "30" },
+    { key: "lambdaDeg", defaultValue: "60" },
+  ],
+  outputs: [
+    { key: "schmidFactor" },
+    { key: "resolvedShearMpa", unit: "MPa" },
+  ],
+  compute: (raw) => {
+    const sigmaMpa = inputNumber(raw, "sigmaMpa");
+    const phiDeg = inputNumber(raw, "phiDeg");
+    const lambdaDeg = inputNumber(raw, "lambdaDeg");
+    requirePositive(sigmaMpa);
+    if (phiDeg <= 0 || phiDeg > 90 || lambdaDeg <= 0 || lambdaDeg > 90) throw new Error("input");
+    // Schmid 定律：τ = σ·cosφ·cosλ
+    const schmidFactor = Math.cos((phiDeg * Math.PI) / 180) * Math.cos((lambdaDeg * Math.PI) / 180);
+    const resolvedShearMpa = sigmaMpa * schmidFactor;
+    ensureFinite(schmidFactor, resolvedShearMpa);
+    return { schmidFactor, resolvedShearMpa };
+  },
+};

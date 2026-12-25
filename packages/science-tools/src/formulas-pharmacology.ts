@@ -324,3 +324,70 @@ export const PK_AVERAGE_CONCENTRATION_SPEC: FormulaSpec = {
     return { averageConcMgL, dosingRateMgPerH };
   },
 };
+
+export const PK_VSS_SPEC: FormulaSpec = {
+  id: "pk-vss",
+  fields: [
+    { key: "clearanceLPerH", defaultValue: "5" },
+    { key: "mrtH", defaultValue: "11.5416" },
+  ],
+  outputs: [{ key: "vssL", unit: "L" }],
+  compute: (raw) => {
+    const clearanceLPerH = inputNumber(raw, "clearanceLPerH");
+    const mrtH = inputNumber(raw, "mrtH");
+    requirePositive(clearanceLPerH, mrtH);
+    // 稳态分布容积 V_ss = CL·MRT
+    const vssL = clearanceLPerH * mrtH;
+    ensureFinite(vssL);
+    return { vssL };
+  },
+};
+
+export const PK_AUC_EXTRAPOLATED_SPEC: FormulaSpec = {
+  id: "pk-auc-extrapolated",
+  fields: [
+    { key: "aucObs", defaultValue: "80" },
+    { key: "lastConcentration", defaultValue: "2" },
+    { key: "halfLifeH", defaultValue: "8" },
+  ],
+  outputs: [
+    { key: "extrapolatedAuc", unit: "mg·h/L" },
+    { key: "tailAuc", unit: "mg·h/L" },
+    { key: "tailPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const aucObs = inputNumber(raw, "aucObs");
+    const lastConcentration = inputNumber(raw, "lastConcentration");
+    const halfLifeH = inputNumber(raw, "halfLifeH");
+    requirePositive(aucObs, lastConcentration, halfLifeH);
+    // 末端外推：AUC_0→∞ = AUC_0→t + C_last/k，k = ln2/t½
+    const k = Math.LN2 / halfLifeH;
+    const tailAuc = lastConcentration / k;
+    const extrapolatedAuc = aucObs + tailAuc;
+    const tailPercent = (tailAuc / extrapolatedAuc) * 100;
+    ensureFinite(extrapolatedAuc, tailAuc, tailPercent);
+    return { extrapolatedAuc, tailAuc, tailPercent };
+  },
+};
+
+export const PK_RELATIVE_BIOAVAILABILITY_SPEC: FormulaSpec = {
+  id: "pk-relative-bioavailability",
+  fields: [
+    { key: "aucTest", defaultValue: "80" },
+    { key: "doseTest", defaultValue: "100" },
+    { key: "aucRef", defaultValue: "100" },
+    { key: "doseRef", defaultValue: "100" },
+  ],
+  outputs: [{ key: "relativePercent", unit: "%" }],
+  compute: (raw) => {
+    const aucTest = inputNumber(raw, "aucTest");
+    const doseTest = inputNumber(raw, "doseTest");
+    const aucRef = inputNumber(raw, "aucRef");
+    const doseRef = inputNumber(raw, "doseRef");
+    requirePositive(aucTest, doseTest, aucRef, doseRef);
+    // 相对生物利用度：F_rel = (AUC_test·Dose_ref)/(AUC_ref·Dose_test) × 100%
+    const relativePercent = ((aucTest * doseRef) / (aucRef * doseTest)) * 100;
+    ensureFinite(relativePercent);
+    return { relativePercent };
+  },
+};

@@ -2,6 +2,28 @@
 
 （暂无）
 
+## [0.24.0] - 2026-12-25
+
+### 新增：批次 31 · 第四批 40 个数据驱动公式计算器
+
+- 沿用 `FormulaSpec` 框架，在既有 9 个公式模块中追加 40 个 spec（地质、农业各 +10 / +8，材料 +6，生物 +6，化工 +4，药代 +3，量子 +3）；`formula-specs.ts` 注册表由 112 个扩展到 **152 个**公式工具（科学计算 132 → 172），全部共用 `FormulaTool.vue`。
+- 新增 40 个工具：
+  - 地球与地质：布格板校正 `bouguer-slab`、岩石孔隙度（密度法）`porosity-density`、达西流速与渗流速度 `darcy-velocity`、无限边坡安全系数 `slope-factor`、含水层导水系数 `hydraulic-conductivity`、折射地震界面深度 `refraction-depth`、弹性波速度与泊松比 `pwave-velocity`、地温随深度估算 `geotherm-temperature`、Kozeny-Carman 渗透率估算 `kozeny-permeability`、地震矩与矩震级 `seismic-moment`。
+  - 农业与微气候：空气绝对湿度 `absolute-humidity`、种植密度换算 `plant-density`、播种量估算 `seed-rate`、复合肥用量与养分供给 `fertilizer-npk`、蒸发皿换算参考蒸散 `evaporation-pan`、土壤水分亏缺与灌水定额 `soil-water-deficit`、Q10 温度响应 `respiration-q10`、积温折算生育期天数 `gdd-stage-days`。
+  - 材料：Avrami 相变分数 `avrami-fraction`、Drude 自由电子电导率 `drude-conductivity`、霍尔效应载流子浓度 `hall-carrier-density`、热扩散率 `thermal-diffusivity`、Griffith 断裂应力 `griffith-stress`、Schmid 分切应力 `resolved-shear-stress`。
+  - 生物学：基因组组装 N50 `n50-contig`、限制酶位点查找 `restriction-site`、DNA 序列信息熵 `sequence-entropy`、Hardy-Weinberg 等位基因频率 `hardy-weinberg`、蛋白净电荷与等电点 `protein-charge`、阅读框内密码子计数 `codon-frame-count`。
+  - 化学工程：施密特数 `schmidt-number`、佩克莱数 `peclet-number`、Damköhler 数与 CSTR 转化率 `damkohler-number`、显热负荷计算 `sensible-heat`。
+  - 药代动力学：稳态分布容积 Vss `pk-vss`、AUC 末端外推 `pk-auc-extrapolated`、相对生物利用度 `pk-relative-bioavailability`。
+  - 量子物理：热德布罗意波长 `thermal-wavelength`、矩形势垒隧穿概率 `tunneling-transmission`、费米能与费米温度 `fermi-energy`。
+- 测试：新增 `science-formulas31.test.ts`（11 组用例），覆盖 40 个公式的默认值、边界与错误态；累计 630 用例 / 85 文件。
+- 词条：三语新增约 310 条（zh-CN 5603 → 5913）；蛋白净电荷采用常用近似 pKa（N 端 7.5、C 端 3.55，H 归入碱性残基），等电点在 pH 0–14 上二分求解。
+
+### 验证
+
+- `pnpm verify` 全绿（**507 工具 / 5913 条 zh-CN 文案 / 630 用例 / 85 文件**）。
+- E2E：`e2e_batch31.mjs` **9/9 通过**（首页 507 卡、科学计算 172 个、40 个新工具默认输出与标签、15 组代表值精确匹配、边坡 / 复合肥 / 限制酶 / 蛋白电荷 / 热波长交互与错误态）；批次 29、30 回归通过。
+- CI / Deploy Web / Desktop Build 全绿，线上 hash 与本地一致；版本号同步为 0.24.0。
+
 ## [0.23.0] - 2026-12-25
 
 ### 新增：批次 30 · 第三批 40 个数据驱动公式计算器

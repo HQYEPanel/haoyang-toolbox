@@ -326,3 +326,94 @@ export const MIXING_STREAMS_SPEC: FormulaSpec = {
     return { totalFlow, mixedFraction, mixedTempC };
   },
 };
+
+export const SCHMIDT_NUMBER_SPEC: FormulaSpec = {
+  id: "schmidt-number",
+  fields: [
+    { key: "dynamicViscosityPaS", defaultValue: "0.001" },
+    { key: "densityKgM3", defaultValue: "1000" },
+    { key: "massDiffusivityM2S", defaultValue: "1e-9" },
+  ],
+  outputs: [{ key: "schmidt" }],
+  compute: (raw) => {
+    const dynamicViscosityPaS = inputNumber(raw, "dynamicViscosityPaS");
+    const densityKgM3 = inputNumber(raw, "densityKgM3");
+    const massDiffusivityM2S = inputNumber(raw, "massDiffusivityM2S");
+    requirePositive(dynamicViscosityPaS, densityKgM3, massDiffusivityM2S);
+    // 施密特数 Sc = μ/(ρ·D)
+    const schmidt = dynamicViscosityPaS / (densityKgM3 * massDiffusivityM2S);
+    ensureFinite(schmidt);
+    return { schmidt };
+  },
+};
+
+export const PECLET_NUMBER_SPEC: FormulaSpec = {
+  id: "peclet-number",
+  fields: [
+    { key: "velocityMs", defaultValue: "0.001" },
+    { key: "lengthM", defaultValue: "0.01" },
+    { key: "diffusivityM2S", defaultValue: "1e-9" },
+  ],
+  outputs: [{ key: "peclet" }],
+  compute: (raw) => {
+    const velocityMs = inputNumber(raw, "velocityMs");
+    const lengthM = inputNumber(raw, "lengthM");
+    const diffusivityM2S = inputNumber(raw, "diffusivityM2S");
+    requireNonNegative(velocityMs);
+    requirePositive(lengthM, diffusivityM2S);
+    // 佩克莱数 Pe = v·L/D（对流与扩散之比）
+    const peclet = (velocityMs * lengthM) / diffusivityM2S;
+    ensureFinite(peclet);
+    return { peclet };
+  },
+};
+
+export const DAMKOHLER_NUMBER_SPEC: FormulaSpec = {
+  id: "damkohler-number",
+  fields: [
+    { key: "rateConstant", defaultValue: "0.5" },
+    { key: "reactorVolumeL", defaultValue: "1000" },
+    { key: "flowLPerH", defaultValue: "100" },
+  ],
+  outputs: [
+    { key: "damkohler" },
+    { key: "conversionPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const rateConstant = inputNumber(raw, "rateConstant");
+    const reactorVolumeL = inputNumber(raw, "reactorVolumeL");
+    const flowLPerH = inputNumber(raw, "flowLPerH");
+    requireNonNegative(rateConstant);
+    requirePositive(reactorVolumeL, flowLPerH);
+    // 连续搅拌釜（CSTR）一级反应：Da = k·V/Q，转化率 X = Da/(1 + Da)
+    const damkohler = (rateConstant * reactorVolumeL) / flowLPerH;
+    const conversionPercent = (damkohler / (1 + damkohler)) * 100;
+    ensureFinite(damkohler, conversionPercent);
+    return { damkohler, conversionPercent };
+  },
+};
+
+export const SENSIBLE_HEAT_SPEC: FormulaSpec = {
+  id: "sensible-heat",
+  fields: [
+    { key: "massFlowKgPerH", defaultValue: "1000" },
+    { key: "specificHeatKjKgK", defaultValue: "4.18" },
+    { key: "deltaTK", defaultValue: "20" },
+  ],
+  outputs: [
+    { key: "dutyKw", unit: "kW" },
+    { key: "dutyKjPerH", unit: "kJ/h" },
+  ],
+  compute: (raw) => {
+    const massFlowKgPerH = inputNumber(raw, "massFlowKgPerH");
+    const specificHeatKjKgK = inputNumber(raw, "specificHeatKjKgK");
+    const deltaTK = inputNumber(raw, "deltaTK");
+    requireNonNegative(massFlowKgPerH);
+    requirePositive(specificHeatKjKgK);
+    // 显热负荷：Q = ṁ·c_p·ΔT（ΔT 为负表示放热）
+    const dutyKjPerH = massFlowKgPerH * specificHeatKjKgK * deltaTK;
+    const dutyKw = dutyKjPerH / 3600;
+    ensureFinite(dutyKjPerH, dutyKw);
+    return { dutyKw, dutyKjPerH };
+  },
+};
