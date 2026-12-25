@@ -84,5 +84,9 @@
   },
   "desktop": {
     "netNote": "Desktop app: requests go through the native network stack and bypass browser CORS and mixed-content limits, so any http or https URL can be probed directly."
+  },
+  "formula": {
+    "errInput": "Enter valid numeric values.",
+    "errToolarge": "The result is out of range. Check your inputs."
   }
 }

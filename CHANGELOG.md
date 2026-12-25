@@ -2,6 +2,29 @@
 
 （暂无）
 
+## [0.21.0] - 2026-12-25
+
+### 新增：批次 28 · 数据驱动公式计算器框架与 30 个科学计算工具
+
+- 公式框架：`packages/science-tools/src/formula-core.ts` 定义 `FormulaSpec` / `FormulaField` / `FormulaOutput` 与统一输入解析、有限性校验；`formula-specs.ts` 按 id 注册 30 个 spec；`apps/web/src/tools/FormulaTool.vue` 按路由 id 动态渲染字段与结果，30 个工具共用同一组件，新增公式只需写 spec 与三语词条。
+- 新增 8 组公式模块：`formulas-aerospace.ts`、`formulas-biochem.ts`、`formulas-biology.ts`、`formulas-chemical.ts`、`formulas-microbiology.ts`、`formulas-pharmacology.ts`、`formulas-mechanics.ts`、`formulas-quantum.ts`；`science-formulas.test.ts` 含 9 组测试用例，覆盖默认值、边界与错误态。
+- 新增 30 个工具（科学计算 20 → 50）：
+  - 航空航天：圆轨道与逃逸速度 `escape-speed`、轨道周期 `orbital-period`、火箭速度增量 `rocket-delta-v`、椭圆轨道瞬时速度 `vis-viva`。
+  - 生物化学：自由能与平衡常数 `gibbs-equilibrium`、Hill 配体结合 `hill-binding`、稀溶液渗透压 `osmotic-pressure`。
+  - 生物与测序：Phred 质量与错误率 `phred-error`、汉明距离 `hamming-distance`、测序深度与总碱基 `sequencing-coverage`、核苷酸组成统计 `nucleotide-count`。
+  - 化学工程：对数平均温差 LMTD `lmtd`、理想气体状态换算 `ideal-gas-state`、泵轴功率 `pump-power`、一级反应转化率（CSTR / PFR）`cstr-pfr-conversion`。
+  - 微生物：热灭活 D/z 模型 `thermal-inactivation`、微生物对数减少 `log-reduction`、Monod 底物限制生长 `monod-growth`。
+  - 药代动力学：静脉推注浓度时程 `pk-bolus-decay`、负荷量与维持剂量 `pk-loading-maintenance`、多次给药蓄积与达稳态时间 `pk-accumulation`、受体占有率与 Emax 效应 `pk-receptor-occupancy`。
+  - 机械工程：圆截面惯性矩与扭转剪应力 `circular-section`、弹簧串并联刚度 `spring-combination`、带传动欧拉公式 `belt-capstan`、飞轮储能 `flywheel-energy`。
+  - 量子与原子：光子能量与频率 `photon-energy`、德布罗意波长 `debroglie-wavelength`、氢样能级与跃迁波长 `hydrogen-energy`、无限深势阱能级 `particle-box-energy`。
+- 工程整理：移除 `apps/web/package.json` 中重复的 `@haoyang/science-tools` 依赖行；LMTD 改用对数相减，避免两端温差量级悬殊时比值溢出得到错误结果；公式结果与单位之间增加间距并弱化单位样式。
+
+### 验证
+
+- `pnpm verify` 全绿（**385 工具 / 4982 条 zh-CN 文案 / 597 用例 / 82 文件**）；`common.formula.errInput / errToolarge` 三语文案同步。
+- E2E：`e2e_batch28.mjs` **9/9 通过**（首页 385 卡、科学计算 50 个、30 个公式工具默认输出、代表值精确匹配、输入更新/错误态/文本字段）；批次 24–27 回归通过。
+- CI / Deploy Web / Desktop Build 全绿，线上 hash 与本地一致；版本号同步为 0.21.0。
+
 ## [0.20.1] - 2026-12-25
 
 ### 审计修复：第二十轮（批次 27 代码）

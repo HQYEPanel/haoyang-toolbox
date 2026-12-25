@@ -5553,5 +5553,425 @@
     "varLabel": "Variance",
     "errInput": "Enter valid parameters: counts must be integers within the allowed range, probability between 0 and 1, and λ not above 1000000.",
     "note": "Binomial: P(X=k) = C(n,k)·p^k·(1−p)^(n−k), mean np, variance np(1−p). Poisson: P(X=k) = e^(−λ)·λ^k/k!, mean and variance both λ. Uses log-gamma and recurrence summation to avoid overflow at large parameters."
+  },
+  "escape-speed": {
+    "name": "Circular Orbit & Escape Speed",
+    "description": "Compute circular orbit speed and escape speed from the gravitational parameter and orbital radius.",
+    "hint": "v = √(μ/r) for a circular orbit, v_esc = √(2μ/r) for escape; μ is the gravitational parameter (Earth ≈ 398600.44 km³/s²).",
+    "fields": {
+      "mu": "Gravitational parameter μ (km³/s²)",
+      "radius": "Orbital radius r (km)"
+    },
+    "outputs": {
+      "vCirc": "Circular orbit speed",
+      "vEsc": "Escape speed"
+    }
+  },
+  "orbital-period": {
+    "name": "Orbital Period",
+    "description": "Compute orbital period and revolutions per day from the gravitational parameter and semi-major axis.",
+    "hint": "Kepler's third law T = 2π√(a³/μ); works for circular orbits or the semi-major axis of an ellipse.",
+    "fields": {
+      "mu": "Gravitational parameter μ (km³/s²)",
+      "semiMajor": "Semi-major axis a (km)"
+    },
+    "outputs": {
+      "periodH": "Orbital period",
+      "revPerDay": "Revolutions per day"
+    }
+  },
+  "rocket-delta-v": {
+    "name": "Rocket Delta-v",
+    "description": "Compute exhaust velocity, mass ratio and ideal delta-v from specific impulse, initial mass and final mass.",
+    "hint": "Δv = Isp·g₀·ln(m₀/m₁) with g₀ = 9.80665 m/s²; ideal single-stage rocket ignoring drag and gravity losses.",
+    "fields": {
+      "isp": "Specific impulse Isp (s)",
+      "m0": "Initial mass m₀ (kg)",
+      "mf": "Final mass m₁ (kg)"
+    },
+    "outputs": {
+      "exhaustVelocity": "Exhaust velocity",
+      "massRatio": "Mass ratio m₀/m₁",
+      "deltaVKmS": "Delta-v Δv"
+    }
+  },
+  "vis-viva": {
+    "name": "Vis-viva Orbital Speed",
+    "description": "Compute instantaneous orbital speed and specific orbital energy from gravitational parameter, current radius and semi-major axis.",
+    "hint": "v = √(μ·(2/r − 1/a)) and specific orbital energy ε = −μ/(2a); requires r < 2a for a real solution.",
+    "fields": {
+      "mu": "Gravitational parameter μ (km³/s²)",
+      "radius": "Current radius r (km)",
+      "semiMajor": "Semi-major axis a (km)"
+    },
+    "outputs": {
+      "speedKmS": "Instantaneous speed",
+      "specificEnergy": "Specific orbital energy"
+    }
+  },
+  "gibbs-equilibrium": {
+    "name": "Gibbs Energy & Equilibrium Constant",
+    "description": "Compute the equilibrium constant from the standard Gibbs free energy change and temperature.",
+    "hint": "ΔG° = −RT·ln K, so K = exp(−ΔG°/(RT)) with R = 8.314462618 J/(mol·K); ΔG° in kJ/mol, standard-state estimate.",
+    "fields": {
+      "deltaG": "Standard Gibbs energy ΔG° (kJ/mol)",
+      "tempK": "Temperature T (K)"
+    },
+    "outputs": {
+      "k": "Equilibrium constant K"
+    }
+  },
+  "hill-binding": {
+    "name": "Hill Ligand Binding",
+    "description": "Compute bound ligand and fractional occupancy from maximum binding, dissociation constant, Hill coefficient and ligand concentration.",
+    "hint": "θ = [L]ⁿ/(Kdⁿ + [L]ⁿ) and bound = Bmax·θ; n > 1 indicates positive cooperativity, n = 1 reduces to one-site binding.",
+    "fields": {
+      "bmax": "Maximum binding Bmax (nmol/L)",
+      "kd": "Dissociation constant Kd (nmol/L)",
+      "hill": "Hill coefficient n",
+      "ligand": "Ligand concentration [L] (nmol/L)"
+    },
+    "outputs": {
+      "bound": "Bound ligand",
+      "occupancyPercent": "Occupancy"
+    }
+  },
+  "osmotic-pressure": {
+    "name": "Dilute Solution Osmotic Pressure",
+    "description": "Compute osmotic pressure from the van't Hoff factor, molar concentration and temperature.",
+    "hint": "π = i·c·R·T with R = 8.314462618 kPa·L/(mol·K); ideal dilute solutions, real electrolytes may need correction.",
+    "fields": {
+      "i": "van't Hoff factor i",
+      "molarity": "Molar concentration c (mol/L)",
+      "tempK": "Temperature T (K)"
+    },
+    "outputs": {
+      "kpa": "Osmotic pressure",
+      "atm": "Osmotic pressure (atm)"
+    }
+  },
+  "phred-error": {
+    "name": "Phred Quality & Error Probability",
+    "description": "Convert a Phred quality score to base-call error probability and accuracy.",
+    "hint": "Q = −10·log₁₀(P_error), so P_error = 10^(−Q/10) and accuracy = (1 − P_error)×100%; Q30 means 0.1% error.",
+    "fields": {
+      "q": "Phred quality score Q"
+    },
+    "outputs": {
+      "errorProb": "Error probability",
+      "accuracyPercent": "Accuracy"
+    }
+  },
+  "hamming-distance": {
+    "name": "Hamming Distance",
+    "description": "Compare two equal-length sequences and report the number of differing positions and percent identity.",
+    "hint": "Character-by-character comparison for equal-length sequences or strings; case-sensitive; different lengths raise an error.",
+    "fields": {
+      "a": "Sequence A",
+      "b": "Sequence B"
+    },
+    "outputs": {
+      "distance": "Hamming distance",
+      "identityPercent": "Identity"
+    }
+  },
+  "sequencing-coverage": {
+    "name": "Sequencing Depth & Coverage",
+    "description": "Estimate mean sequencing depth and total bases from read count, read length and genome size.",
+    "hint": "Mean depth = reads × read length / genome size; total bases are shown in Mb; ignores duplicates and mapping bias.",
+    "fields": {
+      "reads": "Read count",
+      "readLength": "Read length (bp)",
+      "genomeSize": "Genome size (bp)"
+    },
+    "outputs": {
+      "depth": "Mean sequencing depth",
+      "totalMb": "Total bases"
+    }
+  },
+  "nucleotide-count": {
+    "name": "Nucleotide Composition",
+    "description": "Count A, T, G and C proportions plus GC content for a nucleic acid sequence.",
+    "hint": "Whitespace and digits are ignored; U is treated as T; only A, T, G, C (or U) are accepted.",
+    "fields": {
+      "sequence": "Nucleic acid sequence (5'→3')"
+    },
+    "outputs": {
+      "aPercent": "A content",
+      "tPercent": "T content",
+      "gPercent": "G content",
+      "cPercent": "C content",
+      "gcPercent": "GC content"
+    }
+  },
+  "lmtd": {
+    "name": "Log Mean Temperature Difference (LMTD)",
+    "description": "Compute counter-flow LMTD from hot and cold stream inlet and outlet temperatures.",
+    "hint": "LMTD = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂) with ΔT₁ = T_hot,in − T_cold,out and ΔT₂ = T_hot,out − T_cold,in; both end differences must be positive.",
+    "fields": {
+      "hotIn": "Hot inlet T_hot,in (°C)",
+      "hotOut": "Hot outlet T_hot,out (°C)",
+      "coldIn": "Cold inlet T_cold,in (°C)",
+      "coldOut": "Cold outlet T_cold,out (°C)"
+    },
+    "outputs": {
+      "lmtd": "Log mean temperature difference"
+    }
+  },
+  "ideal-gas-state": {
+    "name": "Ideal Gas State",
+    "description": "Calculate amount of substance from pressure, volume and temperature using PV = nRT.",
+    "hint": "PV = nRT with R = 8.314462618 kPa·L/(mol·K); pressure in kPa, volume in L, temperature in K.",
+    "fields": {
+      "pressure": "Pressure P (kPa)",
+      "volume": "Volume V (L)",
+      "tempK": "Temperature T (K)"
+    },
+    "outputs": {
+      "moles": "Amount of substance n"
+    }
+  },
+  "pump-power": {
+    "name": "Pump Shaft Power",
+    "description": "Compute hydraulic power and shaft power from liquid density, flow rate, head and pump efficiency.",
+    "hint": "Hydraulic power P_h = ρ·g·Q·H and shaft power P = P_h/η with g = 9.80665 m/s²; flow in m³/h, efficiency as a fraction 0–1.",
+    "fields": {
+      "density": "Liquid density ρ (kg/m³)",
+      "flow": "Flow rate Q (m³/h)",
+      "head": "Pump head H (m)",
+      "efficiency": "Pump efficiency η (0–1)"
+    },
+    "outputs": {
+      "hydraulicKw": "Hydraulic power",
+      "shaftKw": "Shaft power"
+    }
+  },
+  "cstr-pfr-conversion": {
+    "name": "First-order Conversion (CSTR / PFR)",
+    "description": "Compute CSTR and PFR conversion for a first-order reaction from rate constant and residence time.",
+    "hint": "CSTR: X = kτ/(1 + kτ); PFR: X = 1 − e^(−kτ); isothermal, constant-volume first-order reaction with consistent time units.",
+    "fields": {
+      "k": "Rate constant k (per hour etc.)",
+      "tau": "Residence time τ (matching k)"
+    },
+    "outputs": {
+      "cstrPercent": "CSTR conversion",
+      "pfrPercent": "PFR conversion"
+    }
+  },
+  "thermal-inactivation": {
+    "name": "Thermal Inactivation D/z Model",
+    "description": "Compute the D value at temperature, log reduction and survival from reference D value, z value and treatment temperature.",
+    "hint": "D = D_ref·10^((T_ref − T)/z), log reduction = t/D and survival = 10^(−log reduction)×100%; first-order inactivation at constant temperature.",
+    "fields": {
+      "dRef": "Reference D value D_ref (min)",
+      "tRef": "Reference temperature T_ref (°C)",
+      "temp": "Treatment temperature T (°C)",
+      "z": "z value (°C)",
+      "time": "Treatment time t (min)"
+    },
+    "outputs": {
+      "dValue": "D value at treatment temperature",
+      "logReduction": "Log reduction",
+      "survivalPercent": "Survival"
+    }
+  },
+  "log-reduction": {
+    "name": "Microbial Log Reduction",
+    "description": "Compute log reduction and percent removal from initial and remaining microbial counts.",
+    "hint": "Log reduction = log₁₀(N₀/N) and removal = (1 − N/N₀)×100%; requires N₀ ≥ N > 0.",
+    "fields": {
+      "n0": "Initial count N₀",
+      "n": "Remaining count N"
+    },
+    "outputs": {
+      "logReduction": "Log reduction",
+      "reductionPercent": "Removal"
+    }
+  },
+  "monod-growth": {
+    "name": "Monod Substrate-limited Growth",
+    "description": "Compute specific growth rate and doubling time from maximum specific growth rate, substrate concentration and half-saturation constant.",
+    "hint": "μ = μ_max·S/(K_s + S) and doubling time t_d = ln2/μ; single limiting substrate without inhibition.",
+    "fields": {
+      "muMax": "Maximum specific growth rate μ_max (h⁻¹)",
+      "substrate": "Substrate concentration S (mg/L)",
+      "ks": "Half-saturation constant K_s (mg/L)"
+    },
+    "outputs": {
+      "mu": "Specific growth rate μ",
+      "doublingH": "Doubling time"
+    }
+  },
+  "pk-bolus-decay": {
+    "name": "IV Bolus Concentration Profile",
+    "description": "Compute initial and time-t plasma concentration from dose, volume of distribution, half-life and time.",
+    "hint": "C₀ = dose/Vd, k = ln2/t½ and C(t) = C₀·e^(−kt); one-compartment linear elimination after an IV bolus.",
+    "fields": {
+      "dose": "Dose (mg)",
+      "vd": "Volume of distribution Vd (L)",
+      "halfLife": "Half-life t½ (h)",
+      "time": "Time t (h)"
+    },
+    "outputs": {
+      "c0": "Initial concentration C₀",
+      "concentration": "Concentration at t"
+    }
+  },
+  "pk-loading-maintenance": {
+    "name": "Loading & Maintenance Dose",
+    "description": "Compute loading and maintenance doses from volume of distribution, target concentration, clearance, dosing interval and bioavailability.",
+    "hint": "Loading dose = Css·Vd/F and maintenance dose = Css·CL·τ/F; F is bioavailability (0–1); one-compartment linear kinetics.",
+    "fields": {
+      "vd": "Volume of distribution Vd (L)",
+      "css": "Target concentration Css (mg/L)",
+      "clearance": "Clearance CL (L/h)",
+      "tau": "Dosing interval τ (h)",
+      "bioavailability": "Bioavailability F (0–1)"
+    },
+    "outputs": {
+      "loadingDose": "Loading dose",
+      "maintenanceDose": "Maintenance dose"
+    }
+  },
+  "pk-accumulation": {
+    "name": "Multiple-dose Accumulation",
+    "description": "Compute accumulation ratio, trough-to-peak ratio and time to reach 95% steady state from half-life and dosing interval.",
+    "hint": "R = 1/(1 − e^(−kτ)), trough/peak = e^(−kτ) and time to 95% steady state = −ln(0.05)/k; equal doses at a fixed interval.",
+    "fields": {
+      "halfLife": "Half-life t½ (h)",
+      "tau": "Dosing interval τ (h)"
+    },
+    "outputs": {
+      "accumulationRatio": "Accumulation ratio R",
+      "troughPeakRatio": "Trough-to-peak ratio",
+      "timeTo95": "Time to 95% steady state"
+    }
+  },
+  "pk-receptor-occupancy": {
+    "name": "Receptor Occupancy & Emax Effect",
+    "description": "Compute receptor occupancy and Emax effect from drug concentration, dissociation constant, maximum effect and EC50.",
+    "hint": "Occupancy = C/(C + K_D)×100% and effect E = Emax·C/(EC50 + C); reversible single-site binding without cooperativity.",
+    "fields": {
+      "concentration": "Drug concentration C (nM)",
+      "kd": "Dissociation constant K_D (nM)",
+      "emax": "Maximum effect Emax (%)",
+      "ec50": "Half-maximal concentration EC50 (nM)"
+    },
+    "outputs": {
+      "occupancyPercent": "Receptor occupancy",
+      "effect": "Effect E"
+    }
+  },
+  "circular-section": {
+    "name": "Circular Section Inertia & Torsion",
+    "description": "Compute second moment, polar moment and maximum torsional shear stress for a solid circular shaft.",
+    "hint": "I = πd⁴/64, J = πd⁴/32 and τ_max = T·(d/2)/J; diameter in mm, torque in N·m, stress in MPa.",
+    "fields": {
+      "diameter": "Diameter d (mm)",
+      "torque": "Torque T (N·m)"
+    },
+    "outputs": {
+      "inertiaMm4": "Second moment I",
+      "polarMm4": "Polar moment J",
+      "torsionStressMpa": "Maximum torsional shear stress τ"
+    }
+  },
+  "spring-combination": {
+    "name": "Springs in Series & Parallel",
+    "description": "Compute equivalent stiffness in series and parallel plus total parallel force from two spring rates and displacement.",
+    "hint": "Series k = k₁k₂/(k₁+k₂), parallel k = k₁+k₂ and parallel force F = k_parallel·x; linear massless springs.",
+    "fields": {
+      "k1": "Spring rate k₁ (N/mm)",
+      "k2": "Spring rate k₂ (N/mm)",
+      "displacement": "Displacement x (mm)"
+    },
+    "outputs": {
+      "kSeries": "Series stiffness",
+      "kParallel": "Parallel stiffness",
+      "forceParallel": "Parallel total force F"
+    }
+  },
+  "belt-capstan": {
+    "name": "Belt Capstan Equation",
+    "description": "Compute slack-side tension and tension ratio from tight-side tension, friction coefficient and wrap angle.",
+    "hint": "T₂ = T₁·e^(μθ) with θ in radians; flexible belt without centrifugal effects.",
+    "fields": {
+      "t1": "Tight-side tension T₁ (N)",
+      "mu": "Friction coefficient μ",
+      "wrapDeg": "Wrap angle θ (°)"
+    },
+    "outputs": {
+      "t2": "Slack-side tension T₂",
+      "ratio": "Tension ratio e^(μθ)"
+    }
+  },
+  "flywheel-energy": {
+    "name": "Flywheel Energy Storage",
+    "description": "Compute moment of inertia, kinetic energy and Wh storage for a solid disc flywheel from mass, radius and speed.",
+    "hint": "I = ½mr², ω = 2πn/60 and E = ½Iω²; uniform solid disc, ignoring rim geometry and bearing losses.",
+    "fields": {
+      "mass": "Flywheel mass m (kg)",
+      "radius": "Radius r (m)",
+      "rpm": "Rotational speed n (rpm)"
+    },
+    "outputs": {
+      "inertia": "Moment of inertia I",
+      "energyJ": "Kinetic energy",
+      "energyWh": "Energy storage"
+    }
+  },
+  "photon-energy": {
+    "name": "Photon Energy & Frequency",
+    "description": "Compute photon energy in eV and frequency in THz from wavelength.",
+    "hint": "E = hc/λ with hc ≈ 1239.841984 eV·nm and f = c/λ; wavelength in nm.",
+    "fields": {
+      "wavelength": "Wavelength λ (nm)"
+    },
+    "outputs": {
+      "energyEv": "Photon energy",
+      "frequencyThz": "Frequency"
+    }
+  },
+  "debroglie-wavelength": {
+    "name": "de Broglie Wavelength",
+    "description": "Compute de Broglie wavelength from particle mass and velocity.",
+    "hint": "λ = h/(mv) with h = 6.62607015×10⁻³⁴ J·s; defaults use electron mass and 10⁶ m/s.",
+    "fields": {
+      "mass": "Particle mass m (kg)",
+      "velocity": "Velocity v (m/s)"
+    },
+    "outputs": {
+      "wavelengthNm": "de Broglie wavelength",
+      "wavelengthA": "Wavelength in angstrom"
+    }
+  },
+  "hydrogen-energy": {
+    "name": "Hydrogen-like Energy & Transition",
+    "description": "Compute hydrogen-like energy level and emission wavelength from nuclear charge and two principal quantum numbers.",
+    "hint": "E_n = −13.605693·Z²/n² eV and 1/λ = R_H·Z²·(1/n₁² − 1/n₂²) with R_H = 1.09677583×10⁷ m⁻¹; requires n₂ > n₁ ≥ 1; single-electron approximation.",
+    "fields": {
+      "z": "Nuclear charge Z",
+      "n1": "Lower principal quantum number n₁",
+      "n2": "Upper principal quantum number n₂"
+    },
+    "outputs": {
+      "energyEv": "Energy E_n₁",
+      "wavelengthNm": "Transition wavelength λ"
+    }
+  },
+  "particle-box-energy": {
+    "name": "Particle in a Box Energy",
+    "description": "Compute 1D infinite potential well energy levels from quantum number, well width and particle mass.",
+    "hint": "E_n = n²h²/(8mL²) for positive integer n; defaults use an electron and a 1 nm well.",
+    "fields": {
+      "n": "Quantum number n",
+      "lengthNm": "Well width L (nm)",
+      "mass": "Particle mass m (kg)"
+    },
+    "outputs": {
+      "energyEv": "Energy level",
+      "energyJ": "Energy level in joules"
+    }
   }
 }

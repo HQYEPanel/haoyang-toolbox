@@ -5553,5 +5553,425 @@
     "varLabel": "方差",
     "errInput": "請輸入有效參數：次數須爲規定範圍內的整數，機率在 0 與 1 之間，λ 不大於 1000000。",
     "note": "二項分布：P(X=k) = C(n,k)·p^k·(1−p)^(n−k)，均值 np、方差 np(1−p)；泊松分布：P(X=k) = e^(−λ)·λ^k/k!，均值與方差均爲 λ。用對數伽馬與遞推求和，避免大參數溢出。"
+  },
+  "escape-speed": {
+    "name": "圓軌道與逃逸速度",
+    "description": "由中心天體引力參數與軌道半徑計算圓軌道速度與逃逸速度。",
+    "hint": "圓軌道速度 v = √(μ/r)，逃逸速度 v_esc = √(2μ/r)；μ 爲天體引力參數（地球約 398600.44 km³/s²）。",
+    "fields": {
+      "mu": "引力參數 μ（km³/s²）",
+      "radius": "軌道半徑 r（km）"
+    },
+    "outputs": {
+      "vCirc": "圓軌道速度",
+      "vEsc": "逃逸速度"
+    }
+  },
+  "orbital-period": {
+    "name": "軌道周期",
+    "description": "由中心天體引力參數與半長軸計算軌道周期與每日繞行圈數。",
+    "hint": "開普勒第三定律 T = 2π√(a³/μ)；適用於圓軌道或橢圓軌道半長軸，輸出小時與每日圈數。",
+    "fields": {
+      "mu": "引力參數 μ（km³/s²）",
+      "semiMajor": "軌道半長軸 a（km）"
+    },
+    "outputs": {
+      "periodH": "軌道周期",
+      "revPerDay": "每日繞行圈數"
+    }
+  },
+  "rocket-delta-v": {
+    "name": "火箭速度增量",
+    "description": "由比衝、初始質量與末質量按齊奧爾科夫斯基公式計算排氣速度、質量比與理想速度增量。",
+    "hint": "Δv = Isp·g₀·ln(m₀/m₁)，g₀ = 9.80665 m/s²；適用於單級理想火箭，忽略空氣阻力與重力損失。",
+    "fields": {
+      "isp": "比衝 Isp（s）",
+      "m0": "初始質量 m₀（kg）",
+      "mf": "末質量 m₁（kg）"
+    },
+    "outputs": {
+      "exhaustVelocity": "排氣速度",
+      "massRatio": "質量比 m₀/m₁",
+      "deltaVKmS": "速度增量 Δv"
+    }
+  },
+  "vis-viva": {
+    "name": "橢圓軌道瞬時速度",
+    "description": "由引力參數、當前位置半徑與軌道半長軸，用活力公式計算瞬時速度與比軌道能。",
+    "hint": "活力公式 v = √(μ·(2/r − 1/a))，比軌道能 ε = −μ/(2a)；需滿足 r 小於 2a 才有實數解。",
+    "fields": {
+      "mu": "引力參數 μ（km³/s²）",
+      "radius": "當前位置半徑 r（km）",
+      "semiMajor": "軌道半長軸 a（km）"
+    },
+    "outputs": {
+      "speedKmS": "瞬時速度",
+      "specificEnergy": "比軌道能"
+    }
+  },
+  "gibbs-equilibrium": {
+    "name": "自由能與平衡常數",
+    "description": "由標準反應吉布斯自由能與熱力學溫度計算平衡常數 K。",
+    "hint": "ΔG° = −RT·ln K，即 K = exp(−ΔG°/(RT))；R = 8.314462618 J/(mol·K)，ΔG° 單位 kJ/mol，僅作標準態估算。",
+    "fields": {
+      "deltaG": "標準吉布斯自由能 ΔG°（kJ/mol）",
+      "tempK": "溫度 T（K）"
+    },
+    "outputs": {
+      "k": "平衡常數 K"
+    }
+  },
+  "hill-binding": {
+    "name": "Hill 配體結合",
+    "description": "按 Hill 方程由最大結合量、解離常數、Hill 系數與配體濃度計算結合量與佔有率。",
+    "hint": "θ = [L]ⁿ/(Kdⁿ + [L]ⁿ)，結合量 = Bmax·θ；Hill 系數大於 1 表示正協同，等於 1 等價於單點結合。",
+    "fields": {
+      "bmax": "最大結合量 Bmax（nmol/L）",
+      "kd": "解離常數 Kd（nmol/L）",
+      "hill": "Hill 系數 n",
+      "ligand": "配體濃度 [L]（nmol/L）"
+    },
+    "outputs": {
+      "bound": "結合量",
+      "occupancyPercent": "佔有率"
+    }
+  },
+  "osmotic-pressure": {
+    "name": "稀溶液滲透壓",
+    "description": "按範特霍夫公式由範特霍夫因子、莫耳濃度與溫度計算稀溶液滲透壓。",
+    "hint": "π = i·c·R·T，R = 8.314462618 kPa·L/(mol·K)；適用於理想稀溶液，濃溶液或電解質締合時需實測修正。",
+    "fields": {
+      "i": "範特霍夫因子 i",
+      "molarity": "莫耳濃度 c（mol/L）",
+      "tempK": "溫度 T（K）"
+    },
+    "outputs": {
+      "kpa": "滲透壓",
+      "atm": "滲透壓（大氣壓）"
+    }
+  },
+  "phred-error": {
+    "name": "Phred 質量與錯誤率",
+    "description": "由 Phred 質量值換算鹼基判讀錯誤機率與準確率。",
+    "hint": "Q = −10·log₁₀(P_error)，即 P_error = 10^(−Q/10)，準確率 = (1 − P_error)×100%；常見 Q30 錯誤率爲 0.1%。",
+    "fields": {
+      "q": "Phred 質量值 Q"
+    },
+    "outputs": {
+      "errorProb": "錯誤機率",
+      "accuracyPercent": "準確率"
+    }
+  },
+  "hamming-distance": {
+    "name": "漢明距離",
+    "description": "比較兩條等長序列，統計對應位置的差異數與一致率。",
+    "hint": "適用於等長序列或字串，區分大小寫並逐字元比較；長度不同會報錯。",
+    "fields": {
+      "a": "序列 A",
+      "b": "序列 B"
+    },
+    "outputs": {
+      "distance": "漢明距離",
+      "identityPercent": "一致率"
+    }
+  },
+  "sequencing-coverage": {
+    "name": "測序深度與總鹼基",
+    "description": "由讀段數、讀長與基因組大小估算平均測序深度與總鹼基數。",
+    "hint": "平均深度 = 讀段數 × 讀長 / 基因組大小；總鹼基數以 Mb 表示；未考慮重復讀段與比對偏差。",
+    "fields": {
+      "reads": "讀段數 reads",
+      "readLength": "讀長（bp）",
+      "genomeSize": "基因組大小（bp）"
+    },
+    "outputs": {
+      "depth": "平均測序深度",
+      "totalMb": "總鹼基數"
+    }
+  },
+  "nucleotide-count": {
+    "name": "核苷酸組成統計",
+    "description": "統計核酸序列中 A、T、G、C 的佔比與 GC 含量。",
+    "hint": "忽略空白與數字，U 按 T 處理；僅接受 A、T、G、C（或 U）。",
+    "fields": {
+      "sequence": "核酸序列（5'→3'）"
+    },
+    "outputs": {
+      "aPercent": "A 佔比",
+      "tPercent": "T 佔比",
+      "gPercent": "G 佔比",
+      "cPercent": "C 佔比",
+      "gcPercent": "GC 含量"
+    }
+  },
+  "lmtd": {
+    "name": "對數平均溫差 LMTD",
+    "description": "由熱流體進出口溫度與冷流體進出口溫度計算逆流換熱器的對數平均溫差。",
+    "hint": "LMTD = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂)，ΔT₁ = T_熱,進 − T_冷,出、ΔT₂ = T_熱,出 − T_冷,進；兩端溫差須大於 0。",
+    "fields": {
+      "hotIn": "熱流體進口 T_熱,進（°C）",
+      "hotOut": "熱流體出口 T_熱,出（°C）",
+      "coldIn": "冷流體進口 T_冷,進（°C）",
+      "coldOut": "冷流體出口 T_冷,出（°C）"
+    },
+    "outputs": {
+      "lmtd": "對數平均溫差"
+    }
+  },
+  "ideal-gas-state": {
+    "name": "理想氣體狀態換算",
+    "description": "按 PV = nRT 由壓力、體積與溫度計算物質的量。",
+    "hint": "PV = nRT，R = 8.314462618 kPa·L/(mol·K)；壓力單位 kPa、體積單位 L、溫度單位 K。",
+    "fields": {
+      "pressure": "壓力 P（kPa）",
+      "volume": "體積 V（L）",
+      "tempK": "溫度 T（K）"
+    },
+    "outputs": {
+      "moles": "物質的量 n"
+    }
+  },
+  "pump-power": {
+    "name": "泵軸功率",
+    "description": "由液體密度、流量、揚程與泵效率計算水力功率與軸功率。",
+    "hint": "水力功率 P_h = ρ·g·Q·H，軸功率 P = P_h/η，g = 9.80665 m/s²；流量單位 m³/h，效率用 0–1 的小數。",
+    "fields": {
+      "density": "液體密度 ρ（kg/m³）",
+      "flow": "流量 Q（m³/h）",
+      "head": "揚程 H（m）",
+      "efficiency": "泵效率 η（0–1）"
+    },
+    "outputs": {
+      "hydraulicKw": "水力功率",
+      "shaftKw": "軸功率"
+    }
+  },
+  "cstr-pfr-conversion": {
+    "name": "一級反應轉化率（CSTR / PFR）",
+    "description": "由一級反應速率常數與停留時間計算連續攪拌釜（CSTR）與平推流反應器（PFR）的轉化率。",
+    "hint": "CSTR：X = kτ/(1 + kτ)；PFR：X = 1 − e^(−kτ)；要求等溫、恆容、一級反應，k 與 τ 的單位時間一致即可。",
+    "fields": {
+      "k": "速率常數 k（1/h 等）",
+      "tau": "停留時間 τ（與 k 對應）"
+    },
+    "outputs": {
+      "cstrPercent": "CSTR 轉化率",
+      "pfrPercent": "PFR 轉化率"
+    }
+  },
+  "thermal-inactivation": {
+    "name": "熱滅活 D/z 模型",
+    "description": "由參考溫度下的 D 值、z 值與處理條件計算實際 D 值、對數減少量與存活率。",
+    "hint": "D = D_ref·10^((T_ref − T)/z)，對數減少量 = t/D，存活率 = 10^(−對數減少量)×100%；適用於恆溫一級熱滅活。",
+    "fields": {
+      "dRef": "參考溫度 D 值 D_ref（min）",
+      "tRef": "參考溫度 T_ref（°C）",
+      "temp": "處理溫度 T（°C）",
+      "z": "z 值（°C）",
+      "time": "處理時間 t（min）"
+    },
+    "outputs": {
+      "dValue": "當前溫度 D 值",
+      "logReduction": "對數減少量",
+      "survivalPercent": "存活率"
+    }
+  },
+  "log-reduction": {
+    "name": "微生物對數減少",
+    "description": "由初始與殘餘微生物數量計算對數減少量與去除百分比。",
+    "hint": "對數減少量 = log₁₀(N₀/N)，去除率 = (1 − N/N₀)×100%；要求 N₀ ≥ N > 0。",
+    "fields": {
+      "n0": "初始數量 N₀",
+      "n": "殘餘數量 N"
+    },
+    "outputs": {
+      "logReduction": "對數減少量",
+      "reductionPercent": "去除率"
+    }
+  },
+  "monod-growth": {
+    "name": "Monod 底物限制生長",
+    "description": "按 Monod 方程由最大比生長速率、底物濃度與半飽和常數計算比生長速率與倍增時間。",
+    "hint": "μ = μ_max·S/(K_s + S)，倍增時間 t_d = ln2/μ；適用於單一限制性底物、無抑制的指數生長期。",
+    "fields": {
+      "muMax": "最大比生長速率 μ_max（h⁻¹）",
+      "substrate": "底物濃度 S（mg/L）",
+      "ks": "半飽和常數 K_s（mg/L）"
+    },
+    "outputs": {
+      "mu": "比生長速率 μ",
+      "doublingH": "倍增時間"
+    }
+  },
+  "pk-bolus-decay": {
+    "name": "靜脈推注濃度時程",
+    "description": "按一室模型由劑量、分布容積、半衰期與時間計算初始濃度與 t 時刻血藥濃度。",
+    "hint": "C₀ = 劑量/Vd，k = ln2/t½，C(t) = C₀·e^(−kt)；適用於一室、一級消除、瞬時推注。",
+    "fields": {
+      "dose": "劑量（mg）",
+      "vd": "分布容積 Vd（L）",
+      "halfLife": "半衰期 t½（h）",
+      "time": "時間 t（h）"
+    },
+    "outputs": {
+      "c0": "初始濃度 C₀",
+      "concentration": "t 時刻濃度 C(t)"
+    }
+  },
+  "pk-loading-maintenance": {
+    "name": "負荷量與維持劑量",
+    "description": "由分布容積、目標穩態濃度、清除率、給藥間隔與生物利用度計算負荷劑量與維持劑量。",
+    "hint": "負荷劑量 = Css·Vd/F，維持劑量 = Css·CL·τ/F；F 爲生物利用度（0–1），假設一室線性藥代。",
+    "fields": {
+      "vd": "分布容積 Vd（L）",
+      "css": "目標穩態濃度 Css（mg/L）",
+      "clearance": "清除率 CL（L/h）",
+      "tau": "給藥間隔 τ（h）",
+      "bioavailability": "生物利用度 F（0–1）"
+    },
+    "outputs": {
+      "loadingDose": "負荷劑量",
+      "maintenanceDose": "維持劑量"
+    }
+  },
+  "pk-accumulation": {
+    "name": "多次給藥蓄積與達穩態時間",
+    "description": "由半衰期與給藥間隔計算蓄積倍數、谷峯比與達到 95% 穩態所需時間。",
+    "hint": "蓄積倍數 R = 1/(1 − e^(−kτ))，谷峯比 = e^(−kτ)，達 95% 穩態時間 = −ln(0.05)/k；按一室模型、等間隔等劑量重復給藥估算。",
+    "fields": {
+      "halfLife": "半衰期 t½（h）",
+      "tau": "給藥間隔 τ（h）"
+    },
+    "outputs": {
+      "accumulationRatio": "蓄積倍數 R",
+      "troughPeakRatio": "谷峯濃度比",
+      "timeTo95": "達 95% 穩態時間"
+    }
+  },
+  "pk-receptor-occupancy": {
+    "name": "受體佔有率與 Emax 效應",
+    "description": "由藥物濃度、解離常數、最大效應與 EC50 計算受體佔有率與 Emax 模型效應。",
+    "hint": "佔有率 = C/(C + K_D)×100%，效應 E = Emax·C/(EC50 + C)；假設可逆結合、單一位點且無協同。",
+    "fields": {
+      "concentration": "藥物濃度 C（nM）",
+      "kd": "解離常數 K_D（nM）",
+      "emax": "最大效應 Emax（%）",
+      "ec50": "半數效應濃度 EC50（nM）"
+    },
+    "outputs": {
+      "occupancyPercent": "受體佔有率",
+      "effect": "效應 E"
+    }
+  },
+  "circular-section": {
+    "name": "圓截面慣性矩與扭轉剪應力",
+    "description": "由實心圓直徑與扭矩計算截面慣性矩、極慣性矩與最大扭轉剪應力。",
+    "hint": "I = πd⁴/64、J = πd⁴/32、τ_max = T·(d/2)/J；直徑單位 mm、扭矩單位 N·m、應力單位 MPa。",
+    "fields": {
+      "diameter": "直徑 d（mm）",
+      "torque": "扭矩 T（N·m）"
+    },
+    "outputs": {
+      "inertiaMm4": "截面慣性矩 I",
+      "polarMm4": "極慣性矩 J",
+      "torsionStressMpa": "最大扭轉剪應力 τ"
+    }
+  },
+  "spring-combination": {
+    "name": "彈簧串並聯剛度",
+    "description": "由兩個彈簧剛度與位移計算串聯剛度、並聯剛度與並聯時的總彈力。",
+    "hint": "串聯 k = k₁k₂/(k₁+k₂)，並聯 k = k₁+k₂，並聯彈力 F = k_parallel·x；假設彈簧線性且質量忽略。",
+    "fields": {
+      "k1": "彈簧剛度 k₁（N/mm）",
+      "k2": "彈簧剛度 k₂（N/mm）",
+      "displacement": "位移 x（mm）"
+    },
+    "outputs": {
+      "kSeries": "串聯剛度",
+      "kParallel": "並聯剛度",
+      "forceParallel": "並聯總彈力 F"
+    }
+  },
+  "belt-capstan": {
+    "name": "帶傳動歐拉公式",
+    "description": "按歐拉帶摩擦公式由緊邊張力、摩擦系數與包角計算松邊張力與張力比。",
+    "hint": "T₂ = T₁·e^(μθ)，θ 由度換算爲弧度；T₁ 爲緊邊張力、T₂ 爲松邊張力，假設撓性帶且忽略離心力。",
+    "fields": {
+      "t1": "緊邊張力 T₁（N）",
+      "mu": "摩擦系數 μ",
+      "wrapDeg": "包角 θ（°）"
+    },
+    "outputs": {
+      "t2": "松邊張力 T₂",
+      "ratio": "張力比 e^(μθ)"
+    }
+  },
+  "flywheel-energy": {
+    "name": "飛輪儲能",
+    "description": "由實心圓盤飛輪質量、半徑與轉速計算轉動慣量、動能與瓦時儲能。",
+    "hint": "I = ½mr²，ω = 2πn/60，E = ½Iω²；假設質量均勻分布於半徑 r 的實心圓盤，忽略軸承損耗。",
+    "fields": {
+      "mass": "飛輪質量 m（kg）",
+      "radius": "半徑 r（m）",
+      "rpm": "轉速 n（rpm）"
+    },
+    "outputs": {
+      "inertia": "轉動慣量 I",
+      "energyJ": "動能",
+      "energyWh": "儲能"
+    }
+  },
+  "photon-energy": {
+    "name": "光子能量與頻率",
+    "description": "由波長計算光子能量（eV）與頻率（THz）。",
+    "hint": "E = hc/λ，hc ≈ 1239.841984 eV·nm；頻率 f = c/λ；波長單位 nm。",
+    "fields": {
+      "wavelength": "波長 λ（nm）"
+    },
+    "outputs": {
+      "energyEv": "光子能量",
+      "frequencyThz": "頻率"
+    }
+  },
+  "debroglie-wavelength": {
+    "name": "德布羅意波長",
+    "description": "由粒子質量與速度計算德布羅意波長。",
+    "hint": "λ = h/(mv)，h = 6.62607015×10⁻³⁴ J·s；預設值爲電子質量與 10⁶ m/s 速度。",
+    "fields": {
+      "mass": "粒子質量 m（kg）",
+      "velocity": "速度 v（m/s）"
+    },
+    "outputs": {
+      "wavelengthNm": "德布羅意波長",
+      "wavelengthA": "波長（埃）"
+    }
+  },
+  "hydrogen-energy": {
+    "name": "氫樣能階與躍遷波長",
+    "description": "由核電荷數、初末主量子數計算氫樣離子能階與躍遷發射波長。",
+    "hint": "E_n = −13.605693·Z²/n² eV，1/λ = R_H·Z²·(1/n₁² − 1/n₂²)，R_H = 1.09677583×10⁷ m⁻¹；要求 n₂ 大於 n₁ 且爲正整數，單電子近似。",
+    "fields": {
+      "z": "核電荷數 Z",
+      "n1": "低能階主量子數 n₁",
+      "n2": "高能階主量子數 n₂"
+    },
+    "outputs": {
+      "energyEv": "能階 E_n₁",
+      "wavelengthNm": "躍遷波長 λ"
+    }
+  },
+  "particle-box-energy": {
+    "name": "無限深勢阱能階",
+    "description": "由量子數、勢阱寬度與粒子質量計算一維無限深勢阱能階。",
+    "hint": "E_n = n²h²/(8mL²)，n 爲正整數；預設粒子爲電子、勢阱寬度 1 nm。",
+    "fields": {
+      "n": "量子數 n",
+      "lengthNm": "勢阱寬度 L（nm）",
+      "mass": "粒子質量 m（kg）"
+    },
+    "outputs": {
+      "energyEv": "能階能量",
+      "energyJ": "能階能量（焦耳）"
+    }
   }
 }

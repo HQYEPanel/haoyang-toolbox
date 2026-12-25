@@ -31,6 +31,8 @@
   → CopyButton 写入剪贴板
 ```
 
+- 数据驱动公式计算器：通用公式工具注册为 `FormulaSpec`（`packages/science-tools/src/formula-specs.ts`，含字段、输出、单位与纯函数 `compute`），由 `apps/web/src/tools/FormulaTool.vue` 按路由 id 渲染字段与结果；新增同类公式只需补 spec、单测与三语词条，无需重复编写 Vue 组件。
+
 错误用两种方式表达：纯函数对非法输入抛出带固定 code 的 `Error`（如 `invalid`、`tooLarge`），或返回结构化结果（`{ ok: false, error }` / `{ text, count, error }`）；组件用 try/catch 或返回值映射为三语文案（`common.tool.error` 或工具自己的错误提示），不把原始异常文本直接展示给用户。
 
 ## 4. 路由与部署

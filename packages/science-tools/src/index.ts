@@ -60,3 +60,16 @@ export { KW_PER_METRIC_HP, TORQUE_POWER_FACTOR, powerFromTorque, torqueFromPower
 export { linearRegression, parsePointText, predictLinear, type Point, type PointParseResult, type RegressionResult } from "./regression";
 export { binomialProbability, lgamma, poissonProbability, type DiscreteDistribution } from "./distributions";
 
+export {
+  ensureFinite,
+  inputNumber,
+  inputText,
+  requireNonNegative,
+  requirePositive,
+  type FormulaField,
+  type FormulaInputMode,
+  type FormulaOutput,
+  type FormulaOutputFormat,
+  type FormulaSpec,
+} from "./formula-core";
+export { FORMULA_SPECS, getFormulaSpec } from "./formula-specs";

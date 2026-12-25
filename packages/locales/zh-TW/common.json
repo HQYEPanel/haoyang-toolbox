@@ -20,7 +20,7 @@
     "image": "圖片處理",
     "file": "檔案與開發",
     "life": "生活計算",
-  "science": "科學計算",
+    "science": "科學計算",
     "seo": "SEO 與營運",
     "ai": "AI 輔助",
     "media": "自媒體創作",
@@ -84,5 +84,9 @@
   },
   "desktop": {
     "netNote": "桌面版：網路請求由本機原生通道發出，不受瀏覽器跨域（CORS）與混合內容限制，任意 http / https 位址均可直接檢測。"
+  },
+  "formula": {
+    "errInput": "請輸入有效的數字參數。",
+    "errToolarge": "計算結果超出可表示範圍，請檢查輸入。"
   }
 }
