@@ -105,3 +105,114 @@ export const CSTR_PFR_CONVERSION_SPEC: FormulaSpec = {
     return { cstrPercent: cstr * 100, pfrPercent: pfr * 100 };
   },
 };
+
+export const HEAT_TRANSFER_AREA_SPEC: FormulaSpec = {
+  id: "heat-transfer-area",
+  fields: [
+    { key: "dutyKw", defaultValue: "100" },
+    { key: "uValue", defaultValue: "500" },
+    { key: "lmtdK", defaultValue: "40" },
+  ],
+  outputs: [{ key: "area", unit: "m²" }],
+  compute: (raw) => {
+    const dutyKw = inputNumber(raw, "dutyKw");
+    const uValue = inputNumber(raw, "uValue");
+    const lmtdK = inputNumber(raw, "lmtdK");
+    requirePositive(dutyKw, uValue, lmtdK);
+    // Q(kW)×1000 = U(W/(m²·K))·A(m²)·ΔT(K)
+    const area = (dutyKw * 1000) / (uValue * lmtdK);
+    ensureFinite(area);
+    return { area };
+  },
+};
+
+export const FENSKE_MINIMUM_STAGES_SPEC: FormulaSpec = {
+  id: "fenske-minimum-stages",
+  fields: [
+    { key: "xLkD", defaultValue: "0.95" },
+    { key: "xHkD", defaultValue: "0.05" },
+    { key: "xLkB", defaultValue: "0.05" },
+    { key: "xHkB", defaultValue: "0.95" },
+    { key: "alphaAvg", defaultValue: "2.5" },
+  ],
+  outputs: [{ key: "minStages" }],
+  compute: (raw) => {
+    const xLkD = inputNumber(raw, "xLkD");
+    const xHkD = inputNumber(raw, "xHkD");
+    const xLkB = inputNumber(raw, "xLkB");
+    const xHkB = inputNumber(raw, "xHkB");
+    const alphaAvg = inputNumber(raw, "alphaAvg");
+    requirePositive(xLkD, xHkD, xLkB, xHkB);
+    if (alphaAvg <= 1) throw new Error("input");
+    // Fenske：N_min = ln[(x_LK/x_HK)_D × (x_HK/x_LK)_B] / ln α_avg
+    const ratio = (xLkD / xHkD) * (xHkB / xLkB);
+    const minStages = Math.log(ratio) / Math.log(alphaAvg);
+    ensureFinite(minStages);
+    return { minStages };
+  },
+};
+
+export const RAOULT_BUBBLE_SPEC: FormulaSpec = {
+  id: "raoult-bubble",
+  fields: [
+    { key: "x1", defaultValue: "0.4" },
+    { key: "p1Sat", defaultValue: "100" },
+    { key: "p2Sat", defaultValue: "40" },
+  ],
+  outputs: [
+    { key: "bubblePressure", unit: "kPa" },
+    { key: "y1Percent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const x1 = inputNumber(raw, "x1");
+    const p1Sat = inputNumber(raw, "p1Sat");
+    const p2Sat = inputNumber(raw, "p2Sat");
+    requirePositive(p1Sat, p2Sat);
+    if (x1 < 0 || x1 > 1) throw new Error("input");
+    const bubblePressure = x1 * p1Sat + (1 - x1) * p2Sat;
+    const y1Percent = ((x1 * p1Sat) / bubblePressure) * 100;
+    ensureFinite(bubblePressure, y1Percent);
+    return { bubblePressure, y1Percent };
+  },
+};
+
+export const RESIDENCE_TIME_SPEC: FormulaSpec = {
+  id: "residence-time",
+  fields: [
+    { key: "volume", defaultValue: "1000" },
+    { key: "flow", defaultValue: "50" },
+  ],
+  outputs: [
+    { key: "tauMin", unit: "min" },
+    { key: "tauS", unit: "s" },
+  ],
+  compute: (raw) => {
+    const volume = inputNumber(raw, "volume");
+    const flow = inputNumber(raw, "flow");
+    requirePositive(volume, flow);
+    const tauMin = volume / flow;
+    const tauS = tauMin * 60;
+    ensureFinite(tauMin, tauS);
+    return { tauMin, tauS };
+  },
+};
+
+export const PRANDTL_NUMBER_SPEC: FormulaSpec = {
+  id: "prandtl-number",
+  fields: [
+    { key: "viscosity", defaultValue: "0.001" },
+    { key: "cp", defaultValue: "4180" },
+    { key: "conductivity", defaultValue: "0.6" },
+  ],
+  outputs: [{ key: "prandtl" }],
+  compute: (raw) => {
+    const viscosity = inputNumber(raw, "viscosity");
+    const cp = inputNumber(raw, "cp");
+    const conductivity = inputNumber(raw, "conductivity");
+    requirePositive(viscosity, cp, conductivity);
+    // Pr = μ·c_p / k
+    const prandtl = (viscosity * cp) / conductivity;
+    ensureFinite(prandtl);
+    return { prandtl };
+  },
+};

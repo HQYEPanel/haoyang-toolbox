@@ -114,3 +114,141 @@ export const PK_RECEPTOR_OCCUPANCY_SPEC: FormulaSpec = {
     return { occupancyPercent, effect };
   },
 };
+
+export const PK_DOSE_AUC_SPEC: FormulaSpec = {
+  id: "pk-dose-auc",
+  fields: [
+    { key: "dose", defaultValue: "100" },
+    { key: "clearance", defaultValue: "5" },
+  ],
+  outputs: [{ key: "auc", unit: "mg·h/L" }],
+  compute: (raw) => {
+    const dose = inputNumber(raw, "dose");
+    const clearance = inputNumber(raw, "clearance");
+    requirePositive(dose, clearance);
+    // 线性药代：AUC₀→∞ = Dose / CL
+    const auc = dose / clearance;
+    ensureFinite(auc);
+    return { auc };
+  },
+};
+
+export const PK_TIME_TARGET_SPEC: FormulaSpec = {
+  id: "pk-time-target",
+  fields: [
+    { key: "c0", defaultValue: "10" },
+    { key: "cTarget", defaultValue: "2" },
+    { key: "halfLife", defaultValue: "8" },
+  ],
+  outputs: [{ key: "timeH", unit: "h" }],
+  compute: (raw) => {
+    const c0 = inputNumber(raw, "c0");
+    const cTarget = inputNumber(raw, "cTarget");
+    const halfLife = inputNumber(raw, "halfLife");
+    requirePositive(c0, cTarget, halfLife);
+    if (c0 < cTarget) throw new Error("input");
+    const k = Math.LN2 / halfLife;
+    // C(t) = C0·e^(−kt) → t = ln(C0/C_target)/k
+    const timeH = Math.log(c0 / cTarget) / k;
+    ensureFinite(k, timeH);
+    return { timeH };
+  },
+};
+
+export const CONSTANT_INFUSION_SPEC: FormulaSpec = {
+  id: "constant-infusion",
+  fields: [
+    { key: "rate", defaultValue: "10" },
+    { key: "clearance", defaultValue: "5" },
+    { key: "halfLife", defaultValue: "8" },
+    { key: "time", defaultValue: "4" },
+  ],
+  outputs: [
+    { key: "css", unit: "mg/L" },
+    { key: "concentration", unit: "mg/L" },
+    { key: "percentSteady", unit: "%" },
+  ],
+  compute: (raw) => {
+    const rate = inputNumber(raw, "rate");
+    const clearance = inputNumber(raw, "clearance");
+    const halfLife = inputNumber(raw, "halfLife");
+    const time = inputNumber(raw, "time");
+    requirePositive(rate, clearance, halfLife);
+    requireNonNegative(time);
+    const k = Math.LN2 / halfLife;
+    const css = rate / clearance;
+    // C(t) = Css·(1 − e^(−kt))；用 expm1 保持小时间精度
+    const fraction = -Math.expm1(-k * time);
+    const concentration = css * fraction;
+    const percentSteady = fraction * 100;
+    ensureFinite(k, css, concentration, percentSteady);
+    return { css, concentration, percentSteady };
+  },
+};
+
+export const EXTRACTION_CLEARANCE_SPEC: FormulaSpec = {
+  id: "extraction-clearance",
+  fields: [
+    { key: "bloodFlow", defaultValue: "90" },
+    { key: "arterialConc", defaultValue: "10" },
+    { key: "venousConc", defaultValue: "4" },
+  ],
+  outputs: [
+    { key: "extractionPercent", unit: "%" },
+    { key: "organClearance", unit: "L/h" },
+  ],
+  compute: (raw) => {
+    const bloodFlow = inputNumber(raw, "bloodFlow");
+    const arterialConc = inputNumber(raw, "arterialConc");
+    const venousConc = inputNumber(raw, "venousConc");
+    requirePositive(bloodFlow, arterialConc);
+    requireNonNegative(venousConc);
+    if (venousConc > arterialConc) throw new Error("input");
+    const extraction = (arterialConc - venousConc) / arterialConc;
+    const organClearance = bloodFlow * extraction;
+    ensureFinite(extraction, organClearance);
+    return { extractionPercent: extraction * 100, organClearance };
+  },
+};
+
+export const PK_RENAL_FILTRATION_SPEC: FormulaSpec = {
+  id: "pk-renal-filtration",
+  fields: [
+    { key: "fu", defaultValue: "0.6" },
+    { key: "gfr", defaultValue: "120" },
+  ],
+  outputs: [
+    { key: "clearanceMlMin", unit: "mL/min" },
+    { key: "clearanceLh", unit: "L/h" },
+  ],
+  compute: (raw) => {
+    const fu = inputNumber(raw, "fu");
+    const gfr = inputNumber(raw, "gfr");
+    requirePositive(gfr);
+    if (fu <= 0 || fu > 1) throw new Error("input");
+    // 仅肾小球滤过：CL_r = f_u × GFR
+    const clearanceMlMin = fu * gfr;
+    const clearanceLh = clearanceMlMin * 0.06;
+    ensureFinite(clearanceMlMin, clearanceLh);
+    return { clearanceMlMin, clearanceLh };
+  },
+};
+
+export const ORAL_TMAX_SPEC: FormulaSpec = {
+  id: "oral-tmax",
+  fields: [
+    { key: "ka", defaultValue: "1.5" },
+    { key: "ke", defaultValue: "0.2" },
+  ],
+  outputs: [{ key: "tmaxH", unit: "h" }],
+  compute: (raw) => {
+    const ka = inputNumber(raw, "ka");
+    const ke = inputNumber(raw, "ke");
+    requirePositive(ka, ke);
+    // 一室一级吸收：T_max = ln(k_a/k_e)/(k_a − k_e)；两速率相等时取极限 1/k_e
+    const diff = ka - ke;
+    const tmaxH = Math.abs(diff) < 1e-12 ? 1 / ke : Math.log(ka / ke) / diff;
+    if (!Number.isFinite(tmaxH) || tmaxH < 0) throw new Error("input");
+    return { tmaxH };
+  },
+};

@@ -2,6 +2,30 @@
 
 （暂无）
 
+## [0.22.0] - 2026-12-25
+
+### 新增：批次 29 · 第二批 42 个数据驱动公式计算器
+
+- 沿用 `FormulaSpec` 框架，在原有 8 个公式模块中追加 42 个 spec，并新增 `formulas-materials.ts`；`formula-specs.ts` 注册表由 30 个扩展到 **72 个**公式工具（科学计算 50 → 92），全部共用 `FormulaTool.vue`。
+- 新增 42 个工具：
+  - 航空航天：近拱点与远拱点半径 `periapsis-apoapsis`、会合周期 `synodic-period`、希尔球半径 `hill-radius`、轨道平面变轨速度增量 `plane-change`。
+  - 生物化学：结合自由能 `binding-free-energy`、弱酸解离度与 pH `weak-acid-ionization`、缓冲容量 `buffer-capacity`、范特霍夫温度修正 `vanthoff-temperature`。
+  - 生物信息：k-mer 计数 `kmer-count`、同聚核苷酸连续段 `homopolymer-runs`、CpG 观测期望比 `cpg-ratio`、正向完整 ORF 扫描 `orf-scan`。
+  - 化学工程：换热面积估算 `heat-transfer-area`、芬斯克最少理论级数 `fenske-minimum-stages`、理想二元泡点压力 `raoult-bubble`、反应器平均停留时间 `residence-time`、普朗特数 `prandtl-number`。
+  - 微生物：恒化器稀释率 `chemostat-dilution`、Pirt 维持底物消耗 `pirt-maintenance`、菌落计数浓度 `colony-count`、氧传递速率 OTR `oxygen-transfer`。
+  - 药代动力学：剂量与暴露量 AUC `pk-dose-auc`、浓度降至目标时间 `pk-time-target`、恒速输注达稳态 `constant-infusion`、器官提取率与清除率 `extraction-clearance`、肾小球滤过清除率 `pk-renal-filtration`、口服达峰时间 `oral-tmax`。
+  - 机械工程：轴向正应力 `axial-stress`、杆件轴向伸长 `axial-extension`、平面应力莫尔圆 `mohr-circle`、轴承基本额定寿命 `bearing-life`、薄壁圆筒应力 `pressure-vessel-hoop`、单自由度振动与阻尼 `vibration-damping`、离心力 `centrifugal-force`。
+  - 材料与晶体：线性热膨胀 `thermal-expansion`、晶胞理论密度 `crystal-density`、复合材料模量上下界 `rule-mixtures`、立方晶体晶面间距 `cubic-spacing`。
+  - 量子与原子：位置动量不确定度下界 `uncertainty-momentum`、氢样离子轨道半径 `bohr-radius-state`、康普顿波长位移 `compton-shift`、光电效应最大初动能 `photoelectric-energy`。
+- 测试：新增 `science-formulas29.test.ts`（9 组用例），覆盖 42 个公式的默认值、边界与错误态；累计 606 用例 / 83 文件。
+- 细节：会合周期默认示例改为地球与火星公转周期（天）以匹配天单位；相关提示避开 i18n 禁用字符；氢样轨道半径、光电阈值等边界给出明确输入错误提示。
+
+### 验证
+
+- `pnpm verify` 全绿（**427 工具 / 5295 条 zh-CN 文案 / 606 用例 / 83 文件**）。
+- E2E：`e2e_batch29.mjs` **8/8 通过**（首页 427 卡、科学计算 92 个、42 个新工具默认输出与标签、11 个代表值精确匹配、k-mer/会合周期/光电效应/晶面间距交互）；批次 27、28 回归通过。
+- CI / Deploy Web / Desktop Build 全绿，线上 hash 与本地一致；版本号同步为 0.22.0。
+
 ## [0.21.0] - 2026-12-25
 
 ### 新增：批次 28 · 数据驱动公式计算器框架与 30 个科学计算工具

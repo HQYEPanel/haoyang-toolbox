@@ -99,3 +99,82 @@ export const VIS_VIVA_SPEC: FormulaSpec = {
     return { speedKmS, specificEnergy };
   },
 };
+
+export const PERIAPSIS_APOAPSIS_SPEC: FormulaSpec = {
+  id: "periapsis-apoapsis",
+  fields: [
+    { key: "semiMajor", defaultValue: "7000" },
+    { key: "eccentricity", defaultValue: "0.1" },
+  ],
+  outputs: [
+    { key: "periapsis", unit: "km" },
+    { key: "apoapsis", unit: "km" },
+  ],
+  compute: (raw) => {
+    const semiMajor = inputNumber(raw, "semiMajor");
+    const eccentricity = inputNumber(raw, "eccentricity");
+    requirePositive(semiMajor);
+    if (eccentricity < 0 || eccentricity >= 1) throw new Error("input");
+    const periapsis = semiMajor * (1 - eccentricity);
+    const apoapsis = semiMajor * (1 + eccentricity);
+    ensureFinite(periapsis, apoapsis);
+    return { periapsis, apoapsis };
+  },
+};
+
+export const SYNODIC_PERIOD_SPEC: FormulaSpec = {
+  id: "synodic-period",
+  fields: [
+    { key: "period1", defaultValue: "365.25" },
+    { key: "period2", defaultValue: "686.98" },
+  ],
+  outputs: [{ key: "synodicPeriod", unit: "d" }],
+  compute: (raw) => {
+    const period1 = inputNumber(raw, "period1");
+    const period2 = inputNumber(raw, "period2");
+    requirePositive(period1, period2);
+    const diff = Math.abs(1 / period1 - 1 / period2);
+    if (diff === 0) throw new Error("input");
+    const synodicPeriod = 1 / diff;
+    ensureFinite(synodicPeriod);
+    return { synodicPeriod };
+  },
+};
+
+export const HILL_RADIUS_SPEC: FormulaSpec = {
+  id: "hill-radius",
+  fields: [
+    { key: "semiMajor", defaultValue: "149600000" },
+    { key: "bodyMass", defaultValue: "5.972e24" },
+    { key: "primaryMass", defaultValue: "1.989e30" },
+  ],
+  outputs: [{ key: "hillRadius", unit: "km" }],
+  compute: (raw) => {
+    const semiMajor = inputNumber(raw, "semiMajor");
+    const bodyMass = inputNumber(raw, "bodyMass");
+    const primaryMass = inputNumber(raw, "primaryMass");
+    requirePositive(semiMajor, bodyMass, primaryMass);
+    const hillRadius = semiMajor * Math.cbrt(bodyMass / (3 * primaryMass));
+    ensureFinite(hillRadius);
+    return { hillRadius };
+  },
+};
+
+export const PLANE_CHANGE_SPEC: FormulaSpec = {
+  id: "plane-change",
+  fields: [
+    { key: "speed", defaultValue: "7.7" },
+    { key: "angleDeg", defaultValue: "30" },
+  ],
+  outputs: [{ key: "deltaV", unit: "km/s" }],
+  compute: (raw) => {
+    const speed = inputNumber(raw, "speed");
+    const angleDeg = inputNumber(raw, "angleDeg");
+    requirePositive(speed);
+    if (angleDeg <= 0 || angleDeg > 180) throw new Error("input");
+    // 纯轨道平面改变（速度大小不变）：Δv = 2v·sin(Δi/2)
+    const deltaV = 2 * speed * Math.sin((angleDeg * Math.PI) / 360);
+    ensureFinite(deltaV);
+    return { deltaV };
+  },
+};

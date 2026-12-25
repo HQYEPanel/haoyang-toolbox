@@ -1,6 +1,6 @@
 /** 量子与原子物理类公式计算器（光子能量、德布罗意波长、氢样能级、无限深势阱）。 */
 
-import { ensureFinite, inputNumber, requirePositive, type FormulaSpec } from "./formula-core";
+import { ensureFinite, inputNumber, requireNonNegative, requirePositive, type FormulaSpec } from "./formula-core";
 
 /** 普朗克常数（J·s） */
 const PLANCK = 6.62607015e-34;
@@ -106,5 +106,89 @@ export const PARTICLE_BOX_ENERGY_SPEC: FormulaSpec = {
     const energyEv = energyJ / ELECTRON_CHARGE;
     ensureFinite(energyJ, energyEv);
     return { energyEv, energyJ };
+  },
+};
+
+export const UNCERTAINTY_MOMENTUM_SPEC: FormulaSpec = {
+  id: "uncertainty-momentum",
+  fields: [{ key: "deltaX", defaultValue: "1e-10" }],
+  outputs: [{ key: "minDeltaP", unit: "kg·m/s" }],
+  compute: (raw) => {
+    const deltaX = inputNumber(raw, "deltaX");
+    requirePositive(deltaX);
+    const hbar = PLANCK / (2 * Math.PI);
+    const minDeltaP = hbar / (2 * deltaX);
+    ensureFinite(minDeltaP);
+    return { minDeltaP };
+  },
+};
+
+export const BOHR_RADIUS_STATE_SPEC: FormulaSpec = {
+  id: "bohr-radius-state",
+  fields: [
+    { key: "n", defaultValue: "1" },
+    { key: "z", defaultValue: "1" },
+  ],
+  outputs: [
+    { key: "radiusNm", unit: "nm" },
+    { key: "radiusPm", unit: "pm" },
+  ],
+  compute: (raw) => {
+    const n = inputNumber(raw, "n");
+    const z = inputNumber(raw, "z");
+    if (!Number.isInteger(n) || n < 1 || !Number.isInteger(z) || z < 1 || z > 137) throw new Error("input");
+    // 玻尔半径 a0 = 0.0529177210903 nm；r_n = n²a0/Z
+    const a0Nm = 0.0529177210903;
+    const radiusNm = (n * n * a0Nm) / z;
+    const radiusPm = radiusNm * 1000;
+    ensureFinite(radiusNm, radiusPm);
+    return { radiusNm, radiusPm };
+  },
+};
+
+export const COMPTON_SHIFT_SPEC: FormulaSpec = {
+  id: "compton-shift",
+  fields: [
+    { key: "wavelengthPm", defaultValue: "10" },
+    { key: "angleDeg", defaultValue: "90" },
+  ],
+  outputs: [
+    { key: "shiftPm", unit: "pm" },
+    { key: "newWavelengthPm", unit: "pm" },
+  ],
+  compute: (raw) => {
+    const wavelengthPm = inputNumber(raw, "wavelengthPm");
+    const angleDeg = inputNumber(raw, "angleDeg");
+    requirePositive(wavelengthPm);
+    if (angleDeg < 0 || angleDeg > 180) throw new Error("input");
+    const comptonPm = 2.42631023867;
+    const shiftPm = comptonPm * (1 - Math.cos((angleDeg * Math.PI) / 180));
+    const newWavelengthPm = wavelengthPm + shiftPm;
+    ensureFinite(shiftPm, newWavelengthPm);
+    return { shiftPm, newWavelengthPm };
+  },
+};
+
+export const PHOTOELECTRIC_ENERGY_SPEC: FormulaSpec = {
+  id: "photoelectric-energy",
+  fields: [
+    { key: "wavelengthNm", defaultValue: "200" },
+    { key: "workFunctionEv", defaultValue: "4.7" },
+  ],
+  outputs: [
+    { key: "photonEnergyEv", unit: "eV" },
+    { key: "keMaxEv", unit: "eV" },
+  ],
+  compute: (raw) => {
+    const wavelengthNm = inputNumber(raw, "wavelengthNm");
+    const workFunctionEv = inputNumber(raw, "workFunctionEv");
+    requirePositive(wavelengthNm);
+    requireNonNegative(workFunctionEv);
+    // hc ≈ 1239.841984 eV·nm
+    const photonEnergyEv = (PLANCK * C_LIGHT / ELECTRON_CHARGE) * 1e9 / wavelengthNm;
+    const keMaxEv = photonEnergyEv - workFunctionEv;
+    if (keMaxEv < 0) throw new Error("input");
+    ensureFinite(photonEnergyEv, keMaxEv);
+    return { photonEnergyEv, keMaxEv };
   },
 };

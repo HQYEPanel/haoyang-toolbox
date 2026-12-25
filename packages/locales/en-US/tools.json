@@ -5973,5 +5973,570 @@
       "energyEv": "Energy level",
       "energyJ": "Energy level in joules"
     }
+  },
+  "periapsis-apoapsis": {
+    "name": "Periapsis & Apoapsis Radius",
+    "description": "Compute periapsis and apoapsis radii of an elliptical orbit from semi-major axis and eccentricity.",
+    "hint": "r_p = a(1 − e) and r_a = a(1 + e) for 0 ≤ e < 1; e = 0 gives a circular orbit.",
+    "fields": {
+      "semiMajor": "Semi-major axis a (km)",
+      "eccentricity": "Eccentricity e"
+    },
+    "outputs": {
+      "periapsis": "Periapsis radius r_p",
+      "apoapsis": "Apoapsis radius r_a"
+    }
+  },
+  "synodic-period": {
+    "name": "Synodic Period",
+    "description": "Compute the synodic period of two orbiting bodies from their orbital periods.",
+    "hint": "1/T_syn is the absolute value of 1/T₁ − 1/T₂, with T₁ and T₂ in the same unit; defaults are Earth (365.25 d) and Mars (686.98 d).",
+    "fields": {
+      "period1": "Orbital period T₁ (days)",
+      "period2": "Orbital period T₂ (days)"
+    },
+    "outputs": {
+      "synodicPeriod": "Synodic period T_syn"
+    }
+  },
+  "hill-radius": {
+    "name": "Hill Sphere Radius",
+    "description": "Estimate the Hill sphere radius from semi-major axis, orbiting body mass and primary mass.",
+    "hint": "r_H = a·(m/(3M))^(1/3) for m much smaller than M; circular-orbit approximation.",
+    "fields": {
+      "semiMajor": "Semi-major axis a (km)",
+      "bodyMass": "Orbiting body mass m (kg)",
+      "primaryMass": "Primary mass M (kg)"
+    },
+    "outputs": {
+      "hillRadius": "Hill radius r_H"
+    }
+  },
+  "plane-change": {
+    "name": "Orbital Plane-change Delta-v",
+    "description": "Compute the delta-v for a pure orbital plane change from orbital speed and angle change.",
+    "hint": "Δv = 2v·sin(Δi/2) with angle in degrees; assumes speed magnitude is unchanged.",
+    "fields": {
+      "speed": "Orbital speed v (km/s)",
+      "angleDeg": "Plane angle change Δi (°)"
+    },
+    "outputs": {
+      "deltaV": "Delta-v Δv"
+    }
+  },
+  "binding-free-energy": {
+    "name": "Binding Free Energy",
+    "description": "Compute standard binding free energy from dissociation constant and temperature.",
+    "hint": "ΔG° = RT·ln K_d with K_d converted to mol/L and R = 8.314462618 J/(mol·K); negative means spontaneous binding.",
+    "fields": {
+      "kdNm": "Dissociation constant K_d (nM)",
+      "tempK": "Temperature T (K)"
+    },
+    "outputs": {
+      "deltaG": "Standard binding free energy ΔG°"
+    }
+  },
+  "weak-acid-ionization": {
+    "name": "Weak Acid Ionization & pH",
+    "description": "Compute ionization degree and pH of a monoprotic weak acid from Ka and initial concentration.",
+    "hint": "[H⁺] = (−Ka + √(Ka² + 4KaC))/2, α = [H⁺]/C and pH = −log₁₀[H⁺]; water autoionization ignored.",
+    "fields": {
+      "ka": "Acid dissociation constant Ka",
+      "concentration": "Initial concentration C (mol/L)"
+    },
+    "outputs": {
+      "alphaPercent": "Ionization degree α",
+      "ph": "pH"
+    }
+  },
+  "buffer-capacity": {
+    "name": "Buffer Capacity",
+    "description": "Compute buffer capacity of a monoprotic buffer from total concentration, pKa and pH.",
+    "hint": "β = ln10·C·f(1 − f) with f = 1/(1 + 10^(pH − pKa)) in mol/(L·pH); single proton buffer pair only.",
+    "fields": {
+      "concentration": "Total buffer concentration C (mol/L)",
+      "pka": "pKa",
+      "ph": "pH"
+    },
+    "outputs": {
+      "beta": "Buffer capacity β"
+    }
+  },
+  "vanthoff-temperature": {
+    "name": "van't Hoff Temperature Shift",
+    "description": "Scale an equilibrium constant between two temperatures using the reaction enthalpy.",
+    "hint": "ln(K₂/K₁) = −(ΔH/R)·(1/T₂ − 1/T₁) with R = 8.314462618 J/(mol·K) and ΔH in kJ/mol; assumes constant ΔH.",
+    "fields": {
+      "k1": "Reference constant K₁",
+      "deltaH": "Reaction enthalpy ΔH (kJ/mol)",
+      "temp1K": "Reference temperature T₁ (K)",
+      "temp2K": "Target temperature T₂ (K)"
+    },
+    "outputs": {
+      "ratio": "Equilibrium ratio K₂/K₁",
+      "k2": "Target constant K₂"
+    }
+  },
+  "kmer-count": {
+    "name": "k-mer Count",
+    "description": "Count total k-mers, distinct k-mers and the most frequent k-mer in a DNA sequence.",
+    "hint": "Sliding windows of length k (U as T, whitespace and digits ignored); ties keep the first encountered k-mer.",
+    "fields": {
+      "sequence": "DNA sequence",
+      "k": "k-mer length k"
+    },
+    "outputs": {
+      "totalKmers": "Total k-mers",
+      "uniqueKmers": "Distinct k-mers",
+      "topKmer": "Most frequent k-mer",
+      "topCount": "Top count"
+    }
+  },
+  "homopolymer-runs": {
+    "name": "Homopolymer Runs",
+    "description": "Report the longest homopolymer run, its base and the number of runs in a nucleic acid sequence.",
+    "hint": "Consecutive identical bases form one run (U as T, whitespace and digits ignored); ties keep the first base.",
+    "fields": {
+      "sequence": "Nucleic acid sequence"
+    },
+    "outputs": {
+      "maxRun": "Longest run length",
+      "longestBase": "Base of longest run",
+      "runCount": "Total runs"
+    }
+  },
+  "cpg-ratio": {
+    "name": "CpG Observed/Expected Ratio",
+    "description": "Compute observed CpG dinucleotide count, expected count and observed/expected ratio.",
+    "hint": "Observed = adjacent CG pairs; expected = (count C × count G)/length; sequence must contain both C and G.",
+    "fields": {
+      "sequence": "DNA sequence"
+    },
+    "outputs": {
+      "cpgCount": "Observed CpG count",
+      "expectedCount": "Expected count",
+      "obsExpRatio": "Observed/expected ratio"
+    }
+  },
+  "orf-scan": {
+    "name": "Forward Complete ORF Scan",
+    "description": "Scan three forward reading frames for complete ORFs from ATG to a stop codon and report count and longest length.",
+    "hint": "Starts at ATG and ends at TAA/TAG/TGA; only complete ORFs with a stop are counted, length excludes the stop codon.",
+    "fields": {
+      "sequence": "DNA sequence (forward strand 5'→3')"
+    },
+    "outputs": {
+      "orfCount": "Complete ORFs",
+      "longestAa": "Longest ORF (aa)"
+    }
+  },
+  "heat-transfer-area": {
+    "name": "Heat Transfer Area",
+    "description": "Estimate required heat transfer area from heat duty, overall heat transfer coefficient and LMTD.",
+    "hint": "Q = U·A·ΔT_m with duty converted from kW to W; compute ΔT_m with the LMTD tool first.",
+    "fields": {
+      "dutyKw": "Heat duty Q (kW)",
+      "uValue": "Overall coefficient U (W/(m²·K))",
+      "lmtdK": "Log mean temperature difference ΔT_m (K)"
+    },
+    "outputs": {
+      "area": "Heat transfer area A"
+    }
+  },
+  "fenske-minimum-stages": {
+    "name": "Fenske Minimum Stages",
+    "description": "Compute minimum theoretical stages at total reflux from key component fractions and average relative volatility.",
+    "hint": "N_min = ln[(x_LK/x_HK)_D × (x_HK/x_LK)_B] / ln α_avg with α_avg > 1; constant molar overflow and volatility assumed.",
+    "fields": {
+      "xLkD": "Distillate light key x_LK,D",
+      "xHkD": "Distillate heavy key x_HK,D",
+      "xLkB": "Bottoms light key x_LK,B",
+      "xHkB": "Bottoms heavy key x_HK,B",
+      "alphaAvg": "Average relative volatility α_avg"
+    },
+    "outputs": {
+      "minStages": "Minimum theoretical stages N_min"
+    }
+  },
+  "raoult-bubble": {
+    "name": "Ideal Binary Bubble Pressure",
+    "description": "Compute bubble-point pressure and equilibrium vapor composition from liquid composition and pure-component vapor pressures.",
+    "hint": "P = x₁P₁ˢᵃᵗ + (1 − x₁)P₂ˢᵃᵗ and y₁ = x₁P₁ˢᵃᵗ/P; use consistent pressure units; ideal solution.",
+    "fields": {
+      "x1": "Liquid mole fraction x₁",
+      "p1Sat": "Saturation pressure P₁ˢᵃᵗ (kPa)",
+      "p2Sat": "Saturation pressure P₂ˢᵃᵗ (kPa)"
+    },
+    "outputs": {
+      "bubblePressure": "Bubble pressure P",
+      "y1Percent": "Vapor composition y₁"
+    }
+  },
+  "residence-time": {
+    "name": "Reactor Residence Time",
+    "description": "Compute mean residence time from reactor working volume and volumetric flow rate.",
+    "hint": "τ = V/Q; use matching volume and flow units (defaults L and L/min).",
+    "fields": {
+      "volume": "Working volume V (L)",
+      "flow": "Volumetric flow Q (L/min)"
+    },
+    "outputs": {
+      "tauMin": "Mean residence time τ",
+      "tauS": "Residence time in seconds"
+    }
+  },
+  "prandtl-number": {
+    "name": "Prandtl Number",
+    "description": "Compute the Prandtl number from dynamic viscosity, specific heat and thermal conductivity.",
+    "hint": "Pr = μ·c_p/k, the ratio of momentum diffusivity to thermal diffusivity; water at 20 °C is about 7.",
+    "fields": {
+      "viscosity": "Dynamic viscosity μ (Pa·s)",
+      "cp": "Specific heat c_p (J/(kg·K))",
+      "conductivity": "Thermal conductivity k (W/(m·K))"
+    },
+    "outputs": {
+      "prandtl": "Prandtl number Pr"
+    }
+  },
+  "chemostat-dilution": {
+    "name": "Chemostat Dilution Rate",
+    "description": "Compute chemostat dilution rate and corresponding doubling time from feed flow and culture volume.",
+    "hint": "D = F/V; at steady state μ = D and doubling time t_d = ln2/D.",
+    "fields": {
+      "flow": "Feed flow F (L/h)",
+      "volume": "Culture volume V (L)"
+    },
+    "outputs": {
+      "dilutionRate": "Dilution rate D",
+      "doublingH": "Doubling time"
+    }
+  },
+  "pirt-maintenance": {
+    "name": "Pirt Maintenance Substrate Uptake",
+    "description": "Compute specific substrate uptake from specific growth rate, biomass yield and maintenance coefficient.",
+    "hint": "q_S = μ/Y_xs + m; applies to steady growth with significant maintenance energy.",
+    "fields": {
+      "mu": "Specific growth rate μ (h⁻¹)",
+      "yxs": "Biomass yield Y_xs (g/g)",
+      "maintenance": "Maintenance coefficient m (g/(g·h))"
+    },
+    "outputs": {
+      "qs": "Specific substrate uptake q_S"
+    }
+  },
+  "colony-count": {
+    "name": "Colony Count Concentration",
+    "description": "Compute stock CFU concentration and log value from colony count, dilution factor and plated volume.",
+    "hint": "CFU/mL = colonies × dilution / plated volume (mL); plates with 30–300 colonies reduce counting error.",
+    "fields": {
+      "colonies": "Colonies on plate",
+      "dilution": "Dilution factor (enter 1000000 for 10⁶)",
+      "platedVolume": "Plated volume (mL)"
+    },
+    "outputs": {
+      "cfuPerMl": "CFU concentration",
+      "logCfu": "log₁₀(CFU/mL)"
+    }
+  },
+  "oxygen-transfer": {
+    "name": "Oxygen Transfer Rate (OTR)",
+    "description": "Compute oxygen transfer rate and driving force from volumetric mass transfer coefficient, saturation and liquid oxygen.",
+    "hint": "OTR = k_La·(C* − C_L) with C_L ≤ C*; k_La in h⁻¹ and concentration in mg/L give OTR in mg/(L·h).",
+    "fields": {
+      "kla": "Volumetric mass transfer k_La (h⁻¹)",
+      "cStar": "Saturated oxygen C* (mg/L)",
+      "cL": "Liquid oxygen C_L (mg/L)"
+    },
+    "outputs": {
+      "otr": "Oxygen transfer rate OTR",
+      "drivingForce": "Driving force C* − C_L"
+    }
+  },
+  "pk-dose-auc": {
+    "name": "Dose & Exposure AUC",
+    "description": "Compute total exposure AUC from dose and clearance under linear pharmacokinetics.",
+    "hint": "AUC₀→∞ = Dose/CL; assumes linear pharmacokinetics with constant clearance.",
+    "fields": {
+      "dose": "Dose (mg)",
+      "clearance": "Clearance CL (L/h)"
+    },
+    "outputs": {
+      "auc": "Total exposure AUC₀→∞"
+    }
+  },
+  "pk-time-target": {
+    "name": "Time to Target Concentration",
+    "description": "Compute time for first-order elimination to fall from initial to target concentration.",
+    "hint": "t = ln(C₀/C_target)/k with k = ln2/t½; requires C₀ ≥ C_target and one-compartment linear elimination.",
+    "fields": {
+      "c0": "Initial concentration C₀ (mg/L)",
+      "cTarget": "Target concentration C_target (mg/L)",
+      "halfLife": "Half-life t½ (h)"
+    },
+    "outputs": {
+      "timeH": "Time to target concentration"
+    }
+  },
+  "constant-infusion": {
+    "name": "Constant-rate Infusion",
+    "description": "Compute steady-state concentration, concentration at time t and percent of steady state for a constant infusion.",
+    "hint": "C_ss = R₀/CL, C(t) = C_ss·(1 − e^(−kt)) and k = ln2/t½; one-compartment zero-order input and first-order elimination.",
+    "fields": {
+      "rate": "Infusion rate R₀ (mg/h)",
+      "clearance": "Clearance CL (L/h)",
+      "halfLife": "Half-life t½ (h)",
+      "time": "Infusion time t (h)"
+    },
+    "outputs": {
+      "css": "Steady-state concentration C_ss",
+      "concentration": "Concentration C(t)",
+      "percentSteady": "Percent of steady state"
+    }
+  },
+  "extraction-clearance": {
+    "name": "Organ Extraction Ratio & Clearance",
+    "description": "Compute extraction ratio and organ clearance from organ blood flow and arterial/venous concentrations.",
+    "hint": "E = (C_a − C_v)/C_a and CL = Q·E; requires C_v ≤ C_a and consistent units.",
+    "fields": {
+      "bloodFlow": "Organ blood flow Q (L/h)",
+      "arterialConc": "Arterial concentration C_a",
+      "venousConc": "Venous concentration C_v"
+    },
+    "outputs": {
+      "extractionPercent": "Extraction ratio E",
+      "organClearance": "Organ clearance CL"
+    }
+  },
+  "pk-renal-filtration": {
+    "name": "Renal Glomerular Filtration Clearance",
+    "description": "Compute clearance by glomerular filtration only from unbound fraction and GFR.",
+    "hint": "CL_r = f_u × GFR, filtration only (no secretion or reabsorption); f_u is the unbound fraction 0–1.",
+    "fields": {
+      "fu": "Unbound fraction f_u (0–1)",
+      "gfr": "Glomerular filtration rate GFR (mL/min)"
+    },
+    "outputs": {
+      "clearanceMlMin": "Renal filtration clearance",
+      "clearanceLh": "Renal filtration clearance (L/h)"
+    }
+  },
+  "oral-tmax": {
+    "name": "Oral Tmax",
+    "description": "Compute time to peak concentration for extravascular dosing from first-order absorption and elimination rate constants.",
+    "hint": "T_max = ln(k_a/k_e)/(k_a − k_e) for a one-compartment first-order absorption model; limits to 1/k_e when k_a = k_e.",
+    "fields": {
+      "ka": "Absorption rate constant k_a (h⁻¹)",
+      "ke": "Elimination rate constant k_e (h⁻¹)"
+    },
+    "outputs": {
+      "tmaxH": "Time to peak T_max"
+    }
+  },
+  "axial-stress": {
+    "name": "Axial Normal Stress",
+    "description": "Compute axial normal stress from axial force and cross-sectional area.",
+    "hint": "σ = F/A; force in N and area in mm² give stress in MPa; tension positive, compression negative.",
+    "fields": {
+      "force": "Axial force F (N)",
+      "area": "Cross-sectional area A (mm²)"
+    },
+    "outputs": {
+      "stress": "Axial stress σ"
+    }
+  },
+  "axial-extension": {
+    "name": "Axial Extension",
+    "description": "Compute elastic elongation and axial strain from force, length, area and elastic modulus.",
+    "hint": "ΔL = FL/(AE) with E converted from GPa to N/mm² (1 GPa = 1000 N/mm²); linear elastic small deformation only.",
+    "fields": {
+      "force": "Axial force F (N)",
+      "lengthMm": "Length L (mm)",
+      "area": "Area A (mm²)",
+      "modulusGpa": "Elastic modulus E (GPa)"
+    },
+    "outputs": {
+      "extensionMm": "Elongation ΔL",
+      "strainPercent": "Axial strain ε"
+    }
+  },
+  "mohr-circle": {
+    "name": "Plane-stress Mohr Circle",
+    "description": "Compute principal stresses, maximum shear stress and principal plane angle from σx, σy and τxy.",
+    "hint": "σ₁,₂ = (σx + σy)/2 ± √(((σx − σy)/2)² + τxy²), τ_max is the radius and θ_p = ½·atan2(2τxy, σx − σy); tension positive.",
+    "fields": {
+      "sigmaX": "Normal stress σx (MPa)",
+      "sigmaY": "Normal stress σy (MPa)",
+      "tauXY": "Shear stress τxy (MPa)"
+    },
+    "outputs": {
+      "sigma1": "Principal stress σ₁",
+      "sigma2": "Principal stress σ₂",
+      "tauMax": "Maximum shear τ_max",
+      "thetaP": "Principal angle θ_p"
+    }
+  },
+  "bearing-life": {
+    "name": "Basic Bearing Rating Life",
+    "description": "Compute L10 bearing life from basic dynamic load rating, equivalent load, speed and life exponent.",
+    "hint": "L10 = (C/P)^p in million revolutions and hours = L10×10⁶/(60n); p = 3 for ball bearings, 10/3 for roller bearings.",
+    "fields": {
+      "cKn": "Basic dynamic load C (kN)",
+      "pKn": "Equivalent load P (kN)",
+      "speedRpm": "Speed n (rpm)",
+      "exponentP": "Life exponent p"
+    },
+    "outputs": {
+      "l10Mrev": "Basic rating life",
+      "l10H": "Rating life (hours)"
+    }
+  },
+  "pressure-vessel-hoop": {
+    "name": "Thin-wall Cylinder Stress",
+    "description": "Compute hoop and axial stress in a thin-walled pressure vessel from internal pressure, diameter and wall thickness.",
+    "hint": "σ_θ = pD/(2t) and σ_z = pD/(4t); thin-wall assumption (D/t ≳ 20) away from heads.",
+    "fields": {
+      "pressureMpa": "Internal pressure p (MPa)",
+      "diameterMm": "Inner diameter D (mm)",
+      "thicknessMm": "Wall thickness t (mm)"
+    },
+    "outputs": {
+      "hoopStress": "Hoop stress σ_θ",
+      "axialStress": "Axial stress σ_z"
+    }
+  },
+  "vibration-damping": {
+    "name": "SDOF Vibration & Damping",
+    "description": "Compute natural frequency, damped frequency and critical damping from mass, stiffness and damping ratio.",
+    "hint": "f_n = √(k/m)/(2π), f_d = f_n·√(1 − ζ²) and c_c = 2√(km); f_d is 0 when ζ ≥ 1.",
+    "fields": {
+      "massKg": "Mass m (kg)",
+      "stiffnessNm": "Stiffness k (N/m)",
+      "dampingRatio": "Damping ratio ζ"
+    },
+    "outputs": {
+      "naturalHz": "Natural frequency f_n",
+      "dampedHz": "Damped frequency f_d",
+      "criticalDamping": "Critical damping c_c"
+    }
+  },
+  "centrifugal-force": {
+    "name": "Centrifugal Force",
+    "description": "Compute angular speed and centrifugal force from mass, radius and rotational speed.",
+    "hint": "F = m·ω²·r with ω = 2πn/60; assumes the mass is at radius r.",
+    "fields": {
+      "massKg": "Mass m (kg)",
+      "radiusM": "Radius r (m)",
+      "rpm": "Rotational speed n (rpm)"
+    },
+    "outputs": {
+      "forceN": "Centrifugal force F",
+      "omegaRadS": "Angular speed ω"
+    }
+  },
+  "thermal-expansion": {
+    "name": "Linear Thermal Expansion",
+    "description": "Compute elongation and microstrain from thermal expansion coefficient, initial length and temperature change.",
+    "hint": "ΔL = α·L₀·ΔT and strain = α·ΔT; α in 1/K (or 1/°C), typical metals around 1.2×10⁻⁵ /K.",
+    "fields": {
+      "alpha": "Expansion coefficient α (1/K)",
+      "lengthMm": "Initial length L₀ (mm)",
+      "deltaT": "Temperature change ΔT (K or °C)"
+    },
+    "outputs": {
+      "expansionMm": "Elongation ΔL",
+      "microstrain": "Strain (microstrain)"
+    }
+  },
+  "crystal-density": {
+    "name": "Theoretical Crystal Density",
+    "description": "Compute theoretical crystal density from atoms per unit cell, molar mass and cubic lattice constant.",
+    "hint": "ρ = Z·M/(N_A·a³) with N_A = 6.02214076×10²³ mol⁻¹ and a converted from Å to cm; cubic cell assumption.",
+    "fields": {
+      "atomsPerCell": "Atoms per cell Z",
+      "molarMass": "Molar mass M (g/mol)",
+      "latticeA": "Cubic lattice constant a (Å)"
+    },
+    "outputs": {
+      "densityGcm3": "Theoretical density ρ"
+    }
+  },
+  "rule-mixtures": {
+    "name": "Composite Modulus Bounds",
+    "description": "Compute Voigt upper and Reuss lower bounds from two phase moduli and volume fraction.",
+    "hint": "E_V = f₁E₁ + (1 − f₁)E₂ and E_R = [f₁/E₁ + (1 − f₁)/E₂]⁻¹; true modulus lies between the bounds.",
+    "fields": {
+      "e1": "Phase 1 modulus E₁ (GPa)",
+      "e2": "Phase 2 modulus E₂ (GPa)",
+      "f1": "Phase 1 volume fraction f₁"
+    },
+    "outputs": {
+      "upperGpa": "Voigt upper bound",
+      "lowerGpa": "Reuss lower bound"
+    }
+  },
+  "cubic-spacing": {
+    "name": "Cubic Interplanar Spacing",
+    "description": "Compute interplanar spacing d from cubic lattice constant and Miller indices (hkl).",
+    "hint": "d = a/√(h² + k² + l²) for non-negative integers h, k, l not all zero; cubic crystal system.",
+    "fields": {
+      "latticeA": "Lattice constant a (Å)",
+      "h": "Miller index h",
+      "k": "Miller index k",
+      "l": "Miller index l"
+    },
+    "outputs": {
+      "spacingA": "Interplanar spacing d",
+      "spacingNm": "Interplanar spacing (nm)"
+    }
+  },
+  "uncertainty-momentum": {
+    "name": "Momentum Uncertainty Lower Bound",
+    "description": "Compute the theoretical lower bound on momentum uncertainty from position uncertainty.",
+    "hint": "Δx·Δp ≥ ħ/2 with ħ = h/(2π) = 1.054571817×10⁻³⁴ J·s; a quantum lower bound, not instrument error.",
+    "fields": {
+      "deltaX": "Position uncertainty Δx (m)"
+    },
+    "outputs": {
+      "minDeltaP": "Minimum momentum uncertainty Δp_min"
+    }
+  },
+  "bohr-radius-state": {
+    "name": "Hydrogenic Orbit Radius",
+    "description": "Compute Bohr orbit radius of a hydrogen-like ion from principal quantum number and nuclear charge.",
+    "hint": "r_n = n²a₀/Z with a₀ = 0.0529177210903 nm; n is a positive integer and Z is an integer from 1 to 137.",
+    "fields": {
+      "n": "Principal quantum number n",
+      "z": "Nuclear charge Z"
+    },
+    "outputs": {
+      "radiusNm": "Orbit radius r_n",
+      "radiusPm": "Orbit radius (pm)"
+    }
+  },
+  "compton-shift": {
+    "name": "Compton Wavelength Shift",
+    "description": "Compute Compton shift and scattered wavelength from incident photon wavelength and scattering angle.",
+    "hint": "Δλ = λ_C·(1 − cosθ) with λ_C = 2.42631023867 pm; θ in 0°–180°; free stationary electron approximation.",
+    "fields": {
+      "wavelengthPm": "Incident wavelength λ (pm)",
+      "angleDeg": "Scattering angle θ (°)"
+    },
+    "outputs": {
+      "shiftPm": "Wavelength shift Δλ",
+      "newWavelengthPm": "Scattered wavelength λ'"
+    }
+  },
+  "photoelectric-energy": {
+    "name": "Photoelectric Maximum Kinetic Energy",
+    "description": "Compute photon energy and maximum photoelectron kinetic energy from wavelength and work function.",
+    "hint": "E = hc/λ with hc ≈ 1239.841984 eV·nm and E_k,max = E − W; an error is shown if the photon energy is below W.",
+    "fields": {
+      "wavelengthNm": "Incident wavelength λ (nm)",
+      "workFunctionEv": "Work function W (eV)"
+    },
+    "outputs": {
+      "photonEnergyEv": "Photon energy E",
+      "keMaxEv": "Maximum kinetic energy"
+    }
   }
 }

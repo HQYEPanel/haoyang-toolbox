@@ -11,9 +11,9 @@ function run(id: string, raw?: Record<string, string>): Record<string, number | 
 
 describe("formula registry", () => {
   it("registers 30 unique specs with defaults for every field", () => {
-    expect(FORMULA_SPECS).toHaveLength(30);
+    expect(FORMULA_SPECS).toHaveLength(72);
     const ids = FORMULA_SPECS.map((spec) => spec.id);
-    expect(new Set(ids).size).toBe(30);
+    expect(new Set(ids).size).toBe(72);
     for (const spec of FORMULA_SPECS) {
       expect(spec.fields.length).toBeGreaterThan(0);
       expect(spec.outputs.length).toBeGreaterThan(0);

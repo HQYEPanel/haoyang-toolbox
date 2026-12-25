@@ -81,3 +81,95 @@ export const OSMOTIC_PRESSURE_SPEC: FormulaSpec = {
     return { kpa, atm };
   },
 };
+
+export const BINDING_FREE_ENERGY_SPEC: FormulaSpec = {
+  id: "binding-free-energy",
+  fields: [
+    { key: "kdNm", defaultValue: "10" },
+    { key: "tempK", defaultValue: "298.15" },
+  ],
+  outputs: [{ key: "deltaG", unit: "kJ/mol" }],
+  compute: (raw) => {
+    const kdNm = inputNumber(raw, "kdNm");
+    const tempK = inputNumber(raw, "tempK");
+    requirePositive(kdNm, tempK);
+    // ΔG° = RT·ln(Kd)，Kd 由 nM 换算为 mol/L
+    const kdM = kdNm * 1e-9;
+    const deltaG = (R_GAS * tempK * Math.log(kdM)) / 1000;
+    ensureFinite(deltaG);
+    return { deltaG };
+  },
+};
+
+export const WEAK_ACID_IONIZATION_SPEC: FormulaSpec = {
+  id: "weak-acid-ionization",
+  fields: [
+    { key: "ka", defaultValue: "0.000018" },
+    { key: "concentration", defaultValue: "0.1" },
+  ],
+  outputs: [
+    { key: "alphaPercent", unit: "%" },
+    { key: "ph" },
+  ],
+  compute: (raw) => {
+    const ka = inputNumber(raw, "ka");
+    const concentration = inputNumber(raw, "concentration");
+    requirePositive(ka, concentration);
+    // 弱酸解离平衡精确解：[H+] = (−Ka + √(Ka² + 4KaC))/2
+    const discriminant = ka * ka + 4 * ka * concentration;
+    const hydrogen = (-ka + Math.sqrt(discriminant)) / 2;
+    if (!Number.isFinite(hydrogen) || hydrogen <= 0) throw new Error("toolarge");
+    const alphaPercent = (hydrogen / concentration) * 100;
+    const ph = -Math.log10(hydrogen);
+    ensureFinite(alphaPercent, ph);
+    return { alphaPercent, ph };
+  },
+};
+
+export const BUFFER_CAPACITY_SPEC: FormulaSpec = {
+  id: "buffer-capacity",
+  fields: [
+    { key: "concentration", defaultValue: "0.1" },
+    { key: "pka", defaultValue: "4.76" },
+    { key: "ph", defaultValue: "4.76" },
+  ],
+  outputs: [{ key: "beta", unit: "mol/(L·pH)" }],
+  compute: (raw) => {
+    const concentration = inputNumber(raw, "concentration");
+    const pka = inputNumber(raw, "pka");
+    const ph = inputNumber(raw, "ph");
+    requirePositive(concentration);
+    // 单质子缓冲对 β = ln10 · C · f(1−f)，f = 1/(1 + 10^(pH − pKa))
+    const fraction = 1 / (1 + Math.pow(10, ph - pka));
+    const beta = Math.LN10 * concentration * fraction * (1 - fraction);
+    ensureFinite(beta);
+    return { beta };
+  },
+};
+
+export const VANTHOFF_TEMPERATURE_SPEC: FormulaSpec = {
+  id: "vanthoff-temperature",
+  fields: [
+    { key: "k1", defaultValue: "1" },
+    { key: "deltaH", defaultValue: "-50" },
+    { key: "temp1K", defaultValue: "298.15" },
+    { key: "temp2K", defaultValue: "308.15" },
+  ],
+  outputs: [
+    { key: "ratio" },
+    { key: "k2" },
+  ],
+  compute: (raw) => {
+    const k1 = inputNumber(raw, "k1");
+    const deltaH = inputNumber(raw, "deltaH");
+    const temp1K = inputNumber(raw, "temp1K");
+    const temp2K = inputNumber(raw, "temp2K");
+    requirePositive(k1, temp1K, temp2K);
+    // ln(K2/K1) = −(ΔH/R)·(1/T2 − 1/T1)，R = 8.314462618 J/(mol·K)
+    const ratio = Math.exp(-(deltaH / (R_GAS / 1000)) * (1 / temp2K - 1 / temp1K));
+    if (!Number.isFinite(ratio) || ratio <= 0) throw new Error("toolarge");
+    const k2 = k1 * ratio;
+    ensureFinite(ratio, k2);
+    return { ratio, k2 };
+  },
+};

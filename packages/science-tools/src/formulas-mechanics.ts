@@ -113,3 +113,179 @@ export const FLYWHEEL_ENERGY_SPEC: FormulaSpec = {
     return { inertia, energyJ, energyWh };
   },
 };
+
+export const AXIAL_STRESS_SPEC: FormulaSpec = {
+  id: "axial-stress",
+  fields: [
+    { key: "force", defaultValue: "10000" },
+    { key: "area", defaultValue: "200" },
+  ],
+  outputs: [{ key: "stress", unit: "MPa" }],
+  compute: (raw) => {
+    const force = inputNumber(raw, "force");
+    const area = inputNumber(raw, "area");
+    requirePositive(area);
+    // σ = F/A；N 除以 mm² 即 MPa（拉力为正、压力为负）
+    const stress = force / area;
+    ensureFinite(stress);
+    return { stress };
+  },
+};
+
+export const AXIAL_EXTENSION_SPEC: FormulaSpec = {
+  id: "axial-extension",
+  fields: [
+    { key: "force", defaultValue: "10000" },
+    { key: "lengthMm", defaultValue: "1000" },
+    { key: "area", defaultValue: "200" },
+    { key: "modulusGpa", defaultValue: "210" },
+  ],
+  outputs: [
+    { key: "extensionMm", unit: "mm" },
+    { key: "strainPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const force = inputNumber(raw, "force");
+    const lengthMm = inputNumber(raw, "lengthMm");
+    const area = inputNumber(raw, "area");
+    const modulusGpa = inputNumber(raw, "modulusGpa");
+    requirePositive(lengthMm, area, modulusGpa);
+    // 1 GPa = 1000 N/mm²；ΔL = FL/(AE)
+    const modulusMpa = modulusGpa * 1000;
+    const extensionMm = (force * lengthMm) / (area * modulusMpa);
+    const strainPercent = (extensionMm / lengthMm) * 100;
+    ensureFinite(extensionMm, strainPercent);
+    return { extensionMm, strainPercent };
+  },
+};
+
+export const MOHR_CIRCLE_SPEC: FormulaSpec = {
+  id: "mohr-circle",
+  fields: [
+    { key: "sigmaX", defaultValue: "80" },
+    { key: "sigmaY", defaultValue: "20" },
+    { key: "tauXY", defaultValue: "30" },
+  ],
+  outputs: [
+    { key: "sigma1", unit: "MPa" },
+    { key: "sigma2", unit: "MPa" },
+    { key: "tauMax", unit: "MPa" },
+    { key: "thetaP", unit: "°" },
+  ],
+  compute: (raw) => {
+    const sigmaX = inputNumber(raw, "sigmaX");
+    const sigmaY = inputNumber(raw, "sigmaY");
+    const tauXY = inputNumber(raw, "tauXY");
+    const center = (sigmaX + sigmaY) / 2;
+    const halfDiff = (sigmaX - sigmaY) / 2;
+    const radius = Math.hypot(halfDiff, tauXY);
+    const sigma1 = center + radius;
+    const sigma2 = center - radius;
+    const thetaP = (0.5 * Math.atan2(2 * tauXY, sigmaX - sigmaY) * 180) / Math.PI;
+    ensureFinite(center, radius, sigma1, sigma2, thetaP);
+    return { sigma1, sigma2, tauMax: radius, thetaP };
+  },
+};
+
+export const BEARING_LIFE_SPEC: FormulaSpec = {
+  id: "bearing-life",
+  fields: [
+    { key: "cKn", defaultValue: "50" },
+    { key: "pKn", defaultValue: "10" },
+    { key: "speedRpm", defaultValue: "1500" },
+    { key: "exponentP", defaultValue: "3" },
+  ],
+  outputs: [
+    { key: "l10Mrev" },
+    { key: "l10H", unit: "h" },
+  ],
+  compute: (raw) => {
+    const cKn = inputNumber(raw, "cKn");
+    const pKn = inputNumber(raw, "pKn");
+    const speedRpm = inputNumber(raw, "speedRpm");
+    const exponentP = inputNumber(raw, "exponentP");
+    requirePositive(cKn, pKn, speedRpm, exponentP);
+    // 基本额定寿命 L10 = (C/P)^p（百万转），小时数 = L10×1e6/(60n)
+    const l10Mrev = Math.pow(cKn / pKn, exponentP);
+    if (!Number.isFinite(l10Mrev)) throw new Error("toolarge");
+    const l10H = (l10Mrev * 1e6) / (60 * speedRpm);
+    ensureFinite(l10Mrev, l10H);
+    return { l10Mrev, l10H };
+  },
+};
+
+export const PRESSURE_VESSEL_HOOP_SPEC: FormulaSpec = {
+  id: "pressure-vessel-hoop",
+  fields: [
+    { key: "pressureMpa", defaultValue: "2" },
+    { key: "diameterMm", defaultValue: "1000" },
+    { key: "thicknessMm", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "hoopStress", unit: "MPa" },
+    { key: "axialStress", unit: "MPa" },
+  ],
+  compute: (raw) => {
+    const pressureMpa = inputNumber(raw, "pressureMpa");
+    const diameterMm = inputNumber(raw, "diameterMm");
+    const thicknessMm = inputNumber(raw, "thicknessMm");
+    requirePositive(pressureMpa, diameterMm, thicknessMm);
+    // 薄壁圆筒：σ_θ = pD/(2t)，σ_z = pD/(4t)
+    const hoopStress = (pressureMpa * diameterMm) / (2 * thicknessMm);
+    const axialStress = (pressureMpa * diameterMm) / (4 * thicknessMm);
+    ensureFinite(hoopStress, axialStress);
+    return { hoopStress, axialStress };
+  },
+};
+
+export const VIBRATION_DAMPING_SPEC: FormulaSpec = {
+  id: "vibration-damping",
+  fields: [
+    { key: "massKg", defaultValue: "10" },
+    { key: "stiffnessNm", defaultValue: "1000" },
+    { key: "dampingRatio", defaultValue: "0.05" },
+  ],
+  outputs: [
+    { key: "naturalHz", unit: "Hz" },
+    { key: "dampedHz", unit: "Hz" },
+    { key: "criticalDamping", unit: "N·s/m" },
+  ],
+  compute: (raw) => {
+    const massKg = inputNumber(raw, "massKg");
+    const stiffnessNm = inputNumber(raw, "stiffnessNm");
+    const dampingRatio = inputNumber(raw, "dampingRatio");
+    requirePositive(massKg, stiffnessNm);
+    requireNonNegative(dampingRatio);
+    const fnRad = Math.sqrt(stiffnessNm / massKg);
+    const naturalHz = fnRad / (2 * Math.PI);
+    // ζ ≥ 1（临界/过阻尼）时无振荡，阻尼固有频率按 0 显示
+    const dampedHz = naturalHz * Math.sqrt(Math.max(0, 1 - dampingRatio * dampingRatio));
+    const criticalDamping = 2 * Math.sqrt(stiffnessNm * massKg);
+    ensureFinite(naturalHz, dampedHz, criticalDamping);
+    return { naturalHz, dampedHz, criticalDamping };
+  },
+};
+
+export const CENTRIFUGAL_FORCE_SPEC: FormulaSpec = {
+  id: "centrifugal-force",
+  fields: [
+    { key: "massKg", defaultValue: "10" },
+    { key: "radiusM", defaultValue: "0.5" },
+    { key: "rpm", defaultValue: "3000" },
+  ],
+  outputs: [
+    { key: "forceN", unit: "N" },
+    { key: "omegaRadS", unit: "rad/s" },
+  ],
+  compute: (raw) => {
+    const massKg = inputNumber(raw, "massKg");
+    const radiusM = inputNumber(raw, "radiusM");
+    const rpm = inputNumber(raw, "rpm");
+    requirePositive(massKg, radiusM);
+    requireNonNegative(rpm);
+    const omegaRadS = (2 * Math.PI * rpm) / 60;
+    const forceN = massKg * omegaRadS * omegaRadS * radiusM;
+    ensureFinite(omegaRadS, forceN);
+    return { forceN, omegaRadS };
+  },
+};
