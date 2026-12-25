@@ -4,7 +4,7 @@
 
 - **一套 TypeScript 工具核心，两个壳**：工具算法全部放在 `packages/*-tools`，不依赖 DOM / Node API；Web 与桌面端共用同一份构建产物。
 - **第一阶段无后端**：所有工具在浏览器本地执行，文本、图片、文件不上传服务器。
-- **Rust 只做必要的系统能力**：当前桌面壳只启用 `core:default` 权限；后续本地文件批处理、下载管理、软件盒子等再以 Tauri command 或 Rust 模块逐步添加，不为“统一”把所有简单工具写成 Rust。
+- **Rust 只做必要的系统能力**：当前桌面壳启用 `core:default` 与 `http:default`（限 http/https）权限；后续本地文件批处理、下载管理、软件盒子等再以 Tauri command 或 Rust 模块逐步添加，不为“统一”把所有简单工具写成 Rust。
 - **语言与逻辑分离**：工具 id、分类、标签、关键词与语言无关；名称、描述、错误提示全部来自语言包。
 - **可增量扩展**：新增工具不需要改路由、不需要改首页；目录（catalog）+ 组件映射（components）+ 语言包三处登记即可。
 
@@ -15,7 +15,7 @@
 | 壳 / 入口 | `apps/web`、`apps/desktop` | 页面、路由、语言切换、Tauri 窗口与打包配置 |
 | 设计系统与通用组件 | `packages/ui` | CSS 变量与全部 `.hy-*` 样式；`ToolCard`、`CopyButton`、`LocaleSwitcher` |
 | 工具目录与注册 | `apps/web/src/tools/catalog.ts`、`components.ts` | 元信息（分类、状态、标签、搜索词）+ id→组件懒加载 |
-| 工具算法库 | `packages/core`、`packages/text-tools`、`file-tools`、`image-tools`、`culture-tools`、`dev-tools`、`net-tools`、`life-tools`、`pdf-tools`、`seo-tools`（v0.10.0 起；后续 `ai-tools`、`media-tools`） | 纯函数：输入 → 输出 / 统计 / 结构化错误；每个库都有 vitest 单测 |
+| 工具算法库 | `packages/core`、`packages/text-tools`、`file-tools`、`image-tools`、`culture-tools`、`dev-tools`、`net-tools`、`life-tools`、`pdf-tools`、`seo-tools`、`science-tools`（后续 `ai-tools`、`media-tools`） | 纯函数：输入 → 输出 / 统计 / 结构化错误；每个库都有 vitest 单测 |
 | 语言包 | `packages/locales` | 三语 JSON（common / tools / docs）与统一导出；无逻辑 |
 | 工具链 | `scripts/`、`.github/workflows/`（ci / deploy / desktop） | i18n 检查、图标生成、CI 校验、Pages 部署、桌面构建 |
 

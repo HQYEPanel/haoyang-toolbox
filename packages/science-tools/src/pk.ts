@@ -14,7 +14,9 @@ export function eliminationParams(clearanceLPerH: number, volumeL: number): Elim
   }
   const rateConstant = clearanceLPerH / volumeL;
   if (!Number.isFinite(rateConstant) || rateConstant <= 0) throw new Error("input");
-  return { rateConstant, halfLifeH: Math.LN2 / rateConstant };
+  const halfLifeH = Math.LN2 / rateConstant;
+  if (!Number.isFinite(halfLifeH)) throw new Error("input");
+  return { rateConstant, halfLifeH };
 }
 
 export interface ClearanceResult {

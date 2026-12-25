@@ -43,7 +43,7 @@ export interface BucklingResult {
  */
 export function eulerBuckling(input: BucklingInput): BucklingResult {
   const { end, elasticModulusGpa, widthMm, heightMm, lengthM } = input;
-  if (!(end in BUCKLING_EFFECTIVE_LENGTH)) throw new Error("input");
+  if (!Object.hasOwn(BUCKLING_EFFECTIVE_LENGTH, end)) throw new Error("input");
   if (
     ![elasticModulusGpa, widthMm, heightMm, lengthM].every(Number.isFinite) ||
     elasticModulusGpa <= 0 ||
@@ -60,12 +60,15 @@ export function eulerBuckling(input: BucklingInput): BucklingResult {
   const factor = BUCKLING_EFFECTIVE_LENGTH[end];
   const effectiveLengthM = factor * lengthM;
   const criticalLoadN = (Math.PI * Math.PI * eMod * inertiaM4) / (effectiveLengthM * effectiveLengthM);
-  if (!Number.isFinite(criticalLoadN) || criticalLoadN <= 0) throw new Error("input");
+  const inertiaMm4 = inertiaM4 * 1e12;
+  if (!Number.isFinite(criticalLoadN) || criticalLoadN <= 0 || !Number.isFinite(inertiaMm4)) {
+    throw new Error("input");
+  }
   return {
     effectiveLengthFactor: factor,
     effectiveLengthM,
     inertiaM4,
-    inertiaMm4: inertiaM4 * 1e12,
+    inertiaMm4,
     criticalLoadN,
     criticalLoadKn: criticalLoadN / 1000,
   };

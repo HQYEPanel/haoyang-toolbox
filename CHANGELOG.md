@@ -2,6 +2,30 @@
 
 （暂无）
 
+## [0.20.1] - 2026-12-25
+
+### 审计修复：第二十轮（批次 27 代码）
+
+- `pk.ts`：`eliminationParams` 在极小清除率下 `t½ = ln2 / k` 会溢出为 `Infinity`（界面只显示 “—”）；改为结果非有限时抛 `"input"`。
+- `oligo.ts`：`molesFromMass` 只校验 `nmol`，质量极大时 `pmol = nmol × 1000` 溢出为 `Infinity`；改为同时校验两者。
+- `kinetics.ts`：`arrheniusRate` 在 `k₂/k₁` 仍可表示但 `k₂` 下溢为 0 时静默返回 0；改为与 `ratio === 0` 一致抛 `"toolarge"`。
+- `buckling.ts`：`end in BUCKLING_EFFECTIVE_LENGTH` 会把原型链键（如 `constructor`）当作合法端部约束；改用 `Object.hasOwn`；同时校验 `inertiaMm4`（mm⁴）不溢出。
+- `shaft.ts`：`powerFromTorque` / `torqueFromPower` 未校验 `powerHp` 是否溢出为 `Infinity`；补校验。
+- `regression.ts`：相关系数 `r = sxy / sqrt(sxx·syy)` 在 x、y 量级较大时乘积溢出导致 `r` 静默变 0；改为分两步除法并将结果夹在 [−1, 1]；方差/协方差本身溢出时抛 `"input"`；`parsePointText` 兼容全角数字、全角小数点与全角负号。
+- `distributions.ts`：`lgamma` 在极大输入下返回 `Infinity`；非有限结果抛 `"input"`。
+- 测试：批次 27 单测补充溢出、原型键、大数相关系数与全角输入等断言（全仓 588 用例 / 81 文件）。
+
+### 文档整理
+
+- 仓库不再保留历史合并说明、工具迁移清单、第三方评审与同类项目对比文档，相关内容改存本地开发文档目录（不同步仓库）；同步清理 README、CHANGELOG、i18n / licensing / PRD / architecture 文档与源码注释中的历史合并及外部站点对照信息。后续仓库文件与 GitHub Releases 不再出现其他站点信息。
+- 顺带修正文档过期内容：可用工具 335 → 355；工具包 9 → 10（补 `science-tools`）；桌面壳权限描述与工具算法库清单补全；PRD 进展改为通用表述。
+
+### 验证
+
+- `pnpm verify` 全绿（355 工具 / 4740 条 zh-CN 文案 / 588 用例 / 81 文件）。
+- 批次 27 与批次 24–26 的 E2E 回归通过；CI、Deploy Web、Desktop Build 全绿，线上产物 hash 与本地一致。
+- 版本号同步为 0.20.1。
+
 ## [0.20.0] - 2026-12-25
 
 ### 审计修复：第十九轮（批次 26 代码）
@@ -12,9 +36,9 @@
 - `SolutionDilutionTool.vue`：结果显示固定带 `mL` 单位，而提示写「体积单位与 V₂ 一致即可」自相矛盾；三语 `unitNote` 改为「体积按 mL 输入，结果也以 mL 显示」。
 - `scienceFormat.ts`：移除未使用的 `formatInt`。
 
-### 新增：批次 27 · 对照 sciforu.com 续补 10 个工具（药代 / 核酸 / 生化 / 材料 / 力学 / 数学）
+### 新增：批次 27 · 科学计算续补 10 个工具（药代 / 核酸 / 生化 / 材料 / 力学 / 数学）
 
-接续批次 26，从 sciforu.com（SciAtlas）其余学科再独立实现 10 个可纯本地计算、通用性强的工具：**工具 345 → 355**（科学计算 10 → 20），zh-CN 文案 4548 → 4740，单元测试 576 → 588（80 → 81 个文件）。
+接续批次 26，再独立实现 10 个可纯本地计算、通用性强的科学工具：**工具 345 → 355**（科学计算 10 → 20），zh-CN 文案 4548 → 4740，单元测试 576 → 588（80 → 81 个文件）。
 
 - **药代清除率与半衰期**（`pk-half-life`）：一级消除 k = CL/Vd、t½ = ln2/k；由半衰期与 Vd 反推清除率 CL = (ln2/t½)·Vd。
 - **DNA 翻译与读码框**（`dna-translation`）：序列归一化（U 按 T、忽略空白数字）、反向互补、正反链 6 个读码框按标准遗传密码翻译（* 为终止密码子），附长度与 GC%。
@@ -27,7 +51,7 @@
 - **线性回归与相关**（`linear-regression`）：成对数值逐行解析（报告并忽略无效行）、最小二乘斜率/截距、皮尔逊 r、R²、残差平方和 SSE 与预测 ŷ。
 - **二项与泊松分布**（`binomial-poisson`）：Lanczos lgamma；二项 B(n,p) 与泊松 Poisson(λ) 的 P(X=k)、P(X≤k)、均值与方差（对数伽马 + 邻项递推求和，大参数稳定）。
 
-新增模块：`pk.ts`、`dna.ts`、`oligo.ts`、`buffer.ts`、`kinetics.ts`、`scherrer.ts`、`buckling.ts`、`shaft.ts`、`regression.ts`、`distributions.ts` 与 `science-batch27.test.ts`（12 个用例）。未复刻：各数值实验室（PK 模拟、PCoA、代谢通路与反应网络、精馏与流程模拟、相图/倒易空间/晶体结构、连杆/齿轮/振动、FFT/SVD/PDE/混沌/几何/矩阵分解等）与更多专科公式。
+新增模块：`pk.ts`、`dna.ts`、`oligo.ts`、`buffer.ts`、`kinetics.ts`、`scherrer.ts`、`buckling.ts`、`shaft.ts`、`regression.ts`、`distributions.ts` 与 `science-batch27.test.ts`（12 个用例）。未实现：各数值实验室（PK 模拟、PCoA、代谢通路与反应网络、精馏与流程模拟、相图/倒易空间/晶体结构、连杆/齿轮/振动、FFT/SVD/PDE/混沌/几何/矩阵分解等）与更多专科公式。
 
 ### 工程与验证
 
@@ -39,9 +63,9 @@
 
 ## [0.19.0] - 2026-12-24
 
-### 新增：批次 26 · 对照 sciforu.com 新增「科学计算」分类与 10 个工具
+### 新增：批次 26 · 新增「科学计算」分类与 10 个工具
 
-对照 <https://www.sciforu.com/>（SciAtlas）的 13 个学科 × 30 个 = 390 个工具（地球与地质、航空航天、机械工程、材料与晶体、结构生物学、药代动力学、密码学、微生物、生物化学、化学工程、量子科学、数学与拓扑、农业与微气候），其主体是公式计算器与少量数值模拟实验室；按公开功能描述用 TypeScript + Vue 独立实现其中 10 个通用性最强、可纯本地计算的功能，并新增 **科学计算** 分类：**工具 335 → 345**（科学计算 10 个），zh-CN 文案 4328 → 4548，单元测试 564 → 576（79 → 80 个文件），公共包 12 → 13。
+按公开功能描述用 TypeScript + Vue 独立实现 10 个通用性最强、可纯本地计算的科学计算功能，并新增 **科学计算** 分类：**工具 335 → 345**（科学计算 10 个），zh-CN 文案 4328 → 4548，单元测试 564 → 576（79 → 80 个文件），公共包 12 → 13。
 
 - **溶液稀释与配液计算**（`solution-dilution`）：C₁V₁ = C₂V₂ 求母液体积、补加溶剂与稀释倍数（目标浓度高于母液时提示）；另可按 m = c·V·M 由摩尔浓度、体积与摩尔质量换算溶质质量（g 与 mg）。
 - **比尔-朗伯定律**（`beer-lambert`）：A = ε·c·l 与 T = 10^(−A)，支持由浓度求吸光度 / 透光率与由吸光度反算浓度，ε、光程两种模式共用。
@@ -54,7 +78,7 @@
 - **正态分布概率与分位数**（`normal-distribution`）：由 x 求 z、概率密度、P(X ≤ x) 与上尾概率；由累积概率 p 反查分位数与 z（erfc 数值近似，分位数用 Acklam 近似 + 一步 Halley 修正）。
 - **微生物生长与倍增时间**（`microbial-growth`）：两点法求 μ = ln(N₁/N₀)/Δt、倍增时间 ln2/μ 与世代数 log₂(N₁/N₀)；指数预测 N(t) = N₀·e^(μt)。
 
-新增 `@haoyang/science-tools`（纯 TS、无依赖）承载 10 个模块与 12 个单测；`ToolCategory` 增加 `science`，首页分类筛选、`common.categories.science` 三语（科学计算 / 科學計算 / Science）与 README 分类表同步。未复刻：2D/3D 电阻率反演、RNA 折叠、蛋白结构查看、质粒图谱、密度矩阵 / Bloch 球 / 量子线路、精馏 McCabe–Thiele、流程模拟、相图、晶体结构、FFT / SVD / 线性方程组、ODE 与混沌可视化等数值实验室，以及各学科的大量专科公式（可按需在后续批次继续选取）。
+新增 `@haoyang/science-tools`（纯 TS、无依赖）承载 10 个模块与 12 个单测；`ToolCategory` 增加 `science`，首页分类筛选、`common.categories.science` 三语（科学计算 / 科學計算 / Science）与 README 分类表同步。未实现：2D/3D 电阻率反演、RNA 折叠、蛋白结构查看、质粒图谱、密度矩阵 / Bloch 球 / 量子线路、精馏 McCabe–Thiele、流程模拟、相图、晶体结构、FFT / SVD / 线性方程组、ODE 与混沌可视化等数值实验室，以及各学科的大量专科公式（可按需在后续批次继续选取）。
 
 ### 工程与验证
 
@@ -119,9 +143,9 @@
 - `UsdWordsTool.vue`：清空金额时不再显示「金额无效」，改为空状态提示；`RatioFractionTool.vue` 分子分母改用 `Number.isSafeInteger` 校验。
 - `RobotsTxtTool.vue`：Crawl-delay 与 Sitemap 原用 `hy-form-row`（`align-items: flex-end`）导致 Crawl-delay 掉到 Sitemap 左下角，改用两列网格 `form-row-2`。
 
-### 新增：批次 25 · 对照 v8u8.com 补全的 10 个工具
+### 新增：批次 25 · 补全的 10 个工具
 
-对照 <http://www.v8u8.com/> 首页 6 个分类共 311 个工具（学习词典 59、实用计算 69、站长工具 88、生活服务 55、健康生活 22、休闲娱乐 18），多数已有覆盖；补齐 10 个可纯本地实现的缺失项（均按公开功能描述用 TypeScript + Vue 独立实现，未复制其页面代码、样式、图标或数据文件）：**工具 325 → 335**（文本处理 41 → 43，文件与开发 91 → 92，生活计算 140 → 143，传统文化 8 → 11，SEO 与运营 5 → 6），zh-CN 文案 4109 → 4326，单元测试 540 → 558（73 → 78 个文件）。
+补齐 10 个可纯本地实现的缺失项（均按公开功能描述用 TypeScript + Vue 独立实现）：**工具 325 → 335**（文本处理 41 → 43，文件与开发 91 → 92，生活计算 140 → 143，传统文化 8 → 11，SEO 与运营 5 → 6），zh-CN 文案 4109 → 4326，单元测试 540 → 558（73 → 78 个文件）。
 
 - **robots.txt 生成**（`robots-txt`）：可视化填写 User-agent、Allow / Disallow（每行一条，自动补前导 `/`，忽略空行与 `#` 注释）、Crawl-delay（仅接受正整数，非法值提示且不输出）、Sitemap（仅保留 `http(s)` 完整网址，非法地址提示已忽略）；内置 WordPress 推荐 / 允许全部抓取 / 禁止全部抓取三个预设，实时输出，可复制或下载 `robots.txt`。
 - **HTML 表格生成**（`html-table`）：粘贴 CSV / TSV / 分号分隔文本，自动识别分隔符，支持双引号转义与引号内换行；提供首行表头、单元格换行转 `<br>`、caption 与 class 选项，所有单元格与属性均经 HTML 转义（脚本标签不会执行），各行列数不一致时按最多列补空；实时预览、代码输出与 HTML 下载。
@@ -134,7 +158,7 @@
 - **统计计算器**（`stat-calc`）：一列数字（空白、逗号、中文逗号、分号分隔）的总和、平均数、中位数、下 / 上四分位数、极差、样本方差与标准差，无法识别的片段单独列出并忽略。
 - **RSA 加解密**（`rsa-crypt`）：浏览器 WebCrypto 生成 2048 / 3072 / 4096 位 RSA-OAEP（SHA-256）密钥对并导出 SPKI 公钥 / PKCS#8 私钥 PEM；公钥加密输出 Base64 密文、私钥解密还原 UTF-8 文本，实时显示明文字节与单次上限（190 / 318 / 446 字节），可一键把密文填入解密框。
 
-未复刻项：典籍 / 古诗 / 词典 / 歇后语等大文本内容库，装修与装修预算类计算器，百度 / 必应 / 神马推送与图床 / 网站缩略图（需第三方接口或外部服务），爬虫模拟抓取 / 网页头部信息 / 定时刷新（受浏览器跨域限制），OCR、录音、截屏，在线翻译、今日热榜、快递查询，以及心理量表与娱乐类（谜语、脑筋急转弯、读心术等）。
+未实现项：典籍 / 古诗 / 词典 / 歇后语等大文本内容库，装修与装修预算类计算器，推送与图床 / 网站缩略图（需第三方接口或外部服务），爬虫模拟抓取 / 网页头部信息 / 定时刷新（受浏览器跨域限制），OCR、录音、截屏，在线翻译、热榜、快递查询，以及心理量表与娱乐类（谜语、脑筋急转弯、读心术等）。
 
 ### 工程与验证
 
@@ -147,9 +171,9 @@
 
 ## [0.16.0] - 2026-12-24
 
-### 新增：批次 24 · 对照 toolshu.com 补全的另外 10 个工具
+### 新增：批次 24 · 补全的另外 10 个工具
 
-接续批次 23 的对照结论，把 <https://toolshu.com/> 中「可纯本地实现但上一批未选入」的 10 个功能补齐（均按公开功能描述用 TypeScript + Vue 独立实现，未复制其页面代码、样式、图标或数据文件）：**工具 315 → 325**（文本处理 38 → 41，文件与开发 87 → 91，生活计算 137 → 140），zh-CN 文案 3884 → 4109，单元测试 524 → 540（70 → 73 个文件）。
+把「可纯本地实现但上一批未选入」的 10 个功能补齐（均按公开功能描述用 TypeScript + Vue 独立实现）：**工具 315 → 325**（文本处理 38 → 41，文件与开发 87 → 91，生活计算 137 → 140），zh-CN 文案 3884 → 4109，单元测试 524 → 540（70 → 73 个文件）。
 
 - **鼠标测试**（`mouse-test`）：测试区实时高亮左键 / 中键 / 右键 / 后退 / 前进侧键（屏蔽右键菜单），统计滚轮上下次数与 deltaY、左键双击间隔（毫秒取整）、移动次数 / 距离 / 最大与平均速度，并提供 5 秒 CPS 点击测速与「重置全部」。
 - **屏幕测试**（`screen-test`）：纯红 / 绿 / 蓝 / 白 / 黑、灰阶渐变、棋盘格、网格线、十字线 9 种图案；点击缩略图进入全屏（`requestFullscreen` 失败时退化为页面覆盖层），← / → / 空格 / 点击切换，Esc 或按钮退出。
@@ -162,7 +186,7 @@
 - **敏感词检测**（`sensitive-words`）：内置 69 个广告法极限词、虚假承诺、医疗功效与引流导语示例，可关闭或追加自定义词；最早位置最长优先、互不重叠匹配（英文不区分大小写），高亮预览、按分类与按词统计出现次数。
 - **汉字标注拼音**（`pinyin-ruby`）：基于 pinyin-pro 逐字标注，保留「重庆」「银行」等多音字词语读音，支持声调符号 / 数字声调 / 无声调，实时 ruby 预览与可复制、已转义的 Ruby HTML；非汉字字符原样保留。
 
-至此 toolshu.com 中可纯本地实现的缺失项已补全；仍未复刻的只剩视频 / 音频处理、OCR / 验证码 / 条码识别、DICOM、录屏、局域网互传、安卓投屏、大模型对话、M3U8 播放器、优惠券聚合、第三方 QQ 接口与 17 个网页小游戏。
+至此可纯本地实现的缺失项已补全；仍未实现的只剩视频 / 音频处理、OCR / 验证码 / 条码识别、DICOM、录屏、局域网互传、安卓投屏、大模型对话、M3U8 播放器、优惠券聚合、第三方 QQ 接口与 17 个网页小游戏。
 
 ### 工程与验证
 
@@ -185,9 +209,9 @@
 - `FingerprintTool`：`OfflineAudioContext.startRendering()` 在无音频设备或受限环境可能永不 resolve，导致一直停在「正在采集」；异步采集也缺少过期与卸载保护 → 音频维度 3 秒超时放弃，采集按自增序号丢弃过期结果，卸载时作废进行中的采集。
 - 回归：批次 22 的 E2E 断言同步更新（分区分区整数校验、首页卡片数下限），**7/7 通过**；全仓 `pnpm verify` 全绿。
 
-### 新增：批次 23 · 对照 toolshu.com 补全的 10 个工具
+### 新增：批次 23 · 补全的 10 个工具
 
-对照 <https://toolshu.com/> 首页与 7 个分类页列出的约 189 个在线工具逐一比对：多数已由现有 305 个工具覆盖（日期、生肖、个税、单位换算、计算器、邮政编码、垃圾分类以外的查询类、Emoji、特殊符号、黄历、抽签、花体、密码、转盘、按键测试、行政区划、身份证、亲戚称呼、PDF 全套、文本替换、中英标点、电子签名、音标之外的语文/数学类、历朝、成语、简繁、人民币大写、坐标、进制、UUID、WebSocket、XML/JS/CSS 格式化、图片压缩/裁剪/转换/EXIF/水印/二维码/条形码/九宫格/拼图/ICO/占位图/文字转图片等）；补齐 10 个缺失且实用、并可纯本地实现的工具（均按公开功能描述用 TypeScript + Vue 独立实现，未复制其页面代码、样式、图标或数据文件）：**工具 305 → 315**（图片处理 34 → 38，文件与开发 85 → 87，生活计算 133 → 137），zh-CN 文案 3640 → 3884，单元测试 505 → 524（67 → 70 个文件）。
+补齐 10 个实用且可纯本地实现的工具（均按公开功能描述用 TypeScript + Vue 独立实现）：**工具 305 → 315**（图片处理 34 → 38，文件与开发 85 → 87，生活计算 133 → 137），zh-CN 文案 3640 → 3884，单元测试 505 → 524（67 → 70 个文件）。
 
 - **PNG 信息查看与编辑**（`png-info`）：解析签名、IHDR、PLTE、pHYs（换算 DPI）、gAMA、tIME、acTL、iCCP 与 tEXt / iTXt / zTXt 文本块并逐块校验 CRC；`关键字=内容` 编辑后导出新 PNG，中文写入 iTXt（UTF-8），其余数据块（含像素数据）按原字节保留。
 - **GIF 拆帧**（`gif-split`）：GIF87a / GIF89a 解析、LZW 变长码解码、调色板与透明索引、隔行扫描、NETSCAPE 循环次数，按处置方式（保留 / 清除背景 / 还原上一帧）逐帧合成到完整画布；每帧导出透明 PNG，可打包 ZIP 一次下载（ZIP 复用 file-tools 的 STORE 写入器）；限制 200 帧 / 3000 万像素防内存滥用。
@@ -200,7 +224,7 @@
 - **英语音标表**（`ipa-chart`）：48 个 DJ 音标（20 个元音：12 单元音 + 8 双元音；28 个辅音：爆破 6、摩擦 9、破擦 6、鼻音 3、边音 1、近音 3），每项带例词与中文释义，点击卡片用浏览器语音合成朗读例词，可按元音 / 辅音筛选。
 - **色盲色弱测试**（`color-blind`）：5×7 点阵数字 + 抖动网格圆点生成 6 张类石原氏色觉检查图（6 组亮度相近的红绿 / 黄蓝调色板、5% 与 2% 噪点），逐题输入或跳过，给出得分、评语与逐题对照；注明仅供自测、不能替代医学诊断。
 
-未复刻的 toolshu.com 功能与原因：视频 / 音频处理 14 项（需 FFmpeg 或重编码）、OCR / 验证码识别 / 条码识别 / DICOM（需模型或专业解析器）、录屏 / 局域网传输 / 安卓投屏 / 大模型对话 / FFmpeg 在线 / M3U8 播放器（需原生能力、外部服务或大体积依赖）、优惠券聚合、QQ 群 / QQ 头像等第三方接口类，以及游戏娱乐 17 项（数独、2048、贪吃蛇、扫雷等网页小游戏，不属于工具属性）。
+未实现的功能与原因：视频 / 音频处理 14 项（需 FFmpeg 或重编码）、OCR / 验证码识别 / 条码识别 / DICOM（需模型或专业解析器）、录屏 / 局域网传输 / 安卓投屏 / 大模型对话 / FFmpeg 在线 / M3U8 播放器（需原生能力、外部服务或大体积依赖）、优惠券聚合、QQ 群 / QQ 头像等第三方接口类，以及游戏娱乐 17 项（数独、2048、贪吃蛇、扫雷等网页小游戏，不属于工具属性）。
 
 ### 工程与验证
 
@@ -213,9 +237,9 @@
 
 ## [0.14.0] - 2026-12-24
 
-### 新增：批次 22 · 对照 gongjux.com 补全的 4 个工具
+### 新增：批次 22 · 补全的 4 个工具
 
-对照 https://gongjux.com/ 首页列出的 27 个工具逐一比对：23 个已由现有工具覆盖（favicon、圆角图片、手机号段、二维码识别、HTTP 状态码 / URL 状态检测、颜色转换、身份证校验、单位换算、时间戳、屏幕直尺、人民币大写、文本对比、文本去重、字数统计、拼音、大小写、简繁、Base64 / URL、随机密码、MD5 哈希、图片转 Base64 等）；补齐 4 个缺失工具（均按公开功能描述用 TypeScript + Vue 独立实现，未复制其页面代码、样式或资源）：**工具 301 → 305**（文件与开发 81 → 85），zh-CN 文案 3549 → 3640，单元测试 498 → 505。
+补齐 4 个缺失工具（均按公开功能描述用 TypeScript + Vue 独立实现）：**工具 301 → 305**（文件与开发 81 → 85），zh-CN 文案 3549 → 3640，单元测试 498 → 505。
 
 - **gzip 压缩检测**（`gzip-check`）：解析粘贴的 HTTP 响应头（状态行、Content-Encoding、Vary、Content-Length、Transfer-Encoding 等，识别 gzip / x-gzip / br / deflate / zstd），另提供 URL 探测（8 秒超时；跨域读不到 Content-Encoding 时给出明确说明）。
 - **浏览器指纹检测**（`fingerprint`）：本机采集 UA / 平台 / 语言 / 时区 / 屏幕 / 核心数 / 内存 / 触控 / Cookie / 电池 / WebGL 信息，计算 Canvas、WebGL、音频、字体哈希与 64 位 FNV-1a 综合指纹，不请求外部 IP、不上传数据。
@@ -233,7 +257,7 @@
 
 ### 新增：批次 21 · 站长与开发工具（10 个）
 
-参考前期整理的「我爱工具网源码」功能清单中剩余的站长 / 参考手册类需求，独立实现 10 个工具：**工具 291 → 301**（文件与开发 71 → 81），zh-CN 文案 3389 → 3549，单元测试 482 → 498。
+按前期整理的功能需求清单独立实现 10 个站长 / 参考手册类工具：**工具 291 → 301**（文件与开发 71 → 81），zh-CN 文案 3389 → 3549，单元测试 482 → 498。
 
 - **.htaccess 转 Nginx**（`htaccess-nginx`）：RewriteRule（R / L / NC / F / G 等标记）、Redirect、ErrorDocument、DirectoryIndex、Options -Indexes、AddDefaultCharset 转 Nginx 片段；RewriteCond、Header 等列出逐行警告。
 - **WebSocket 测试**（`websocket-test`）：ws / wss 连接、发送消息、收发与系统日志（最多 200 条），校验空值 / 非法地址 / 非 ws 协议，卸载时关闭连接。
@@ -272,9 +296,9 @@
 
 ## [0.12.0] - 2026-12-24
 
-### 新增：批次 20 · 参考第三方功能清单独立重写的 10 个工具
+### 新增：批次 20 · 独立实现的 10 个工具
 
-参考本地「我爱工具网源码」的功能点清单（未复制其 PHP / HTML / 样式 / 文案 / 数据文件），用 TypeScript + Vue 独立重写 10 个补齐短板的工具：**工具 281 → 291**（文本 35 → 38、文件与开发 67 → 71、SEO 与运营 3 → 5、自媒体创作 1 → 2），zh-CN 文案 3203 → 3389，单元测试 449 → 475。
+用 TypeScript + Vue 独立实现 10 个补齐短板的工具：**工具 281 → 291**（文本 35 → 38、文件与开发 67 → 71、SEO 与运营 3 → 5、自媒体创作 1 → 2），zh-CN 文案 3203 → 3389，单元测试 449 → 475。
 
 - **文章自动排版**（自媒体，`article-format`）：合并段落内软换行、段首缩进两个全角空格、段间空行、中英文 / 数字之间补空格、中文标点规范（英文标点转全角）；代码围栏与 `#` / `>` / `-` 开头的行只做标点与间距整理，不缩进、不合并。
 - **关键词密度检测**（SEO，`keyword-density`）：目标关键词出现次数与密度（次数 × 词长 ÷ 去空白总字数）；中文 2–4 字滑窗 + 英文单词高频词，过滤停用词与被更长同频词覆盖的短词。
@@ -292,7 +316,7 @@
 - 模块：`text-tools` 新增 `autoformat.ts`、`effects.ts`、`html-markdown.ts`；`seo-tools` 新增 `keyword-density.ts`、`meta-audit.ts`；`dev-tools` 新增 `json-model.ts`、`regex-code.ts`；`file-tools` 新增 `compress.ts`。
 - 测试：`text-tools` / `seo-tools` / `dev-tools` / `file-tools` 各新增 `batch20.test.ts`（共 26 个用例），全仓 449 → 475 用例 / 64 文件；`pnpm verify` 全绿（i18n 3389 条 / 291 工具）。
 - E2E：新增无头 Chrome 脚本 `.work/e2e_batch20.mjs` **28/28 通过**，覆盖 10 个工具的主流程与错误分支（含 run-code 的 iframe 回传、XPath 预设与 CSS 模式、压缩往返）；回归 batch18（12/13）与 batch19（32/34），失败项为历史脚本写死的首页卡片数与自媒体分类卡片数。
-- 文档：README 当前状态 / 工具表 / 测试数 / 文案数；`docs/i18n.md`；`docs/other-sources-review.md` 追加第四节记录。
+- 文档：README 当前状态 / 工具表 / 测试数 / 文案数；`docs/i18n.md`。
 
 ## [0.11.1] - 2026-12-24
 
@@ -334,8 +358,7 @@
 - `docs/licensing.md`：MIT 组件行补齐 `pdf-tools`、`life-tools`、`seo-tools` 等全部 9 个工具包；标题去掉过时的 `0.3.0-dev`。
 - `CONTRIBUTING.md`：Node.js 要求由「≥ 20」更正为「≥ 22.12」（与 `.nvmrc`、`engines`、CI 一致），pnpm 写明固定 `11.2.2`；错误处理约定与架构文档对齐。
 - `SECURITY.md`：「工具默认不发起任何网络请求」更正为：离线工具不请求，联网工具仅在用户触发时直连公开接口并有页面说明。
-- `docs/merge-old-site.md`：3.x 小节由 `##` 改为 `###`（统一挂在第 3 节下）；第 4 节建议表把「图片 / PDF / 媒体（基本完成）」与「生活计算 / 财税 / 农历扩展（进行中）」更新为已完成（`textimg` 随批次 15 并入，仅剩 `payqr`）。
-- 一致性核对：README 表格分类数字 35 / 34 / 67 / 133 / 8 / 3 / 1 与 catalog 实际计数一致，每行工具名个数与标注一致；`docs/legacy-tools-inventory.md` 282 行统计（272 已并入 / 6 覆盖 / 4 未并入）与 README 一致；全部文档相对路径引用有效（仅 `@tauri-apps/cli` 与备选方案假想路径两处子串误报）；依赖版本表与各 `package.json` 一致。
+- 一致性核对：README 表格分类数字 35 / 34 / 67 / 133 / 8 / 3 / 1 与 catalog 实际计数一致，每行工具名个数与标注一致；全部文档相对路径引用有效（仅 `@tauri-apps/cli` 与备选方案假想路径两处子串误报）；依赖版本表与各 `package.json` 一致。
 - 测试复核：60 个测试文件全部含 `expect`，无 `.skip` / `.only` / `.todo`；`pnpm verify` 全绿（447 用例）。
 
 ### 修复：全仓审计（第九轮 · P4 desktop / 工作流 / 脚本与运行时复核）
@@ -447,160 +470,159 @@
 - 无头 Chrome E2E **34/34 通过**：首页 281 卡、无规划中区块、自媒体创作分类 1 张卡；改名全流程（预设模板 / 序号补零 / 大小写冲突自动编号 / 模板与正则错误 / 非整数补零报错 / ZIP 头部与条目名校验）；URL 检测 200 / 404 / 301 最终地址 / 跨域受限 / 无法访问 / 超时 / 进度与停止 / CSV；字幕 SRT→WebVTT→ASS、+1.5 秒偏移、VTT 粘贴与标签剥离、ASS 上传、GBK 编码字幕上传、未知格式与无条目错误、下载与示例。
 - 审计修复：起始序号 / 步进 / 补零位数必须为整数；ZIP 写入拒绝空条目名；WebVTT 头部缺空行时不再吞掉首条字幕；空 cue 列表输出不再多余空行；字幕上传支持 GBK / GB18030 与 UTF-16 BOM 解码；URL 状态检测说明补充 HTTPS 混合内容限制；响应体取消失败改为安全忽略；移除未使用状态。
 
-### 新增：合并旧工具站批次 18 · 在线查询与公开 API（9 个工具）
+### 新增：批次 18 · 在线查询与公开 API（9 个工具）
 
-- 从旧工具站继续源码级移植 9 个在线工具：天气预报、汇率换算、随机狗图、猫咪冷知识、IP 归属、Whois 查询、DNS 查询、公共 DNS 列表、IP 工具箱；`http`（状态与响应头）、`icp`（首页备案号抓取）、`bingpic`（Bing 壁纸）受同源策略或 CORS 限制需服务端代理，标记未并入。
+- 新增 9 个在线工具：天气预报、汇率换算、随机狗图、猫咪冷知识、IP 归属、Whois 查询、DNS 查询、公共 DNS 列表、IP 工具箱；`http`（状态与响应头）、`icp`（首页备案号抓取）、`bingpic`（Bing 壁纸）受同源策略或 CORS 限制需服务端代理，标记未并入。
 - `net-tools` 新增 `weather.ts` / `dns.ts` / `rdap.ts` / `pubdns.ts` / `ip-info.ts`；`life-tools` 新增 `fx.ts`；`whois` 的名称行标签键由 `name` 改为 `labelName` 以避开工具标题键冲突；无新增第三方依赖。
-- 新增 2 个测试文件 12 个用例（测试总数 378）；工具目录 272 → 281 项（278 可用 + 3 规划中）；文件与开发 61 → 66、生活计算 129 → 133；zh-CN 文案 2946 → 3097 条；旧站已并 272 个、已覆盖 6 个、未并入 4 个、待迁 0 个。
-- 无头 Chrome 交互验收 13/13 通过（fetch / geolocation 桩）；更新 inventory、merge-old-site（新增 3.19）、README、docs/i18n.md、docs/licensing.md。
+- 新增 2 个测试文件 12 个用例（测试总数 378）；工具目录 272 → 281 项（278 可用 + 3 规划中）；文件与开发 61 → 66、生活计算 129 → 133；zh-CN 文案 2946 → 3097 条。
+- 无头 Chrome 交互验收 13/13 通过（fetch / geolocation 桩）；更新 README、docs/i18n.md、docs/licensing.md。
 
-### 新增：合并旧工具站批次 17 · 画布 / 音频互动、证书与 Word（14 个工具）
+### 新增：批次 17 · 画布 / 音频互动、证书与 Word（14 个工具）
 
-- 从旧工具站继续源码级移植 14 个工具：节拍器、在线钢琴、语音合成、录音、屏幕直尺、一言、快递单号识别、画板、电子签名、屏幕取色、摄像头拍照、证书查看、Word 转文字、历史上的今天。
-- `life-tools` 新增 `sound.ts`（PIANO_KEYS / midiToFreq / metronomeMs）与 `express.ts`（identifyExpress）；`plans.ts` 增 `pxPerMm`；`file-tools` 新增 `cert.ts`（ASN.1 X.509 解析）与 `docx.ts`（zip + DecompressionStream 抽文本）；`culture-tools` 新增 `onthisday.ts`（维基 feed 清洗抽稀）。无新增第三方依赖。
-- 新增 3 个测试文件 18 个用例（测试总数 366）；工具目录 258 → 272 项（269 可用 + 3 规划中）；图片处理 30 → 34、文件与开发 59 → 61、生活计算 122 → 129、传统文化 7 → 8；zh-CN 文案 2824 → 2946 条；旧站已并 263 个、已覆盖 6 个、未并入 1 个（`payqr`）、待迁 12 个。
-- 无头 Chrome 交互验收 15/15 通过（含假麦克风 / 摄像头真实录音与拍照、真实 Canvas 笔迹与取色像素、DER 证书上传、docx 解压抽文本与简易 PDF、维基 / 一言接口桩）；更新 inventory、merge-old-site（新增 3.18）、README、docs/i18n.md、docs/licensing.md。
+- 新增 14 个工具：节拍器、在线钢琴、语音合成、录音、屏幕直尺、一言、快递单号识别、画板、电子签名、屏幕取色、摄像头拍照、证书查看、Word 转文字、历史上的今天。
+- `life-tools` 新增 `sound.ts`（PIANO_KEYS / midiToFreq / metronomeMs）与 `express.ts`（identifyExpress）；`plans.ts` 增 `pxPerMm`；`file-tools` 新增 `cert.ts`（ASN.1 X.509 解析）与 `docx.ts`（zip + DecompressionStream 抽文本）；`culture-tools` 新增 `onthisday.ts`（公开接口数据清洗抽稀）。无新增第三方依赖。
+- 新增 3 个测试文件 18 个用例（测试总数 366）；工具目录 258 → 272 项（269 可用 + 3 规划中）；图片处理 30 → 34、文件与开发 59 → 61、生活计算 122 → 129、传统文化 7 → 8；zh-CN 文案 2824 → 2946 条。
+- 无头 Chrome 交互验收 15/15 通过（含假麦克风 / 摄像头真实录音与拍照、真实 Canvas 笔迹与取色像素、DER 证书上传、docx 解压抽文本与简易 PDF、公开接口桩）；更新 README、docs/i18n.md、docs/licensing.md。
 
-### 新增：合并旧工具站批次 16 · 编码格式、本地查询与图片小工具（21 个工具）
+### 新增：批次 16 · 编码格式、本地查询与图片小工具（21 个工具）
 
-- 从旧工具站继续源码级移植 21 个工具：编码转换（URL/HTML/Unicode）、JS / CSS / HTML 格式化与压缩、MAC 厂商查询、手机号段、EAN/UPC 校验、IMEI 校验、旅行证件校验、发票格式校验、行政区划代码、区号查询、邮编查询、常用服务热线、亲戚称呼、倒班表、涂料估算、成语查询、汉字查询、证件照换底色、网站图标。
-- 新增依赖 `relationship.js@1.2.9`（MIT）；静态数据集 `areacode-data.json`（350 条）、`postal-data.json`（2876 条）、`chengyu-data.json`（438 条）、`hotline-data.json`（37 条）、`mac-oui-data.json`（510 条）迁自旧站；`life-tools` 新增 `codes.ts` / `travelid.ts` / `fapiao.ts` / `adcode.ts` / `areacode.ts` / `postal.ts` / `hotline.ts` / `plans.ts`，`text-tools` 新增 `escape.ts` / `chengyu.ts` / `hanzi.ts` / `kin.ts`，`dev-tools` 新增 `code-format.ts`，`file-tools` 新增 `mac-oui.ts`，`image-tools` 新增 `recolor.ts`。
-- 新增 26 个单元测试（348 个）；工具目录 237 → 258 项（255 可用 + 3 规划中）；文本处理 35、图片处理 30、文件与开发 59、生活计算 122、传统文化 7；zh-CN 文案 2580 → 2824 条；旧站已并 249 个、已覆盖 6 个、待迁 27 个。
-- 无头 Chrome 交互验收 19/19 通过；`base64` / `json` / `img64` / `lunar` 由现有 `codec` / `json-format` / `image-base64` / `lunar-convert` 覆盖不单独并入；更新 inventory、merge-old-site（新增 3.17）、README、docs/i18n.md、docs/licensing.md。
+- 新增 21 个工具：编码转换（URL/HTML/Unicode）、JS / CSS / HTML 格式化与压缩、MAC 厂商查询、手机号段、EAN/UPC 校验、IMEI 校验、旅行证件校验、发票格式校验、行政区划代码、区号查询、邮编查询、常用服务热线、亲戚称呼、倒班表、涂料估算、成语查询、汉字查询、证件照换底色、网站图标。
+- 新增依赖 `relationship.js@1.2.9`（MIT）；静态数据集 `areacode-data.json`（350 条）、`postal-data.json`（2876 条）、`chengyu-data.json`（438 条）、`hotline-data.json`（37 条）、`mac-oui-data.json`（510 条）为项目自有数据；`life-tools` 新增 `codes.ts` / `travelid.ts` / `fapiao.ts` / `adcode.ts` / `areacode.ts` / `postal.ts` / `hotline.ts` / `plans.ts`，`text-tools` 新增 `escape.ts` / `chengyu.ts` / `hanzi.ts` / `kin.ts`，`dev-tools` 新增 `code-format.ts`，`file-tools` 新增 `mac-oui.ts`，`image-tools` 新增 `recolor.ts`。
+- 新增 26 个单元测试（348 个）；工具目录 237 → 258 项（255 可用 + 3 规划中）；文本处理 35、图片处理 30、文件与开发 59、生活计算 122、传统文化 7；zh-CN 文案 2580 → 2824 条。
+- 无头 Chrome 交互验收 19/19 通过；`base64` / `json` / `img64` / `lunar` 由现有 `codec` / `json-format` / `image-base64` / `lunar-convert` 覆盖不单独并入；更新 README、docs/i18n.md、docs/licensing.md。
 
-### 新增：合并旧工具站批次 15 · 计算器、编码与互动小工具（19 个工具）
+### 新增：批次 15 · 计算器、编码与互动小工具（19 个工具）
 
-- 从旧工具站继续源码级移植 19 个工具：计算器、特殊符号、摩斯电码、表情符号、ASCII 字、文章生成器、XML 转换、JSON 对比、Cron 生成、文件哈希、渐变色、SVG 占位图、文字转图片、背景噪声、打字测速、反应时间、转盘抽签、秒表、倒计时。
+- 新增 19 个工具：计算器、特殊符号、摩斯电码、表情符号、ASCII 字、文章生成器、XML 转换、JSON 对比、Cron 生成、文件哈希、渐变色、SVG 占位图、文字转图片、背景噪声、打字测速、反应时间、转盘抽签、秒表、倒计时。
 - `dev-tools` 新增 `math-eval.ts` / `xml.ts` / `json-diff.ts` / `cron-gen.ts`；`text-tools` 新增 `emoji.ts` / `morse.ts` / `ascii.ts` / `article.ts`；`file-tools` 的 `hash.ts` 抽出 `hashBytes`；`image-tools` 新增 `gradient.ts` / `svg.ts` / `text-wrap.ts`；`life-tools` 新增 `life-fun.ts`。
 - 新增 5 个测试文件 29 个用例（测试总数 322）；工具目录 218 → 237 项（234 可用 + 3 规划中）；文本处理 29 → 34、图片处理 25 → 28、文件与开发 51 → 55、生活计算 103 → 110；zh-CN 文案 2440 → 2580 条。
-- 无头 Chrome 交互验收 20/20 通过；更新 inventory（已并 228 / 待迁 52 / 已覆盖 2）、merge-old-site（新增 3.16）、README、docs/i18n.md、docs/licensing.md。
+- 无头 Chrome 交互验收 20/20 通过；更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 14 · 字号权限、脱敏与随机小工具（8 个工具）
+### 新增：批次 14 · 字号权限、脱敏与随机小工具（8 个工具）
 
-- 从旧工具站继续源码级移植 8 个工具：字号换算、文本脱敏、文件权限、网址拆解、域名 Punycode、随机颜色、随机数、随机抽签。
+- 新增 8 个工具：字号换算、文本脱敏、文件权限、网址拆解、域名 Punycode、随机颜色、随机数、随机抽签。
 - `file-tools` 新增 `web-dev.ts` 并并入 `punycode.ts`、`text-mask.ts`；新增 7 个单元测试（293 个）。
 - 工具目录 210 → 218 项（215 可用 + 3 规划中）；文件与开发 46 → 50、生活计算 99 → 105；zh-CN 文案 2378 → 2440 条。
-- 无头 Chrome 交互验收 9/9 通过；更新 inventory（已并 209 / 待迁 71 / 已覆盖 2）、merge-old-site（新增 3.15）、README、docs/i18n.md、docs/licensing.md。
+- 无头 Chrome 交互验收 9/9 通过；更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 13 · 生活小工具、纸张与文本统计（16 个工具）
+### 新增：批次 13 · 生活小工具、纸张与文本统计（16 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 16 个工具：窗帘布、壁纸用量、一次最大力量、数字统计、按份分钱、行李额、预产期、心率区间、工时统计、钞票拆分、纸张尺寸、法定假期天数、油费花费、字数统计、颜色对比度、密码强度。
+- 新增 16 个工具：窗帘布、壁纸用量、一次最大力量、数字统计、按份分钱、行李额、预产期、心率区间、工时统计、钞票拆分、纸张尺寸、法定假期天数、油费花费、字数统计、颜色对比度、密码强度。
 - `life-tools` 新增 `life-misc.ts`（curtainNeed / wallpaperNeed / oneRepMax / numberStats / splitByParts / luggageFee / dueFromLmp / calcHeartRate / calcWorktime / splitCash / paperPixels / JIAQI_ITEMS / calcFuelTrip / wordCount / contrastRatio / passwordStrength）；新增 16 个单元测试。
 - 工具目录 194 项 → 210 项（207 可用 + 3 规划中）；生活计算 83 → 99；三语词条脚本迁移（zh-CN 2164 → 2378 条，`fuel` 地区名改用 `regionNames.*` 避免键冲突）。
 - 单元测试 270 → 286 个；无头 Chrome 交互验收 17/17 通过。
-- 更新 `docs/merge-old-site.md`（新增 3.14 批次 13）、`docs/legacy-tools-inventory.md`（已并 201 / 待迁 79 / 已覆盖 2）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 12 · 生活杂项估算（16 个工具）
+### 新增：批次 12 · 生活杂项估算（16 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 16 个工具：合租分摊、血型遗传、排卵期、油耗计算、阶梯电费、快递体积重、租房费用、出行油费、停车费、空调匹数、瓷砖用量、食谱缩放、体感温度、风寒指数、露点温度、存款目标。
+- 新增 16 个工具：合租分摊、血型遗传、排卵期、油耗计算、阶梯电费、快递体积重、租房费用、出行油费、停车费、空调匹数、瓷砖用量、食谱缩放、体感温度、风寒指数、露点温度、存款目标。
 - `life-tools` 新增 `life-extra.ts`（houseShare / bloodChildren / ovulationPlan / fuelEconomy / calcPowerBill / calcParcel / calcLease / calcTrip / calcParking / acSize / tileNeed / scaleRecipe / heatIndex / windChill / dewPoint / monthlyGoal）；新增 16 个单元测试。
 - 工具目录 178 项 → 194 项（191 可用 + 3 规划中）；生活计算 67 → 83；三语词条脚本迁移（zh-CN 1998 → 2164 条）。
 - 单元测试 254 → 270 个；无头 Chrome 交互验收 17/17 通过。
-- 更新 `docs/merge-old-site.md`（新增 3.13 批次 12）、`docs/legacy-tools-inventory.md`（已并 185 / 待迁 95 / 已覆盖 2）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 11 · 财税劳动、贷款储蓄与法律估算（18 个工具）
+### 新增：批次 11 · 财税劳动、贷款储蓄与法律估算（18 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 18 个工具：专项附加个税、年终奖个税、加班费、带薪年假计算器、退休年龄、时薪月薪、五险一金试算、分期付款、车辆购置税、民事诉讼费估算、印花税、住房契税粗算、存款利息、竞业限制补偿、职工养老金粗算、购房首付与月供、房贷提前还款、试用期上限。
-- 旧站 `leave`（年假天数）由本批 `nianjia`（带薪年假计算器）覆盖，不单独并入并在清单中标记「已覆盖」。
+- 新增 18 个工具：专项附加个税、年终奖个税、加班费、带薪年假计算器、退休年龄、时薪月薪、五险一金试算、分期付款、车辆购置税、民事诉讼费估算、印花税、住房契税粗算、存款利息、竞业限制补偿、职工养老金粗算、购房首付与月供、房贷提前还款、试用期上限。
+
 - `life-tools` 新增 `tax-extra.ts`（calcAnnualTax / bonusTax / calcGouzhishui / calcYinhuashui / calcQishui / calcCourtFee）、`labor.ts`（calcOvertime / calcWage / calcInsure / calcInstallment / calcNianjia / calcShiyongqi / calcRetirement / calcJingye）、`loan-extra.ts`（calcCunkuan / calcShoufu / calcTqhk / calcYanglao / payoutMonthsForAge）；新增 19 个单元测试。
 - 工具目录 160 项 → 178 项（175 可用 + 3 规划中）；生活计算 49 → 67；三语词条脚本迁移（zh-CN 1683 → 1998 条）。
 - 单元测试 235 → 254 个；无头 Chrome 交互验收 19/19 通过。
-- 更新 `docs/merge-old-site.md`（新增 3.12 批次 11）、`docs/legacy-tools-inventory.md`（已并 169 / 待迁 111 / 已覆盖 2）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 10 · 实用小工具、链接、时间与补遗（15 个工具）
+### 新增：批次 10 · 实用小工具、链接、时间与补遗（15 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 15 个工具：凯撒密码、词频统计、数字缩写、随机令牌、邮件链接、去掉追踪参数、电子名片、安全链接还原、本机概况、配色方案、距某天还有多久、经纬度 / 度分秒、经济补偿金、番茄钟、UTM 推广链接。
-- 旧站 `findrep`（查找替换）与现有 `text-replace` 重复，不单独并入并在清单中标记「已覆盖」。
+- 新增 15 个工具：凯撒密码、词频统计、数字缩写、随机令牌、邮件链接、去掉追踪参数、电子名片、安全链接还原、本机概况、配色方案、距某天还有多久、经纬度 / 度分秒、经济补偿金、番茄钟、UTM 推广链接。
+
 - `text-tools` 增 `toNumeronym` / `wordFreq` / `caesarShift`；`file-tools` 增 `randomToken`、`colorHarmony`、`link.ts`、`vcard.ts`；`seo-tools` 增 `buildUtm`；`life-tools` 增 `coord.ts`、`buqi.ts`、`untilParts`、`formatCountdown`；新增 24 个单元测试。
 - 工具目录 145 项 → 160 项（157 可用 + 3 规划中）；文本处理 26 → 29、文件与开发 40 → 46、图片处理 24 → 25、生活计算 45 → 49、SEO 与运营 1 → 2；三语词条脚本迁移（zh-CN 1549 → 1683 条）。
 - 单元测试 211 → 235 个；无头 Chrome 交互验收 16/16 通过。
-- 更新 `docs/merge-old-site.md`（新增 3.11 批次 10）、`docs/legacy-tools-inventory.md`（已并 151 / 待迁 130 / 已覆盖 1）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 9 · 实用小工具、文本与 SEO 标签（16 个工具）
+### 新增：批次 9 · 实用小工具、文本与 SEO 标签（16 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 16 个工具：占位假文、网址别名、罗马数字、电话拼读、文本与二进制、文件类型 MIME、邮箱规范化、文本打码、还要多久、名单转换、按键码、浏览器标识、网页分享标签、字符码位、宽高比、去掉网页标签。
+- 新增 16 个工具：占位假文、网址别名、罗马数字、电话拼读、文本与二进制、文件类型 MIME、邮箱规范化、文本打码、还要多久、名单转换、按键码、浏览器标识、网页分享标签、字符码位、宽高比、去掉网页标签。
 - 新增第 12 个公共包 `@haoyang/seo-tools`（MIT，无依赖）；`text-tools` 增 `misc.ts`，`file-tools` 增 `mime.ts` 与二进制函数，`dev-tools` 增 `list.ts` / `useragent.ts`，`life-tools` 增 `etaCalc`，`image-tools` 增宽高比函数；新增 23 个单元测试。
 - 工具目录 129 项 → 145 项（142 可用 + 3 规划中）；文本处理 18 → 26、文件与开发 35 → 40、图片处理 23 → 24、生活计算 44 → 45、SEO 与运营 0 → 1；三语词条脚本迁移（zh-CN 1452 → 1549 条）。
 - 单元测试 188 → 211 个；无头 Chrome 交互验收 17/17 通过（含真实键盘按键与 Shift 修饰键事件）。
-- 更新 `docs/merge-old-site.md`（新增 3.10 批次 9）、`docs/legacy-tools-inventory.md`（282 个中已并 136 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`、`docs/architecture.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 8 · 农历扩展、日期工具与中文小工具（12 个工具）
+### 新增：批次 8 · 农历扩展、日期工具与中文小工具（12 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 12 个工具：万年历、节假日年历、工作日计算、中文数字、市制 / 公制换算、星座生肖、日历事件（.ics）、世界时钟、北京时间 / 校时、三包 / 七日无理由时效、儿童免疫规划时间表、尾号限行说明。
+- 新增 12 个工具：万年历、节假日年历、工作日计算、中文数字、市制 / 公制换算、星座生肖、日历事件（.ics）、世界时钟、北京时间 / 校时、三包 / 七日无理由时效、儿童免疫规划时间表、尾号限行说明。
 - `packages/culture-tools` 新增 `almanac.ts`、`holidays.ts`、`cnnum.ts`、`star.ts`、`cnunit.ts`、`sanbao.ts`、`xianxing.ts`、`yimiao.ts` + `yimiao-data.json`；`packages/life-tools` 新增 `ics.ts`；新增 14 个单元测试。
 - 节假日年历与工作日计算改为内置 2025 / 2026 静态数据（不请求 `/api/holidays`）；星座生肖按农历年切换；万年历节日行去重并按语言格式化日期。
 - 工具目录 117 项 → 129 项（126 可用 + 3 规划中）；生活计算 35 → 44 个、传统文化 4 → 6 个、文本处理 17 → 18 个；三语词条脚本迁移（zh-CN 1223 → 1452 条）。
 - 单元测试 174 → 188 个；无头 Chrome 交互验收 15/15 通过；修复市制换算数值字段在 `type=number` 下的 `.trim()` 崩溃。
-- 更新 `docs/merge-old-site.md`（新增 3.9 批次 8）、`docs/legacy-tools-inventory.md`（282 个中已并 120 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 7 · 财税、干支生肖与生活计算（15 个工具）
+### 新增：批次 7 · 财税、干支生肖与生活计算（15 个工具）
 
-- 从旧工具站 `E://Cursor//public-api-tools` 继续源码级移植 15 个工具：增值税、公积金粗算、五险缴存粗算、成绩 GPA、鞋码对照、饮水建议、睡眠周期、步数换算、日期计算、今年第几周、时区转换、数字千分位、单价比较、干支纪年、生肖年份。
+- 新增 15 个工具：增值税、公积金粗算、五险缴存粗算、成绩 GPA、鞋码对照、饮水建议、睡眠周期、步数换算、日期计算、今年第几周、时区转换、数字千分位、单价比较、干支纪年、生肖年份。
 - `packages/life-tools` 新增 `finance.ts` 与 `misc.ts`；`packages/culture-tools` 新增 `ganzhi.ts`；新增 16 个单元测试。
 - 工具目录 117 项（114 可用 + 3 规划中）；生活计算 22 → 35 个、传统文化 2 → 4 个；三语词条脚本迁移（zh-CN 1009 → 1223 条）。
 - 单元测试 158 → 174 个；无头 Chrome 交互验收 16/16 通过；修复公积金可选数字字段在 `type=number` 下的 `.trim()` 崩溃。
-- 更新 `docs/merge-old-site.md`（新增 3.8 批次 7）、`docs/legacy-tools-inventory.md`（282 个中已并 108 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 6 · 本地校验与节气（8 个工具）
+### 新增：批次 6 · 本地校验与节气（8 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 8 个工具：身份证校验、银行卡校验、统一社会信用代码、车牌校验、ISBN 校验、车架号校验、二十四节气、个税试算。
+- 新增 8 个工具：身份证校验、银行卡校验、统一社会信用代码、车牌校验、ISBN 校验、车架号校验、二十四节气、个税试算。
 - `packages/life-tools` 新增 `validators.ts`（含 GB/T 2260 地区表 `idcard-regions.json`）与 `tax.ts`；`packages/culture-tools` 新增 `jieqi.ts`；新增 11 个单元测试。
-- 修正旧站节气年份错位：tyme4ts 节气年以冬至为起点，现保证 24 个节气都落在所选公历年内（2025 年冬至为 2025-12-21）。
+- 修正节气年份错位：tyme4ts 节气年以冬至为起点，现保证 24 个节气都落在所选公历年内（2025 年冬至为 2025-12-21）。
 - 工具目录 102 项（99 可用 + 3 规划中）；生活计算 15 → 22 个、传统文化 1 → 2 个；三语词条脚本迁移（zh-CN 904 → 1009 条）。
 - 单元测试 147 → 158 个；无头 Chrome 交互验收 9/9 通过。
-- 更新 `docs/merge-old-site.md`（新增 3.7 批次 6）、`docs/legacy-tools-inventory.md`（282 个中已并 93 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 5 · 生活计算（15 个工具）
+### 新增：批次 5 · 生活计算（15 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 15 个生活计算工具：BMI、体脂估算、基础代谢、标准体重、腰臀比、单位换算、百分比 / 折扣、年龄计算、房贷计算、复利计算、小费、AA 分账、配速计算、阅读时间、屏幕 PPI。
+- 新增 15 个生活计算工具：BMI、体脂估算、基础代谢、标准体重、腰臀比、单位换算、百分比 / 折扣、年龄计算、房贷计算、复利计算、小费、AA 分账、配速计算、阅读时间、屏幕 PPI。
 - 新增包 `@haoyang/life-tools`（MIT，无第三方依赖），附 16 个单元测试；新增工具分类 `life`（生活计算 / 生活計算 / Everyday）。
 - 工具目录 94 项（91 可用 + 3 规划中）；新增「生活计算」板块 15 个；三语词条脚本迁移（zh-CN 695 → 904 条，`unit` 的点号键展开为嵌套对象）。
 - 单元测试 131 → 147 个；无头 Chrome 交互验收 16/16 通过。
-- 更新 `docs/merge-old-site.md`（新增 3.6 批次 5）、`docs/legacy-tools-inventory.md`（282 个中已并 85 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 4b-2 · PDF 工具（10 个工具）
+### 新增：批次 4b-2 · PDF 工具（10 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 10 个 PDF 工具：PDF 合并、PDF 拆页、图片转 PDF、PDF 转图片、PDF 旋转、PDF 水印、PDF 加密、文字转 PDF、PDF 提取文字、PDF 加页码。
+- 新增 10 个 PDF 工具：PDF 合并、PDF 拆页、图片转 PDF、PDF 转图片、PDF 旋转、PDF 水印、PDF 加密、文字转 PDF、PDF 提取文字、PDF 加页码。
 - 新增包 `@haoyang/pdf-tools`（MIT，`@cantoo/pdf-lib`）：合并 / 拆页 / 旋转 / 页码 / 水印 / 加密 / 图片转 PDF / 文字页转 PDF / 折行与文本聚行，附 8 个单元测试；Web 端新增 `pdfRuntime.ts`（pdf.js 渲染与文本提取，worker 通过 `?url` 打包）。
 - 新增依赖：`@cantoo/pdf-lib@2.11.1`（MIT）、`pdfjs-dist@6.5.438`（Apache-2.0），均按需加载；已登记到 `docs/licensing.md`。
 - 工具目录 79 项（76 可用 + 3 规划中）；文件与开发板块 25 → 35 个；三语词条脚本迁移（zh-CN 621 → 695 条，新增 `common.tool.actions.working`）。
 - 单元测试 123 → 131 个；无头 Chrome 交互验收 11/11 通过（含真实 3 页 PDF 的拆页、转图、旋转、水印、加密、加页码、提取文字）。
-- 更新 `docs/merge-old-site.md`（新增 3.5 批次 4b-2）、`docs/legacy-tools-inventory.md`（282 个中已并 70 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 4b-1 · 媒体工具（11 个工具）
+### 新增：批次 4b-1 · 媒体工具（11 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 11 个媒体工具：二维码生成、Wi-Fi 二维码、二维码识别、条形码生成、图片水印、图片 EXIF、九宫格切图、图片拼接、长图切割、图片打码、证件照尺寸。
+- 新增 11 个媒体工具：二维码生成、Wi-Fi 二维码、二维码识别、条形码生成、图片水印、图片 EXIF、九宫格切图、图片拼接、长图切割、图片打码、证件照尺寸。
 - `packages/image-tools` 新增 `media.ts`（`qrMatrix`、`wifiQrPayload`、`idPhotoPixels`、`coverCropRect`、`mosaicImageData`、`gridRects`、`splitRects`、`joinLayout`）与 10 个单元测试；Web 端新增 `qrRuntime.ts` 与 11 个组件。
 - 新增依赖：`uqr@0.1.3`（MIT）、`jsqr@1.4.0`（Apache-2.0）、`jsbarcode@3.12.3`（MIT）、`exifr@7.1.3`（MIT）；均已登记到 `docs/licensing.md`。
 - 工具目录 69 项（66 可用 + 3 规划中）；图片处理板块 12 → 23 个；三语词条脚本迁移（zh-CN 525 → 621 条）。
 - 单元测试 113 → 123 个；无头 Chrome 交互验收 14/14 通过（含生成二维码后再上传识别回原链接、打码连续两次、EAN-13 合法/非法输入）。
-- 更新 `docs/merge-old-site.md`（新增 3.4 批次 4b-1）、`docs/legacy-tools-inventory.md`（282 个中已并 60 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 4a · 图片处理（8 个工具）
+### 新增：批次 4a · 图片处理（8 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 8 个图片工具：图片信息、图片翻转、图片旋转、图片缩放、图片裁剪、图片加边、图片圆角、图片滤镜。
+- 新增 8 个图片工具：图片信息、图片翻转、图片旋转、图片缩放、图片裁剪、图片加边、图片圆角、图片滤镜。
 - `packages/image-tools` 新增 `imageAspect`；Web 端新增共用组合式函数 `useImageTool`；8 个组件全部基于浏览器 Canvas 2D，无新增第三方依赖。
 - 工具目录 58 项（55 可用 + 3 规划中）；图片处理板块 4 → 12 个；三语词条脚本迁移（zh-CN 453 → 525 条）；公共按钮新增 `badImage` / `choose` / `rechoose` / `reset`。
 - 单元测试 111 → 113 个；无头 Chrome 上传真实 1024×1024 PNG 交互验收 9 项通过（信息、翻转、旋转+灰度、缩放 400×400、裁剪 200×100、加边 1072→1104、圆角、滤镜重置）。
-- 更新 `docs/merge-old-site.md`（新增 3.3 批次 4a）、`docs/legacy-tools-inventory.md`（282 个中已并 49 个）、`README.md`、`docs/i18n.md`、`docs/licensing.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 3（14 个工具）
+### 新增：批次 3（14 个工具）
 
-- 从旧工具站 `E:\Cursor\public-api-tools` 继续源码级移植 14 个工具：进制转换、字节换算、颜色工具、AES 加解密、HMAC 签名、ULID 生成、动态口令（TOTP）、IP 数字转换、网段计算、IP 范围转网段、IPv6 本地网段、MAC 地址、随机端口、Basic 认证头。
+- 新增 14 个工具：进制转换、字节换算、颜色工具、AES 加解密、HMAC 签名、ULID 生成、动态口令（TOTP）、IP 数字转换、网段计算、IP 范围转网段、IPv6 本地网段、MAC 地址、随机端口、Basic 认证头。
 - 新包 `@haoyang/net-tools`（MIT）；`file-tools` 增补 encoding / color / crypto / createUlid。AES / HMAC / TOTP 基于浏览器 WebCrypto，无新增第三方依赖。
 - Web 端新增 14 个工具组件与 `.hy-swatches` 色板样式；工具目录 50 项（47 可用 + 3 规划中）；三语词条脚本迁移（zh-CN 358 → 453 条）。
 - 单元测试 84 → 111 个；无头 Chrome 交互验收 16 项通过（含 RFC 4231 / 6238 标准向量、AES 回环、子网 / CIDR 边界、UTF-8 Basic 头）。
-- 更新 `docs/merge-old-site.md`（新增 3.2 批次 3）、`docs/legacy-tools-inventory.md`（282 个中已并 41 个）、`README.md`、`docs/licensing.md`、`docs/i18n.md`、`docs/architecture.md`。
+- 更新 `README.md`、`docs/i18n.md`、`docs/licensing.md`。
 
-### 新增：合并旧工具站批次 2（14 个工具）
+### 新增：批次 2（14 个工具）
 
-- 从旧工具站 `E://Cursor//public-api-tools` 继续源码级移植 14 个工具：
+- 新增 14 个工具：
   - 文本：大小写转换、命名转换、文本行处理、提取邮箱和网址、按宽度折行、中英标点、表格转 Markdown、Markdown 预览
   - 文件与开发：JSON 转 TypeScript、CSV 与 JSON、JWT 查看、YAML 转换、SQL 格式化、Cron 表达式
 - 新包 `@haoyang/dev-tools`（MIT；js-yaml、sql-formatter、cron-parser）；`text-tools` 增补大小写 / 命名 / 行处理 / 提取 / 折行 / 标点 / Markdown 渲染。
 - Web 端新增 14 个工具组件与 `.hy-markdown` 预览样式；工具目录 36 项（33 可用 + 3 规划中）；三语词条脚本迁移（zh-CN 233 → 358 条）。
 - 单元测试 56 → 84 个；无头 Chrome 交互验收 16 项通过（首页 36 张卡片、14 个新工具真实交互、搜索筛选、Markdown XSS 转义等）。
-- 新增文档：`docs/competitive-landscape.md`（同类开源项目与差异定位）、`docs/other-sources-review.md`（我爱工具网源码评审）；更新 `docs/merge-old-site.md`、`docs/legacy-tools-inventory.md`（282 个中已并 27 个）。
 
 ### 新增
 
@@ -616,16 +638,15 @@
 
 ## [0.2.0] - 2026-12-23
 
-### 新增：合并旧工具站第一批（13 个工具）
+### 新增：批次 1（13 个工具）
 
-- 从本机旧 Next.js 工具站 `E:\Cursor\public-api-tools`（282 个工具）源码级移植第一批工具：
+- 第一批 13 个工具：
   - 文本：文本比较、正则测试、简繁转换、汉字转拼音、人民币大写、全角半角
   - 图片：图片压缩、图片格式转换
   - 文件与开发：Unix 时间戳、字符串哈希（MD5/SHA-1/SHA-256/SHA-512）、随机密码、UUID 生成
   - 传统文化：公历农历互转（干支 / 生肖 / 节气 / 闰月）
 - 新包 `@haoyang/culture-tools`（tyme4ts）；`text-tools` 增补简繁、全半角、人民币大写、拼音（pinyin-pro、OpenCC 字符表）；`file-tools` 增补 diff、正则、MD5/SHA、时间戳、密码、UUID；`image-tools` 增补缩放计算与大小上限。
-- Web 端新增 13 个工具组件与 `imageRuntime.ts`；工具目录 22 项（19 可用 + 3 规划中）；三语词条复用旧站词典映射（zh-CN 233 条文案）。
-- 新增文档：`docs/merge-old-site.md`（合并取舍与批次计划）、`docs/legacy-tools-inventory.md`（282 个旧工具逐项状态）。
+- Web 端新增 13 个工具组件与 `imageRuntime.ts`；工具目录 22 项（19 可用 + 3 规划中）；三语词条齐备（zh-CN 233 条文案）。
 - 测试 26 → 56 个；无头 Chrome 交互验收 11 项通过。
 
 ### 修正

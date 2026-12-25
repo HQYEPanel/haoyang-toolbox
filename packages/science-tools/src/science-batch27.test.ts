@@ -39,6 +39,8 @@ describe("pharmacokinetics elimination relations", () => {
     expect(() => clearanceFromHalfLife(0, 50)).toThrow("input");
     expect(() => clearanceFromHalfLife(Number.NaN, 50)).toThrow("input");
     expect(() => eliminationParams(1e308, 1e-308)).toThrow("input");
+    // 极小清除率导致半衰期溢出时抛错而不是返回 Infinity
+    expect(() => eliminationParams(1e-320, 1)).toThrow("input");
   });
 });
 
@@ -82,6 +84,8 @@ describe("oligonucleotide stats and molar conversion", () => {
     expect(() => analyzeOligo("ATXG")).toThrow("invalid");
     expect(() => molesFromMass(0, 3645.44)).toThrow("input");
     expect(() => molesFromMass(10, 0)).toThrow("input");
+    // 质量极大时 pmol 溢出，不能只校验 nmol
+    expect(() => molesFromMass(1e308, 1)).toThrow("input");
   });
 });
 
@@ -117,6 +121,8 @@ describe("Arrhenius temperature scaling", () => {
     expect(() => arrheniusRate(1, -274, 35, 50)).toThrow("input");
     expect(() => arrheniusRate(1, 25, 35, Number.NaN)).toThrow("input");
     expect(() => arrheniusRate(1, 0, 100, 1e308)).toThrow("toolarge");
+    // 比率仍可表示但 k₂ 下溢为 0 时同样视为超出范围
+    expect(() => arrheniusRate(1e-320, 726.85, 26.85, 50)).toThrow("toolarge");
   });
 });
 
@@ -150,7 +156,11 @@ describe("Euler column buckling", () => {
     // 高度 > 宽度时绕弱轴（宽度方向）屈曲，I = h·b³/12 更小
     expect(pinned.inertiaMm4).toBeLessThan(eulerBuckling({ ...base, widthMm: 40, heightMm: 20, end: "pinned" }).inertiaMm4 * 10);
     expect(() => eulerBuckling({ ...base, end: "free" as never })).toThrow("input");
+    // 原型链上的键不能当端部约束
+    expect(() => eulerBuckling({ ...base, end: "constructor" as never })).toThrow("input");
     expect(() => eulerBuckling({ ...base, lengthM: 0, end: "pinned" })).toThrow("input");
+    // 惯性矩（mm⁴）溢出时抛错而不是显示超范围数值
+    expect(() => eulerBuckling({ ...base, elasticModulusGpa: 1e-300, widthMm: 1e100, heightMm: 1e100 })).toThrow("input");
   });
 });
 
@@ -168,6 +178,9 @@ describe("shaft power and torque", () => {
     expect(() => powerFromTorque(100, 0)).toThrow("input");
     expect(() => torqueFromPower(-1, 1500)).toThrow("input");
     expect(() => torqueFromPower(10, -5)).toThrow("input");
+    // kW 仍有限但换算马力后溢出
+    expect(() => powerFromTorque(1e308, 15000)).toThrow("input");
+    expect(() => torqueFromPower(1.5e308, 10000)).toThrow("input");
   });
 });
 
@@ -212,6 +225,22 @@ describe("linear regression", () => {
         { x: Number.NaN, y: 2 },
       ]),
     ).toThrow("input");
+    // 量级很大时 sxx·syy 溢出的旧实现会把相关系数算成 0，这里应正确得到 1
+    const huge = linearRegression([
+      { x: 0, y: 0 },
+      { x: 1e100, y: 1e100 },
+      { x: 2e100, y: 2e100 },
+    ]);
+    expect(huge.r).toBeCloseTo(1, 12);
+    expect(huge.r2).toBeCloseTo(1, 12);
+    expect(huge.slope).toBeCloseTo(1, 12);
+    // 方差本身溢出时抛 input，而不是静默返回错误 r
+    expect(() =>
+      linearRegression([
+        { x: 0, y: 0 },
+        { x: 1, y: 1e308 },
+      ]),
+    ).toThrow("input");
   });
 
   it("parses point lines and reports invalid rows", () => {
@@ -224,6 +253,11 @@ describe("linear regression", () => {
     ]);
     expect(parsed.invalid).toEqual(["1，2，3", "bad", "4,x"]);
     expect(parsePointText("  ")).toEqual({ points: [], invalid: [] });
+    // 全角数字、全角小数点与负号兼容
+    expect(parsePointText("１，２\n－２．５；３").points).toEqual([
+      { x: 1, y: 2 },
+      { x: -2.5, y: 3 },
+    ]);
   });
 });
 
@@ -233,6 +267,7 @@ describe("binomial and Poisson distributions", () => {
     expect(lgamma(5)).toBeCloseTo(Math.log(24), 12);
     expect(lgamma(1.5)).toBeCloseTo(-0.1207822376, 8);
     expect(() => lgamma(0)).toThrow("input");
+    expect(() => lgamma(1e308)).toThrow("input");
 
     const bin = binomialProbability(10, 3, 0.3);
     expect(bin.pmf).toBeCloseTo(0.26682793, 7);

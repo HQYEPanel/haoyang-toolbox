@@ -17,7 +17,6 @@ export const CATEGORY_ORDER: ToolCategory[] = [
 /**
  * 工具目录：名称与描述在 @haoyang/locales 的 tools.<id>.name / description。
  * status = "planned" 的工具只展示在“规划中”，暂无组件。
- * 0.2.0 起从旧工具站（E:\Cursor\public-api-tools）移植的工具见 docs/merge-old-site.md。
  */
 export const CATALOG: ToolMeta[] = [
   {

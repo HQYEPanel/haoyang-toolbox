@@ -56,7 +56,7 @@ export function parseDohJson(payload: unknown): DnsResult {
   return { status: typeof data.Status === "number" ? data.Status : 0, records: rows };
 }
 
-/** 记录格式化为旧站同款 `name  ttl  data` 多行文本。 */
+/** 记录格式化为 `name  ttl  data` 多行文本。 */
 export function formatDnsRecords(records: DnsRecord[]): string {
   return records.map((item) => `${item.name}  ${item.ttl}  ${item.data}`).join("\n");
 }

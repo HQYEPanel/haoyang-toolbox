@@ -24,7 +24,7 @@ export interface LunarDetail {
 }
 
 /**
- * 公历 → 农历详情。基于 tyme4ts（与旧工具站 same core）。
+ * 公历 → 农历详情。基于 tyme4ts（与公历农历工具共用同一核心）。
  * 输入非 YYYY-MM-DD 或日期超出历法库范围时抛出异常。
  */
 export function solarToLunarDetail(iso: string): LunarDetail {

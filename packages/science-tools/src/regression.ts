@@ -37,6 +37,7 @@ export function linearRegression(points: Point[]): RegressionResult {
   }
   const meanX = sumX / n;
   const meanY = sumY / n;
+  if (!Number.isFinite(meanX) || !Number.isFinite(meanY)) throw new Error("input");
   let sxx = 0;
   let sxy = 0;
   let syy = 0;
@@ -47,6 +48,8 @@ export function linearRegression(points: Point[]): RegressionResult {
     sxy += dx * dy;
     syy += dy * dy;
   }
+  // 方差/协方差溢出时不能静默算出错误的 r 或斜率，统一按输入过大处理
+  if (!Number.isFinite(sxx) || !Number.isFinite(sxy) || !Number.isFinite(syy)) throw new Error("input");
   if (sxx === 0) throw new Error("degenerate");
   const slope = sxy / sxx;
   const intercept = meanY - slope * meanX;
@@ -55,10 +58,12 @@ export function linearRegression(points: Point[]): RegressionResult {
     const residual = p.y - (intercept + slope * p.x);
     sse += residual * residual;
   }
-  const r = syy > 0 ? sxy / Math.sqrt(sxx * syy) : 0;
-  const values = [slope, intercept, sse, r];
+  // 拆成两步除法，避免 sxx·syy 相乘溢出（如 x、y 均在 1e100 量级）
+  const r = syy > 0 ? Math.min(1, Math.max(-1, sxy / Math.sqrt(sxx) / Math.sqrt(syy))) : 0;
+  const r2 = r * r;
+  const values = [slope, intercept, sse, r, r2];
   if (!values.every(Number.isFinite)) throw new Error("input");
-  return { n, slope, intercept, r, r2: r * r, sse, meanX, meanY };
+  return { n, slope, intercept, r, r2, sse, meanX, meanY };
 }
 
 /** 用回归结果预测 ŷ = a + b·x；参数非法抛 "input"。 */
@@ -75,14 +80,22 @@ export interface PointParseResult {
   invalid: string[];
 }
 
-/** 解析每行一对数值（分隔符：逗号、中文逗号、空白、分号或制表符）；空行与 # 开头的行忽略。 */
+/** 全角数字、全角小数点与全角负号转半角，方便中文输入法直接输入。 */
+function normalizeFullWidth(text: string): string {
+  return text
+    .replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+    .replace(/．/g, ".")
+    .replace(/－/g, "-");
+}
+
+/** 解析每行一对数值（分隔符：逗号、中文逗号、空白、分号或制表符，兼容全角数字）；空行与 # 开头的行忽略。 */
 export function parsePointText(text: string): PointParseResult {
   const points: Point[] = [];
   const invalid: string[] = [];
   for (const rawLine of text.replace(/\r\n?/g, "\n").split("\n")) {
     const line = rawLine.trim();
     if (!line || line.startsWith("#")) continue;
-    const tokens = line.split(/[,，;；\s]+/).filter(Boolean);
+    const tokens = normalizeFullWidth(line).split(/[,，;；\s]+/).filter(Boolean);
     if (tokens.length !== 2) {
       invalid.push(line);
       continue;

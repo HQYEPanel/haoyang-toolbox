@@ -13,7 +13,9 @@ export function lgamma(x: number): number {
   let a = LANCZOS[0]!;
   const t = z + 7.5;
   for (let i = 1; i < LANCZOS.length; i += 1) a += LANCZOS[i]! / (z + i);
-  return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(a);
+  const value = 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(a);
+  if (!Number.isFinite(value)) throw new Error("input");
+  return value;
 }
 
 export interface DiscreteDistribution {

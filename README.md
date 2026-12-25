@@ -9,7 +9,7 @@
 
 永久免费、源码公开的实用工具平台。以「昊炀解说」为内容与个人品牌，以「昊炀开源工具箱」为长期产品：**Web + Windows + macOS、简体中文 / 繁體中文 / English、本地处理优先**。
 
-> 当前状态：**v0.20.0**（2026-12-25 发布）—— M1 基础架构 + 旧工具站批次 1 至批次 19 合并 + 十七轮全仓审计 + 批次 20（参考第三方工具清单独立重写的 10 个工具）+ 批次 21（站长与开发 10 个工具） + 批次 22（对照 gongjux.com 补全的 4 个工具）+ 批次 23、24（对照 toolshu.com 补全的 20 个工具） + 批次 25（对照 v8u8.com 补全的 10 个工具）+ 桌面端原生 HTTP 通道（M1，tauri-plugin-http）+ 批次 26、27（对照 sciforu.com 新增 20 个科学计算工具，19 轮全仓审计）。**355 个可用工具**、无规划中卡片，三语、单元测试、CI、许可证与文档齐全。
+> 当前状态：**v0.20.1**（2026-12-25 发布）—— M1 基础架构 + 工具扩充批次 1 至批次 27（含 20 个科学计算工具）+ 二十轮全仓审计 + 桌面端原生 HTTP 通道（M1，tauri-plugin-http）。**355 个可用工具**、无规划中卡片，三语、单元测试、CI、许可证与文档齐全。
 
 ## 当前状态
 
@@ -18,11 +18,10 @@
 | Monorepo（pnpm workspace） | ✅ `apps/web`、`apps/desktop`、`packages/*`（13 个公共包） |
 | 前端与共享逻辑 | ✅ Vue 3.5 + TypeScript 5.9 + Vite 8，公共包为纯 TS |
 | 三语框架 | ✅ zh-CN / zh-TW / en-US（zh-CN 4740 条文案）；`pnpm check:i18n` 校验键集合、禁用字符与工具目录对齐 |
-| 可用工具 | ✅ **335 个**（见下表） |
+| 可用工具 | ✅ **355 个**（见下表） |
 | 规划中工具卡片 | ✅ 0 个（原 3 个规划工具「文件批量改名」「URL 状态检测」「字幕格式转换」已在 v0.11.0 全部上线） |
 | 单元测试 | ✅ **588 个用例**（vitest），覆盖 core / text-tools / file-tools / image-tools / culture-tools / dev-tools / net-tools / pdf-tools / life-tools / science-tools / seo-tools 与 apps/web（桌面端 nativeFetch 桥接） |
 | Web 构建 | ✅ `pnpm verify` 全绿（i18n 检查 + 类型检查 + 测试 + 构建） |
-| 旧工具站合并 | ✅ 批次 1（13 个）+ 批次 2（14 个）+ 批次 3（14 个）+ 批次 4a（8 个）+ 批次 4b-1（11 个）+ 批次 4b-2（10 个）+ 批次 5（15 个）+ 批次 6（8 个）+ 批次 7（15 个）+ 批次 8（12 个）+ 批次 9（16 个）+ 批次 10（15 个）+ 批次 11（18 个）+ 批次 12（16 个）+ 批次 13（16 个）+ 批次 14（8 个）+ 批次 15（19 个）+ 批次 16（21 个）+ 批次 17（14 个）+ 批次 18（9 个）共 272 个工具已从 `E:\Cursor\public-api-tools` 源码级移植，见 `docs/merge-old-site.md` 与 `docs/legacy-tools-inventory.md`（282 个旧工具中已并 272 个、6 个由现有工具覆盖、4 个未并入：`payqr` 需服务端短链，`http` / `icp` / `bingpic` 需服务端代理） |
 | Tauri 2 桌面壳 | ✅ 配置、Rust 入口、最小授权 capabilities（`core:default` + 限定 http/https 的 `http:default`）、`tauri-plugin-http` 原生 HTTP 通道（Rust 侧 reqwest，13 个联网工具在桌面端不受浏览器 CORS 与混合内容限制）、全套平台图标；已通过 GitHub Actions（`windows-latest`）在 v0.11.0 起持续构建成功，产出 `haoyang-toolbox.exe`、MSI 与 NSIS 安装包（artifact `haoyang-toolbox-windows`，见 Desktop Build 工作流；CSP 已放行在线工具所需 `connect-src https:`、`img-src https:` 与录音回放 `media-src blob:`）；本机无 Rust 工具链，本地构建仍需安装 Rust |
 | 许可证与社区文件 | ✅ AGPL-3.0 / GPL-3.0 / MIT / CC BY-SA 4.0 全文，CONTRIBUTING / SECURITY / CODE_OF_CONDUCT，GitHub Actions CI |
 | 后续工具包 | ⏳ `ai-tools`、`media-tools` 在对应里程碑创建（`seo-tools` 已于 v0.10.0 随「网页分享标签」创建） |
@@ -78,7 +77,7 @@ haoyang-toolbox/
 │   ├── check-i18n.mjs        # 三语一致性与工具目录对齐检查
 │   └── gen-brand-icon.py     # 仅用标准库生成 1024px 品牌图标源图
 ├── assets/brand/             # 品牌图标源图
-├── docs/                     # 架构、i18n、许可证、合并说明、旧工具清单、同类项目对比、源码评审、PRD
+├── docs/                     # 架构、i18n、许可证、工具规划（PRD）
 ├── LICENSES/                 # 各许可证全文
 └── .github/workflows/      # ci.yml（校验）/ deploy.yml（Pages 部署）/ desktop.yml（桌面构建）
 ```
@@ -96,9 +95,8 @@ haoyang-toolbox/
 | SEO 与运营（6） | 网页分享标签（Meta / Open Graph / Twitter Card）、UTM 推广链接、URL 状态检测、关键词密度检测、Meta 标签优化分析、robots.txt 生成 | — |
 | 自媒体创作（2） | 字幕格式转换、文章自动排版 | — |
 
-- 第一批 20 个工具规划与验收标准：`docs/prd/batch-1-tools.md`。
-- 旧工具站合并的取舍、已并入清单与后续批次：`docs/merge-old-site.md`；282 个旧工具逐项状态：`docs/legacy-tools-inventory.md`。
-- 同类开源项目与差异定位：`docs/competitive-landscape.md`；第三方源码评审（我爱工具网源码）：`docs/other-sources-review.md`。
+- 首批 20 个工具规划与验收标准：`docs/prd/batch-1-tools.md`。
+- 架构与国际化：`docs/architecture.md`、`docs/i18n.md`；许可证与依赖清单：`docs/licensing.md`。
 
 ## 新增一个工具（五步）
 
@@ -107,8 +105,6 @@ haoyang-toolbox/
 3. 在三语 `tools.json` 中补齐 `tools.<id>.name` / `description` 及工具内文案（键集合必须一致）。
 4. 在 `apps/web/src/tools/` 写 Vue 组件（复用 `@haoyang/ui` 与 `.hy-*` 样式），并注册到 `components.ts`。
 5. `pnpm verify`，全绿后提交。
-
-旧站工具的填空式流程（含文案迁移）见 `docs/merge-old-site.md` 第 4 节。
 
 ## 三语与本地化
 
@@ -134,7 +130,7 @@ haoyang-toolbox/
 | 档案阶段 | 本仓库现状 |
 |---|---|
 | 第 1 个月：架构、UI、国际化、仓库规范 | ✅ 已完成（桌面壳已由 GitHub Actions Windows 构建验证；本地构建需装 Rust） |
-| 第 2 个月：首批约 20 个基础工具 | ✅ 335 个已上线，规划中 0 个 |
+| 第 2 个月：首批约 20 个基础工具 | ✅ 355 个已上线，规划中 0 个 |
 | 第 3 个月：Windows / macOS 桌面端 | 🚧 Windows 安装包（exe / MSI / NSIS）已由 CI 产出，v0.18.0 起具备原生 HTTP 能力；本地文件能力、代码签名与 macOS 构建待补 |
 | 第 4–5 个月：SEO / AI / 自媒体 / 传统文化 | ⏳ 传统文化、SEO 与自媒体字幕转换已上线；AI 目录已预留分类 |
 | 第 6 个月：测试、签名、发布 1.0 | ⏳ 待办 |

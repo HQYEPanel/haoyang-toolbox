@@ -33,6 +33,8 @@ export function arrheniusRate(rate1: number, tempC1: number, tempC2: number, act
   const lnRatio = -(activationEnergyKj / GAS_CONSTANT_KJ) * (1 / temp2K - 1 / temp1K);
   const ratio = Math.exp(lnRatio);
   const rateAtTemp2 = rate1 * ratio;
-  if (!Number.isFinite(ratio) || !Number.isFinite(rateAtTemp2) || ratio === 0) throw new Error("toolarge");
+  if (!Number.isFinite(ratio) || !Number.isFinite(rateAtTemp2) || ratio <= 0 || rateAtTemp2 <= 0) {
+    throw new Error("toolarge");
+  }
   return { ratio, rateAtTemp2, temp1K, temp2K };
 }

@@ -56,6 +56,7 @@ export function molesFromMass(massNg: number, molecularWeight: number): OligoMol
     throw new Error("input");
   }
   const nmol = massNg / molecularWeight;
-  if (!Number.isFinite(nmol)) throw new Error("input");
-  return { nmol, pmol: nmol * 1000 };
+  const pmol = nmol * 1000;
+  if (!Number.isFinite(nmol) || !Number.isFinite(pmol)) throw new Error("input");
+  return { nmol, pmol };
 }

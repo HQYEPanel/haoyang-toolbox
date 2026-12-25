@@ -18,14 +18,16 @@ export interface ShaftPowerResult {
 export function powerFromTorque(torqueNm: number, speedRpm: number): ShaftPowerResult {
   if (!Number.isFinite(torqueNm) || !Number.isFinite(speedRpm) || torqueNm < 0 || speedRpm <= 0) throw new Error("input");
   const powerKw = (torqueNm * 2 * Math.PI * speedRpm) / 60000;
-  if (!Number.isFinite(powerKw)) throw new Error("input");
-  return { powerKw, powerHp: powerKw / KW_PER_METRIC_HP, torqueNm };
+  const powerHp = powerKw / KW_PER_METRIC_HP;
+  if (!Number.isFinite(powerKw) || !Number.isFinite(powerHp)) throw new Error("input");
+  return { powerKw, powerHp, torqueNm };
 }
 
 /** 由功率（kW）与转速（rpm）求扭矩 T = 9549.2966·P/n；功率须 ≥ 0、转速须 > 0，参数非法抛 "input"。 */
 export function torqueFromPower(powerKw: number, speedRpm: number): ShaftPowerResult {
   if (!Number.isFinite(powerKw) || !Number.isFinite(speedRpm) || powerKw < 0 || speedRpm <= 0) throw new Error("input");
   const torqueNm = (TORQUE_POWER_FACTOR * powerKw) / speedRpm;
-  if (!Number.isFinite(torqueNm)) throw new Error("input");
-  return { powerKw, powerHp: powerKw / KW_PER_METRIC_HP, torqueNm };
+  const powerHp = powerKw / KW_PER_METRIC_HP;
+  if (!Number.isFinite(torqueNm) || !Number.isFinite(powerHp)) throw new Error("input");
+  return { powerKw, powerHp, torqueNm };
 }
