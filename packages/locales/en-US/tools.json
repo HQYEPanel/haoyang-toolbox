@@ -10198,5 +10198,195 @@
     "noTerms": "No share selected yet; no interpolation terms.",
     "error": "Invalid parameters: secret 0–256, threshold 2–5, share count from threshold to 8.",
     "note": "Shares are indexed from x=1; the table lists Lagrange basis weights at 0 and their contributions, whose sum mod 257 is the reconstructed value."
+  },
+  "chaos": {
+    "name": "Chaos & Fractals",
+    "description": "Explore adaptive integration of the Lorenz attractor and escape-time rendering of the Mandelbrot set.",
+    "hint": "Lorenz uses fourth-order Runge–Kutta with step-doubling adaptive error control (σ > 0, β > 0, T > 0, with step and point caps) and projects the orbit onto the x–z plane; the Mandelbrot set uses finite-iteration escape time (modulus greater than 2 escapes) on a 400×280 canvas. Chaotic trajectories are sensitive to initial conditions and are not for accurate prediction.",
+    "tabs": {
+      "lorenz": "Lorenz attractor",
+      "mandelbrot": "Mandelbrot set"
+    },
+    "fields": {
+      "x0": "Initial x",
+      "y0": "Initial y",
+      "z0": "Initial z",
+      "tEnd": "Duration T",
+      "tolerance": "Error tolerance",
+      "maxIter": "Max iterations"
+    },
+    "outputs": {
+      "points": "Trajectory points",
+      "accepted": "Accepted steps",
+      "rejected": "Rejected steps",
+      "finalX": "Final x",
+      "finalY": "Final y",
+      "finalZ": "Final z",
+      "maxAbsX": "Max abs x",
+      "escaped": "Escaped pixels",
+      "inside": "Non-escaping pixels",
+      "escapedPercent": "Escaped share",
+      "maxIter": "Max iterations"
+    },
+    "lorenzNote": "Red dot is the start, blue dot the end; the adaptive step grows where the error is small and is halved when it exceeds the tolerance.",
+    "mandelbrotNote": "View window x ∈ [−2.2, 0.8], y ∈ [−1.25, 1.25]; brighter pixels escape later and dark pixels do not escape within the iteration cap.",
+    "invalid": "Enter valid parameters: σ, β, T and tolerance must be positive, and the initial state and other parameters finite.",
+    "tooLarge": "The step cap was exceeded; reduce the integration duration or loosen the tolerance.",
+    "mbInvalid": "Max iterations must be an integer from 1 to 2000."
+  },
+  "pde": {
+    "name": "PDE Laboratory",
+    "description": "Compare explicit evolution and stability limits of heat conduction, wave motion, reaction-diffusion and viscous Burgers flow.",
+    "hint": "1D periodic: heat equation u_t = αu_xx (ratio r = α·dt/dx² ≤ 0.5), wave equation (Courant C = c·dt/dx ≤ 1) and viscous Burgers (conservative advection plus diffusion; needs CFL ≤ 1 and ν·dt/dx² ≤ 0.5); 2D Gray–Scott reaction-diffusion on an 80×80 periodic grid with adjustable F and k. Grid size 8–256; stability violations show a message that illustrates the limits of explicit schemes.",
+    "tabs": {
+      "heat": "Heat",
+      "wave": "Wave",
+      "burgers": "Viscous Burgers",
+      "gray": "Gray–Scott 2D"
+    },
+    "fields": {
+      "n": "Grid points N",
+      "r": "Ratio r = α·dt/dx²",
+      "courant": "Courant number C",
+      "cfl": "CFL number",
+      "viscosity": "Kinematic viscosity ν",
+      "f": "Feed rate F",
+      "k": "Kill rate k"
+    },
+    "play": "Play",
+    "pause": "Pause",
+    "stepOnce": "Step",
+    "reset": "Reset",
+    "outputs": {
+      "step": "Steps",
+      "n": "Grid points",
+      "peak": "Peak (max absolute)",
+      "mean": "Mean",
+      "param": "Parameters",
+      "meanA": "Mean U",
+      "meanB": "Mean V",
+      "grid": "Grid"
+    },
+    "notes": {
+      "heat": "Explicit FTCS for the 1D periodic heat equation: u_i(n+1) = u_i + r(u_(i−1) − 2u_i + u_(i+1)), stable for r ≤ 0.5; the initial condition is a centred Gaussian peak.",
+      "wave": "Explicit three-level scheme for the 1D periodic wave equation with zero initial velocity and a centred Gaussian peak; C ≤ 1 is required and numerical dispersion slightly ripples the shape.",
+      "burgers": "Conservative advection u²/2 plus diffusion: CFL = max(abs(u))·dt/dx ≤ 1 and ν·dt/dx² ≤ 0.5; a sine initial condition steepens and is smoothed by viscosity.",
+      "gray": "2D Gray–Scott reaction-diffusion (periodic five-point Laplacian, Du = 0.16, Dv = 0.08, dt = 1) with U feed and V autocatalysis; playback advances 4 steps per frame."
+    },
+    "invalidN": "Grid points must be an integer from 8 to 256.",
+    "invalid": "Enter valid non-negative parameters.",
+    "unstableHeat": "Unstable: the explicit heat scheme needs r ≤ 0.5.",
+    "unstableWave": "Unstable: the explicit wave scheme needs Courant number C ≤ 1.",
+    "unstableBurgers": "Unstable: CFL ≤ 1 and ν·dt/dx² ≤ 0.5 are required (lower CFL or viscosity, or refine the grid).",
+    "invalidGray": "F and k must be numbers between 0 and 0.2."
+  },
+  "geometry": {
+    "name": "Geometry Explorer",
+    "description": "Rotate a 4D hypercube and slice it with w = constant hyperplanes, or explore torus parameters and horizontal plane sections.",
+    "hint": "The tesseract has 16 vertices and 32 edges: XW and YZ rotation angles are in degrees, projected after 4D perspective scaling k = d/(d−w); the w parameter shows intersections of the hyperplane with edges (section polygon vertices), and the view distance must exceed the largest rotated w. The 3D torus (major radius R > minor radius r) is drawn as a parametric wireframe; a horizontal plane z = h cuts it in two circles, a tangent circle, or nothing.",
+    "tabs": {
+      "hyper": "4D hypercube",
+      "torus": "3D torus"
+    },
+    "fields": {
+      "xw": "XW rotation (°)",
+      "yz": "YZ rotation (°)",
+      "sliceW": "Slice w",
+      "distance": "View distance d",
+      "major": "Major radius R",
+      "minor": "Minor radius r",
+      "height": "Section height h"
+    },
+    "outputs": {
+      "vertices": "Vertices",
+      "edges": "Edges",
+      "sliceCount": "Section vertices",
+      "angles": "Rotation angles",
+      "sectionKind": "Section type",
+      "sectionRadii": "Section radii",
+      "volume": "Torus volume",
+      "area": "Torus surface area"
+    },
+    "sectionTwo": "Two circles",
+    "sectionTangent": "Tangent circle",
+    "sectionNone": "No intersection",
+    "hyperInvalid": "Enter finite rotation angles, slice position and view distance, with the distance greater than the largest rotated w.",
+    "torusInvalid": "Enter valid torus parameters: R > r > 0 and a finite section height.",
+    "hyperNote": "Vertices are (±1, ±1, ±1, ±1); the w = constant hyperplane intersects edges crossing it, and red dots are the section polygon vertices (a cube with 8 vertices when unrotated at w = 0).",
+    "torusNote": "Polylines are parametric curves; red curves are the horizontal section circles with radii R ± √(r² − h²)."
+  },
+  "crystal": {
+    "name": "Crystal Structure",
+    "description": "Inspect unit cells and supercells online and click atoms to measure distances, bond angles and dihedral angles; supports POSCAR and a CIF subset with symmetry expansion.",
+    "hint": "Enter a POSCAR (title, scale, 3 lattice rows, element line, count line, optional Selective dynamics, Direct or Cartesian coordinates) or a CIF subset (_cell_length_*, _cell_angle_*, _symmetry_equiv_pos_as_xyz or _space_group_symop_operation_xyz, and _atom_site_* sites). CIF sites are expanded by symmetry and deduplicated per element and fractional position (tolerance 1e-4); partial occupancies are shown as given and disorder is not inferred. At most 512 atoms and supercell factors 1–4 per axis. Click atoms in order: 2 for a distance, 3 for a bond angle (second atom is the vertex), 4 for a dihedral angle; click a selected atom again to deselect.",
+    "inputLabel": "Structure content (POSCAR or CIF)",
+    "samplePoscar": "Load NaCl POSCAR",
+    "sampleCif": "Load NaCl CIF",
+    "clearSelection": "Clear selection",
+    "fields": {
+      "na": "Supercell a",
+      "nb": "Supercell b",
+      "nc": "Supercell c"
+    },
+    "outputs": {
+      "count": "Atoms",
+      "elements": "Elements",
+      "dims": "Supercell size",
+      "volume": "Cell volume",
+      "selected": "Selected atoms",
+      "measure": "Measurement"
+    },
+    "distance": "Distance",
+    "angle": "Bond angle",
+    "dihedral": "Dihedral angle",
+    "parseError": "Failed to parse the structure: check the CIF or POSCAR format (cell parameters, elements and coordinate lines).",
+    "tooLarge": "More than 512 atoms; reduce the supercell or the cell contents.",
+    "dimError": "Supercell factors must be integers from 1 to 4.",
+    "measureNote": "Rules: 2 atoms give a distance (Å), 3 atoms a bond angle (second atom is the vertex), 4 atoms a dihedral angle (first three define one plane, last three the other). Partial occupancies are displayed as entered without inferring disorder."
+  },
+  "phase": {
+    "name": "Phase Equilibria",
+    "description": "Explore the binary miscibility gap, spinodal and binodal with regular-solution free energy, and local stability of ternary single-phase compositions.",
+    "hint": "Binary symmetric regular solution: g = G/RT = x ln x + (1−x) ln(1−x) + χ x(1−x) with χ = Ω/(RT); a miscibility gap appears for χ > 2 (T < T_c = Ω/(2R)), the spinodal from g'' = 0 is 0.5 ± 0.5√(1−2/χ), and the binodal follows from the common-tangent equation ln(x/(1−x)) + χ(1−2x) = 0. Ternary single-phase regular solution: g = Σxᵢ ln xᵢ + χ(x1x2+x1x3+x2x3); a positive-definite Hessian (H11 > 0 and det H > 0) marks local stability. A full ternary coexistence equilibrium is not computed.",
+    "tabs": {
+      "binary": "Binary regular solution",
+      "ternary": "Ternary stability"
+    },
+    "outputs": {
+      "tc": "Critical temperature T_c",
+      "spinodal": "Spinodal x_sp",
+      "binodal": "Coexistence x_b",
+      "status": "Status"
+    },
+    "twoPhase": "Miscibility gap (phase separation)",
+    "singlePhase": "Fully miscible (single phase)",
+    "ternaryStable": "Locally stable (positive-definite Hessian)",
+    "ternaryUnstable": "Locally unstable (Hessian not positive definite)",
+    "invalid": "Enter valid parameters: Ω non-negative and T positive.",
+    "tooLarge": "Interaction parameter is too large to resolve coexistence compositions accurately.",
+    "invalidTernary": "Enter a valid composition: x₁ > 0, x₂ > 0, x₁ + x₂ < 1, with Ω non-negative and T positive.",
+    "gCaption": "G(x)/RT curve: red shading marks the spinodal region (g'' < 0), orange dots are the coexistence compositions and the dashed line is the common tangent.",
+    "tCaption": "T–x phase diagram: solid orange curve is the binodal, dashed red curves are the spinodal and the dashed blue line is the current temperature.",
+    "binaryNote": "The symmetric model has binodal and spinodal curves symmetric about x = 0.5; for χ ≤ 2 the curve is convex and all compositions are fully miscible.",
+    "ternaryNote": "Each point in the triangle is a ternary composition (x₁ + x₂ + x₃ = 1); green is locally stable and red locally unstable, the black dot marks the current composition and grey grid spacing is 0.25."
+  },
+  "reciprocal": {
+    "name": "Reciprocal Space",
+    "description": "Construct the reciprocal lattice, first Brillouin zone and d-spacings from a general triclinic cell, and list geometric diffraction peaks.",
+    "hint": "Enter cell parameters a, b, c (Å) and α, β, γ (°); reciprocal basis b1 = 2π(b×c)/V and so on. Any (h k l) gives d = 2π divided by the modulus of h b1 + k b2 + l b3 and Bragg angle 2θ = 2·asin(λ/2d) (no reflection when λ > 2d). The first Brillouin zone uses the Wigner–Seitz construction: reciprocal vectors up to 2.35 times the shortest are taken and bisector half-spaces G·x ≤ half the squared modulus of G are intersected to obtain faces and vertices (extremely skew cells may exceed the nearest-neighbour range). The peak table gives geometric positions (d and 2θ) only, without structure-factor intensities.",
+    "tabs": {
+      "bz": "First Brillouin zone"
+    },
+    "outputs": {
+      "cellVolume": "Cell volume V",
+      "reciprocalVolume": "Reciprocal cell volume (2π)³/V",
+      "faces": "BZ faces",
+      "vertices": "BZ vertices",
+      "bzVolume": "BZ volume"
+    },
+    "bzNote": "The wireframe shows the convex polygon faces of the first Brillouin zone (Wigner–Seitz cell); its volume equals the reciprocal cell volume (2π)³/V.",
+    "peakNote": "Geometric peaks are sorted by 2θ and degenerate reflections of equal d are listed once; the current window (2θ ≤ 90°, absolute h, k, l at most 3) contains {count} peaks. Structure-factor intensities are not computed.",
+    "invalid": "Enter valid cell parameters and Miller indices (a, b, c > 0, angles 0–180, h, k, l integers not all zero).",
+    "tooLarge": "Too many candidate reciprocal vectors to construct the Brillouin zone."
   }
 }

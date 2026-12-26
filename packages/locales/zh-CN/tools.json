@@ -10198,5 +10198,195 @@
     "noTerms": "尚未选择份额，无插值项。",
     "error": "参数无效：秘密为 0–256 的整数，阈值 2–5，份额数在阈值到 8 之间。",
     "note": "份额 x 从 1 开始编址；表格给出拉格朗日基在 0 处的权重与贡献，所有贡献之和模 257 即重建结果。"
+  },
+  "chaos": {
+    "name": "混沌与分形探索",
+    "description": "从 Lorenz 吸引子的自适应积分到 Mandelbrot 集的逃逸时间，探索参数与结构。",
+    "hint": "Lorenz 吸引子用四阶 Runge–Kutta 与步长加倍自适应误差控制（σ > 0、β > 0、T > 0，步数与点数有上限），投影展示 x–z 平面轨迹；Mandelbrot 集用有限迭代逃逸时间（模长大于 2 时逃逸），画布 400×280。长期混沌轨迹对初值敏感，不作精确预测。",
+    "tabs": {
+      "lorenz": "Lorenz 吸引子",
+      "mandelbrot": "Mandelbrot 集"
+    },
+    "fields": {
+      "x0": "初始 x",
+      "y0": "初始 y",
+      "z0": "初始 z",
+      "tEnd": "积分时长 T",
+      "tolerance": "误差容限",
+      "maxIter": "最大迭代次数"
+    },
+    "outputs": {
+      "points": "轨迹点数",
+      "accepted": "接受步数",
+      "rejected": "拒绝步数",
+      "finalX": "终点 x",
+      "finalY": "终点 y",
+      "finalZ": "终点 z",
+      "maxAbsX": "x 最大绝对值",
+      "escaped": "逃逸像素数",
+      "inside": "未逃逸像素数",
+      "escapedPercent": "逃逸比例",
+      "maxIter": "最大迭代次数"
+    },
+    "lorenzNote": "红点为起点，蓝点为终点；自适应步长在误差小的区域增大、误差超限时减半重试。",
+    "mandelbrotNote": "视窗 x ∈ [−2.2, 0.8]、y ∈ [−1.25, 1.25]；颜色越亮表示逃逸越晚，深色像素在最大迭代内未逃逸。",
+    "invalid": "请输入有效参数：σ、β、T 与容限须为正，初始状态与其余参数须为有限数。",
+    "tooLarge": "积分步数超过上限，请减小积分时长或放宽容限。",
+    "mbInvalid": "最大迭代次数须为 1 到 2000 的整数。"
+  },
+  "pde": {
+    "name": "偏微分方程实验室",
+    "description": "比较热传导、波动、反应扩散与黏性流动的显式离散演化与稳定性限制。",
+    "hint": "一维周期边界：热方程 u_t = αu_xx（步进比 r = α·dt/dx² ≤ 0.5）、波动方程（Courant 数 C = c·dt/dx ≤ 1）、黏性 Burgers 方程（守恒型对流项 + 扩散，需 CFL ≤ 1 且 ν·dt/dx² ≤ 0.5）；二维 Gray–Scott 反应扩散（80×80 周期网格，F、k 可调）。网格点 8–256；违反稳定性条件会给出提示，展示显式离散格式的限制。",
+    "tabs": {
+      "heat": "热传导",
+      "wave": "波动",
+      "burgers": "黏性 Burgers",
+      "gray": "Gray–Scott 2D"
+    },
+    "fields": {
+      "n": "网格点 N",
+      "r": "步进比 r = α·dt/dx²",
+      "courant": "Courant 数 C",
+      "cfl": "CFL 数",
+      "viscosity": "运动黏度 ν",
+      "f": "进料速率 F",
+      "k": "去除速率 k"
+    },
+    "play": "播放",
+    "pause": "暂停",
+    "stepOnce": "单步",
+    "reset": "重置",
+    "outputs": {
+      "step": "步数",
+      "n": "网格点数",
+      "peak": "峰值（绝对值最大）",
+      "mean": "均值",
+      "param": "参数",
+      "meanA": "U 平均浓度",
+      "meanB": "V 平均浓度",
+      "grid": "网格"
+    },
+    "notes": {
+      "heat": "一维周期热方程显式 FTCS：u_i(n+1) = u_i + r(u_(i−1) − 2u_i + u_(i+1))，稳定条件 r ≤ 0.5；初值为中心高斯峰。",
+      "wave": "一维周期波动方程显式三步格式，零初速度、中心高斯峰；C ≤ 1 才稳定，数值频散会使波形轻微振荡。",
+      "burgers": "保守型对流项 u²/2 与扩散项：CFL = max(abs(u))·dt/dx ≤ 1、ν·dt/dx² ≤ 0.5；默认正弦初值，演化中形成陡坡并由黏性抹平。",
+      "gray": "Gray–Scott 二维反应扩散（周期边界五点拉普拉斯，Du = 0.16、Dv = 0.08、dt = 1），U 补充、V 自催化；播放时每帧推进 4 步。"
+    },
+    "invalidN": "网格点数须为 8 到 256 的整数。",
+    "invalid": "请输入有效的非负参数。",
+    "unstableHeat": "不稳定：热方程显式格式需 r ≤ 0.5。",
+    "unstableWave": "不稳定：波动方程显式格式需 Courant 数 C ≤ 1。",
+    "unstableBurgers": "不稳定：需 CFL ≤ 1 且 ν·dt/dx² ≤ 0.5（可减小 CFL 或黏度、加密网格）。",
+    "invalidGray": "F 与 k 须为 0 到 0.2 之间的数。"
+  },
+  "geometry": {
+    "name": "高维几何与切片",
+    "description": "旋转四维超立方体并观察 w = 常数超平面切片，或调整三维环面参数与水平平面截线。",
+    "hint": "四维超立方体有 16 个顶点与 32 条棱：XW、YZ 平面旋转角以度输入，四维透视缩放 k = d/(d−w) 后投影，参数 w 显示超平面与棱的交点（截面多边形顶点）；视点距离须大于旋转后的最大 w。三维环面（主半径 R > 小半径 r）以参数方程显示线框，水平平面 z = h 的截线为两条圆、相切圆或无交线。",
+    "tabs": {
+      "hyper": "四维超立方体",
+      "torus": "三维环面"
+    },
+    "fields": {
+      "xw": "XW 旋转角（°）",
+      "yz": "YZ 旋转角（°）",
+      "sliceW": "切片 w",
+      "distance": "视点距离 d",
+      "major": "主半径 R",
+      "minor": "小半径 r",
+      "height": "截面高度 h"
+    },
+    "outputs": {
+      "vertices": "顶点数",
+      "edges": "棱数",
+      "sliceCount": "截面顶点数",
+      "angles": "旋转角",
+      "sectionKind": "截线类型",
+      "sectionRadii": "截线圆半径",
+      "volume": "环面体积",
+      "area": "环面表面积"
+    },
+    "sectionTwo": "两条圆",
+    "sectionTangent": "相切圆",
+    "sectionNone": "无交线",
+    "hyperInvalid": "请输入有效参数：旋转角、切片位置与视点距离为有限数，且距离须大于旋转后的最大 w。",
+    "torusInvalid": "请输入有效的环面参数：R > r > 0，截面高度为有限数。",
+    "hyperNote": "顶点为 (±1, ±1, ±1, ±1)；超平面 w = 常数与跨过该平面的棱相交，红色点为截面多边形顶点（未旋转且 w = 0 时为立方体 8 个顶点）。",
+    "torusNote": "线框为参数曲线族；红色为水平平面与环面的截线圆，半径为 R ± √(r² − h²)。"
+  },
+  "crystal": {
+    "name": "晶体结构工作台",
+    "description": "在线查看晶胞与超胞，点击原子测量距离、键角与二面角；支持 POSCAR 与 CIF 子集（对称操作展开）。",
+    "hint": "输入 POSCAR（标题、缩放、3 行晶格、元素行、计数行、可选 Selective dynamics、Direct 或 Cartesian 坐标）或 CIF 子集（_cell_length_*、_cell_angle_*、_symmetry_equiv_pos_as_xyz 或 _space_group_symop_operation_xyz、_atom_site_* 位点）。CIF 按对称操作展开并按元素与分数坐标去重（容差 1e-4），部分占有按输入显示，不推断无序微结构；原子数上限 512，超胞每维 1–4。点击原子按顺序选择：2 个测距离、3 个测键角（第 2 个为顶点）、4 个测二面角；再次点击已选原子取消。",
+    "inputLabel": "结构文件内容（POSCAR 或 CIF）",
+    "samplePoscar": "载入 NaCl POSCAR",
+    "sampleCif": "载入 NaCl CIF",
+    "clearSelection": "清空选择",
+    "fields": {
+      "na": "超胞 a 方向",
+      "nb": "超胞 b 方向",
+      "nc": "超胞 c 方向"
+    },
+    "outputs": {
+      "count": "原子数",
+      "elements": "元素统计",
+      "dims": "超胞尺寸",
+      "volume": "晶胞体积",
+      "selected": "已选原子",
+      "measure": "测量结果"
+    },
+    "distance": "距离",
+    "angle": "键角",
+    "dihedral": "二面角",
+    "parseError": "结构解析失败：请检查 CIF 或 POSCAR 格式（晶胞参数、元素与坐标行）。",
+    "tooLarge": "原子数超过上限 512，请减小超胞或晶胞内容。",
+    "dimError": "超胞倍数须为 1 到 4 的整数。",
+    "measureNote": "测量规则：2 个原子为距离（Å），3 个原子为键角（第 2 个为顶点），4 个原子为二面角（前 3 个定义第一平面，后 3 个定义第二平面）。部分占有只按输入显示，不推断无序。"
+  },
+  "phase": {
+    "name": "二元与三元相图",
+    "description": "用规则溶液自由能探索二元混溶间隙、旋节线与双节线，以及三元单相组成的局部稳定性。",
+    "hint": "二元对称规则溶液：g = G/RT = x ln x + (1−x) ln(1−x) + χ x(1−x)，χ = Ω/(RT)；χ > 2（T < T_c = Ω/(2R)）出现混溶间隙，旋节线由 g'' = 0 得 0.5 ± 0.5√(1−2/χ)，双节线由公切线方程 ln(x/(1−x)) + χ(1−2x) = 0 求得。三元单相规则溶液：g = Σxᵢ ln xᵢ + χ(x1x2+x1x3+x2x3)，Hessian 正定（H11 > 0 且 det H > 0）判为局部稳定；不输出完整三元共存相平衡。",
+    "tabs": {
+      "binary": "二元规则溶液",
+      "ternary": "三元稳定性"
+    },
+    "outputs": {
+      "tc": "临界温度 T_c",
+      "spinodal": "旋节点 x_sp",
+      "binodal": "共存点 x_b",
+      "status": "状态"
+    },
+    "twoPhase": "存在混溶间隙（分相）",
+    "singlePhase": "完全互溶（均匀单相）",
+    "ternaryStable": "局部稳定（Hessian 正定）",
+    "ternaryUnstable": "局部不稳定（Hessian 非正定）",
+    "invalid": "请输入有效参数：Ω 非负、T 为正。",
+    "tooLarge": "相互作用参数过大，无法精确求解共存组成。",
+    "invalidTernary": "请输入有效组成：x₁ > 0、x₂ > 0、x₁ + x₂ < 1，Ω 非负、T 为正。",
+    "gCaption": "G(x)/RT 曲线：红色阴影为旋节区（g'' < 0），橙色圆点为共存组成，虚线为公切线。",
+    "tCaption": "T–x 相图：橙色实线为双节线，红色虚线为旋节线，蓝色虚线为当前温度。",
+    "binaryNote": "对称模型的双节线与旋节线均关于 x = 0.5 对称；χ ≤ 2 时曲线凸，任意组成均匀互溶。",
+    "ternaryNote": "三角图中每个点是一种三元组成（x₁ + x₂ + x₃ = 1），绿色为局部稳定、红色为局部不稳定；黑色圆点为当前输入组成，灰色网格步长为 0.25。"
+  },
+  "reciprocal": {
+    "name": "倒易空间与衍射",
+    "description": "由一般三斜晶胞构建倒易点阵、第一布里渊区与晶面间距，并列出几何衍射峰位。",
+    "hint": "输入晶胞参数 a、b、c（Å）与 α、β、γ（°）；倒易基 b1 = 2π(b×c)/V 等。可查询任意 (h k l) 的晶面间距 d = 2π 除以向量 h b1 + k b2 + l b3 的模长 与布拉格角 2θ = 2·asin(λ/2d)（λ > 2d 时无衍射）。第一布里渊区用 Wigner–Seitz 构造：取不超过 2.35 倍最短倒易向量的倒易向量，对垂直平分半空间 G·x ≤ G 模长平方的一半 求交得到面与顶点（极端畸形晶胞可能超出最近邻枚举范围）。峰位表仅给几何位置（d 与 2θ），不计算结构因子强度。",
+    "tabs": {
+      "bz": "第一布里渊区"
+    },
+    "outputs": {
+      "cellVolume": "晶胞体积 V",
+      "reciprocalVolume": "倒易晶胞体积 (2π)³/V",
+      "faces": "布里渊区面数",
+      "vertices": "布里渊区顶点数",
+      "bzVolume": "布里渊区体积"
+    },
+    "bzNote": "线框为第一布里渊区的凸多边形面（Wigner–Seitz 构造）；其体积等于倒易晶胞体积 (2π)³/V。",
+    "peakNote": "几何峰位按 2θ 升序列出，相同 d 的简并反射只保留一条；当前视窗（2θ ≤ 90°，h、k、l 绝对值不超过 3）共 {count} 条，不计算结构因子强度。",
+    "invalid": "请输入有效的晶胞参数与米勒指数（a、b、c > 0，角度 0–180，h、k、l 为不全为零的整数）。",
+    "tooLarge": "最近邻倒易向量候选过多，无法完成布里渊区构造。"
   }
 }

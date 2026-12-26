@@ -10198,5 +10198,195 @@
     "noTerms": "尚未選擇份額，無插值項。",
     "error": "參數無效：祕密爲 0–256 的整數，閾值 2–5，份額數在閾值到 8 之間。",
     "note": "份額 x 從 1 開始編址；表格給出拉格朗日基在 0 處的權重與貢獻，所有貢獻之和模 257 即重建結果。"
+  },
+  "chaos": {
+    "name": "混沌與分形探索",
+    "description": "從 Lorenz 吸引子的自適應積分到 Mandelbrot 集的逃逸時間，探索參數與結構。",
+    "hint": "Lorenz 吸引子用四階 Runge–Kutta 與步長加倍自適應誤差控制（σ > 0、β > 0、T > 0，步數與點數有上限），投影展示 x–z 平面軌跡；Mandelbrot 集用有限迭代逃逸時間（模長大於 2 時逃逸），畫布 400×280。長期混沌軌跡對初值敏感，不作精確預測。",
+    "tabs": {
+      "lorenz": "Lorenz 吸引子",
+      "mandelbrot": "Mandelbrot 集"
+    },
+    "fields": {
+      "x0": "初始 x",
+      "y0": "初始 y",
+      "z0": "初始 z",
+      "tEnd": "積分時長 T",
+      "tolerance": "誤差容限",
+      "maxIter": "最大迭代次數"
+    },
+    "outputs": {
+      "points": "軌跡點數",
+      "accepted": "接受步數",
+      "rejected": "拒絕步數",
+      "finalX": "終點 x",
+      "finalY": "終點 y",
+      "finalZ": "終點 z",
+      "maxAbsX": "x 最大絕對值",
+      "escaped": "逃逸像素數",
+      "inside": "未逃逸像素數",
+      "escapedPercent": "逃逸比例",
+      "maxIter": "最大迭代次數"
+    },
+    "lorenzNote": "紅點爲起點，藍點爲終點；自適應步長在誤差小的區域增大、誤差超限時減半重試。",
+    "mandelbrotNote": "視窗 x ∈ [−2.2, 0.8]、y ∈ [−1.25, 1.25]；顏色越亮表示逃逸越晚，深色像素在最大迭代內未逃逸。",
+    "invalid": "請輸入有效參數：σ、β、T 與容限須爲正，初始狀態與其餘參數須爲有限數。",
+    "tooLarge": "積分步數超過上限，請減小積分時長或放寬容限。",
+    "mbInvalid": "最大迭代次數須爲 1 到 2000 的整數。"
+  },
+  "pde": {
+    "name": "偏微分方程實驗室",
+    "description": "比較熱傳導、波動、反應擴散與黏性流動的顯式離散演化與穩定性限制。",
+    "hint": "一維周期邊界：熱方程 u_t = αu_xx（步進比 r = α·dt/dx² ≤ 0.5）、波動方程（Courant 數 C = c·dt/dx ≤ 1）、黏性 Burgers 方程（守恆型對流項 + 擴散，需 CFL ≤ 1 且 ν·dt/dx² ≤ 0.5）；二維 Gray–Scott 反應擴散（80×80 周期網格，F、k 可調）。網格點 8–256；違反穩定性條件會給出提示，展示顯式離散格式的限制。",
+    "tabs": {
+      "heat": "熱傳導",
+      "wave": "波動",
+      "burgers": "黏性 Burgers",
+      "gray": "Gray–Scott 2D"
+    },
+    "fields": {
+      "n": "網格點 N",
+      "r": "步進比 r = α·dt/dx²",
+      "courant": "Courant 數 C",
+      "cfl": "CFL 數",
+      "viscosity": "運動黏度 ν",
+      "f": "進料速率 F",
+      "k": "去除速率 k"
+    },
+    "play": "播放",
+    "pause": "暫停",
+    "stepOnce": "單步",
+    "reset": "重置",
+    "outputs": {
+      "step": "步數",
+      "n": "網格點數",
+      "peak": "峯值（絕對值最大）",
+      "mean": "均值",
+      "param": "參數",
+      "meanA": "U 平均濃度",
+      "meanB": "V 平均濃度",
+      "grid": "網格"
+    },
+    "notes": {
+      "heat": "一維周期熱方程顯式 FTCS：u_i(n+1) = u_i + r(u_(i−1) − 2u_i + u_(i+1))，穩定條件 r ≤ 0.5；初值爲中心高斯峯。",
+      "wave": "一維周期波動方程顯式三步格式，零初速度、中心高斯峯；C ≤ 1 才穩定，數值頻散會使波形輕微振蕩。",
+      "burgers": "保守型對流項 u²/2 與擴散項：CFL = max(abs(u))·dt/dx ≤ 1、ν·dt/dx² ≤ 0.5；預設正弦初值，演化中形成陡坡並由黏性抹平。",
+      "gray": "Gray–Scott 二維反應擴散（周期邊界五點拉普拉斯，Du = 0.16、Dv = 0.08、dt = 1），U 補充、V 自催化；播放時每幀推進 4 步。"
+    },
+    "invalidN": "網格點數須爲 8 到 256 的整數。",
+    "invalid": "請輸入有效的非負參數。",
+    "unstableHeat": "不穩定：熱方程顯式格式需 r ≤ 0.5。",
+    "unstableWave": "不穩定：波動方程顯式格式需 Courant 數 C ≤ 1。",
+    "unstableBurgers": "不穩定：需 CFL ≤ 1 且 ν·dt/dx² ≤ 0.5（可減小 CFL 或黏度、加密網格）。",
+    "invalidGray": "F 與 k 須爲 0 到 0.2 之間的數。"
+  },
+  "geometry": {
+    "name": "高維幾何與切片",
+    "description": "旋轉四維超立方體並觀察 w = 常數超平面切片，或調整三維環面參數與水平平面截線。",
+    "hint": "四維超立方體有 16 個頂點與 32 條棱：XW、YZ 平面旋轉角以度輸入，四維透視縮放 k = d/(d−w) 後投影，參數 w 顯示超平面與棱的交點（截面多邊形頂點）；視點距離須大於旋轉後的最大 w。三維環面（主半徑 R > 小半徑 r）以參數方程顯示線框，水平平面 z = h 的截線爲兩條圓、相切圓或無交線。",
+    "tabs": {
+      "hyper": "四維超立方體",
+      "torus": "三維環面"
+    },
+    "fields": {
+      "xw": "XW 旋轉角（°）",
+      "yz": "YZ 旋轉角（°）",
+      "sliceW": "切片 w",
+      "distance": "視點距離 d",
+      "major": "主半徑 R",
+      "minor": "小半徑 r",
+      "height": "截面高度 h"
+    },
+    "outputs": {
+      "vertices": "頂點數",
+      "edges": "棱數",
+      "sliceCount": "截面頂點數",
+      "angles": "旋轉角",
+      "sectionKind": "截線類型",
+      "sectionRadii": "截線圓半徑",
+      "volume": "環面體積",
+      "area": "環面表面積"
+    },
+    "sectionTwo": "兩條圓",
+    "sectionTangent": "相切圓",
+    "sectionNone": "無交線",
+    "hyperInvalid": "請輸入有效參數：旋轉角、切片位置與視點距離爲有限數，且距離須大於旋轉後的最大 w。",
+    "torusInvalid": "請輸入有效的環面參數：R > r > 0，截面高度爲有限數。",
+    "hyperNote": "頂點爲 (±1, ±1, ±1, ±1)；超平面 w = 常數與跨過該平面的棱相交，紅色點爲截面多邊形頂點（未旋轉且 w = 0 時爲立方體 8 個頂點）。",
+    "torusNote": "線框爲參數曲線族；紅色爲水平平面與環面的截線圓，半徑爲 R ± √(r² − h²)。"
+  },
+  "crystal": {
+    "name": "晶體結構工作臺",
+    "description": "線上查看晶胞與超胞，點擊原子測量距離、鍵角與二面角；支援 POSCAR 與 CIF 子集（對稱操作展開）。",
+    "hint": "輸入 POSCAR（標題、縮放、3 行晶格、元素行、計數行、可選 Selective dynamics、Direct 或 Cartesian 坐標）或 CIF 子集（_cell_length_*、_cell_angle_*、_symmetry_equiv_pos_as_xyz 或 _space_group_symop_operation_xyz、_atom_site_* 位點）。CIF 按對稱操作展開並按元素與分數坐標去重（容差 1e-4），部分佔有按輸入顯示，不推斷無序微結構；原子數上限 512，超胞每維 1–4。點擊原子按順序選擇：2 個測距離、3 個測鍵角（第 2 個爲頂點）、4 個測二面角；再次點擊已選原子取消。",
+    "inputLabel": "結構文件內容（POSCAR 或 CIF）",
+    "samplePoscar": "載入 NaCl POSCAR",
+    "sampleCif": "載入 NaCl CIF",
+    "clearSelection": "清空選擇",
+    "fields": {
+      "na": "超胞 a 方向",
+      "nb": "超胞 b 方向",
+      "nc": "超胞 c 方向"
+    },
+    "outputs": {
+      "count": "原子數",
+      "elements": "元素統計",
+      "dims": "超胞尺寸",
+      "volume": "晶胞體積",
+      "selected": "已選原子",
+      "measure": "測量結果"
+    },
+    "distance": "距離",
+    "angle": "鍵角",
+    "dihedral": "二面角",
+    "parseError": "結構解析失敗：請檢查 CIF 或 POSCAR 格式（晶胞參數、元素與坐標行）。",
+    "tooLarge": "原子數超過上限 512，請減小超胞或晶胞內容。",
+    "dimError": "超胞倍數須爲 1 到 4 的整數。",
+    "measureNote": "測量規則：2 個原子爲距離（Å），3 個原子爲鍵角（第 2 個爲頂點），4 個原子爲二面角（前 3 個定義第一平面，後 3 個定義第二平面）。部分佔有只按輸入顯示，不推斷無序。"
+  },
+  "phase": {
+    "name": "二元與三元相圖",
+    "description": "用規則溶液自由能探索二元混溶間隙、旋節線與雙節線，以及三元單相組成的局部穩定性。",
+    "hint": "二元對稱規則溶液：g = G/RT = x ln x + (1−x) ln(1−x) + χ x(1−x)，χ = Ω/(RT)；χ > 2（T < T_c = Ω/(2R)）出現混溶間隙，旋節線由 g'' = 0 得 0.5 ± 0.5√(1−2/χ)，雙節線由公切線方程 ln(x/(1−x)) + χ(1−2x) = 0 求得。三元單相規則溶液：g = Σxᵢ ln xᵢ + χ(x1x2+x1x3+x2x3)，Hessian 正定（H11 > 0 且 det H > 0）判爲局部穩定；不輸出完整三元共存相平衡。",
+    "tabs": {
+      "binary": "二元規則溶液",
+      "ternary": "三元穩定性"
+    },
+    "outputs": {
+      "tc": "臨界溫度 T_c",
+      "spinodal": "旋節點 x_sp",
+      "binodal": "共存點 x_b",
+      "status": "狀態"
+    },
+    "twoPhase": "存在混溶間隙（分相）",
+    "singlePhase": "完全互溶（均勻單相）",
+    "ternaryStable": "局部穩定（Hessian 正定）",
+    "ternaryUnstable": "局部不穩定（Hessian 非正定）",
+    "invalid": "請輸入有效參數：Ω 非負、T 爲正。",
+    "tooLarge": "相互作用參數過大，無法精確求解共存組成。",
+    "invalidTernary": "請輸入有效組成：x₁ > 0、x₂ > 0、x₁ + x₂ < 1，Ω 非負、T 爲正。",
+    "gCaption": "G(x)/RT 曲線：紅色陰影爲旋節區（g'' < 0），橙色圓點爲共存組成，虛線爲公切線。",
+    "tCaption": "T–x 相圖：橙色實線爲雙節線，紅色虛線爲旋節線，藍色虛線爲當前溫度。",
+    "binaryNote": "對稱模型的雙節線與旋節線均關於 x = 0.5 對稱；χ ≤ 2 時曲線凸，任意組成均勻互溶。",
+    "ternaryNote": "三角圖中每個點是一種三元組成（x₁ + x₂ + x₃ = 1），綠色爲局部穩定、紅色爲局部不穩定；黑色圓點爲當前輸入組成，灰色網格步長爲 0.25。"
+  },
+  "reciprocal": {
+    "name": "倒易空間與衍射",
+    "description": "由一般三斜晶胞構建倒易點陣、第一布裏淵區與晶面間距，並列出幾何衍射峯位。",
+    "hint": "輸入晶胞參數 a、b、c（Å）與 α、β、γ（°）；倒易基 b1 = 2π(b×c)/V 等。可查詢任意 (h k l) 的晶面間距 d = 2π 除以向量 h b1 + k b2 + l b3 的模長 與布拉格角 2θ = 2·asin(λ/2d)（λ > 2d 時無衍射）。第一布裏淵區用 Wigner–Seitz 構造：取不超過 2.35 倍最短倒易向量的倒易向量，對垂直平分半空間 G·x ≤ G 模長平方的一半 求交得到面與頂點（極端畸形晶胞可能超出最近鄰枚舉範圍）。峯位表僅給幾何位置（d 與 2θ），不計算結構因子強度。",
+    "tabs": {
+      "bz": "第一布裏淵區"
+    },
+    "outputs": {
+      "cellVolume": "晶胞體積 V",
+      "reciprocalVolume": "倒易晶胞體積 (2π)³/V",
+      "faces": "布裏淵區面數",
+      "vertices": "布裏淵區頂點數",
+      "bzVolume": "布裏淵區體積"
+    },
+    "bzNote": "線框爲第一布裏淵區的凸多邊形面（Wigner–Seitz 構造）；其體積等於倒易晶胞體積 (2π)³/V。",
+    "peakNote": "幾何峯位按 2θ 升序列出，相同 d 的簡並反射只保留一條；當前視窗（2θ ≤ 90°，h、k、l 絕對值不超過 3）共 {count} 條，不計算結構因子強度。",
+    "invalid": "請輸入有效的晶胞參數與米勒指數（a、b、c > 0，角度 0–180，h、k、l 爲不全爲零的整數）。",
+    "tooLarge": "最近鄰倒易向量候選過多，無法完成布裏淵區構造。"
   }
 }

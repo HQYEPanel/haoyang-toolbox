@@ -685,4 +685,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "proof-lattice": defineAsyncComponent(() => import("./ProofLabTool.vue")),
   "rsa-lab": defineAsyncComponent(() => import("./RsaLabTool.vue")),
   "shamir-lab": defineAsyncComponent(() => import("./ShamirLabTool.vue")),
+  chaos: defineAsyncComponent(() => import("./ChaosLabTool.vue")),
+  pde: defineAsyncComponent(() => import("./PdeLabTool.vue")),
+  geometry: defineAsyncComponent(() => import("./GeometryLabTool.vue")),
+  crystal: defineAsyncComponent(() => import("./CrystalLabTool.vue")),
+  phase: defineAsyncComponent(() => import("./PhaseLabTool.vue")),
+  reciprocal: defineAsyncComponent(() => import("./ReciprocalLabTool.vue")),
 };
