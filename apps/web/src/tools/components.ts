@@ -703,4 +703,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "truss-lab": defineAsyncComponent(() => import("./TrussLabTool.vue")),
   "cstr-lab": defineAsyncComponent(() => import("./CstrLabTool.vue")),
   "optics-lab": defineAsyncComponent(() => import("./OpticsLabTool.vue")),
+  "digital-lab": defineAsyncComponent(() => import("./DigitalLabTool.vue")),
+  "gear-lab": defineAsyncComponent(() => import("./GearLabTool.vue")),
+  "beam-lab": defineAsyncComponent(() => import("./BeamLabTool.vue")),
+  "filter-lab": defineAsyncComponent(() => import("./FilterLabTool.vue")),
+  "titration-lab": defineAsyncComponent(() => import("./TitrationLabTool.vue")),
+  "queue-lab": defineAsyncComponent(() => import("./QueueLabTool.vue")),
 };

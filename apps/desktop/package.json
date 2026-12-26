@@ -1,6 +1,6 @@
 {
   "name": "@haoyang/desktop",
-  "version": "0.34.0",
+  "version": "0.35.0",
   "private": true,
   "type": "module",
   "description": "昊炀开源工具箱桌面端（Tauri 2 壳，加载 @haoyang/web 构建产物）",

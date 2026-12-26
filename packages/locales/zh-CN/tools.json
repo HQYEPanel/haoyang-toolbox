@@ -10932,5 +10932,286 @@
     },
     "doubleInvalid": "请输入有效的双缝参数：波长 380 到 780 nm，缝距 2 到 2000 µm，缝宽 0.2 µm 到缝距，屏距 0.05 到 20 m，屏幕半宽 0.5 到 500 mm。",
     "gratingInvalid": "请输入有效的光栅参数：波长 380 到 780 nm，光栅常数 2 到 200 µm，缝宽 0.2 µm 到光栅常数，缝数 2 到 500 的整数，屏距 0.1 到 10 m，屏幕半宽 1 到 5000 mm。"
+  },
+  "digital-lab": {
+    "name": "同步时序逻辑与状态机实验室",
+    "description": "编辑 0/1 输入位串，逐拍仿真同步 Moore 状态机的状态转移、输出与波形，并查看可达状态转移图。",
+    "hint": "输入位串中每个 0 或 1 代表一个时钟周期的输入 x；时钟上升沿采样并更新状态，输出只与当前状态有关。使用使能输入的状态机可用 0 暂停、1 继续计数；约翰逊计数器不使用输入，输入框仅用于设置时钟周期数。",
+    "machines": {
+      "seq1011": "1011 序列检测器",
+      "binary-counter": "3 位二进制计数器",
+      "mod3": "模 3 计数器",
+      "johnson": "3 位约翰逊计数器"
+    },
+    "fields": {
+      "pattern": "输入位串 x",
+      "patternPlaceholder": "例如 1011011"
+    },
+    "labels": {
+      "reset": "恢复默认位串",
+      "graph": "可达状态转移图",
+      "outputOne": "输出 Y = 1 的状态",
+      "transition": "转移边（标注输入 x）",
+      "result": "仿真结果",
+      "initial": "初始状态",
+      "finalState": "终止状态",
+      "finalOutput": "终止输出 Y",
+      "cycles": "时钟周期数",
+      "stateBits": "状态位数",
+      "trace": "逐拍轨迹",
+      "cycleShort": "拍",
+      "stateShort": "状态",
+      "bitsShort": "编码",
+      "timing": "同步时序波形",
+      "clock": "CLK",
+      "input": "X",
+      "state": "状态",
+      "output": "Y"
+    },
+    "notes": {
+      "input": "位串仅接受字符 0 与 1，可夹杂空格、逗号或下划线，最长 64 位。对不使用输入的状态机，位串长度决定仿真周期数。",
+      "graph": "节点内上方为十进制状态、下方为二进制编码；橙色节点表示该状态输出 Y = 1。自环表示输入保持原状态，弧线旁标注触发转移的输入 x 取值；不使用输入的状态机以箭头标记唯一转移。",
+      "timing": "每拍前半段时钟为低电平并在中点产生上升沿，输入 X 在整个周期保持不变；状态在上升沿后更新，因此同一拍内可见上升沿前后的两个状态值。输出 Y 为 Moore 输出，随状态在上升沿后变化。"
+    },
+    "invalidPattern": "请输入有效的输入位串：只能包含 0 和 1，可带空格、逗号或下划线，长度 1 到 64 位。"
+  },
+  "gear-lab": {
+    "name": "行星齿轮系运动学与动画",
+    "description": "选择齿圈固定、太阳轮固定或行星架固定，输入齿数与转速，实时查看各构件转速、传动比与动画。",
+    "hint": "太阳轮齿数 zs 与行星轮齿数 zp 决定内齿圈齿数 zr = zs + 2·zp，并满足同心装配。转化机构（Willis）关系为 (ωs − ωc)/(ωr − ωc) = −zr/zs，行星轮自转 ωp = ωc − (zs/zp)(ωs − ωc)。动画已放慢播放，颜色区分各构件。",
+    "fields": {
+      "mode": "固定构件",
+      "sunTeeth": "太阳轮齿数 zs",
+      "planetTeeth": "行星轮齿数 zp",
+      "inputSpeed": "输入转速（rpm）"
+    },
+    "modes": {
+      "ring-fixed": "齿圈固定（太阳轮输入，行星架输出）",
+      "sun-fixed": "太阳轮固定（齿圈输入，行星架输出）",
+      "carrier-fixed": "行星架固定（太阳轮输入，齿圈输出）"
+    },
+    "members": {
+      "sun": "太阳轮",
+      "planet": "行星轮",
+      "ring": "齿圈",
+      "carrier": "行星架"
+    },
+    "roles": {
+      "fixed": "固定构件",
+      "input": "输入构件",
+      "output": "输出构件"
+    },
+    "directions": {
+      "same": "与输入同向",
+      "opposite": "与输入反向"
+    },
+    "labels": {
+      "pause": "暂停",
+      "play": "播放",
+      "reset": "角度归零",
+      "animationNote": "动画按比例放慢，正负号表示相对输入转向。",
+      "toothCounts": "齿数",
+      "teethText": "zs = {sun}，zp = {planet}，zr = {ring}",
+      "ringTeeth": "内齿圈齿数 zr",
+      "ratio": "传动比大小",
+      "signedRatio": "输出/输入转速比（带符号）",
+      "direction": "输出转向",
+      "willis": "Willis 转化比 −zr/zs",
+      "planetRelative": "行星轮相对行星架转速",
+      "speeds": "各构件绝对转速",
+      "member": "构件",
+      "speed": "转速",
+      "balanced": "当前齿数满足 (zs + zr) 能被 3 整除，图中布置 3 个均布行星轮。",
+      "unbalanced": "当前齿数不满足三行星轮均布装配条件，图中仅布置 1 个行星轮。"
+    },
+    "notes": {
+      "willis": "固定构件转速为 0；其余构件转速由转化机构关系唯一确定。负号表示转向与输入相反，齿圈固定时行星轮自转方向与输入相反、行星架与输入同向。"
+    },
+    "invalid": "请输入有效参数：太阳轮齿数为 6 到 120 的整数，行星轮齿数为 4 到 80 的整数，输入转速为 0 到 1000000 之间的正数。"
+  },
+  "beam-lab": {
+    "name": "梁内力图与挠度实验室",
+    "description": "对简支梁与悬臂梁施加集中力与满跨均布荷载，实时绘制剪力图、弯矩图、挠曲线并给出支座反力与最大响应。",
+    "hint": "弹性模量与惯性矩合并为抗弯刚度 EI，长度与位置用 m，集中力 P 与均布荷载 w 均以向下为正。简支梁左端铰支、右端滚动；悬臂梁左端固定。集中力处的剪力与弯矩按左右极限绘制突变，挠度向下为正。",
+    "presets": {
+      "ss-both": "简支梁 · 集中力 + 均布",
+      "ss-point": "简支梁 · 跨中集中力",
+      "cant-tip": "悬臂梁 · 端部集中力",
+      "cant-udl": "悬臂梁 · 端部集中力 + 均布"
+    },
+    "fields": {
+      "support": "支承形式",
+      "length": "梁长 L（m）",
+      "ei": "抗弯刚度 EI（kN·m²）",
+      "pointLoad": "集中力 P（kN）",
+      "pointPosition": "集中力位置 a（m）",
+      "udl": "均布荷载 w（kN/m）"
+    },
+    "supports": {
+      "simply-supported": "简支梁",
+      "cantilever": "悬臂梁"
+    },
+    "labels": {
+      "beamDiagram": "受力简图与挠曲线",
+      "deflectionCurve": "挠曲线（放大显示）",
+      "shearDiagram": "剪力图 V",
+      "momentDiagram": "弯矩图 M",
+      "results": "反力与极值",
+      "leftReaction": "左端竖向反力",
+      "rightReaction": "右端竖向反力",
+      "fixedMoment": "固端弯矩（悬臂梁）",
+      "maxShear": "最大剪力",
+      "maxShearPos": "最大剪力位置",
+      "maxMoment": "最大弯矩",
+      "maxMomentPos": "最大弯矩位置",
+      "maxDeflection": "最大挠度（向下为正）",
+      "maxDeflectionPos": "最大挠度位置"
+    },
+    "notes": {
+      "sign": "符号约定：剪力图以左段向上为正；简支梁下挠时正弯矩（下侧受拉），悬臂梁固端为负弯矩（上侧受拉）。挠度向下为正，数值来自叠加法解析解。",
+      "deform": "挠曲线按最大挠度自动放大以便观察，形状与符号保持真实；极值位置取自 0.5% 跨长间隔的采样点，在集中力处额外保留左右极限。"
+    },
+    "invalid": "请输入有效参数：梁长在 0.5 到 50 m 之间，EI 在 10 到 1e10 kN·m² 之间，集中力位置在 0 到梁长之间，荷载非负。"
+  },
+  "filter-lab": {
+    "name": "模拟滤波器设计实验室",
+    "description": "选择 Butterworth、Chebyshev I 型或 Bessel 原型与 1–4 阶，查看低通/高通的幅频、相频、零极点图与 −3 dB 截止、阻带衰减和群时延。",
+    "hint": "特征频率 fc 为频率归一化基准：Butterworth 的 fc 即 −3 dB 截止频率，Chebyshev 的 fc 为通带等波纹边缘，Bessel 的 fc 为群时延归一化频率。频率轴覆盖 fc 的百分之一到一百倍，纵轴下限在 −100 dB 处截断显示。",
+    "presets": {
+      "butterworth4": "Butterworth 4 阶",
+      "chebyshev1": "Chebyshev 4 阶 1 dB",
+      "bessel2": "Bessel 2 阶"
+    },
+    "fields": {
+      "type": "滤波器类型",
+      "mode": "滤波方式",
+      "order": "阶数",
+      "cutoff": "特征频率 fc（Hz）",
+      "ripple": "Chebyshev 波纹（dB）"
+    },
+    "types": {
+      "butterworth": "Butterworth（最平坦幅频）",
+      "chebyshev1": "Chebyshev I 型（等波纹）",
+      "bessel": "Bessel（最平坦群时延）"
+    },
+    "modes": {
+      "lowpass": "低通",
+      "highpass": "高通"
+    },
+    "labels": {
+      "magChart": "幅频特性",
+      "magNote": "橙色虚线为实测 −3 dB 截止频率",
+      "phaseChart": "相频特性",
+      "axisFreq": "归一化频率 f / fc（对数刻度）",
+      "axisMag": "幅值（dB）",
+      "axisPhase": "相位（度）",
+      "pzMap": "归一化零极点图",
+      "axisReal": "实轴",
+      "axisImag": "虚轴",
+      "readouts": "性能读数",
+      "dcGain": "直流/通带极限增益",
+      "cutoff3db": "−3 dB 截止频率",
+      "stopbandAtten": "阻带衰减",
+      "phaseAtCutoff": "截止频率处相位",
+      "groupDelayAtCutoff": "截止频率处群时延",
+      "groupDelayLow": "低频端群时延",
+      "ripple": "通带波纹",
+      "poles": "极点个数",
+      "zeros": "零点个数"
+    },
+    "notes": {
+      "proto": "三种原型极点均位于左半平面。Chebyshev I 型偶数阶的直流通带增益为 1/√(1+ε²)，通带出现等波纹；Bessel 采用群时延归一化，其 −3 dB 截止频率高于特征频率 fc，但通带群时延最平坦。",
+      "pz": "极点以红色叉号表示，零点以蓝色圆圈表示，蓝色虚线为虚轴。低通原型没有有限零点，高通经 s → ωc²/s 变换后产生 n 个位于原点的零点，极点位置变为原极点的倒数。坐标以特征频率归一化。"
+    },
+    "invalid": "请输入有效参数：阶数为 1 到 4 的整数，特征频率在 0.001 到 1e9 Hz 之间，Chebyshev 波纹在 0.1 到 2 dB 之间。"
+  },
+  "titration-lab": {
+    "name": "酸碱滴定曲线与指示剂实验室",
+    "description": "用强碱滴定强酸、一元弱酸或二元弱酸，实时求解 pH 曲线、计量点、物种分布与指示剂变色。",
+    "hint": "25 ℃ 下 Kw = 1.0×10⁻¹⁴，忽略活度系数；pH 由电荷平衡方程数值求解，自动计入滴定过程的稀释效应。拖动体积滑块或直接输入已加入碱体积，观察当前 pH、导数、物种分数与指示剂颜色。",
+    "kinds": {
+      "strong": "强酸滴定",
+      "monoprotic": "一元弱酸滴定",
+      "diprotic": "二元弱酸滴定"
+    },
+    "fields": {
+      "acidConc": "酸初始浓度 Ca（mol/L）",
+      "acidVolume": "酸初始体积 Va（mL）",
+      "baseConc": "碱浓度 Cb（mol/L）",
+      "pKa1": "第一级 pKa",
+      "pKa2": "第二级 pKa",
+      "indicator": "指示剂",
+      "volume": "已加入碱体积 Vb（mL）"
+    },
+    "indicators": {
+      "phenolphthalein": "酚酞（8.2–10.0）",
+      "methyl-orange": "甲基橙（3.1–4.4）",
+      "bromothymol-blue": "溴百里酚蓝（6.0–7.6）",
+      "none": "不显示指示剂"
+    },
+    "indicatorStates": {
+      "none": "未选择指示剂",
+      "active": "颜色按当前 pH 在变色区间内插值"
+    },
+    "labels": {
+      "curveChart": "滴定曲线（pH 随加入碱体积变化）",
+      "axisVolume": "加入碱体积 Vb（mL）",
+      "indicatorColor": "当前指示剂颜色",
+      "currentPh": "当前 pH",
+      "currentSlope": "曲线斜率 dpH/dV",
+      "equivalence": "计量点与特征点",
+      "veq1": "第一计量点体积 V₁",
+      "eq1ph": "第一计量点 pH",
+      "veq2": "第二计量点体积 V₂",
+      "eq2ph": "第二计量点 pH",
+      "halfPh": "半计量点 pH（V₁/2）",
+      "maxSlope": "采样最大斜率",
+      "species": "当前物种分布",
+      "h2a": "二元酸 H₂A",
+      "ha": "一元酸 HA",
+      "haMinus": "酸式根 HA⁻",
+      "aMinus": "共轭碱 A⁻",
+      "a2Minus": "共轭碱 A²⁻"
+    },
+    "notes": {
+      "curve": "红色竖虚线为化学计量点，蓝色十字虚线定位当前滴定体积。横向彩色带为所选指示剂的变色区间；曲线在计量点附近加密采样，因此突跃段清晰可见。强酸与一元弱酸的最大斜率在计量点附近，二元弱酸在第一、第二计量点各出现一次突跃。"
+    },
+    "invalid": "请输入有效参数：Ca 与 Cb 在 0.0005 到 2 mol/L 之间，Va 在 1 到 200 mL 之间，pKa1 在 0.5 到 13 之间，二元弱酸的 pKa2 须大于 pKa1 + 0.2 且不超过 14，滴定体积非负。"
+  },
+  "queue-lab": {
+    "name": "M/M/c 排队系统实验室",
+    "description": "输入到达率、单台服务率与服务台数量，计算等待概率、平均队长与逗留时间，并绘制等待时间曲线与顾客数分布。",
+    "hint": "到达服从泊松过程、服务时间服从指数分布，共有 c 个并行服务台并采用先到先服务。到达强度 a = λ/μ，利用率 ρ = a/c；只有 ρ < 1 时队列才稳定，否则会提示系统不稳定。所有时间与 λ、μ 使用同一时间单位。",
+    "fields": {
+      "arrivalRate": "到达率 λ（个/时间单位）",
+      "serviceRate": "单台服务率 μ（个/时间单位）",
+      "servers": "服务台数量 c"
+    },
+    "labels": {
+      "wqChart": "平均等待时间随到达率变化",
+      "currentMarker": "红点为当前 λ 对应的 Wq",
+      "axisLambda": "到达率 λ",
+      "axisWait": "平均等待时间 Wq",
+      "distChart": "系统中顾客数概率分布",
+      "axisN": "系统中顾客数 N",
+      "axisProb": "概率 P(N)",
+      "readouts": "稳态指标",
+      "offeredLoad": "到达强度 a = λ/μ",
+      "rho": "利用率 ρ = a/c",
+      "p0": "空闲概率 p0",
+      "waitProb": "等待概率 P(N ≥ c)",
+      "avgQueue": "平均排队人数 Lq",
+      "avgWait": "平均等待时间 Wq",
+      "avgNumber": "系统内平均人数 L",
+      "avgTime": "平均逗留时间 W",
+      "capacity": "总服务能力 cμ"
+    },
+    "notes": {
+      "curve": "曲线固定当前 μ 与 c，令 λ 从总服务能力的 5% 扫描到 98%；随着利用率接近 1，平均等待时间迅速上升。横轴上的红点与曲线交点对应当前输入 λ。",
+      "formula": "计算采用 Erlang C 公式：先由 p0 = [Σ aⁿ/n! + aᶜ/(c!(1−ρ))]⁻¹ 求空闲概率，再得等待概率 P_wait = aᶜ p0/(c!(1−ρ))、Lq = P_wait·ρ/(1−ρ)、Wq = Lq/λ、L = Lq + a、W = Wq + 1/μ。",
+      "units": "时间指标（Wq、W）的单位与 λ、μ 保持一致；例如 λ 与 μ 均按小时计时，Wq 的单位就是小时。分布图最多显示到 N = 24，超过部分自动归入截断尾部。"
+    },
+    "invalid": "请输入有效参数：λ 与 μ 为 0 到 1000000 的正数，服务台数 c 为 1 到 16 的整数。",
+    "unstable": "系统不稳定：到达强度 a = λ/μ 已经大于或等于服务台数量 c（利用率 ρ ≥ 1），队列长度将无限增长。请增加服务台数量 c、提高 μ 或降低 λ。"
   }
 }

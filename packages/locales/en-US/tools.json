@@ -10932,5 +10932,286 @@
     },
     "doubleInvalid": "Enter valid double-slit parameters: wavelength 380 to 780 nm, spacing 2 to 2000 µm, width from 0.2 µm up to the spacing, screen distance 0.05 to 20 m, and half-width 0.5 to 500 mm.",
     "gratingInvalid": "Enter valid grating parameters: wavelength 380 to 780 nm, grating constant 2 to 200 µm, width from 0.2 µm up to the constant, integer slit count 2 to 500, screen distance 0.1 to 10 m, and half-width 1 to 5000 mm."
+  },
+  "digital-lab": {
+    "name": "Synchronous Sequential Logic & State Machine Lab",
+    "description": "Edit a 0/1 input bit string to simulate a synchronous Moore state machine cycle by cycle, inspect states, outputs and waveforms, and view its reachable state graph.",
+    "hint": "Each 0 or 1 in the bit string is the input x for one clock cycle. The rising edge samples x and updates the state, while outputs depend only on the current state. Machines with an enable input use 0 to hold and 1 to count; the Johnson counter ignores x, so the string length simply sets the number of cycles.",
+    "machines": {
+      "seq1011": "1011 sequence detector",
+      "binary-counter": "3-bit binary counter",
+      "mod3": "Mod-3 counter",
+      "johnson": "3-bit Johnson counter"
+    },
+    "fields": {
+      "pattern": "Input bit string x",
+      "patternPlaceholder": "e.g. 1011011"
+    },
+    "labels": {
+      "reset": "Restore default bits",
+      "graph": "Reachable state graph",
+      "outputOne": "States with output Y = 1",
+      "transition": "Transition (labelled with input x)",
+      "result": "Simulation result",
+      "initial": "Initial state",
+      "finalState": "Final state",
+      "finalOutput": "Final output Y",
+      "cycles": "Clock cycles",
+      "stateBits": "State bits",
+      "trace": "Cycle-by-cycle trace",
+      "cycleShort": "Cycle",
+      "stateShort": "State",
+      "bitsShort": "Bits",
+      "timing": "Synchronous timing waveforms",
+      "clock": "CLK",
+      "input": "X",
+      "state": "State",
+      "output": "Y"
+    },
+    "notes": {
+      "input": "The bit string accepts only 0 and 1, optionally separated by spaces, commas or underscores, up to 64 bits. For machines that ignore the input, the string length sets the number of simulated cycles.",
+      "graph": "Inside each node the upper number is the decimal state and the lower text is its binary code; orange nodes output Y = 1. A self-loop holds the state, and each arc is labelled with the input x that triggers it; machines without an input show a single arrow-marked transition.",
+      "timing": "Within each cycle the clock is low in the first half and rises at the midpoint, while input X stays constant for the whole cycle. The state updates on the rising edge, so both the before-edge and after-edge state values appear in the same cycle. Output Y is a Moore output and changes with the state after the edge."
+    },
+    "invalidPattern": "Enter a valid input bit string: only 0 and 1, optionally separated by spaces, commas or underscores, 1 to 64 bits long."
+  },
+  "gear-lab": {
+    "name": "Planetary Gear Train Kinematics & Animation",
+    "description": "Fix the ring, sun or carrier, enter tooth counts and input speed, and inspect member speeds, transmission ratio and a live animation.",
+    "hint": "Sun teeth zs and planet teeth zp set the ring teeth zr = zs + 2·zp for coaxial assembly. The Willis relation is (ωs − ωc)/(ωr − ωc) = −zr/zs, and the planet spin is ωp = ωc − (zs/zp)(ωs − ωc). The animation is slowed down and colors distinguish each member.",
+    "fields": {
+      "mode": "Fixed member",
+      "sunTeeth": "Sun teeth zs",
+      "planetTeeth": "Planet teeth zp",
+      "inputSpeed": "Input speed (rpm)"
+    },
+    "modes": {
+      "ring-fixed": "Ring fixed (sun input, carrier output)",
+      "sun-fixed": "Sun fixed (ring input, carrier output)",
+      "carrier-fixed": "Carrier fixed (sun input, ring output)"
+    },
+    "members": {
+      "sun": "Sun",
+      "planet": "Planet",
+      "ring": "Ring",
+      "carrier": "Carrier"
+    },
+    "roles": {
+      "fixed": "Fixed member",
+      "input": "Input member",
+      "output": "Output member"
+    },
+    "directions": {
+      "same": "Same direction as input",
+      "opposite": "Opposite to input"
+    },
+    "labels": {
+      "pause": "Pause",
+      "play": "Play",
+      "reset": "Reset angles",
+      "animationNote": "Animation is slowed down; signs indicate direction relative to the input.",
+      "toothCounts": "Tooth counts",
+      "teethText": "zs = {sun}, zp = {planet}, zr = {ring}",
+      "ringTeeth": "Ring teeth zr",
+      "ratio": "Transmission ratio",
+      "signedRatio": "Output/input speed ratio (signed)",
+      "direction": "Output direction",
+      "willis": "Willis ratio −zr/zs",
+      "planetRelative": "Planet speed relative to carrier",
+      "speeds": "Absolute member speeds",
+      "member": "Member",
+      "speed": "Speed",
+      "balanced": "The tooth counts make (zs + zr) divisible by 3, so three equally spaced planets are drawn.",
+      "unbalanced": "The tooth counts do not satisfy three-planet assembly, so a single planet is drawn."
+    },
+    "notes": {
+      "willis": "The fixed member has zero speed and the Willis relation uniquely determines all remaining speeds. A negative sign means opposite rotation to the input; with the ring fixed the planet spins opposite to the input while the carrier turns in the same direction."
+    },
+    "invalid": "Enter valid values: sun teeth integer from 6 to 120, planet teeth integer from 4 to 80, and input speed positive up to 1000000 rpm."
+  },
+  "beam-lab": {
+    "name": "Beam Shear, Moment & Deflection Lab",
+    "description": "Apply a point load and a full-span uniform load to simply supported or cantilever beams, and plot shear, moment and deflection diagrams with reactions and peak values in real time.",
+    "hint": "Flexural rigidity EI combines modulus and inertia. Lengths and positions use metres, while point load P and uniform load w act downward. The simply supported beam is pinned at the left and on a roller at the right; the cantilever is fixed at the left. Shear and moment jumps at the point load are drawn using left and right limits, and deflection is positive downward.",
+    "presets": {
+      "ss-both": "Simply supported · point + UDL",
+      "ss-point": "Simply supported · midspan point",
+      "cant-tip": "Cantilever · tip point load",
+      "cant-udl": "Cantilever · tip point + UDL"
+    },
+    "fields": {
+      "support": "Support type",
+      "length": "Length L (m)",
+      "ei": "Flexural rigidity EI (kN·m²)",
+      "pointLoad": "Point load P (kN)",
+      "pointPosition": "Point load position a (m)",
+      "udl": "Uniform load w (kN/m)"
+    },
+    "supports": {
+      "simply-supported": "Simply supported",
+      "cantilever": "Cantilever"
+    },
+    "labels": {
+      "beamDiagram": "Loading diagram and deflection curve",
+      "deflectionCurve": "Deflection curve (exaggerated)",
+      "shearDiagram": "Shear diagram V",
+      "momentDiagram": "Bending moment diagram M",
+      "results": "Reactions and extremes",
+      "leftReaction": "Left vertical reaction",
+      "rightReaction": "Right vertical reaction",
+      "fixedMoment": "Fixed-end moment (cantilever)",
+      "maxShear": "Maximum shear",
+      "maxShearPos": "Max shear position",
+      "maxMoment": "Maximum moment",
+      "maxMomentPos": "Max moment position",
+      "maxDeflection": "Maximum deflection (down positive)",
+      "maxDeflectionPos": "Max deflection position"
+    },
+    "notes": {
+      "sign": "Sign convention: positive shear corresponds to upward force on the left segment. Simply supported sagging is positive moment, while a cantilever fixed end is negative hogging moment. Deflection is positive downward and comes from the closed-form superposition solution.",
+      "deform": "The deflection curve is automatically exaggerated for visibility while preserving its true shape and sign. Extreme positions come from samples spaced at 0.5% of the span, with extra left and right limits retained at the point load."
+    },
+    "invalid": "Enter valid parameters: length from 0.5 to 50 m, EI from 10 to 1e10 kN·m², load position between 0 and the span, and non-negative loads."
+  },
+  "filter-lab": {
+    "name": "Analog Filter Design Lab",
+    "description": "Choose a Butterworth, Chebyshev-I or Bessel prototype of order 1–4 to inspect low-pass or high-pass magnitude, phase, pole-zero map, −3 dB cutoff, stopband attenuation and group delay.",
+    "hint": "The characteristic frequency fc is the frequency normalization reference: for Butterworth it is the −3 dB cutoff, for Chebyshev it is the ripple band edge, and for Bessel it is the delay-normalized frequency. The frequency axis spans one hundredth to one hundred times fc, and the vertical magnitude axis is clipped at −100 dB.",
+    "presets": {
+      "butterworth4": "Butterworth order 4",
+      "chebyshev1": "Chebyshev order 4, 1 dB",
+      "bessel2": "Bessel order 2"
+    },
+    "fields": {
+      "type": "Filter type",
+      "mode": "Filter mode",
+      "order": "Order",
+      "cutoff": "Characteristic frequency fc (Hz)",
+      "ripple": "Chebyshev ripple (dB)"
+    },
+    "types": {
+      "butterworth": "Butterworth (maximally flat magnitude)",
+      "chebyshev1": "Chebyshev type I (equiripple)",
+      "bessel": "Bessel (maximally flat delay)"
+    },
+    "modes": {
+      "lowpass": "Low-pass",
+      "highpass": "High-pass"
+    },
+    "labels": {
+      "magChart": "Magnitude response",
+      "magNote": "Orange dashed line marks the actual −3 dB cutoff",
+      "phaseChart": "Phase response",
+      "axisFreq": "Normalized frequency f / fc (log scale)",
+      "axisMag": "Magnitude (dB)",
+      "axisPhase": "Phase (deg)",
+      "pzMap": "Normalized pole-zero map",
+      "axisReal": "Real",
+      "axisImag": "Imag",
+      "readouts": "Performance readouts",
+      "dcGain": "DC or passband-limit gain",
+      "cutoff3db": "−3 dB cutoff frequency",
+      "stopbandAtten": "Stopband attenuation",
+      "phaseAtCutoff": "Phase at cutoff",
+      "groupDelayAtCutoff": "Group delay at cutoff",
+      "groupDelayLow": "Low-frequency group delay",
+      "ripple": "Passband ripple",
+      "poles": "Pole count",
+      "zeros": "Zero count"
+    },
+    "notes": {
+      "proto": "All prototype poles lie in the left half-plane. Even-order Chebyshev-I filters have DC passband gain 1/√(1+ε²) and equal passband ripple. Bessel filters are delay-normalized, so their −3 dB cutoff lies above fc while the passband group delay is maximally flat.",
+      "pz": "Poles are red crosses, zeros are blue circles, and the blue dashed line is the imaginary axis. The low-pass prototype has no finite zeros; the high-pass transformation s → ωc²/s adds n zeros at the origin and sends each pole to the reciprocal of its prototype position. Coordinates are normalized by the characteristic frequency."
+    },
+    "invalid": "Enter valid parameters: integer order from 1 to 4, characteristic frequency from 0.001 to 1e9 Hz, and Chebyshev ripple from 0.1 to 2 dB."
+  },
+  "titration-lab": {
+    "name": "Acid–Base Titration Curve & Indicator Lab",
+    "description": "Titrate a strong, monoprotic weak or diprotic weak acid with strong base to compute the pH curve, equivalence points, species fractions and indicator color in real time.",
+    "hint": "At 25 °C, Kw = 1.0×10⁻¹⁴ and activity coefficients are neglected. pH is solved numerically from the charge balance with dilution taken into account. Drag the volume slider or enter the added base volume to inspect pH, slope, species fractions and the indicator color.",
+    "kinds": {
+      "strong": "Strong acid",
+      "monoprotic": "Monoprotic weak acid",
+      "diprotic": "Diprotic weak acid"
+    },
+    "fields": {
+      "acidConc": "Initial acid concentration Ca (mol/L)",
+      "acidVolume": "Initial acid volume Va (mL)",
+      "baseConc": "Base concentration Cb (mol/L)",
+      "pKa1": "First pKa",
+      "pKa2": "Second pKa",
+      "indicator": "Indicator",
+      "volume": "Added base volume Vb (mL)"
+    },
+    "indicators": {
+      "phenolphthalein": "Phenolphthalein (8.2–10.0)",
+      "methyl-orange": "Methyl orange (3.1–4.4)",
+      "bromothymol-blue": "Bromothymol blue (6.0–7.6)",
+      "none": "No indicator"
+    },
+    "indicatorStates": {
+      "none": "No indicator selected",
+      "active": "Color interpolates across the transition range at the current pH"
+    },
+    "labels": {
+      "curveChart": "Titration curve (pH versus added base volume)",
+      "axisVolume": "Added base volume Vb (mL)",
+      "indicatorColor": "Current indicator color",
+      "currentPh": "Current pH",
+      "currentSlope": "Curve slope dpH/dV",
+      "equivalence": "Equivalence and key points",
+      "veq1": "First equivalence volume V₁",
+      "eq1ph": "First equivalence pH",
+      "veq2": "Second equivalence volume V₂",
+      "eq2ph": "Second equivalence pH",
+      "halfPh": "Half-equivalence pH (V₁/2)",
+      "maxSlope": "Sampled maximum slope",
+      "species": "Species fractions now",
+      "h2a": "Diprotic acid H₂A",
+      "ha": "Monoprotic acid HA",
+      "haMinus": "Acid anion HA⁻",
+      "aMinus": "Conjugate base A⁻",
+      "a2Minus": "Conjugate base A²⁻"
+    },
+    "notes": {
+      "curve": "Red vertical dashed lines mark the equivalence points, and blue crosshair lines locate the current titrant volume. The colored horizontal band is the transition range of the selected indicator. Sampling is densified around each equivalence point so the steep jumps stay clear. Strong and monoprotic acids show one jump near their equivalence point, while a diprotic acid shows two."
+    },
+    "invalid": "Enter valid parameters: Ca and Cb from 0.0005 to 2 mol/L, Va from 1 to 200 mL, pKa1 from 0.5 to 13, a diprotic pKa2 greater than pKa1 + 0.2 and at most 14, and a non-negative titrant volume."
+  },
+  "queue-lab": {
+    "name": "M/M/c Queueing System Lab",
+    "description": "Enter arrival rate, per-server service rate and server count to compute waiting probability, queue length and sojourn time, and plot the waiting-time curve and customer-count distribution.",
+    "hint": "Arrivals follow a Poisson process and service times are exponential, with c parallel servers under first-come first-served discipline. Offered load a = λ/μ and utilization ρ = a/c; the queue is stable only when ρ < 1, otherwise an unstable warning appears. All times share the same time unit as λ and μ.",
+    "fields": {
+      "arrivalRate": "Arrival rate λ (per time unit)",
+      "serviceRate": "Per-server service rate μ (per time unit)",
+      "servers": "Number of servers c"
+    },
+    "labels": {
+      "wqChart": "Average wait versus arrival rate",
+      "currentMarker": "Red dot marks Wq at the current λ",
+      "axisLambda": "Arrival rate λ",
+      "axisWait": "Average wait Wq",
+      "distChart": "Probability distribution of customers in system",
+      "axisN": "Customers in system N",
+      "axisProb": "Probability P(N)",
+      "readouts": "Steady-state metrics",
+      "offeredLoad": "Offered load a = λ/μ",
+      "rho": "Utilization ρ = a/c",
+      "waitProb": "Waiting probability P(N ≥ c)",
+      "p0": "Idle probability p0",
+      "avgQueue": "Mean queue length Lq",
+      "avgWait": "Mean wait Wq",
+      "avgNumber": "Mean number in system L",
+      "avgTime": "Mean time in system W",
+      "capacity": "Total capacity cμ"
+    },
+    "notes": {
+      "curve": "The curve fixes the current μ and c while sweeping λ from 5% to 98% of total capacity. As utilization nears 1, the average wait rises sharply. The red dot at the intersection marks the current λ.",
+      "formula": "Formulas use Erlang C: first p0 = [Σ aⁿ/n! + aᶜ/(c!(1−ρ))]⁻¹, then the waiting probability P_wait = aᶜ p0/(c!(1−ρ)), Lq = P_wait·ρ/(1−ρ), Wq = Lq/λ, L = Lq + a and W = Wq + 1/μ.",
+      "units": "Time metrics Wq and W use the same time unit as λ and μ; for example, if both are per hour then Wq is in hours. The distribution chart shows up to N = 24, with any remaining tail truncated."
+    },
+    "invalid": "Enter valid parameters: λ and μ positive up to 1000000, and an integer server count c from 1 to 16.",
+    "unstable": "The system is unstable: the offered load a = λ/μ is greater than or equal to the server count c (utilization ρ ≥ 1), so the queue grows without bound. Increase c or μ, or reduce λ."
   }
 }
