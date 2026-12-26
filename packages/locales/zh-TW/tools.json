@@ -9263,5 +9263,489 @@
       "zeroProbability": "零計數機率 P(X = 0)",
       "atLeastOneProbability": "至少一次機率 P(X ≥ 1)"
     }
+  },
+  "linear-system": {
+    "name": "線性方程組求解",
+    "description": "用高斯-約當消元求解方陣線性方程組 Ax = b，並給出行列式與維數。",
+    "hint": "矩陣按行書寫、分號分行（如 2, 1; 1, 3），右端向量用逗號分隔且長度與行數相同；要求方陣階數不超過 6，奇異或欠定矩陣會報錯。",
+    "fields": {
+      "matrix": "系數矩陣 A（分號分行）",
+      "rhs": "右端向量 b"
+    },
+    "outputs": {
+      "solution": "解向量 x",
+      "determinant": "系數矩陣行列式",
+      "dimension": "維數 n"
+    }
+  },
+  "eigen-spectrum": {
+    "name": "實對稱矩陣譜分解（2 階）",
+    "description": "計算 2×2 實對稱矩陣的兩個特徵值與主軸方向角。",
+    "hint": "矩陣寫成 a, b; b, d（須對稱）；特徵值爲 (a + d)/2 ± √(((a − d)/2)² + b²)，主軸角 = ½·atan2(2b, a − d)，單位爲度。",
+    "fields": {
+      "matrix": "2×2 實對稱矩陣（a, b; b, d）"
+    },
+    "outputs": {
+      "eigenvalue1": "較大特徵值",
+      "eigenvalue2": "較小特徵值",
+      "principalAngleDeg": "主軸方向角（°）"
+    }
+  },
+  "polynomial-roots": {
+    "name": "多項式求根（含復根）",
+    "description": "用 Durand–Kerner 迭代求 1 至 6 次多項式的全部實根與復根。",
+    "hint": "系數按最高次到常數項排列並用逗號分隔（如 1, -6, 11, -6 表示 x³ − 6x² + 11x − 6），首項系數不能爲 0；共軛復根以 a + bi 形式輸出，按實部降序排列。",
+    "fields": {
+      "coefficients": "多項式系數（最高次在前）"
+    },
+    "outputs": {
+      "roots": "全部根",
+      "degree": "多項式次數",
+      "realRootCount": "實根個數"
+    }
+  },
+  "polynomial-integral": {
+    "name": "多項式積分與面積",
+    "description": "求多項式原函式並計算在上下限之間的定積分。",
+    "hint": "系數按最高次到常數項用逗號分隔（至少一次）；原函式系數最高次在前、常數項補 0，積分上下限可任意順序，交換時符號相反。",
+    "fields": {
+      "coefficients": "多項式系數（最高次在前）",
+      "lower": "積分下限",
+      "upper": "積分上限"
+    },
+    "outputs": {
+      "integral": "定積分值",
+      "antiderivative": "原函式系數（最高次在前）"
+    }
+  },
+  "sample-quantiles": {
+    "name": "樣本分位數與四分位",
+    "description": "按線性插值法計算樣本在任意分位處的值、中位數、四分位數與四分位距。",
+    "hint": "數據用逗號或空格分隔；分位機率 p 取 0 到 1；位置 = (n − 1)·p，在相鄰次序統計量間線性插值；IQR = Q3 − Q1。",
+    "fields": {
+      "data": "樣本數據",
+      "probability": "分位機率 p（0 到 1）"
+    },
+    "outputs": {
+      "quantile": "指定分位數",
+      "median": "中位數 Q2",
+      "q1": "下四分位數 Q1",
+      "q3": "上四分位數 Q3",
+      "iqr": "四分位距 IQR"
+    }
+  },
+  "pearson-correlation": {
+    "name": "皮爾遜相關系數與回歸直線",
+    "description": "計算兩組等長數據的皮爾遜相關系數 r、決定系數 r² 以及一元線性回歸的斜率與截距。",
+    "hint": "x 與 y 用逗號或空格分隔且長度相同（至少 2 對）；任一組方差爲 0 時報錯；斜率 = Sxy/Sxx，截距 = ȳ − 斜率·x̄。",
+    "fields": {
+      "x": "變數 x",
+      "y": "變數 y"
+    },
+    "outputs": {
+      "r": "相關系數 r",
+      "rSquared": "決定系數 r²",
+      "n": "樣本對數",
+      "slope": "回歸斜率",
+      "intercept": "回歸截距"
+    }
+  },
+  "spearman-correlation": {
+    "name": "斯皮爾曼秩相關",
+    "description": "把兩組數據轉爲平均秩後計算斯皮爾曼秩相關系數 ρ，適用於單調但非線性的關系。",
+    "hint": "x 與 y 等長且至少 2 對；並列值取平均秩；ρ 等於秩變數的皮爾遜相關系數，取值在 −1 到 1 之間。",
+    "fields": {
+      "x": "變數 x",
+      "y": "變數 y"
+    },
+    "outputs": {
+      "rho": "秩相關系數 ρ",
+      "rhoSquared": "ρ²",
+      "n": "樣本對數"
+    }
+  },
+  "one-sample-t": {
+    "name": "單樣本 t 檢驗",
+    "description": "檢驗樣本均值是否顯著異於給定參考值 μ₀，輸出 t 統計量、自由度與雙側 p 值。",
+    "hint": "數據用逗號或空格分隔（至少 2 個且標準差大於 0）；t = (x̄ − μ₀)/(s/√n)，自由度 df = n − 1，p 值爲 t 分布雙側尾機率。",
+    "fields": {
+      "data": "樣本數據",
+      "mu0": "參考均值 μ₀"
+    },
+    "outputs": {
+      "tStatistic": "t 統計量",
+      "df": "自由度",
+      "pValue": "雙側 p 值",
+      "mean": "樣本均值",
+      "sampleSd": "樣本標準差"
+    }
+  },
+  "mean-confidence": {
+    "name": "均值 t 置信區間",
+    "description": "由樣本均值、樣本標準差與置信水平計算均值的 t 分布置信區間。",
+    "hint": "置信水平取 0 到 100 之間的百分比（如 95）；誤差幅度 = t 臨界值 × s/√n，臨界值由 t 分布雙側尾機率數值反解得到，df = n − 1。",
+    "fields": {
+      "data": "樣本數據",
+      "confidencePercent": "置信水平（%）"
+    },
+    "outputs": {
+      "mean": "樣本均值",
+      "marginOfError": "誤差幅度",
+      "lower": "置信下限",
+      "upper": "置信上限",
+      "tCritical": "t 臨界值",
+      "df": "自由度"
+    }
+  },
+  "histogram": {
+    "name": "數值直方圖",
+    "description": "按給定箱數把數據分箱，輸出組距、各箱頻數序列、最高頻數與樣本量。",
+    "hint": "數據用逗號或空格分隔，箱數取 1 到 50 的整數；區間左閉右開，最大值歸入最後一箱，全部數值相同時組距爲 0 且全部計入首箱。",
+    "fields": {
+      "data": "樣本數據",
+      "bins": "分箱數量"
+    },
+    "outputs": {
+      "binWidth": "組距",
+      "counts": "各箱頻數",
+      "modeCount": "最高頻數",
+      "n": "樣本量"
+    }
+  },
+  "moving-average": {
+    "name": "移動平均平滑",
+    "description": "用簡單移動平均對序列做平滑，輸出平滑序列、首尾值與窗口點數。",
+    "hint": "數據用逗號或空格分隔，窗口長度爲 1 到數據長度的整數；每個平滑值爲連續窗口內數據的算術平均，輸出點數爲 n − 窗口 + 1。",
+    "fields": {
+      "data": "原始序列",
+      "window": "窗口長度"
+    },
+    "outputs": {
+      "smoothed": "平滑序列",
+      "first": "首個平滑值",
+      "last": "末尾平滑值",
+      "points": "輸出點數"
+    }
+  },
+  "trapezoid-integral": {
+    "name": "離散數據梯形積分",
+    "description": "對成對離散數據 (x, y) 用梯形公式計算定積分與區間平均高度。",
+    "hint": "x 與 y 用逗號或空格分隔且長度相同（至少 2 點），x 必須嚴格遞增；積分 = Σ (yᵢ + yᵢ₋₁)/2·(xᵢ − xᵢ₋₁)，平均值 = 積分 /(x 末 − x 首)。",
+    "fields": {
+      "x": "自變數 x 序列",
+      "y": "因變數 y 序列"
+    },
+    "outputs": {
+      "integral": "積分值",
+      "meanValue": "區間平均值",
+      "intervals": "梯形區間數"
+    }
+  },
+  "numeric-derivative": {
+    "name": "離散數據求導",
+    "description": "由成對離散數據計算各點導數（內部點用中心差分，端點用單側差分）。",
+    "hint": "x 與 y 用逗號或空格分隔且等長（至少 2 點），x 須嚴格遞增；內部點取 (yᵢ₊₁ − yᵢ₋₁)/(xᵢ₊₁ − xᵢ₋₁)，首末點用相鄰兩點差分。",
+    "fields": {
+      "x": "自變數 x 序列",
+      "y": "因變數 y 序列"
+    },
+    "outputs": {
+      "derivatives": "各點導數",
+      "maxDerivative": "最大導數",
+      "meanDerivative": "導數平均值"
+    }
+  },
+  "polynomial-fit": {
+    "name": "多項式最小二乘擬合",
+    "description": "對數據做 1 至 3 次多項式最小二乘擬合，輸出系數、決定系數與均方根誤差。",
+    "hint": "x 與 y 等長（至少 次數 + 1 對），次數取 1、2 或 3；通過正規方程求解，系數按最高次到常數項輸出；rmse = √(殘差平方和 / n)。",
+    "fields": {
+      "x": "自變數 x",
+      "y": "因變數 y",
+      "degree": "擬合次數（1 至 3）"
+    },
+    "outputs": {
+      "coefficients": "擬合系數（最高次在前）",
+      "rSquared": "決定系數 R²",
+      "rmse": "均方根誤差 RMSE"
+    }
+  },
+  "autocorrelation": {
+    "name": "樣本自相關",
+    "description": "計算序列在指定滯後階數上的樣本自相關系數。",
+    "hint": "數據用逗號或空格分隔（至少 3 個且不能全相等），滯後階數爲 1 到 n − 1 的整數；先中心化再按 r(k) = Σ(xᵢ − x̄)(xᵢ₊ₖ − x̄) / Σ(xᵢ − x̄)² 計算，有效數據對爲 n − k。",
+    "fields": {
+      "data": "時間序列",
+      "lag": "滯後階數 k"
+    },
+    "outputs": {
+      "autocorrelation": "自相關系數 r(k)",
+      "pairs": "有效數據對數",
+      "lag": "滯後階數"
+    }
+  },
+  "singular-values": {
+    "name": "2×2 矩陣奇異值與行列式",
+    "description": "由 AᵀA 的特徵值計算 2×2 矩陣的兩個奇異值，並同時給出矩陣行列式。",
+    "hint": "矩陣寫成 a, b; c, d；奇異值 s = √λ，λ 爲 AᵀA 的兩個特徵值 (tr ± √(tr² − 4·det²))/2；奇異矩陣的較小奇異值爲 0。",
+    "fields": {
+      "matrix": "2×2 矩陣（a, b; c, d）"
+    },
+    "outputs": {
+      "singularValue1": "最大奇異值",
+      "singularValue2": "最小奇異值",
+      "determinant": "行列式"
+    }
+  },
+  "matrix-determinant": {
+    "name": "矩陣行列式",
+    "description": "用帶部分主元的高斯消元計算方陣行列式，並判斷是否可逆。",
+    "hint": "矩陣按行書寫、分號分行（如 2, 1, 0; 1, 3, 1; 0, 1, 2），階數 1 至 6；主元絕對值小於 1e-12 時視爲奇異，行列式爲 0 且不可逆。",
+    "fields": {
+      "matrix": "方陣（分號分行）"
+    },
+    "outputs": {
+      "determinant": "行列式",
+      "size": "階數",
+      "invertible": "是否可逆（1 是，0 否）"
+    }
+  },
+  "exponential-cdf": {
+    "name": "指數分布等待時間機率",
+    "description": "由速率參數 λ 與時間 x 計算指數分布的累積機率、尾機率與均值。",
+    "hint": "F(x) = 1 − e^(−λx)，尾機率 = e^(−λx)，均值 = 1/λ；速率須爲正、時間須非負，CDF 用 expm1 計算以避免 x 很小時的相消誤差。",
+    "fields": {
+      "rate": "速率參數 λ",
+      "x": "時間 x"
+    },
+    "outputs": {
+      "cdf": "累積機率 F(x)",
+      "survival": "尾機率 1 − F(x)",
+      "mean": "均值 1/λ"
+    }
+  },
+  "normal-quantile": {
+    "name": "標準正態分位數",
+    "description": "由機率 p 求標準正態分位數 z，並按給定均值與標準差換算爲一般正態分位數。",
+    "hint": "機率須嚴格在 0 到 1 之間，標準差須爲正（如 p = 0.975 對應 z ≈ 1.96）；分位數 x = μ + σ·Φ⁻¹(p)，採用 Acklam 近似加一步 Halley 修正。",
+    "fields": {
+      "probability": "累積機率 p",
+      "mean": "均值 μ",
+      "sd": "標準差 σ"
+    },
+    "outputs": {
+      "quantile": "一般正態分位數",
+      "zScore": "標準正態分位數 z"
+    }
+  },
+  "bayesian-binary": {
+    "name": "二元貝葉斯機率更新",
+    "description": "由先驗機率、靈敏度與特異度計算陽性與陰性後的患病機率以及陽性率。",
+    "hint": "先驗、靈敏度、特異度均在 0 到 1 之間；P(陽性) = 先驗×靈敏度 + (1 − 先驗)×(1 − 特異度)，陽性後患病機率 = 先驗×靈敏度 / P(陽性)，陰性後患病機率同理用陰性分支；分母爲 0 時報錯。",
+    "fields": {
+      "prior": "先驗機率",
+      "sensitivity": "靈敏度（患病者檢出陽性機率）",
+      "specificity": "特異度（無病者檢出陰性機率）"
+    },
+    "outputs": {
+      "posteriorPositive": "陽性後患病機率",
+      "posteriorNegative": "陰性後患病機率",
+      "positiveRate": "總體陽性率"
+    }
+  },
+  "sequence-alignment": {
+    "name": "雙序列全局比對",
+    "description": "用 Needleman–Wunsch 演算法對兩條核酸或氨基酸序列做全局比對，給出比對結果、得分與一致度。",
+    "hint": "序列僅允許英文字母（大小寫均可，最長 300），按匹配 +1、錯配 −1、空位 −1 評分；回溯優先對角線再向上、向左，一致度爲匹配列數佔全部比對列數的百分比。",
+    "fields": {
+      "seqA": "序列 A",
+      "seqB": "序列 B"
+    },
+    "outputs": {
+      "alignmentA": "比對後的序列 A",
+      "alignmentB": "比對後的序列 B",
+      "score": "比對得分",
+      "identityPercent": "一致度（%）"
+    }
+  },
+  "bragg-angle": {
+    "name": "晶面間距轉衍射角",
+    "description": "由晶面間距、X 射線波長與衍射級數計算布拉格角 θ、2θ 與 sinθ。",
+    "hint": "nλ = 2d·sinθ；間距與波長須爲正，級數取 1 至 10 的整數；當 nλ/(2d) 大於 1 時無衍射，結果會報錯。",
+    "fields": {
+      "dSpacingAngstrom": "晶面間距 d（Å）",
+      "wavelengthAngstrom": "波長 λ（Å）",
+      "order": "衍射級數 n"
+    },
+    "outputs": {
+      "braggAngleDeg": "布拉格角 θ（°）",
+      "twoThetaDeg": "衍射角 2θ（°）",
+      "sinTheta": "sinθ"
+    }
+  },
+  "diffusion-profile": {
+    "name": "半無限體擴散濃度剖面",
+    "description": "按半無限體恆表面濃度模型計算給定深度與時間後的濃度、誤差函式自變數與特徵深度。",
+    "hint": "C(x,t) = Cs − (Cs − C0)·erf(x/(2√(Dt)))，x 爲深度（微米換算爲米）、t 爲時間（小時換算爲秒）；擴散系數與時間須爲正，深度非負；erf 採用 Abramowitz–Stegun 近似，誤差約 1.5×10⁻⁷。",
+    "fields": {
+      "surfaceConc": "表面濃度 Cs",
+      "initialConc": "初始濃度 C0",
+      "diffusivityM2S": "擴散系數 D（m²/s）",
+      "depthUm": "深度 x（µm）",
+      "timeH": "時間 t（h）"
+    },
+    "outputs": {
+      "concentration": "濃度 C(x,t)",
+      "erfArgument": "誤差函式自變數",
+      "characteristicDepthUm": "特徵深度 2√(Dt)（µm）"
+    }
+  },
+  "stress-strain": {
+    "name": "雙線性應力應變",
+    "description": "按彈性-線性硬化雙線性模型由總應變計算應力、塑性應變與是否屈服。",
+    "hint": "彈性段 σ = E·ε，屈服後 σ = σ_y + E_t·(ε − ε_y)，其中 ε_y = σ_y/E；模量單位 GPa 換算爲 MPa（乘 1000），應變以百分比輸入；彈性模量與屈服強度須爲正，切線模量非負。",
+    "fields": {
+      "youngModulusGpa": "彈性模量 E（GPa）",
+      "yieldStrengthMpa": "屈服強度 σ_y（MPa）",
+      "tangentModulusGpa": "切線模量 E_t（GPa）",
+      "totalStrainPercent": "總應變 ε（%）"
+    },
+    "outputs": {
+      "stressMpa": "應力 σ（MPa）",
+      "plasticStrainPercent": "塑性應變（%）",
+      "isPlastic": "是否屈服（1 是，0 否）"
+    }
+  },
+  "circular-inertia": {
+    "name": "實心圓截面慣性矩",
+    "description": "由直徑計算實心圓截面的慣性矩、回轉半徑與面積。",
+    "hint": "I = πd⁴/64，回轉半徑 i = d/4，面積 A = πd²/4；直徑須爲正，單位 mm，慣性矩輸出爲 mm⁴。",
+    "fields": {
+      "diameterMm": "直徑 d（mm）"
+    },
+    "outputs": {
+      "inertiaMm4": "慣性矩 I（mm⁴）",
+      "gyrationRadiusMm": "回轉半徑 i（mm）",
+      "areaMm2": "面積 A（mm²）"
+    }
+  },
+  "polar-inertia": {
+    "name": "實心圓極慣性矩",
+    "description": "由直徑計算實心圓截面的極慣性矩與抗扭截面系數。",
+    "hint": "J = πd⁴/32，抗扭截面系數 W_t = πd³/16；直徑須爲正，單位 mm，分別輸出 mm⁴ 與 mm³。",
+    "fields": {
+      "diameterMm": "直徑 d（mm）"
+    },
+    "outputs": {
+      "polarInertiaMm4": "極慣性矩 J（mm⁴）",
+      "torsionalModulusMm3": "抗扭截面系數 W_t（mm³）"
+    }
+  },
+  "screw-lead-speed": {
+    "name": "絲杆直線速度",
+    "description": "由導程與轉速計算絲杆傳動的直線速度。",
+    "hint": "v = 導程 × 轉速 / 60（mm/s），並換算爲 m/min；導程須爲正，轉速須非負，轉速以每分鍾轉數計。",
+    "fields": {
+      "leadMm": "導程（mm/r）",
+      "rpm": "轉速（r/min）"
+    },
+    "outputs": {
+      "speedMmS": "直線速度（mm/s）",
+      "speedMPerMin": "直線速度（m/min）"
+    }
+  },
+  "psychrometric-constant": {
+    "name": "幹溼表常數",
+    "description": "由大氣壓計算 FAO-56 幹溼表常數 γ。",
+    "hint": "γ = 0.000665·P（kPa/°C），P 爲大氣壓（kPa，須爲正）；標準海平面氣壓 101.325 kPa 對應約 0.0674 kPa/°C。",
+    "fields": {
+      "pressureKpa": "大氣壓 P（kPa）"
+    },
+    "outputs": {
+      "gammaKpaPerC": "幹溼表常數 γ（kPa/°C）"
+    }
+  },
+  "pk-steady-state-time": {
+    "name": "達穩態比例所需時間",
+    "description": "由半衰期與目標穩態比例計算恆速給藥達到該比例所需時間、折合半衰期數與消除速率常數。",
+    "hint": "k = ln2 / t½，t = −ln(1 − f)/k，折合半衰期數 = −log₂(1 − f)；目標比例 f 須嚴格在 0 到 1 之間，半衰期須爲正（f = 0.95 約需 4.32 個半衰期）。",
+    "fields": {
+      "halfLifeH": "半衰期 t½（h）",
+      "fractionOfSteadyState": "目標穩態比例 f（0 到 1）"
+    },
+    "outputs": {
+      "timeToFractionH": "所需時間（h）",
+      "halfLives": "折合半衰期數",
+      "eliminationRatePerH": "消除速率常數 k（h⁻¹）"
+    }
+  },
+  "pk-infusion-stop": {
+    "name": "停止輸注後濃度",
+    "description": "由穩態血藥濃度、半衰期與停藥時間計算停止恆速輸注後的殘餘濃度與剩餘百分比。",
+    "hint": "C(t) = C_ss·e^(−k·t)，k = ln2/t½；穩態濃度與半衰期須爲正，停藥時間須非負（如停藥恰好一個半衰期則剩餘 50%）。",
+    "fields": {
+      "steadyStateConcMgL": "穩態濃度 C_ss（mg/L）",
+      "halfLifeH": "半衰期 t½（h）",
+      "stopTimeH": "停藥時間 t（h）"
+    },
+    "outputs": {
+      "concentrationMgL": "停藥後濃度（mg/L）",
+      "remainingPercent": "剩餘百分比（%）"
+    }
+  },
+  "inoculum-balance": {
+    "name": "接種體積物料衡算",
+    "description": "由母液濃度、目標濃度與終體積計算接種體積與稀釋倍數。",
+    "hint": "C_stock·V_in = C_target·V_final，即 V_in = C_target·V_final/C_stock；母液濃度、目標濃度與終體積須爲正，目標濃度不能大於母液濃度。",
+    "fields": {
+      "stockConc": "母液濃度 C_stock（CFU/mL）",
+      "targetConc": "目標濃度 C_target（CFU/mL）",
+      "finalVolumeMl": "終體積 V_final（mL）"
+    },
+    "outputs": {
+      "inoculumVolumeMl": "接種體積 V_in（mL）",
+      "dilutionFactor": "稀釋倍數"
+    }
+  },
+  "sampling-detection": {
+    "name": "取樣至少一次檢出率",
+    "description": "由單次檢測機率與取樣次數計算至少一次檢出機率、全部未檢出機率與期望檢出次數。",
+    "hint": "至少一次 = 1 − (1 − p)ⁿ，未檢出 = (1 − p)ⁿ，期望檢出次數 = n·p；單次機率在 0 到 1 之間，取樣次數取正整數（最多 100000），極小機率用 log1p/expm1 保證精度。",
+    "fields": {
+      "detectionProbability": "單次檢出機率 p",
+      "sampleCount": "取樣次數 n"
+    },
+    "outputs": {
+      "atLeastOneProbability": "至少一次檢出機率",
+      "noneProbability": "全部未檢出機率",
+      "expectedDetections": "期望檢出次數"
+    }
+  },
+  "byte-encoding": {
+    "name": "UTF-8 字節編碼（Hex 與 Base64）",
+    "description": "把文字按 UTF-8 編碼爲字節，並輸出十六進制、Base64 字串與字節數。",
+    "hint": "十六進制爲小寫無空格形式，Base64 使用標準字母表並以等號補齊；輸入按 UTF-8 處理，中文每個漢字通常佔 3 個字節，空輸入會報錯。",
+    "fields": {
+      "text": "文字"
+    },
+    "outputs": {
+      "hex": "十六進制字串",
+      "base64": "Base64 字串",
+      "byteLength": "UTF-8 字節數"
+    }
+  },
+  "letter-frequency": {
+    "name": "字母頻率分析",
+    "description": "統計文字中英文字母的出現次數，輸出最高頻字母、該字母次數、字母總數與字母分布熵。",
+    "hint": "只統計 A 到 Z（忽略大小寫與其他字元），至少需要 1 個字母；出現次數並列時取字母表順序靠前者；熵 H = −Σ p·log₂p，單位爲比特，取值 0 到 log₂26 約 4.70。",
+    "fields": {
+      "text": "文字"
+    },
+    "outputs": {
+      "topLetter": "最高頻字母",
+      "topCount": "最高頻次數",
+      "totalLetters": "字母總數",
+      "letterEntropy": "字母分布熵（bit）"
+    }
   }
 }

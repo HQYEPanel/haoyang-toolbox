@@ -560,3 +560,117 @@ export const THERMAL_RESISTANCE_SLAB_SPEC: FormulaSpec = {
     return { thermalResistanceKW, conductanceWK };
   },
 };
+
+/** 材料追加公式（批次 35：衍射角、半无限体扩散剖面、双线性应力应变）。 */
+
+/** Abramowitz–Stegun 7.1.26 近似（最大绝对误差约 1.5×10⁻⁷）。 */
+function erfApprox(x: number): number {
+  if (x === 0) return 0;
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * ax);
+  const poly =
+    (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t);
+  return sign * (1 - poly * Math.exp(-ax * ax));
+}
+
+export const BRAGG_ANGLE_SPEC: FormulaSpec = {
+  id: "bragg-angle",
+  fields: [
+    { key: "dSpacingAngstrom", defaultValue: "2.82" },
+    { key: "wavelengthAngstrom", defaultValue: "1.5406" },
+    { key: "order", defaultValue: "1" },
+  ],
+  outputs: [
+    { key: "braggAngleDeg", unit: "°" },
+    { key: "twoThetaDeg", unit: "°" },
+    { key: "sinTheta" },
+  ],
+  compute: (raw) => {
+    const dSpacingAngstrom = inputNumber(raw, "dSpacingAngstrom");
+    const wavelengthAngstrom = inputNumber(raw, "wavelengthAngstrom");
+    const order = inputNumber(raw, "order");
+    requirePositive(dSpacingAngstrom, wavelengthAngstrom);
+    if (!Number.isInteger(order) || order < 1 || order > 10) throw new Error("input");
+    // nλ = 2d·sinθ
+    const sinTheta = (order * wavelengthAngstrom) / (2 * dSpacingAngstrom);
+    if (sinTheta > 1) throw new Error("input");
+    const braggAngleDeg = (Math.asin(sinTheta) * 180) / Math.PI;
+    const twoThetaDeg = braggAngleDeg * 2;
+    ensureFinite(braggAngleDeg, twoThetaDeg, sinTheta);
+    return { braggAngleDeg, twoThetaDeg, sinTheta };
+  },
+};
+
+export const DIFFUSION_PROFILE_SPEC: FormulaSpec = {
+  id: "diffusion-profile",
+  fields: [
+    { key: "surfaceConc", defaultValue: "1" },
+    { key: "initialConc", defaultValue: "0" },
+    { key: "diffusivityM2S", defaultValue: "1e-12" },
+    { key: "depthUm", defaultValue: "10" },
+    { key: "timeH", defaultValue: "1" },
+  ],
+  outputs: [
+    { key: "concentration" },
+    { key: "erfArgument" },
+    { key: "characteristicDepthUm", unit: "µm" },
+  ],
+  compute: (raw) => {
+    const surfaceConc = inputNumber(raw, "surfaceConc");
+    const initialConc = inputNumber(raw, "initialConc");
+    const diffusivityM2S = inputNumber(raw, "diffusivityM2S");
+    const depthUm = inputNumber(raw, "depthUm");
+    const timeH = inputNumber(raw, "timeH");
+    requirePositive(diffusivityM2S, timeH);
+    requireNonNegative(depthUm);
+    // 半无限体恒表面浓度：C(x,t) = Cs − (Cs − C0)·erf(x/(2√(Dt)))
+    const depthM = depthUm * 1e-6;
+    const timeS = timeH * 3600;
+    const twoRootDt = 2 * Math.sqrt(diffusivityM2S * timeS);
+    const erfArgument = depthM / twoRootDt;
+    const concentration = surfaceConc - (surfaceConc - initialConc) * erfApprox(erfArgument);
+    const characteristicDepthUm = twoRootDt * 1e6;
+    ensureFinite(concentration, erfArgument, characteristicDepthUm);
+    return { concentration, erfArgument, characteristicDepthUm };
+  },
+};
+
+export const STRESS_STRAIN_SPEC: FormulaSpec = {
+  id: "stress-strain",
+  fields: [
+    { key: "youngModulusGpa", defaultValue: "200" },
+    { key: "yieldStrengthMpa", defaultValue: "250" },
+    { key: "tangentModulusGpa", defaultValue: "20" },
+    { key: "totalStrainPercent", defaultValue: "0.2" },
+  ],
+  outputs: [
+    { key: "stressMpa", unit: "MPa" },
+    { key: "plasticStrainPercent", unit: "%" },
+    { key: "isPlastic", format: "integer" },
+  ],
+  compute: (raw) => {
+    const youngModulusGpa = inputNumber(raw, "youngModulusGpa");
+    const yieldStrengthMpa = inputNumber(raw, "yieldStrengthMpa");
+    const tangentModulusGpa = inputNumber(raw, "tangentModulusGpa");
+    const totalStrainPercent = inputNumber(raw, "totalStrainPercent");
+    requirePositive(youngModulusGpa, yieldStrengthMpa);
+    requireNonNegative(tangentModulusGpa, totalStrainPercent);
+    const youngModulusMpa = youngModulusGpa * 1000;
+    const tangentModulusMpa = tangentModulusGpa * 1000;
+    const strain = totalStrainPercent / 100;
+    const yieldStrain = yieldStrengthMpa / youngModulusMpa;
+    let stressMpa: number;
+    let plasticStrainPercent = 0;
+    let isPlastic = 0;
+    if (strain <= yieldStrain) {
+      stressMpa = youngModulusMpa * strain;
+    } else {
+      stressMpa = yieldStrengthMpa + tangentModulusMpa * (strain - yieldStrain);
+      plasticStrainPercent = (strain - yieldStrain) * 100;
+      isPlastic = 1;
+    }
+    ensureFinite(stressMpa, plasticStrainPercent);
+    return { stressMpa, plasticStrainPercent, isPlastic };
+  },
+};

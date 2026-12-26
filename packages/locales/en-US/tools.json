@@ -9263,5 +9263,489 @@
       "zeroProbability": "Zero-count probability P(X = 0)",
       "atLeastOneProbability": "At-least-one probability P(X ≥ 1)"
     }
+  },
+  "linear-system": {
+    "name": "Linear System Solver",
+    "description": "Solve a square linear system Ax = b with Gauss-Jordan elimination and report the determinant and dimension.",
+    "hint": "Write the matrix row by row separated by semicolons (for example 2, 1; 1, 3), and give the right-hand side as comma-separated values with the same length. Order is at most 6; singular or inconsistent systems report an error.",
+    "fields": {
+      "matrix": "Coefficient matrix A (semicolon rows)",
+      "rhs": "Right-hand side vector b"
+    },
+    "outputs": {
+      "solution": "Solution vector x",
+      "determinant": "Coefficient determinant",
+      "dimension": "Dimension n"
+    }
+  },
+  "eigen-spectrum": {
+    "name": "Real Symmetric Spectrum (2×2)",
+    "description": "Compute both eigenvalues and the principal-axis angle of a 2×2 real symmetric matrix.",
+    "hint": "Write the matrix as a, b; b, d (it must be symmetric). Eigenvalues are (a + d)/2 ± √(((a − d)/2)² + b²) and the principal-axis angle is ½·atan2(2b, a − d) in degrees.",
+    "fields": {
+      "matrix": "2×2 real symmetric matrix (a, b; b, d)"
+    },
+    "outputs": {
+      "eigenvalue1": "Larger eigenvalue",
+      "eigenvalue2": "Smaller eigenvalue",
+      "principalAngleDeg": "Principal-axis angle (°)"
+    }
+  },
+  "polynomial-roots": {
+    "name": "Polynomial Roots (Real and Complex)",
+    "description": "Find all real and complex roots of a polynomial of degree 1 to 6 with Durand–Kerner iteration.",
+    "hint": "List coefficients from highest degree to constant term separated by commas (for example 1, -6, 11, -6 means x³ − 6x² + 11x − 6); the leading coefficient must be non-zero. Complex roots are printed as a + bi and sorted by descending real part.",
+    "fields": {
+      "coefficients": "Coefficients (highest degree first)"
+    },
+    "outputs": {
+      "roots": "All roots",
+      "degree": "Polynomial degree",
+      "realRootCount": "Real root count"
+    }
+  },
+  "polynomial-integral": {
+    "name": "Polynomial Integral and Area",
+    "description": "Build the antiderivative of a polynomial and evaluate the definite integral between the bounds.",
+    "hint": "List coefficients from highest degree to constant term separated by commas (at least degree one). The antiderivative has the constant term set to 0, and bounds may be in either order with the sign flipping when swapped.",
+    "fields": {
+      "coefficients": "Polynomial coefficients (highest first)",
+      "lower": "Lower bound",
+      "upper": "Upper bound"
+    },
+    "outputs": {
+      "integral": "Definite integral",
+      "antiderivative": "Antiderivative coefficients (highest first)"
+    }
+  },
+  "sample-quantiles": {
+    "name": "Sample Quantiles and Quartiles",
+    "description": "Compute an arbitrary sample quantile plus median, quartiles and interquartile range by linear interpolation.",
+    "hint": "Separate data values with commas or spaces; the probability p lies from 0 to 1. Position = (n − 1)·p with linear interpolation between adjacent order statistics; IQR = Q3 − Q1.",
+    "fields": {
+      "data": "Sample data",
+      "probability": "Quantile probability p (0 to 1)"
+    },
+    "outputs": {
+      "quantile": "Requested quantile",
+      "median": "Median Q2",
+      "q1": "Lower quartile Q1",
+      "q3": "Upper quartile Q3",
+      "iqr": "Interquartile range IQR"
+    }
+  },
+  "pearson-correlation": {
+    "name": "Pearson Correlation and Regression Line",
+    "description": "Compute Pearson correlation r, coefficient of determination r², and the slope and intercept of the least-squares line.",
+    "hint": "x and y are comma- or space-separated lists of equal length (at least 2 pairs); zero variance reports an error. Slope = Sxy/Sxx and intercept = mean(y) − slope·mean(x).",
+    "fields": {
+      "x": "Variable x",
+      "y": "Variable y"
+    },
+    "outputs": {
+      "r": "Correlation r",
+      "rSquared": "R-squared",
+      "n": "Pairs",
+      "slope": "Regression slope",
+      "intercept": "Regression intercept"
+    }
+  },
+  "spearman-correlation": {
+    "name": "Spearman Rank Correlation",
+    "description": "Compute Spearman rank correlation ρ after converting both samples to average ranks, suitable for monotonic non-linear relations.",
+    "hint": "x and y must have the same length with at least 2 pairs; ties receive average ranks. ρ is the Pearson correlation of the rank variables and lies between −1 and 1.",
+    "fields": {
+      "x": "Variable x",
+      "y": "Variable y"
+    },
+    "outputs": {
+      "rho": "Rank correlation ρ",
+      "rhoSquared": "ρ squared",
+      "n": "Pairs"
+    }
+  },
+  "one-sample-t": {
+    "name": "One-Sample t Test",
+    "description": "Test whether the sample mean differs significantly from a reference value μ₀ and report the t statistic, degrees of freedom and two-sided p value.",
+    "hint": "Provide comma- or space-separated values (at least 2 with positive standard deviation); t = (mean − μ₀)/(s/√n), df = n − 1 and p is the two-sided Student t tail probability.",
+    "fields": {
+      "data": "Sample data",
+      "mu0": "Reference mean μ₀"
+    },
+    "outputs": {
+      "tStatistic": "t statistic",
+      "df": "Degrees of freedom",
+      "pValue": "Two-sided p value",
+      "mean": "Sample mean",
+      "sampleSd": "Sample standard deviation"
+    }
+  },
+  "mean-confidence": {
+    "name": "Mean Confidence Interval (t)",
+    "description": "Compute the Student t confidence interval for a mean from sample values and confidence level.",
+    "hint": "Confidence is a percentage between 0 and 100 (for example 95). Margin of error = t critical × s/√n, where the critical value is found numerically from the two-sided t tail, and df = n − 1.",
+    "fields": {
+      "data": "Sample data",
+      "confidencePercent": "Confidence level (%)"
+    },
+    "outputs": {
+      "mean": "Sample mean",
+      "marginOfError": "Margin of error",
+      "lower": "Lower bound",
+      "upper": "Upper bound",
+      "tCritical": "t critical value",
+      "df": "Degrees of freedom"
+    }
+  },
+  "histogram": {
+    "name": "Numeric Histogram",
+    "description": "Bin the data into the requested number of bins and report bin width, frequency sequence, peak frequency and sample size.",
+    "hint": "Separate data values with commas or spaces and choose 1 to 50 integer bins. Bins are left-closed and right-open with the maximum placed in the last bin; when all values are equal the width is 0 and all counts fall into the first bin.",
+    "fields": {
+      "data": "Sample data",
+      "bins": "Number of bins"
+    },
+    "outputs": {
+      "binWidth": "Bin width",
+      "counts": "Bin frequencies",
+      "modeCount": "Peak frequency",
+      "n": "Sample size"
+    }
+  },
+  "moving-average": {
+    "name": "Moving Average Smoothing",
+    "description": "Smooth a series with a simple moving average and report the smoothed series, first and last values and number of points.",
+    "hint": "Separate data with commas or spaces; window length is an integer from 1 to the data length. Each smoothed value is the arithmetic mean of the contiguous window, giving n − window + 1 points.",
+    "fields": {
+      "data": "Input series",
+      "window": "Window length"
+    },
+    "outputs": {
+      "smoothed": "Smoothed series",
+      "first": "First smoothed value",
+      "last": "Last smoothed value",
+      "points": "Output points"
+    }
+  },
+  "trapezoid-integral": {
+    "name": "Trapezoidal Integration of Discrete Data",
+    "description": "Integrate paired discrete data (x, y) with the trapezoidal rule and report the interval mean height.",
+    "hint": "x and y are comma- or space-separated lists of equal length (at least 2 points) and x must be strictly increasing. Integral = Σ (yᵢ + yᵢ₋₁)/2·(xᵢ − xᵢ₋₁) and mean value = integral/(last x − first x).",
+    "fields": {
+      "x": "x values",
+      "y": "y values"
+    },
+    "outputs": {
+      "integral": "Integral value",
+      "meanValue": "Interval mean",
+      "intervals": "Trapezoid intervals"
+    }
+  },
+  "numeric-derivative": {
+    "name": "Numerical Derivative of Discrete Data",
+    "description": "Estimate derivatives at each point of paired discrete data using central differences inside and one-sided differences at the ends.",
+    "hint": "x and y are comma- or space-separated lists of equal length (at least 2 points) with strictly increasing x. Interior points use (yᵢ₊₁ − yᵢ₋₁)/(xᵢ₊₁ − xᵢ₋₁) while the first and last points use the adjacent pair difference.",
+    "fields": {
+      "x": "x values",
+      "y": "y values"
+    },
+    "outputs": {
+      "derivatives": "Point derivatives",
+      "maxDerivative": "Maximum derivative",
+      "meanDerivative": "Mean derivative"
+    }
+  },
+  "polynomial-fit": {
+    "name": "Polynomial Least-Squares Fit",
+    "description": "Fit a degree 1 to 3 polynomial by least squares and report coefficients, R-squared and root mean square error.",
+    "hint": "x and y have equal length with at least degree + 1 pairs, and degree is 1, 2 or 3. The normal equations are solved and coefficients are shown from highest degree to constant term; RMSE = √(residual sum of squares / n).",
+    "fields": {
+      "x": "Independent x",
+      "y": "Dependent y",
+      "degree": "Polynomial degree (1 to 3)"
+    },
+    "outputs": {
+      "coefficients": "Fitted coefficients (highest first)",
+      "rSquared": "R-squared",
+      "rmse": "Root mean square error"
+    }
+  },
+  "autocorrelation": {
+    "name": "Sample Autocorrelation",
+    "description": "Compute the sample autocorrelation coefficient of a series at a chosen lag.",
+    "hint": "Separate data with commas or spaces (at least 3 values that are not all equal); lag is an integer from 1 to n − 1. After mean-centering, r(k) = Σ(xᵢ − mean)(xᵢ₊ₖ − mean) / Σ(xᵢ − mean)² and there are n − k valid pairs.",
+    "fields": {
+      "data": "Time series",
+      "lag": "Lag k"
+    },
+    "outputs": {
+      "autocorrelation": "Autocorrelation r(k)",
+      "pairs": "Valid pairs",
+      "lag": "Lag"
+    }
+  },
+  "singular-values": {
+    "name": "2×2 Singular Values and Determinant",
+    "description": "Compute the two singular values of a 2×2 matrix from the eigenvalues of AᵀA, together with its determinant.",
+    "hint": "Write the matrix as a, b; c, d. Singular values s = √λ where λ are the eigenvalues of AᵀA given by (trace ± √(trace² − 4·det²))/2; a singular matrix has its smaller singular value equal to 0.",
+    "fields": {
+      "matrix": "2×2 matrix (a, b; c, d)"
+    },
+    "outputs": {
+      "singularValue1": "Largest singular value",
+      "singularValue2": "Smallest singular value",
+      "determinant": "Determinant"
+    }
+  },
+  "matrix-determinant": {
+    "name": "Matrix Determinant",
+    "description": "Compute a square matrix determinant with partial-pivoting Gaussian elimination and determine invertibility.",
+    "hint": "Write the matrix row by row separated by semicolons (for example 2, 1, 0; 1, 3, 1; 0, 1, 2) for order 1 to 6. A pivot magnitude below 1e-12 is treated as singular, giving determinant 0 and not invertible.",
+    "fields": {
+      "matrix": "Square matrix (semicolon rows)"
+    },
+    "outputs": {
+      "determinant": "Determinant",
+      "size": "Order",
+      "invertible": "Invertible (1 yes, 0 no)"
+    }
+  },
+  "exponential-cdf": {
+    "name": "Exponential Waiting-Time Probability",
+    "description": "Compute the exponential CDF, survival probability and mean from rate λ and time x.",
+    "hint": "F(x) = 1 − e^(−λx), survival = e^(−λx) and mean = 1/λ; the rate must be positive and time non-negative. The CDF uses expm1 to avoid cancellation when x is tiny.",
+    "fields": {
+      "rate": "Rate λ",
+      "x": "Time x"
+    },
+    "outputs": {
+      "cdf": "Cumulative probability F(x)",
+      "survival": "Survival probability 1 − F(x)",
+      "mean": "Mean 1/λ"
+    }
+  },
+  "normal-quantile": {
+    "name": "Standard Normal Quantile",
+    "description": "Find the standard normal quantile z for a probability p and convert it to a general normal quantile with the given mean and standard deviation.",
+    "hint": "Probability must lie strictly between 0 and 1 and standard deviation must be positive (p = 0.975 gives z about 1.96). Quantile x = μ + σ·Φ⁻¹(p) using the Acklam approximation with one Halley refinement.",
+    "fields": {
+      "probability": "Cumulative probability p",
+      "mean": "Mean μ",
+      "sd": "Standard deviation σ"
+    },
+    "outputs": {
+      "quantile": "General normal quantile",
+      "zScore": "Standard normal quantile z"
+    }
+  },
+  "bayesian-binary": {
+    "name": "Binary Bayesian Update",
+    "description": "Compute posterior disease probabilities after a positive and a negative test, plus the overall positive rate, from prior, sensitivity and specificity.",
+    "hint": "Prior, sensitivity and specificity all lie between 0 and 1. P(positive) = prior × sensitivity + (1 − prior) × (1 − specificity), posterior after positive = prior × sensitivity / P(positive), and the negative posterior uses the negative branch; a zero denominator reports an error.",
+    "fields": {
+      "prior": "Prior probability",
+      "sensitivity": "Sensitivity (positive rate among diseased)",
+      "specificity": "Specificity (negative rate among healthy)"
+    },
+    "outputs": {
+      "posteriorPositive": "Posterior probability after positive",
+      "posteriorNegative": "Posterior probability after negative",
+      "positiveRate": "Overall positive rate"
+    }
+  },
+  "sequence-alignment": {
+    "name": "Global Pairwise Sequence Alignment",
+    "description": "Align two nucleic-acid or amino-acid sequences with Needleman–Wunsch and report the alignment, score and identity.",
+    "hint": "Sequences may contain ASCII letters only (any case, up to 300 characters) and are scored match +1, mismatch −1, gap −1. Traceback prefers the diagonal, then up, then left; identity is the percentage of matching columns among all aligned columns.",
+    "fields": {
+      "seqA": "Sequence A",
+      "seqB": "Sequence B"
+    },
+    "outputs": {
+      "alignmentA": "Aligned sequence A",
+      "alignmentB": "Aligned sequence B",
+      "score": "Alignment score",
+      "identityPercent": "Identity (%)"
+    }
+  },
+  "bragg-angle": {
+    "name": "Interplanar Spacing to Bragg Angle",
+    "description": "Compute the Bragg angle θ, diffraction angle 2θ and sinθ from interplanar spacing, X-ray wavelength and reflection order.",
+    "hint": "nλ = 2d·sinθ; spacing and wavelength must be positive and the order is an integer from 1 to 10. If nλ/(2d) exceeds 1 there is no reflection and an error is reported.",
+    "fields": {
+      "dSpacingAngstrom": "Interplanar spacing d (Å)",
+      "wavelengthAngstrom": "Wavelength λ (Å)",
+      "order": "Reflection order n"
+    },
+    "outputs": {
+      "braggAngleDeg": "Bragg angle θ (°)",
+      "twoThetaDeg": "Diffraction angle 2θ (°)",
+      "sinTheta": "sinθ"
+    }
+  },
+  "diffusion-profile": {
+    "name": "Semi-Infinite Diffusion Profile",
+    "description": "Compute concentration at a given depth and time, the error-function argument and the characteristic depth under a constant surface concentration.",
+    "hint": "C(x,t) = Cs − (Cs − C0)·erf(x/(2√(Dt))) with depth in micrometers converted to meters and time in hours converted to seconds. Diffusivity and time must be positive and depth non-negative; erf uses the Abramowitz–Stegun approximation with error about 1.5×10⁻⁷.",
+    "fields": {
+      "surfaceConc": "Surface concentration Cs",
+      "initialConc": "Initial concentration C0",
+      "diffusivityM2S": "Diffusivity D (m²/s)",
+      "depthUm": "Depth x (µm)",
+      "timeH": "Time t (h)"
+    },
+    "outputs": {
+      "concentration": "Concentration C(x,t)",
+      "erfArgument": "Error-function argument",
+      "characteristicDepthUm": "Characteristic depth 2√(Dt) (µm)"
+    }
+  },
+  "stress-strain": {
+    "name": "Bilinear Stress-Strain",
+    "description": "Compute stress, plastic strain and yielding from total strain with an elastic–linear hardening bilinear model.",
+    "hint": "Elastic branch σ = E·ε and after yielding σ = σ_y + E_t·(ε − ε_y) with ε_y = σ_y/E. Moduli in GPa are converted to MPa (times 1000) and strain is entered in percent; Young's modulus and yield strength must be positive and tangent modulus non-negative.",
+    "fields": {
+      "youngModulusGpa": "Young's modulus E (GPa)",
+      "yieldStrengthMpa": "Yield strength σ_y (MPa)",
+      "tangentModulusGpa": "Tangent modulus E_t (GPa)",
+      "totalStrainPercent": "Total strain ε (%)"
+    },
+    "outputs": {
+      "stressMpa": "Stress σ (MPa)",
+      "plasticStrainPercent": "Plastic strain (%)",
+      "isPlastic": "Yielded (1 yes, 0 no)"
+    }
+  },
+  "circular-inertia": {
+    "name": "Solid Circular Section Inertia",
+    "description": "Compute the second moment of area, radius of gyration and area of a solid circular section from its diameter.",
+    "hint": "I = πd⁴/64, radius of gyration i = d/4 and area A = πd²/4; diameter must be positive in mm and the inertia is returned in mm⁴.",
+    "fields": {
+      "diameterMm": "Diameter d (mm)"
+    },
+    "outputs": {
+      "inertiaMm4": "Second moment I (mm⁴)",
+      "gyrationRadiusMm": "Radius of gyration i (mm)",
+      "areaMm2": "Area A (mm²)"
+    }
+  },
+  "polar-inertia": {
+    "name": "Solid Circular Polar Inertia",
+    "description": "Compute the polar second moment of area and torsional section modulus of a solid circular section from its diameter.",
+    "hint": "J = πd⁴/32 and torsional section modulus W_t = πd³/16; diameter must be positive in mm, returning mm⁴ and mm³ respectively.",
+    "fields": {
+      "diameterMm": "Diameter d (mm)"
+    },
+    "outputs": {
+      "polarInertiaMm4": "Polar inertia J (mm⁴)",
+      "torsionalModulusMm3": "Torsional modulus W_t (mm³)"
+    }
+  },
+  "screw-lead-speed": {
+    "name": "Lead Screw Linear Speed",
+    "description": "Compute linear speed of a lead screw drive from lead and rotational speed.",
+    "hint": "v = lead × rpm / 60 in mm/s, also converted to m/min; lead must be positive and rotational speed non-negative in revolutions per minute.",
+    "fields": {
+      "leadMm": "Lead (mm/rev)",
+      "rpm": "Rotational speed (rpm)"
+    },
+    "outputs": {
+      "speedMmS": "Linear speed (mm/s)",
+      "speedMPerMin": "Linear speed (m/min)"
+    }
+  },
+  "psychrometric-constant": {
+    "name": "Psychrometric Constant",
+    "description": "Compute the FAO-56 psychrometric constant γ from atmospheric pressure.",
+    "hint": "γ = 0.000665·P in kPa/°C where P is atmospheric pressure in kPa (must be positive); standard sea-level pressure 101.325 kPa gives about 0.0674 kPa/°C.",
+    "fields": {
+      "pressureKpa": "Atmospheric pressure P (kPa)"
+    },
+    "outputs": {
+      "gammaKpaPerC": "Psychrometric constant γ (kPa/°C)"
+    }
+  },
+  "pk-steady-state-time": {
+    "name": "Time to Reach Steady-State Fraction",
+    "description": "Compute the time for constant-rate dosing to reach a target fraction of steady state, the number of half-lives and the elimination rate constant.",
+    "hint": "k = ln2/t½, t = −ln(1 − f)/k and half-lives needed = −log₂(1 − f); target fraction f must lie strictly between 0 and 1 and half-life must be positive (f = 0.95 needs about 4.32 half-lives).",
+    "fields": {
+      "halfLifeH": "Half-life t½ (h)",
+      "fractionOfSteadyState": "Target steady-state fraction f (0 to 1)"
+    },
+    "outputs": {
+      "timeToFractionH": "Time required (h)",
+      "halfLives": "Half-lives needed",
+      "eliminationRatePerH": "Elimination rate k (h⁻¹)"
+    }
+  },
+  "pk-infusion-stop": {
+    "name": "Concentration After Stopping Infusion",
+    "description": "Compute residual concentration and remaining percentage after stopping a constant infusion from steady-state concentration, half-life and stop time.",
+    "hint": "C(t) = C_ss·e^(−k·t) with k = ln2/t½; steady-state concentration and half-life must be positive and stop time non-negative (one half-life after stopping leaves 50%).",
+    "fields": {
+      "steadyStateConcMgL": "Steady-state concentration C_ss (mg/L)",
+      "halfLifeH": "Half-life t½ (h)",
+      "stopTimeH": "Time since stop t (h)"
+    },
+    "outputs": {
+      "concentrationMgL": "Concentration after stop (mg/L)",
+      "remainingPercent": "Remaining percentage (%)"
+    }
+  },
+  "inoculum-balance": {
+    "name": "Inoculum Volume Mass Balance",
+    "description": "Compute inoculum volume and dilution factor from stock concentration, target concentration and final volume.",
+    "hint": "C_stock·V_in = C_target·V_final, so V_in = C_target·V_final/C_stock; stock and target concentrations and final volume must be positive and target concentration cannot exceed stock concentration.",
+    "fields": {
+      "stockConc": "Stock concentration C_stock (CFU/mL)",
+      "targetConc": "Target concentration C_target (CFU/mL)",
+      "finalVolumeMl": "Final volume V_final (mL)"
+    },
+    "outputs": {
+      "inoculumVolumeMl": "Inoculum volume V_in (mL)",
+      "dilutionFactor": "Dilution factor"
+    }
+  },
+  "sampling-detection": {
+    "name": "At-Least-One Detection Probability",
+    "description": "Compute the probability of at least one detection, the probability of none, and the expected number of detections from per-sample probability and sample count.",
+    "hint": "At least one = 1 − (1 − p)ⁿ, none = (1 − p)ⁿ and expected detections = n·p; per-sample probability lies from 0 to 1 and sample count is a positive integer up to 100000. log1p/expm1 keep tiny probabilities accurate.",
+    "fields": {
+      "detectionProbability": "Per-sample probability p",
+      "sampleCount": "Sample count n"
+    },
+    "outputs": {
+      "atLeastOneProbability": "At-least-one probability",
+      "noneProbability": "None probability",
+      "expectedDetections": "Expected detections"
+    }
+  },
+  "byte-encoding": {
+    "name": "UTF-8 Byte Encoding (Hex and Base64)",
+    "description": "Encode text as UTF-8 bytes and output the lowercase hexadecimal string, Base64 string and byte length.",
+    "hint": "Hexadecimal is lowercase without spaces and Base64 uses the standard alphabet with equals-sign padding. Input is encoded as UTF-8 (a CJK character usually takes 3 bytes) and empty input reports an error.",
+    "fields": {
+      "text": "Text"
+    },
+    "outputs": {
+      "hex": "Hexadecimal string",
+      "base64": "Base64 string",
+      "byteLength": "UTF-8 bytes"
+    }
+  },
+  "letter-frequency": {
+    "name": "Letter Frequency Analysis",
+    "description": "Count English letters in the text and report the most frequent letter, its count, total letters and the entropy of the letter distribution.",
+    "hint": "Only A to Z are counted (case-insensitive, other characters ignored) and at least one letter is required; ties go to the alphabetically earlier letter. Entropy H = −Σ p·log₂p in bits ranges from 0 to log₂26 about 4.70.",
+    "fields": {
+      "text": "Text"
+    },
+    "outputs": {
+      "topLetter": "Most frequent letter",
+      "topCount": "Top letter count",
+      "totalLetters": "Total letters",
+      "letterEntropy": "Letter entropy (bit)"
+    }
   }
 }

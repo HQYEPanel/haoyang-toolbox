@@ -2,6 +2,25 @@
 
 （暂无）
 
+## [0.28.0] - 2026-12-26
+
+### 新增：批次 35 · 第八批 34 个数据驱动公式计算器（数学统计与交叉学科）
+
+- 沿用 `FormulaSpec` 框架，新建 `formulas-statistics.ts`（20 个数学与统计公式），并在 7 个既有模块追加 14 个：`formulas-biology.ts` 1、`formulas-materials.ts` 3、`formulas-mechanics.ts` 3、`formulas-agronomy.ts` 1、`formulas-pharmacology.ts` 2、`formulas-microbiology.ts` 2、`formulas-cryptography.ts` 2；`formula-specs.ts` 注册表由 272 个扩展到 **306 个**公式工具（科学计算 292 → 326，工具总数 627 → 661）。
+- 新增 34 个工具：
+  - 数学与统计（20 个）：线性方程组求解 `linear-system`、实对称矩阵谱分解 `eigen-spectrum`、多项式求根（含复根）`polynomial-roots`、多项式积分与面积 `polynomial-integral`、样本分位数与四分位 `sample-quantiles`、皮尔逊相关系数与回归直线 `pearson-correlation`、斯皮尔曼秩相关 `spearman-correlation`、单样本 t 检验 `one-sample-t`、均值 t 置信区间 `mean-confidence`、数值直方图 `histogram`、移动平均平滑 `moving-average`、离散数据梯形积分 `trapezoid-integral`、离散数据求导 `numeric-derivative`、多项式最小二乘拟合 `polynomial-fit`、样本自相关 `autocorrelation`、2×2 矩阵奇异值与行列式 `singular-values`、矩阵行列式 `matrix-determinant`、指数分布等待时间概率 `exponential-cdf`、标准正态分位数 `normal-quantile`、二元贝叶斯概率更新 `bayesian-binary`。
+  - 结构生物学（1 个）：双序列全局比对 `sequence-alignment`（Needleman–Wunsch）。
+  - 材料与晶体（3 个）：晶面间距转衍射角 `bragg-angle`、半无限体扩散浓度剖面 `diffusion-profile`、双线性应力应变 `stress-strain`。
+  - 机械工程（3 个）：实心圆截面惯性矩 `circular-inertia`、实心圆极惯性矩 `polar-inertia`、丝杆直线速度 `screw-lead-speed`。
+  - 农业与微气候（1 个）：干湿表常数 `psychrometric-constant`。
+  - 药代动力学（2 个）：达稳态比例所需时间 `pk-steady-state-time`、停止输注后浓度 `pk-infusion-stop`。
+  - 微生物（2 个）：接种体积物料衡算 `inoculum-balance`、取样至少一次检出率 `sampling-detection`。
+  - 密码学（2 个）：UTF-8 字节编码（Hex 与 Base64）`byte-encoding`、字母频率分析 `letter-frequency`。
+- 框架说明：列表类输入沿用文本输入框（逗号、空格或分号分隔；矩阵用分号分行），输出支持数值与多行文本（解向量、多项式系数、平滑序列等）；新增 Student t 分布不完全 Beta 反解用于单样本 t 检验与均值置信区间，Durand–Kerner 迭代求复根，Abramowitz–Stegun 误差函数近似用于扩散剖面。
+- 三语词条：zh-CN 6820 → 7100 条文案（工具 627 → 661）；`pnpm check:i18n` 通过。
+- 测试：新增 `science-formulas35.test.ts`（7 组 9 个用例），`science-formulas.test.ts` 的注册数量断言 272 → 306；全仓 660 → 669 用例 / 88 → 89 个测试文件。
+- 验证：`pnpm verify` 全绿；无头 Chrome 端到端校验通过；CI / Deploy Web / Desktop Build 工作流通过。
+
 ## [0.27.0] - 2026-12-26
 
 ### 新增：批次 34 · 第七批 40 个数据驱动公式计算器

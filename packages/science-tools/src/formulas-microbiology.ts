@@ -542,3 +542,56 @@ export const POISSON_ZERO_SPEC: FormulaSpec = {
     return { zeroProbability, atLeastOneProbability };
   },
 };
+
+/** 微生物追加公式（批次 35：接种体积衡算、取样检出概率）。 */
+
+export const INOCULUM_BALANCE_SPEC: FormulaSpec = {
+  id: "inoculum-balance",
+  fields: [
+    { key: "stockConc", defaultValue: "1e9" },
+    { key: "targetConc", defaultValue: "1e6" },
+    { key: "finalVolumeMl", defaultValue: "100" },
+  ],
+  outputs: [
+    { key: "inoculumVolumeMl", unit: "mL" },
+    { key: "dilutionFactor" },
+  ],
+  compute: (raw) => {
+    const stockConc = inputNumber(raw, "stockConc");
+    const targetConc = inputNumber(raw, "targetConc");
+    const finalVolumeMl = inputNumber(raw, "finalVolumeMl");
+    requirePositive(stockConc, targetConc, finalVolumeMl);
+    if (targetConc > stockConc) throw new Error("input");
+    // 物料衡算：C_stock·V_in = C_target·V_final
+    const inoculumVolumeMl = (targetConc * finalVolumeMl) / stockConc;
+    const dilutionFactor = stockConc / targetConc;
+    ensureFinite(inoculumVolumeMl, dilutionFactor);
+    return { inoculumVolumeMl, dilutionFactor };
+  },
+};
+
+export const SAMPLING_DETECTION_SPEC: FormulaSpec = {
+  id: "sampling-detection",
+  fields: [
+    { key: "detectionProbability", defaultValue: "0.01" },
+    { key: "sampleCount", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "atLeastOneProbability" },
+    { key: "noneProbability" },
+    { key: "expectedDetections" },
+  ],
+  compute: (raw) => {
+    const detectionProbability = inputNumber(raw, "detectionProbability");
+    const sampleCount = inputNumber(raw, "sampleCount");
+    if (!(detectionProbability >= 0 && detectionProbability <= 1)) throw new Error("input");
+    if (!Number.isInteger(sampleCount) || sampleCount < 1 || sampleCount > 100000) throw new Error("input");
+    // 独立取样 n 次，至少一次检出 = 1 − (1 − p)^n
+    const noneProbability = detectionProbability === 1 ? 0 : Math.pow(1 - detectionProbability, sampleCount);
+    const atLeastOneProbability =
+      detectionProbability === 1 ? 1 : -Math.expm1(sampleCount * Math.log1p(-detectionProbability));
+    const expectedDetections = sampleCount * detectionProbability;
+    ensureFinite(atLeastOneProbability, noneProbability, expectedDetections);
+    return { atLeastOneProbability, noneProbability, expectedDetections };
+  },
+};

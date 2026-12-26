@@ -641,3 +641,19 @@ export const LEAF_AREA_INDEX_SPEC: FormulaSpec = {
     return { lai, interceptedPercent };
   },
 };
+
+/** 农业追加公式（批次 35：干湿表常数）。 */
+
+export const PSYCHROMETRIC_CONSTANT_SPEC: FormulaSpec = {
+  id: "psychrometric-constant",
+  fields: [{ key: "pressureKpa", defaultValue: "101.325" }],
+  outputs: [{ key: "gammaKpaPerC", unit: "kPa/°C" }],
+  compute: (raw) => {
+    const pressureKpa = inputNumber(raw, "pressureKpa");
+    requirePositive(pressureKpa);
+    // FAO-56 干湿表常数 γ = 0.000665·P（P 为大气压，kPa）
+    const gammaKpaPerC = 0.000665 * pressureKpa;
+    ensureFinite(gammaKpaPerC);
+    return { gammaKpaPerC };
+  },
+};

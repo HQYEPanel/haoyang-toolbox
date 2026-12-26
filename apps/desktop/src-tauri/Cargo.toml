@@ -1,6 +1,6 @@
 [package]
 name = "haoyang-toolbox"
-version = "0.27.0"
+version = "0.28.0"
 description = "Haoyang Open Source Toolbox desktop app"
 authors = ["Haoyang Open Source Toolbox contributors"]
 edition = "2021"

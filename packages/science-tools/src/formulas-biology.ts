@@ -651,3 +651,74 @@ export const AMINO_ACID_GROUPS_SPEC: FormulaSpec = {
     };
   },
 };
+
+/** 双序列全局比对（Needleman–Wunsch，匹配 +1、错配 −1、空位 −1，批次 35）。 */
+export const SEQUENCE_ALIGNMENT_SPEC: FormulaSpec = {
+  id: "sequence-alignment",
+  fields: [
+    { key: "seqA", defaultValue: "GATTACA", kind: "text" },
+    { key: "seqB", defaultValue: "GCATGCU", kind: "text" },
+  ],
+  outputs: [
+    { key: "alignmentA" },
+    { key: "alignmentB" },
+    { key: "score", format: "integer" },
+    { key: "identityPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const seqA = inputText(raw, "seqA").toUpperCase();
+    const seqB = inputText(raw, "seqB").toUpperCase();
+    if (!/^[A-Z]+$/.test(seqA) || !/^[A-Z]+$/.test(seqB)) throw new Error("input");
+    if (seqA.length > 300 || seqB.length > 300) throw new Error("input");
+    const m = seqA.length;
+    const n = seqB.length;
+    const dp: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
+    for (let i = 1; i <= m; i += 1) dp[i]![0] = -i;
+    for (let j = 1; j <= n; j += 1) dp[0]![j] = -j;
+    for (let i = 1; i <= m; i += 1) {
+      for (let j = 1; j <= n; j += 1) {
+        const match = seqA[i - 1] === seqB[j - 1] ? 1 : -1;
+        const diag = (dp[i - 1]?.[j - 1] ?? 0) + match;
+        const up = (dp[i - 1]?.[j] ?? 0) - 1;
+        const left = (dp[i]?.[j - 1] ?? 0) - 1;
+        dp[i]![j] = Math.max(diag, up, left);
+      }
+    }
+    let i = m;
+    let j = n;
+    let alignedA = "";
+    let alignedB = "";
+    let matches = 0;
+    let columns = 0;
+    while (i > 0 || j > 0) {
+      const current = dp[i]?.[j] ?? 0;
+      if (i > 0 && j > 0) {
+        const match = seqA[i - 1] === seqB[j - 1] ? 1 : -1;
+        if (current === (dp[i - 1]?.[j - 1] ?? 0) + match) {
+          alignedA = (seqA[i - 1] ?? "") + alignedA;
+          alignedB = (seqB[j - 1] ?? "") + alignedB;
+          if (match === 1) matches += 1;
+          columns += 1;
+          i -= 1;
+          j -= 1;
+          continue;
+        }
+      }
+      if (i > 0 && current === (dp[i - 1]?.[j] ?? 0) - 1) {
+        alignedA = (seqA[i - 1] ?? "") + alignedA;
+        alignedB = "-" + alignedB;
+        columns += 1;
+        i -= 1;
+        continue;
+      }
+      alignedA = "-" + alignedA;
+      alignedB = (seqB[j - 1] ?? "") + alignedB;
+      columns += 1;
+      j -= 1;
+    }
+    const score = dp[m]?.[n] ?? 0;
+    const identityPercent = columns > 0 ? (matches / columns) * 100 : 0;
+    ensureFinite(score, identityPercent);
+    return { alignmentA: alignedA, alignmentB: alignedB, score, identityPercent };
+  },
+};

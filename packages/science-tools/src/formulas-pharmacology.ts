@@ -499,3 +499,57 @@ export const PK_WELL_STIRRED_SPEC: FormulaSpec = {
     return { hepaticClearanceMlMin, extractionRatio, hepaticClearanceLh };
   },
 };
+
+/** 药代动力学追加公式（批次 35：达稳态时间、停止输注后浓度）。 */
+
+export const PK_STEADY_STATE_TIME_SPEC: FormulaSpec = {
+  id: "pk-steady-state-time",
+  fields: [
+    { key: "halfLifeH", defaultValue: "8" },
+    { key: "fractionOfSteadyState", defaultValue: "0.95" },
+  ],
+  outputs: [
+    { key: "timeToFractionH", unit: "h" },
+    { key: "halfLives", unit: "t½" },
+    { key: "eliminationRatePerH", unit: "h⁻¹" },
+  ],
+  compute: (raw) => {
+    const halfLifeH = inputNumber(raw, "halfLifeH");
+    const fractionOfSteadyState = inputNumber(raw, "fractionOfSteadyState");
+    requirePositive(halfLifeH);
+    if (!(fractionOfSteadyState > 0 && fractionOfSteadyState < 1)) throw new Error("input");
+    const eliminationRatePerH = Math.LN2 / halfLifeH;
+    // 达稳态比例 f 所需时间 t = −ln(1 − f)/k
+    const timeToFractionH = -Math.log(1 - fractionOfSteadyState) / eliminationRatePerH;
+    const halfLives = timeToFractionH / halfLifeH;
+    ensureFinite(timeToFractionH, halfLives, eliminationRatePerH);
+    return { timeToFractionH, halfLives, eliminationRatePerH };
+  },
+};
+
+export const PK_INFUSION_STOP_SPEC: FormulaSpec = {
+  id: "pk-infusion-stop",
+  fields: [
+    { key: "steadyStateConcMgL", defaultValue: "20" },
+    { key: "halfLifeH", defaultValue: "8" },
+    { key: "stopTimeH", defaultValue: "4" },
+  ],
+  outputs: [
+    { key: "concentrationMgL", unit: "mg/L" },
+    { key: "remainingPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const steadyStateConcMgL = inputNumber(raw, "steadyStateConcMgL");
+    const halfLifeH = inputNumber(raw, "halfLifeH");
+    const stopTimeH = inputNumber(raw, "stopTimeH");
+    requirePositive(steadyStateConcMgL, halfLifeH);
+    requireNonNegative(stopTimeH);
+    const eliminationRatePerH = Math.LN2 / halfLifeH;
+    // 停止输注后按一级消除衰减：C(t) = C_ss·e^(−k·t)
+    const remainingFraction = Math.exp(-eliminationRatePerH * stopTimeH);
+    const concentrationMgL = steadyStateConcMgL * remainingFraction;
+    const remainingPercent = remainingFraction * 100;
+    ensureFinite(concentrationMgL, remainingPercent);
+    return { concentrationMgL, remainingPercent };
+  },
+};

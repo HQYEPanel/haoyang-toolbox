@@ -433,3 +433,66 @@ export const THERMAL_CONSTRAINT_SPEC: FormulaSpec = {
     return { stressMpa, thermalStrain };
   },
 };
+
+/** 机械工程追加公式（批次 35：圆截面惯性矩、极惯性矩、丝杆直线速度）。 */
+
+export const CIRCULAR_INERTIA_SPEC: FormulaSpec = {
+  id: "circular-inertia",
+  fields: [{ key: "diameterMm", defaultValue: "50" }],
+  outputs: [
+    { key: "inertiaMm4", unit: "mm⁴" },
+    { key: "gyrationRadiusMm", unit: "mm" },
+    { key: "areaMm2", unit: "mm²" },
+  ],
+  compute: (raw) => {
+    const diameterMm = inputNumber(raw, "diameterMm");
+    requirePositive(diameterMm);
+    // 实心圆截面：I = πd⁴/64，回转半径 i = d/4，面积 A = πd²/4
+    const inertiaMm4 = (Math.PI * diameterMm ** 4) / 64;
+    const gyrationRadiusMm = diameterMm / 4;
+    const areaMm2 = (Math.PI * diameterMm * diameterMm) / 4;
+    ensureFinite(inertiaMm4, gyrationRadiusMm, areaMm2);
+    return { inertiaMm4, gyrationRadiusMm, areaMm2 };
+  },
+};
+
+export const POLAR_INERTIA_SPEC: FormulaSpec = {
+  id: "polar-inertia",
+  fields: [{ key: "diameterMm", defaultValue: "50" }],
+  outputs: [
+    { key: "polarInertiaMm4", unit: "mm⁴" },
+    { key: "torsionalModulusMm3", unit: "mm³" },
+  ],
+  compute: (raw) => {
+    const diameterMm = inputNumber(raw, "diameterMm");
+    requirePositive(diameterMm);
+    // 实心圆截面：J = πd⁴/32，抗扭截面系数 W_t = πd³/16
+    const polarInertiaMm4 = (Math.PI * diameterMm ** 4) / 32;
+    const torsionalModulusMm3 = (Math.PI * diameterMm ** 3) / 16;
+    ensureFinite(polarInertiaMm4, torsionalModulusMm3);
+    return { polarInertiaMm4, torsionalModulusMm3 };
+  },
+};
+
+export const SCREW_LEAD_SPEED_SPEC: FormulaSpec = {
+  id: "screw-lead-speed",
+  fields: [
+    { key: "leadMm", defaultValue: "5" },
+    { key: "rpm", defaultValue: "300" },
+  ],
+  outputs: [
+    { key: "speedMmS", unit: "mm/s" },
+    { key: "speedMPerMin", unit: "m/min" },
+  ],
+  compute: (raw) => {
+    const leadMm = inputNumber(raw, "leadMm");
+    const rpm = inputNumber(raw, "rpm");
+    requirePositive(leadMm);
+    requireNonNegative(rpm);
+    // 丝杆线速度 v = 导程 × 转速 / 60
+    const speedMmS = (leadMm * rpm) / 60;
+    const speedMPerMin = (leadMm * rpm) / 1000;
+    ensureFinite(speedMmS, speedMPerMin);
+    return { speedMmS, speedMPerMin };
+  },
+};

@@ -582,3 +582,84 @@ export const BYTE_ENTROPY_SPEC: FormulaSpec = {
     return { byteLength: bytes.length, distinctBytes, entropyBitsPerByte };
   },
 };
+
+/** 编码与字母频率公式（批次 35）。 */
+
+const BASE64_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+function encodeBase64(bytes: Uint8Array): string {
+  let out = "";
+  for (let i = 0; i < bytes.length; i += 3) {
+    const b0 = bytes[i] ?? 0;
+    const b1 = bytes[i + 1];
+    const b2 = bytes[i + 2];
+    const triple = (b0 << 16) | ((b1 ?? 0) << 8) | (b2 ?? 0);
+    out += BASE64_ALPHABET[(triple >> 18) & 63] ?? "";
+    out += BASE64_ALPHABET[(triple >> 12) & 63] ?? "";
+    out += b1 === undefined ? "=" : (BASE64_ALPHABET[(triple >> 6) & 63] ?? "");
+    out += b2 === undefined ? "=" : (BASE64_ALPHABET[triple & 63] ?? "");
+  }
+  return out;
+}
+
+export const BYTE_ENCODING_SPEC: FormulaSpec = {
+  id: "byte-encoding",
+  fields: [{ key: "text", defaultValue: "Hello, 世界", kind: "text" }],
+  outputs: [
+    { key: "hex" },
+    { key: "base64" },
+    { key: "byteLength", format: "integer" },
+  ],
+  compute: (raw) => {
+    const text = inputText(raw, "text");
+    const bytes = new TextEncoder().encode(text);
+    let hex = "";
+    for (const byte of bytes) hex += byte.toString(16).padStart(2, "0");
+    return { hex, base64: encodeBase64(bytes), byteLength: bytes.length };
+  },
+};
+
+export const LETTER_FREQUENCY_SPEC: FormulaSpec = {
+  id: "letter-frequency",
+  fields: [{ key: "text", defaultValue: "The quick brown fox jumps over the lazy dog", kind: "text" }],
+  outputs: [
+    { key: "topLetter" },
+    { key: "topCount", format: "integer" },
+    { key: "totalLetters", format: "integer" },
+    { key: "letterEntropy" },
+  ],
+  compute: (raw) => {
+    const text = inputText(raw, "text").toUpperCase();
+    const counts = new Array<number>(26).fill(0);
+    let totalLetters = 0;
+    for (const ch of text) {
+      const code = ch.charCodeAt(0);
+      if (code >= 65 && code <= 90) {
+        counts[code - 65] = (counts[code - 65] ?? 0) + 1;
+        totalLetters += 1;
+      }
+    }
+    if (totalLetters === 0) throw new Error("input");
+    let topIndex = 0;
+    let topCount = 0;
+    counts.forEach((count, index) => {
+      if (count > topCount) {
+        topCount = count;
+        topIndex = index;
+      }
+    });
+    let letterEntropy = 0;
+    for (const count of counts) {
+      if (count === 0) continue;
+      const p = count / totalLetters;
+      letterEntropy -= p * Math.log2(p);
+    }
+    ensureFinite(letterEntropy);
+    return {
+      topLetter: String.fromCharCode(65 + topIndex),
+      topCount,
+      totalLetters,
+      letterEntropy,
+    };
+  },
+};
