@@ -11489,5 +11489,312 @@
     },
     "invalid": "Invalid activity parameters: durations must be non-negative finite numbers, predecessors must reference existing activities and not themselves, and the activity count must be 1 to 20.",
     "cycle": "Cyclic dependency detected: predecessors form a directed cycle, so topological sorting is impossible. Adjust the predecessor links and try again."
+  },
+  "modulation-lab": {
+    "name": "Analog Modulation Lab: AM / DSB / FM",
+    "description": "Switch between standard AM, DSB-SC and FM, tune carrier and message amplitudes, frequencies and peak deviation to plot the waveform, envelope and amplitude spectrum, with modulation index, bandwidth and power split.",
+    "hint": "AM follows Ac[1 + m cos(2πfm t)]cos(2πfc t) with m = Am/Ac and bandwidth 2fm; DSB keeps only the sidebands; FM is Ac cos(2πfc t + β sin(2πfm t)) with β = Δf/fm, Carson bandwidth 2(Δf + fm) and sideband amplitudes from Bessel functions Jn(β). Requires 2 ≤ fc/fm ≤ 40.",
+    "kinds": {
+      "am": "Standard AM",
+      "dsb": "DSB-SC",
+      "fm": "FM"
+    },
+    "presets": {
+      "am": "AM (m=0.5)",
+      "overmod": "AM overmodulation (m=1.2)",
+      "dsb": "DSB-SC",
+      "fm-narrow": "FM narrowband (β=0.5)",
+      "fm-wide": "FM wideband (β=2.5)"
+    },
+    "fields": {
+      "kind": "Modulation kind",
+      "carrierAmp": "Carrier amplitude Ac (V)",
+      "carrierFreq": "Carrier frequency fc (Hz)",
+      "messageAmp": "Message amplitude Am (V)",
+      "messageFreq": "Message frequency fm (Hz)",
+      "deviation": "Peak deviation Δf (Hz)"
+    },
+    "labels": {
+      "waveChart": "Time-domain waveform",
+      "spectrumChart": "Amplitude spectrum",
+      "signal": "Modulated signal",
+      "message": "Message signal",
+      "envelope": "Envelope / limit",
+      "readouts": "Modulation metrics",
+      "mode": "Kind",
+      "modIndex": "Modulation index m",
+      "beta": "FM index β",
+      "modPct": "Modulation percentage",
+      "bandwidth": "Bandwidth B",
+      "peakDeviation": "Peak deviation",
+      "totalPower": "Total power",
+      "carrierPower": "Carrier power",
+      "sidebandPower": "Total sideband power",
+      "efficiency": "Sideband share",
+      "overYes": "Overmodulation: m > 1 reverses the envelope and distorts envelope detection",
+      "overNo": "Normal AM: m ≤ 1, envelope detection applies",
+      "axisTime": "Time (ms)",
+      "axisVolt": "Amplitude (V)",
+      "axisSpectrum": "Order relative to carrier (offset n·fm)",
+      "axisAmplitude": "Amplitude (V)"
+    },
+    "notes": {
+      "wave": "The red line is the modulated signal, the dashed blue line is the message Am cos(2πfm t), and the dotted green line marks the envelope: Ac ± Am cos for AM, constant ±Ac for FM, absent for DSB. Two message periods are shown and power is normalized to 1 Ω.",
+      "power": "AM total power is Pc(1 + m²/2) with sidebands sharing m²/(2 + m²); DSB has no carrier and 100% sideband share; FM keeps total power Pc = Ac²/2 split across the carrier and Bessel sidebands."
+    },
+    "invalid": "Enter valid values: positive carrier amplitude, non-negative message amplitude, carrier-to-message frequency ratio between 2 and 40, and for FM a positive deviation with β at most 20."
+  },
+  "psychro-lab": {
+    "name": "Psychrometric Chart Lab",
+    "description": "Enter dry-bulb temperature, relative humidity and pressure to compute humidity ratio, dew point, wet-bulb temperature, enthalpy, specific volume and density, and draw the state point with RH curves and enthalpy lines on a psychrometric chart.",
+    "hint": "Uses ASHRAE approximations: saturation pressure switches fits above and below 0 °C; humidity ratio w = 0.621945·pv/(P − pv); enthalpy h = 1.006t + w(2501 + 1.86t); wet-bulb temperature solves the adiabatic saturation equation numerically; dew point is inverted from the saturation curve. Defaults: 101.325 kPa, dry bulb −20 to 60 °C, RH 1% to 100%, pressure 20 to 120 kPa.",
+    "presets": {
+      "comfort": "Comfort 24 °C / 50%",
+      "hot-humid": "Hot-humid 32 °C / 75%",
+      "cold-dry": "Cold-dry 2 °C / 30%",
+      "high-altitude": "High altitude 20 °C / 50% (80 kPa)"
+    },
+    "fields": {
+      "dryBulb": "Dry-bulb temperature t (°C)",
+      "relativeHumidity": "Relative humidity φ (%)",
+      "pressure": "Pressure P (kPa)"
+    },
+    "labels": {
+      "chart": "Psychrometric chart (dry bulb vs humidity ratio)",
+      "saturation": "Saturation line φ = 100%",
+      "rhCurves": "Relative humidity curves (10%–90%)",
+      "enthalpyLines": "Enthalpy lines (kJ/kg)",
+      "statePoint": "Current state",
+      "readouts": "State properties",
+      "rh": "Relative humidity φ",
+      "humidityRatio": "Humidity ratio w",
+      "saturationRatio": "Saturation humidity ws",
+      "degreeSat": "Degree of saturation μ = w/ws",
+      "vaporPressure": "Vapor pressure pv",
+      "saturationPressure": "Saturation pressure pws",
+      "enthalpy": "Specific enthalpy h",
+      "specificVolume": "Specific volume v",
+      "density": "Moist-air density ρ",
+      "dewPoint": "Dew-point temperature td",
+      "wetBulb": "Wet-bulb temperature tw",
+      "axisTemp": "Dry-bulb temperature t (°C)",
+      "axisHumidity": "Humidity ratio w (g/kg dry air)"
+    },
+    "notes": {
+      "chart": "The horizontal axis is dry-bulb temperature and the vertical axis is humidity ratio. The dark blue line is saturation, light blue curves are 10% to 90% RH, and grey dashed lines are constant enthalpy. The red dot is the current state and the orange dot is the dew point reached along constant humidity ratio; the horizontal dashed line joins them and the vertical dashed line projects to the temperature axis.",
+      "readout": "Chart and readouts share the same ASHRAE approximations. Raising relative humidity increases dew point, wet-bulb temperature and humidity ratio; the wet-bulb temperature always lies between dew point and dry-bulb temperature."
+    },
+    "invalid": "Enter valid values: dry-bulb temperature −20 to 60 °C, relative humidity 1% to 100%, and pressure 20 to 120 kPa."
+  },
+  "inventory-lab": {
+    "name": "Inventory Lab: EOQ, Newsvendor & Reorder Point",
+    "description": "Switch between basic EOQ, backorder EOQ and the newsvendor model, adjust demand, ordering, holding, shortage costs or price and salvage to plot annual cost or expected profit curves and compute safety stock and reorder point.",
+    "hint": "EOQ: Q* = √(2DS/H); with backorders Q* = √(2DS/H · (H+p)/p) and peak shortage B* = Q*H/(H+p). Reorder point ROP = daily demand × lead time + z·σd·√L with z from the service-level normal quantile. Newsvendor: critical ratio CR = (price − cost)/(price − salvage), optimal order Q* = μ + z·σ, and expected profit from underage and overage costs. Units of demand and money are arbitrary.",
+    "models": {
+      "eoq": "EOQ (economic order quantity)",
+      "newsvendor": "Newsvendor (single period)"
+    },
+    "presets": {
+      "eoq-basic": "Basic EOQ",
+      "eoq-shortage": "EOQ with backorders",
+      "nv-standard": "Newsvendor standard",
+      "nv-fashion": "Newsvendor high margin"
+    },
+    "fields": {
+      "model": "Model",
+      "demand": "Annual demand D (units/yr)",
+      "orderCost": "Ordering cost S (per order)",
+      "holdingCost": "Holding cost H (per unit·yr)",
+      "shortageCost": "Shortage cost p (per unit·yr, 0 = no backorder)",
+      "unitCost": "Unit cost (per unit)",
+      "leadTime": "Lead time L (days)",
+      "dailyStd": "Daily demand std σd (units)",
+      "serviceLevel": "Cycle service level (%)",
+      "meanDemand": "Mean demand μ (units)",
+      "stdDemand": "Demand std σ (units)",
+      "unitCostNv": "Unit cost c (per unit)",
+      "price": "Selling price p (per unit)",
+      "salvage": "Salvage value v (per unit)"
+    },
+    "labels": {
+      "eoqChart": "EOQ annual cost curves",
+      "nvChart": "Newsvendor expected profit curve",
+      "totalCurve": "Total cost",
+      "orderCurve": "Ordering cost",
+      "holdingCurve": "Holding cost",
+      "shortageCurve": "Shortage cost",
+      "readouts": "Results",
+      "qStar": "Optimal order quantity Q*",
+      "maxShortage": "Peak shortage B*",
+      "orders": "Orders per year",
+      "cycle": "Order cycle (days)",
+      "totalCost": "Annual inventory cost",
+      "orderCostOut": "Annual ordering cost",
+      "holdingCostOut": "Annual holding cost",
+      "shortageCostOut": "Annual shortage cost",
+      "purchaseCost": "Annual purchase spend",
+      "serviceZ": "Service-level z",
+      "safetyStock": "Safety stock SS",
+      "reorderPoint": "Reorder point ROP",
+      "criticalRatio": "Critical ratio CR",
+      "zQuantile": "Quantile z",
+      "expectedProfit": "Expected profit",
+      "expectedSales": "Expected sales",
+      "expectedShortage": "Expected shortage",
+      "expectedLeftover": "Expected leftover",
+      "serviceLevelOut": "Optimal service level",
+      "axisQty": "Order quantity Q (units)",
+      "axisCost": "Annual cost",
+      "axisProfit": "Expected profit"
+    },
+    "notes": {
+      "eoq": "Ordering cost falls and holding cost rises with Q, so total cost is minimized at Q* (red dashed line). With backorders a shortage cost curve is added; the optimal batch is larger and total cost is lower.",
+      "reorder": "The reorder point converts annual demand to daily demand using 365 days per year; safety stock depends on demand variability, lead time and service level.",
+      "nv": "The purple curve is expected profit versus order quantity and the red dashed line marks the optimal Q*, matching the readout on the right. When demand std is 0 the profit curve degenerates to a triangle.",
+      "nvReadout": "The critical ratio equals the optimal service level. Expected profit combines underage loss from expected shortage and overage loss from expected leftover; price must exceed cost and salvage must be below cost."
+    },
+    "invalid": "Check inputs: demand, costs and price must be sensible positive numbers, price above cost, salvage non-negative and below cost, service level 50%–99.99%, lead time 1–365 days, and neither demand nor costs may be zero."
+  },
+  "lp-lab": {
+    "name": "2D Linear Programming Graphical Lab",
+    "description": "Enter an objective and linear constraints to draw constraint boundaries, the feasible polygon and objective contour lines, mark the optimal vertex, and detect infeasible or unbounded cases.",
+    "hint": "Solve max/min c1x + c2y with implicit non-negativity (x ≥ 0, y ≥ 0). Write each constraint as “a, b, operator, rhs” with operator <=, >= or =, separated by new lines or semicolons, up to 12 constraints. Objective contours run through the origin and the optimum; vertices come from enumerated constraint intersections filtered by feasibility.",
+    "presets": {
+      "product": "Product mix (max)",
+      "diet": "Diet cost (min)",
+      "infeasible": "Infeasible example",
+      "unbounded": "Unbounded example"
+    },
+    "fields": {
+      "sense": "Objective type",
+      "c1": "Objective coefficient c1 (x)",
+      "c2": "Objective coefficient c2 (y)",
+      "constraints": "Constraints (a, b, operator, rhs)"
+    },
+    "labels": {
+      "max": "Maximize",
+      "min": "Minimize",
+      "chart": "Graphical solution",
+      "objective": "Objective",
+      "optValue": "Optimal value Z*",
+      "active": "Binding constraints",
+      "vertexCount": "Feasible vertices",
+      "vertices": "Feasible vertices (sorted by value)",
+      "noVertex": "No feasible vertex"
+    },
+    "status": {
+      "optimal": "Optimal solution found",
+      "infeasible": "Infeasible (no feasible solution)",
+      "unbounded": "Unbounded (objective improves without limit)"
+    },
+    "notes": {
+      "chart": "Colored solid lines are constraint boundaries (labelled C1, C2, …), the light blue fill is the feasible polygon, the purple dashed line is the objective contour through the optimum, and the grey dashed line passes through the origin. The optimal vertex is marked with a purple dot. With no feasible region only constraint boundaries are drawn.",
+      "status": "Infeasible means constraints contradict each other; unbounded means the objective keeps improving along a feasible ray (for example a missing upper bound); when several vertices tie, one is listed."
+    },
+    "invalid": "Enter valid input: objective coefficients must be numbers and each constraint line must read “a, b, operator, rhs” with 1 to 12 constraints and operator <=, >= or =."
+  },
+  "motor-lab": {
+    "name": "Three-Phase Induction Motor Lab",
+    "description": "Enter line voltage, frequency, pole pairs and per-phase equivalent-circuit parameters to plot torque–speed and stator-current curves, compute peak torque, critical slip, starting torque and current, and solve the operating point for a given load torque.",
+    "hint": "Per-phase equivalent circuit: Zin = R1 + jX1 + (jXm)∥(R2/s + jX2); rotor current follows from current division; electromagnetic torque T = 3·I2²·(R2/s)/ωs with synchronous speed ns = 60f/p and ωs = 2πns/60. Peak torque and critical slip use the Thevenin equivalent; the operating point solves T(s) = load torque by bisection on [0, smax]. Mechanical and core losses are ignored.",
+    "presets": {
+      "standard": "Standard 4-pole motor",
+      "high-slip": "High rotor resistance (high slip)",
+      "low-voltage": "Reduced voltage 300 V",
+      "overload": "Heavy load 180 N·m"
+    },
+    "fields": {
+      "vLine": "Line voltage UL (V)",
+      "freq": "Frequency f (Hz)",
+      "pairs": "Pole pairs p",
+      "r1": "Stator resistance R1 (Ω)",
+      "x1": "Stator leakage X1 (Ω)",
+      "x2": "Rotor leakage X2 referred (Ω)",
+      "r2": "Rotor resistance R2 referred (Ω)",
+      "xm": "Magnetizing reactance Xm (Ω)",
+      "loadTorque": "Load torque TL (N·m)"
+    },
+    "labels": {
+      "torqueChart": "Torque–speed characteristic",
+      "currentChart": "Stator current–speed characteristic",
+      "torqueCurve": "Torque T",
+      "loadLine": "Load torque TL",
+      "peakPoint": "Peak torque point",
+      "currentCurve": "Stator current I1",
+      "readouts": "Limits and operating point",
+      "syncSpeed": "Synchronous speed ns",
+      "maxTorque": "Peak torque Tmax",
+      "criticalSlip": "Critical slip smax",
+      "startTorque": "Starting torque Tst",
+      "startCurrent": "Starting current Ist",
+      "operating": "Operating point (T = TL)",
+      "slip": "Slip s",
+      "speed": "Speed n",
+      "current": "Stator current I1",
+      "efficiency": "Efficiency η",
+      "powerFactor": "Power factor cosφ",
+      "outputPower": "Output power P2",
+      "inputPower": "Input power P1",
+      "stalled": "Load torque exceeds peak torque: the motor stalls",
+      "stalledHint": "No stable operating point exists. Reduce the load or raise voltage and rotor resistance; bring the load torque below Tmax to see the operating point again.",
+      "axisSpeed": "Speed n (rpm)",
+      "axisTorque": "Torque (N·m)",
+      "axisCurrent": "Current (A)"
+    },
+    "notes": {
+      "chart": "The horizontal axis is speed from 0 to synchronous speed. The upper chart shows torque (blue), the load torque line (dashed orange) and the peak torque point (green); the lower chart shows stator current (purple). The red dot is the operating point for the current load. Higher rotor resistance raises critical slip and starting torque but lowers full-load efficiency; reduced voltage scales torque with voltage squared.",
+      "readout": "The operating point is the stable equilibrium on the rising branch (0 ≤ s ≤ smax). At no load (TL = 0) slip is 0 and efficiency is shown as 0. Peak torque from the Thevenin equivalent matches the curve maximum."
+    },
+    "invalid": "Enter valid values: line voltage 10–15000 V, frequency 1–300 Hz, integer pole pairs 1–8, R1 and R2 above 0, Xm at least 0.1 Ω, non-negative leakage reactances and load torque."
+  },
+  "markov-lab": {
+    "name": "Markov Chain Stationarity & Evolution Lab",
+    "description": "Edit the transition matrix and initial distribution to iterate state probabilities, plot evolution curves and final bars, and compute the stationary distribution, irreducibility, period and mean return times.",
+    "hint": "Each transition row must sum to 1 (within 1e-6) with non-negative entries and 2–5 states; the initial distribution must sum to 1; steps range from 1 to 500. The stationary distribution solves πP = π, Σπ = 1 and uniqueness is decided by the nullity of Pᵀ − I; the period is the gcd of level differences on the irreducible chain; convergence is the first step where total variation distance falls below 1e-4.",
+    "presets": {
+      "weather": "Weather (2 states)",
+      "machine": "Machine condition (3 states)",
+      "cycle": "Periodic chain (2 states)",
+      "absorbing": "Absorbing chain (3 states)",
+      "walk4": "4-state random walk"
+    },
+    "fields": {
+      "steps": "Iterations"
+    },
+    "labels": {
+      "historyChart": "State distribution evolution",
+      "barsChart": "Final-step distribution",
+      "editor": "Transition matrix & initial distribution",
+      "fromTo": "Row / Col",
+      "state": "State {n}",
+      "probability": "Probability",
+      "initial": "Initial distribution",
+      "summary": "Stationarity & convergence",
+      "uniqueYes": "Unique stationary distribution",
+      "uniqueNo": "Stationary distribution is not unique",
+      "irreducible": "Irreducibility",
+      "irrYes": "Irreducible (all states communicate)",
+      "irrNo": "Reducible (closed classes exist)",
+      "period": "Period",
+      "periodicAt": "Period {n}",
+      "aperiodic": "1 (aperiodic)",
+      "converged": "Convergence",
+      "convergedAt": "Converged at step {n}",
+      "notConverged": "Not converged",
+      "stateCol": "State",
+      "finalCol": "Final",
+      "stationaryCol": "Stationary π",
+      "returnCol": "Mean return 1/π",
+      "fixHint": "The current matrix or distribution is invalid: ensure each row sums to 1 and the initial distribution sums to 1, then check the charts.",
+      "stationaryLine": "Stationary level",
+      "axisStep": "Iteration",
+      "axisProb": "State probability"
+    },
+    "notes": {
+      "editor": "Rows are current states and columns are next states: row i, column j is the probability of moving to state j given current state i. Initial entries give the step-0 probabilities; charts and results refresh as you edit.",
+      "history": "Each colored curve tracks one state probability over iterations; when the stationary distribution is unique, a dashed line in the same color marks its stationary probability. Periodic chains oscillate and never converge; absorbing or multi-class chains have non-unique stationary distributions and show no dashed lines.",
+      "summary": "Probabilities converge to the unique stationary distribution when the chain is irreducible and aperiodic (or reducible with a single closed class). Mean return times, the reciprocal of stationary probabilities, are given only for irreducible chains and are omitted when the stationary distribution is not unique."
+    },
+    "invalid": "Invalid input: the transition matrix must be 2–5 square with non-negative rows summing to 1; the initial distribution must match in length, be non-negative and sum to 1; steps must be an integer from 1 to 500."
   }
 }

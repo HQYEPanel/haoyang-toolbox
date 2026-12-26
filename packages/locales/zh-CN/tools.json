@@ -11489,5 +11489,312 @@
     },
     "invalid": "活动参数不合法：工期须为非负有限数，紧前活动须为已存在的活动编号且不能指向自身，活动数量 1 到 20。",
     "cycle": "检测到循环依赖：紧前关系形成了有向环，无法进行拓扑排序。请修改相关活动的紧前关系。"
+  },
+  "modulation-lab": {
+    "name": "模拟调制实验室：AM / DSB / FM",
+    "description": "切换标准调幅、双边带抑制载波与调频，调节载波与消息幅度、频率及峰值频偏，实时绘制调制波形、包络与幅度频谱，并计算调制度、带宽与功率分配。",
+    "hint": "AM 信号为 Ac[1 + m·cos(2πfm t)]cos(2πfc t)，调制度 m = Am/Ac，带宽 2fm；DSB 只保留上下边带；FM 为 Ac·cos(2πfc t + β·sin(2πfm t))，β = Δf/fm，带宽按 Carson 公式 2(Δf + fm) 估算，边带幅度取第一类贝塞尔函数 Jn(β)。要求 2 ≤ fc/fm ≤ 40。",
+    "kinds": {
+      "am": "标准调幅 AM",
+      "dsb": "双边带 DSB-SC",
+      "fm": "调频 FM"
+    },
+    "presets": {
+      "am": "AM 标准（m=0.5）",
+      "overmod": "AM 过调制（m=1.2）",
+      "dsb": "DSB-SC",
+      "fm-narrow": "FM 窄带（β=0.5）",
+      "fm-wide": "FM 宽带（β=2.5）"
+    },
+    "fields": {
+      "kind": "调制方式",
+      "carrierAmp": "载波幅度 Ac（V）",
+      "carrierFreq": "载波频率 fc（Hz）",
+      "messageAmp": "消息幅度 Am（V）",
+      "messageFreq": "消息频率 fm（Hz）",
+      "deviation": "峰值频偏 Δf（Hz）"
+    },
+    "labels": {
+      "waveChart": "时域波形",
+      "spectrumChart": "幅度频谱",
+      "signal": "已调信号",
+      "message": "消息信号",
+      "envelope": "包络 / 限幅线",
+      "readouts": "调制指标",
+      "mode": "调制方式",
+      "modIndex": "调制度 m",
+      "beta": "调频指数 β",
+      "modPct": "调制度百分比",
+      "bandwidth": "带宽 B",
+      "peakDeviation": "峰值频偏",
+      "totalPower": "总功率",
+      "carrierPower": "载波功率",
+      "sidebandPower": "边带总功率",
+      "efficiency": "边带功率占比",
+      "overYes": "过调制：m > 1，包络出现反相，普通包络检波将失真",
+      "overNo": "正常调幅：m ≤ 1，可采用包络检波",
+      "axisTime": "时间（ms）",
+      "axisVolt": "幅度（V）",
+      "axisSpectrum": "相对载波的阶次（偏移 n·fm）",
+      "axisAmplitude": "幅度（V）"
+    },
+    "notes": {
+      "wave": "红线为已调信号，蓝虚线为消息信号 Am·cos(2πfm t)，绿色点线为包络：AM 为 Ac ± Am·cos，FM 为恒幅 ±Ac 限幅线，DSB 无包络线。时间窗取两个消息周期，功率按 1 Ω 归一化。",
+      "power": "AM 总功率 Pc(1 + m²/2)，边带占 m²/(2 + m²)；DSB 无载波，边带占比 100%；FM 总功率恒为 Pc = Ac²/2，由载波与各阶贝塞尔边带分配。"
+    },
+    "invalid": "请输入有效参数：载波幅度为正、消息幅度非负，载波与消息频率之比在 2 到 40 之间；FM 需给出正的峰值频偏且 β = Δf/fm 不超过 20。"
+  },
+  "psychro-lab": {
+    "name": "湿空气焓湿图实验室",
+    "description": "输入干球温度、相对湿度与大气压力，实时计算含湿量、露点、湿球温度、焓、比容与密度，并在焓湿图上绘制相对湿度曲线族、等焓线与当前状态点及露点过程。",
+    "hint": "按 ASHRAE 公式：饱和蒸汽压采用 0 °C 以上与以下分段拟合；含湿量 w = 0.621945·pv/(P − pv)；焓 h = 1.006t + w(2501 + 1.86t)；湿球温度由绝热饱和方程数值求根；露点由饱和线反查。默认标准大气压 101.325 kPa，干球 −20 至 60 °C，相对湿度 1% 至 100%，压力 20 至 120 kPa。",
+    "presets": {
+      "comfort": "舒适室内 24 °C / 50%",
+      "hot-humid": "湿热 32 °C / 75%",
+      "cold-dry": "干冷 2 °C / 30%",
+      "high-altitude": "高原 20 °C / 50%（80 kPa）"
+    },
+    "fields": {
+      "dryBulb": "干球温度 t（°C）",
+      "relativeHumidity": "相对湿度 φ（%）",
+      "pressure": "大气压力 P（kPa）"
+    },
+    "labels": {
+      "chart": "焓湿图（干球温度–含湿量）",
+      "saturation": "饱和线 φ = 100%",
+      "rhCurves": "相对湿度曲线（10%–90%）",
+      "enthalpyLines": "等焓线（kJ/kg）",
+      "statePoint": "当前状态点",
+      "readouts": "状态参数",
+      "rh": "相对湿度 φ",
+      "humidityRatio": "含湿量 w",
+      "saturationRatio": "饱和含湿量 ws",
+      "degreeSat": "饱和度 μ = w/ws",
+      "vaporPressure": "水蒸气分压 pv",
+      "saturationPressure": "饱和蒸汽压 pws",
+      "enthalpy": "比焓 h",
+      "specificVolume": "比容 v",
+      "density": "湿空气密度 ρ",
+      "dewPoint": "露点温度 td",
+      "wetBulb": "湿球温度 tw",
+      "axisTemp": "干球温度 t（°C）",
+      "axisHumidity": "含湿量 w（g/kg 干空气）"
+    },
+    "notes": {
+      "chart": "横轴为干球温度，纵轴为含湿量；深蓝线为饱和线，浅蓝曲线为 10% 到 90% 相对湿度线，灰色虚线为等焓线。红色圆点为当前状态，橙色圆点为露点（沿等含湿量线向左到达饱和线），水平虚线连接两点，竖直虚线投影到温度轴。",
+      "readout": "焓湿图与读数采用同一组 ASHRAE 近似式；相对湿度提高时露点、湿球温度与含湿量均随之上升，湿球温度始终介于露点与干球温度之间。"
+    },
+    "invalid": "请输入有效参数：干球温度 −20 至 60 °C，相对湿度 1% 至 100%，大气压力 20 至 120 kPa。"
+  },
+  "inventory-lab": {
+    "name": "库存管理实验室：EOQ、报童模型与再订货点",
+    "description": "在基本 EOQ、允许缺货 EOQ 与报童模型之间切换，调节需求、订货成本、持有成本、缺货成本或售价与残值，查看年成本曲线或期望利润曲线，并计算安全库存与再订货点。",
+    "hint": "EOQ：Q* = √(2DS/H)，允许缺货时 Q* = √(2DS/H · (H+p)/p) 且最大缺货量 B* = Q*H/(H+p)；再订货点 ROP = 日均需求×提前期 + z·σd·√L，其中 z 由服务水平查标准正态分位数。报童模型：临界比 CR = (售价−成本)/(售价−残值)，最优订货量 Q* = μ + z·σ，期望利润按缺货成本与过剩成本计算。需求单位与金额单位可自定。",
+    "models": {
+      "eoq": "EOQ 经济订货批量",
+      "newsvendor": "报童模型（单周期）"
+    },
+    "presets": {
+      "eoq-basic": "基本 EOQ",
+      "eoq-shortage": "允许缺货 EOQ",
+      "nv-standard": "报童·标准",
+      "nv-fashion": "报童·高利润"
+    },
+    "fields": {
+      "model": "模型",
+      "demand": "年需求 D（件/年）",
+      "orderCost": "每次订货成本 S（元）",
+      "holdingCost": "单位年持有成本 H（元）",
+      "shortageCost": "单位年缺货成本 p（元，0 为不缺货）",
+      "unitCost": "单价（元/件）",
+      "leadTime": "提前期 L（天）",
+      "dailyStd": "日需求标准差 σd（件）",
+      "serviceLevel": "周期服务水平（%）",
+      "meanDemand": "期望需求 μ（件）",
+      "stdDemand": "需求标准差 σ（件）",
+      "unitCostNv": "单位成本 c（元/件）",
+      "price": "售价 p（元/件）",
+      "salvage": "残值 v（元/件）"
+    },
+    "labels": {
+      "eoqChart": "EOQ 年成本曲线",
+      "nvChart": "报童模型期望利润曲线",
+      "totalCurve": "总成本",
+      "orderCurve": "订货成本",
+      "holdingCurve": "持有成本",
+      "shortageCurve": "缺货成本",
+      "readouts": "计算结果",
+      "qStar": "最优订货批量 Q*",
+      "maxShortage": "最大缺货量 B*",
+      "orders": "年订货次数",
+      "cycle": "订货周期（天）",
+      "totalCost": "年总库存成本",
+      "orderCostOut": "年订货成本",
+      "holdingCostOut": "年持有成本",
+      "shortageCostOut": "年缺货成本",
+      "purchaseCost": "年采购金额",
+      "serviceZ": "服务水平分位数 z",
+      "safetyStock": "安全库存 SS",
+      "reorderPoint": "再订货点 ROP",
+      "criticalRatio": "临界比 CR",
+      "zQuantile": "分位数 z",
+      "expectedProfit": "期望利润",
+      "expectedSales": "期望销量",
+      "expectedShortage": "期望缺货量",
+      "expectedLeftover": "期望剩余量",
+      "serviceLevelOut": "最优服务水平",
+      "axisQty": "订货量 Q（件）",
+      "axisCost": "年成本（元）",
+      "axisProfit": "期望利润（元）"
+    },
+    "notes": {
+      "eoq": "三条成本曲线随 Q 变化：订货成本随 Q 递减、持有成本随 Q 递增，总成本最低点对应 Q*（红色虚线）。允许缺货时额外绘制缺货成本曲线，最优批量更大而总成本更低。",
+      "reorder": "再订货点按 365 天/年把年需求折算为日均需求；安全库存与需求波动、提前期和服务水平相关。",
+      "nv": "紫色曲线为期望利润随订货量的变化，红色虚线标出最优订货量 Q*，其对应的期望利润与右侧读数一致；需求标准差为 0 时利润曲线退化为三角形。",
+      "nvReadout": "临界比等于最优服务水平；期望利润由缺货成本作用下的期望缺货损失与过剩成本作用下的期望剩余损失共同决定，要求售价高于成本且残值低于成本。"
+    },
+    "invalid": "请检查输入：需求、成本与售价需为合理正数，售价必须高于成本，残值低于成本且非负，服务水平 50%–99.99%，提前期 1–365 天，年需求与成本不能为 0。"
+  },
+  "lp-lab": {
+    "name": "线性规划二维图解法实验室",
+    "description": "输入目标函数与若干线性约束，实时绘制约束边界、可行域多边形、目标等值线并标出最优顶点，同时判断可行域是否不可行或无界。",
+    "hint": "求解 max/min c1x + c2y，变量默认非负（x ≥ 0，y ≥ 0）。约束每行写作“系数 a, 系数 b, 运算符, 右端项”，运算符支持 <=、>=、=，可用换行或分号分隔多条，至多 12 条。目标等值线与过最优点的等值线平行绘制，最优点通过枚举约束交点并按可行性与目标值筛选。",
+    "presets": {
+      "product": "产品组合（max）",
+      "diet": "配料成本（min）",
+      "infeasible": "不可行示例",
+      "unbounded": "无界示例"
+    },
+    "fields": {
+      "sense": "目标类型",
+      "c1": "目标系数 c1（x）",
+      "c2": "目标系数 c2（y）",
+      "constraints": "约束列表（a, b, 运算符, 右端项）"
+    },
+    "labels": {
+      "max": "最大化 max",
+      "min": "最小化 min",
+      "chart": "图解法示意图",
+      "objective": "目标函数",
+      "optValue": "最优值 Z*",
+      "active": "紧约束",
+      "vertexCount": "可行顶点数",
+      "vertices": "可行顶点（按目标值排序）",
+      "noVertex": "无可行顶点"
+    },
+    "status": {
+      "optimal": "最优解",
+      "infeasible": "不可行（无可行解）",
+      "unbounded": "无界（目标值可无限增大或减小）"
+    },
+    "notes": {
+      "chart": "彩色实线为各约束边界（标注 C1、C2…），浅蓝填充区域为可行域凸多边形，紫色虚线为过最优点的目标等值线，灰色虚线为过原点的零值线；最优顶点以紫色圆点标出。无可行域时仅显示约束边界。",
+      "status": "不可行表示约束相互矛盾；无界表示沿某个可行方向目标值可不断改善（例如缺少上界约束）；出现多个等值最优顶点时只列出其中一个。"
+    },
+    "invalid": "请输入有效输入：目标系数需为数字，约束按“a, b, 运算符, 右端项”每行一条且至少 1 条、至多 12 条，运算符为 <=、>= 或 =。"
+  },
+  "motor-lab": {
+    "name": "三相异步电动机特性实验室",
+    "description": "输入线电压、频率、极对数与每相等效电路参数，实时绘制转矩–转速曲线与定子电流曲线，计算最大转矩、临界转差率、起动转矩与电流，并在给定负载转矩下求解稳定工作点。",
+    "hint": "采用每相等效电路：Zin = R1 + jX1 + (jXm)∥(R2/s + jX2)，转子电流由分流求得，电磁转矩 T = 3·I2²·(R2/s)/ωs，同步角速度 ωs = 2πns/60，同步转速 ns = 60f/p。最大转矩与临界转差率由戴维南等效计算；工作点在 [0, smax] 上二分求解 T(s) = 负载转矩。忽略机械损耗与铁耗。",
+    "presets": {
+      "standard": "标准 4 极电机",
+      "high-slip": "高转子电阻（高转差）",
+      "low-voltage": "降压运行 300 V",
+      "overload": "重载 180 N·m"
+    },
+    "fields": {
+      "vLine": "线电压 UL（V）",
+      "freq": "频率 f（Hz）",
+      "pairs": "极对数 p",
+      "r1": "定子电阻 R1（Ω）",
+      "x1": "定子漏抗 X1（Ω）",
+      "x2": "转子漏抗折算值 X2（Ω）",
+      "r2": "转子电阻折算值 R2（Ω）",
+      "xm": "励磁电抗 Xm（Ω）",
+      "loadTorque": "负载转矩 TL（N·m）"
+    },
+    "labels": {
+      "torqueChart": "转矩–转速特性",
+      "currentChart": "定子电流–转速特性",
+      "torqueCurve": "电磁转矩 T",
+      "loadLine": "负载转矩 TL",
+      "peakPoint": "最大转矩点",
+      "currentCurve": "定子电流 I1",
+      "readouts": "极限参数与工作点",
+      "syncSpeed": "同步转速 ns",
+      "maxTorque": "最大转矩 Tmax",
+      "criticalSlip": "临界转差率 smax",
+      "startTorque": "起动转矩 Tst",
+      "startCurrent": "起动电流 Ist",
+      "operating": "工作点（T = TL）",
+      "slip": "转差率 s",
+      "speed": "转速 n",
+      "current": "定子电流 I1",
+      "efficiency": "效率 η",
+      "powerFactor": "功率因数 cosφ",
+      "outputPower": "输出功率 P2",
+      "inputPower": "输入功率 P1",
+      "stalled": "负载转矩超过最大转矩，电动机堵转",
+      "stalledHint": "此时没有稳定工作点，需降低负载或提高电压与转子电阻；调整负载转矩至 Tmax 以下可继续查看工作点。",
+      "axisSpeed": "转速 n（rpm）",
+      "axisTorque": "转矩（N·m）",
+      "axisCurrent": "电流（A）"
+    },
+    "notes": {
+      "chart": "横轴为转速（0 到同步转速），上图为电磁转矩曲线（蓝）、负载转矩水平线（橙虚线）与最大转矩点（绿），下图为定子电流曲线（紫）；红点为当前负载对应的工作点。高转子电阻使临界转差率增大、起动转矩提高但满载效率下降；降低电压使转矩按电压平方下降。",
+      "readout": "工作点取转矩–转差率曲线上升段（0 ≤ s ≤ smax）上的稳定平衡点；空载（TL = 0）时转差率为 0、效率记为 0。最大转矩按戴维南等效式计算，与曲线峰值一致。"
+    },
+    "invalid": "请输入有效参数：线电压 10–15000 V，频率 1–300 Hz，极对数 1–8 的整数，R1 与 R2 大于 0，Xm ≥ 0.1 Ω，漏抗非负，负载转矩非负。"
+  },
+  "markov-lab": {
+    "name": "马尔可夫链稳态与分布演化实验室",
+    "description": "编辑转移矩阵与初始分布，逐步迭代状态分布并绘制演化曲线与柱状图，计算平稳分布、不可约性、周期与平均返回时间，并判断是否收敛。",
+    "hint": "转移矩阵每行之和须为 1（允许 1e-6 误差），元素非负，状态数 2–5；初始分布之和须为 1；步数 1–500。平稳分布由线性方程组 πP = π、Σπ = 1 求解，唯一性按 Pᵀ − I 的零空间维数判断；周期由既约链上的层级差最大公约数得到；收敛以总变差距离首次小于 1e-4 的步数计。",
+    "presets": {
+      "weather": "天气（2 状态）",
+      "machine": "设备状态（3 状态）",
+      "cycle": "周期链（2 状态）",
+      "absorbing": "吸收链（3 状态）",
+      "walk4": "四状态随机游走"
+    },
+    "fields": {
+      "steps": "迭代步数"
+    },
+    "labels": {
+      "historyChart": "状态分布演化",
+      "barsChart": "终止步分布",
+      "editor": "转移矩阵与初始分布",
+      "fromTo": "行 / 列",
+      "state": "状态 {n}",
+      "probability": "概率",
+      "initial": "初始分布",
+      "summary": "平稳性与收敛",
+      "uniqueYes": "唯一平稳分布",
+      "uniqueNo": "平稳分布不唯一",
+      "irreducible": "不可约性",
+      "irrYes": "不可约（任意状态可达）",
+      "irrNo": "可约（存在闭类）",
+      "period": "周期",
+      "periodicAt": "周期 {n}",
+      "aperiodic": "1（非周期）",
+      "converged": "收敛检测",
+      "convergedAt": "第 {n} 步收敛",
+      "notConverged": "未收敛",
+      "stateCol": "状态",
+      "finalCol": "终止分布",
+      "stationaryCol": "平稳分布 π",
+      "returnCol": "平均返回时间 1/π",
+      "fixHint": "当前矩阵或分布不合法：请检查每行之和为 1、初始分布之和为 1，再查看图表。",
+      "stationaryLine": "平稳分布",
+      "axisStep": "迭代步数",
+      "axisProb": "状态概率"
+    },
+    "notes": {
+      "editor": "行为当前状态、列为下一状态，例如第 i 行第 j 列表示当前状态为 i 时下一步转到状态 j 的转移概率。初始分布各列为第 0 步各状态的概率，修改后图表与结果实时刷新。",
+      "history": "每条彩色曲线对应一个状态的概率随迭代步数变化；平稳分布唯一时以同色虚线标出各状态的平稳概率。周期链的概率会来回振荡，不出现收敛；吸收链或多闭类链的平稳分布不唯一，不绘制虚线。",
+      "summary": "当链不可约且非周期（或可约但只有一个闭类）时概率收敛到唯一平稳分布；平均返回时间为平稳概率的倒数，仅对既约链给出。平稳分布不唯一时不显示该列。"
+    },
+    "invalid": "输入有误：转移矩阵须为 2–5 阶方阵、每行非负且行和等于 1；初始分布长度一致、非负且总和为 1；步数为 1–500 的整数。"
   }
 }

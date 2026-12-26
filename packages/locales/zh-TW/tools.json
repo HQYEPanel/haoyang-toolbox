@@ -11489,5 +11489,312 @@
     },
     "invalid": "活動參數不合法：工期須為非負有限數，緊前活動須為已存在的活動編號且不能指向自身，活動數量 1 到 20。",
     "cycle": "檢測到循環依賴：緊前關系形成了有向環，無法進行拓撲排序。請修改相關活動的緊前關系。"
+  },
+  "modulation-lab": {
+    "name": "模擬調變實驗室：AM / DSB / FM",
+    "description": "切換標準調幅、雙邊帶抑制載波與調頻，調節載波與消息幅度、頻率及峯值頻偏，即時繪制調變波形、包絡與幅度頻譜，並計算調變度、頻寬與功率分配。",
+    "hint": "AM 訊號為 Ac[1 + m·cos(2πfm t)]cos(2πfc t)，調變度 m = Am/Ac，頻寬 2fm；DSB 只保留上下邊帶；FM 為 Ac·cos(2πfc t + β·sin(2πfm t))，β = Δf/fm，頻寬按 Carson 公式 2(Δf + fm) 估算，邊帶幅度取第一類貝索函式 Jn(β)。要求 2 ≤ fc/fm ≤ 40。",
+    "kinds": {
+      "am": "標準調幅 AM",
+      "dsb": "雙邊帶 DSB-SC",
+      "fm": "調頻 FM"
+    },
+    "presets": {
+      "am": "AM 標準（m=0.5）",
+      "overmod": "AM 過調變（m=1.2）",
+      "dsb": "DSB-SC",
+      "fm-narrow": "FM 窄帶（β=0.5）",
+      "fm-wide": "FM 寬帶（β=2.5）"
+    },
+    "fields": {
+      "kind": "調變方式",
+      "carrierAmp": "載波幅度 Ac（V）",
+      "carrierFreq": "載波頻率 fc（Hz）",
+      "messageAmp": "消息幅度 Am（V）",
+      "messageFreq": "消息頻率 fm（Hz）",
+      "deviation": "峯值頻偏 Δf（Hz）"
+    },
+    "labels": {
+      "waveChart": "時域波形",
+      "spectrumChart": "幅度頻譜",
+      "signal": "已調訊號",
+      "message": "消息訊號",
+      "envelope": "包絡 / 限幅線",
+      "readouts": "調變指標",
+      "mode": "調變方式",
+      "modIndex": "調變度 m",
+      "beta": "調頻指數 β",
+      "modPct": "調變度百分比",
+      "bandwidth": "頻寬 B",
+      "peakDeviation": "峯值頻偏",
+      "totalPower": "總功率",
+      "carrierPower": "載波功率",
+      "sidebandPower": "邊帶總功率",
+      "efficiency": "邊帶功率佔比",
+      "overYes": "過調變：m > 1，包絡出現反相，普通包絡檢波將失真",
+      "overNo": "正常調幅：m ≤ 1，可採用包絡檢波",
+      "axisTime": "時間（ms）",
+      "axisVolt": "幅度（V）",
+      "axisSpectrum": "相對載波的階次（偏移 n·fm）",
+      "axisAmplitude": "幅度（V）"
+    },
+    "notes": {
+      "wave": "紅線為已調訊號，藍虛線為消息訊號 Am·cos(2πfm t)，綠色點線為包絡：AM 為 Ac ± Am·cos，FM 為恆幅 ±Ac 限幅線，DSB 無包絡線。時間窗取兩個消息周期，功率按 1 Ω 正規化。",
+      "power": "AM 總功率 Pc(1 + m²/2)，邊帶佔 m²/(2 + m²)；DSB 無載波，邊帶佔比 100%；FM 總功率恆為 Pc = Ac²/2，由載波與各階貝索邊帶分配。"
+    },
+    "invalid": "請輸入有效參數：載波幅度為正、消息幅度非負，載波與消息頻率之比在 2 到 40 之間；FM 需給出正的峯值頻偏且 β = Δf/fm 不超過 20。"
+  },
+  "psychro-lab": {
+    "name": "濕空氣焓濕圖實驗室",
+    "description": "輸入幹球溫度、相對濕度與大氣壓力，即時計算含濕量、露點、濕球溫度、焓、比容與密度，並在焓濕圖上繪制相對濕度曲線族、等焓線與當前狀態點及露點過程。",
+    "hint": "按 ASHRAE 公式：飽和蒸汽壓採用 0 °C 以上與以下分段擬合；含濕量 w = 0.621945·pv/(P − pv)；焓 h = 1.006t + w(2501 + 1.86t)；濕球溫度由絕熱飽和方程數值求根；露點由飽和線反查。預設標準大氣壓 101.325 kPa，幹球 −20 至 60 °C，相對濕度 1% 至 100%，壓力 20 至 120 kPa。",
+    "presets": {
+      "comfort": "舒適室內 24 °C / 50%",
+      "hot-humid": "濕熱 32 °C / 75%",
+      "cold-dry": "幹冷 2 °C / 30%",
+      "high-altitude": "高原 20 °C / 50%（80 kPa）"
+    },
+    "fields": {
+      "dryBulb": "幹球溫度 t（°C）",
+      "relativeHumidity": "相對濕度 φ（%）",
+      "pressure": "大氣壓力 P（kPa）"
+    },
+    "labels": {
+      "chart": "焓濕圖（幹球溫度–含濕量）",
+      "saturation": "飽和線 φ = 100%",
+      "rhCurves": "相對濕度曲線（10%–90%）",
+      "enthalpyLines": "等焓線（kJ/kg）",
+      "statePoint": "當前狀態點",
+      "readouts": "狀態參數",
+      "rh": "相對濕度 φ",
+      "humidityRatio": "含濕量 w",
+      "saturationRatio": "飽和含濕量 ws",
+      "degreeSat": "飽和度 μ = w/ws",
+      "vaporPressure": "水蒸氣分壓 pv",
+      "saturationPressure": "飽和蒸汽壓 pws",
+      "enthalpy": "比焓 h",
+      "specificVolume": "比容 v",
+      "density": "濕空氣密度 ρ",
+      "dewPoint": "露點溫度 td",
+      "wetBulb": "濕球溫度 tw",
+      "axisTemp": "幹球溫度 t（°C）",
+      "axisHumidity": "含濕量 w（g/kg 幹空氣）"
+    },
+    "notes": {
+      "chart": "橫軸為幹球溫度，縱軸為含濕量；深藍線為飽和線，淺藍曲線為 10% 到 90% 相對濕度線，灰色虛線為等焓線。紅色圓點為當前狀態，橙色圓點為露點（沿等含濕量線向左到達飽和線），水平虛線連接兩點，豎直虛線投影到溫度軸。",
+      "readout": "焓濕圖與讀數採用同一組 ASHRAE 近似式；相對濕度提高時露點、濕球溫度與含濕量均隨之上升，濕球溫度始終介於露點與幹球溫度之間。"
+    },
+    "invalid": "請輸入有效參數：幹球溫度 −20 至 60 °C，相對濕度 1% 至 100%，大氣壓力 20 至 120 kPa。"
+  },
+  "inventory-lab": {
+    "name": "庫存管理實驗室：EOQ、報童模型與再訂貨點",
+    "description": "在基本 EOQ、允許缺貨 EOQ 與報童模型之間切換，調節需求、訂貨成本、持有成本、缺貨成本或售價與殘值，查看年成本曲線或期望利潤曲線，並計算安全庫存與再訂貨點。",
+    "hint": "EOQ：Q* = √(2DS/H)，允許缺貨時 Q* = √(2DS/H · (H+p)/p) 且最大缺貨量 B* = Q*H/(H+p)；再訂貨點 ROP = 日均需求×提前期 + z·σd·√L，其中 z 由服務水平查標準正態分位數。報童模型：臨界比 CR = (售價−成本)/(售價−殘值)，最優訂貨量 Q* = μ + z·σ，期望利潤按缺貨成本與過剩成本計算。需求單位與金額單位可自定。",
+    "models": {
+      "eoq": "EOQ 經濟訂貨批量",
+      "newsvendor": "報童模型（單周期）"
+    },
+    "presets": {
+      "eoq-basic": "基本 EOQ",
+      "eoq-shortage": "允許缺貨 EOQ",
+      "nv-standard": "報童·標準",
+      "nv-fashion": "報童·高利潤"
+    },
+    "fields": {
+      "model": "模型",
+      "demand": "年需求 D（件/年）",
+      "orderCost": "每次訂貨成本 S（元）",
+      "holdingCost": "單位年持有成本 H（元）",
+      "shortageCost": "單位年缺貨成本 p（元，0 為不缺貨）",
+      "unitCost": "單價（元/件）",
+      "leadTime": "提前期 L（天）",
+      "dailyStd": "日需求標準差 σd（件）",
+      "serviceLevel": "周期服務水平（%）",
+      "meanDemand": "期望需求 μ（件）",
+      "stdDemand": "需求標準差 σ（件）",
+      "unitCostNv": "單位成本 c（元/件）",
+      "price": "售價 p（元/件）",
+      "salvage": "殘值 v（元/件）"
+    },
+    "labels": {
+      "eoqChart": "EOQ 年成本曲線",
+      "nvChart": "報童模型期望利潤曲線",
+      "totalCurve": "總成本",
+      "orderCurve": "訂貨成本",
+      "holdingCurve": "持有成本",
+      "shortageCurve": "缺貨成本",
+      "readouts": "計算結果",
+      "qStar": "最優訂貨批量 Q*",
+      "maxShortage": "最大缺貨量 B*",
+      "orders": "年訂貨次數",
+      "cycle": "訂貨周期（天）",
+      "totalCost": "年總庫存成本",
+      "orderCostOut": "年訂貨成本",
+      "holdingCostOut": "年持有成本",
+      "shortageCostOut": "年缺貨成本",
+      "purchaseCost": "年採購金額",
+      "serviceZ": "服務水平分位數 z",
+      "safetyStock": "安全庫存 SS",
+      "reorderPoint": "再訂貨點 ROP",
+      "criticalRatio": "臨界比 CR",
+      "zQuantile": "分位數 z",
+      "expectedProfit": "期望利潤",
+      "expectedSales": "期望銷量",
+      "expectedShortage": "期望缺貨量",
+      "expectedLeftover": "期望剩餘量",
+      "serviceLevelOut": "最優服務水平",
+      "axisQty": "訂貨量 Q（件）",
+      "axisCost": "年成本（元）",
+      "axisProfit": "期望利潤（元）"
+    },
+    "notes": {
+      "eoq": "三條成本曲線隨 Q 變化：訂貨成本隨 Q 遞減、持有成本隨 Q 遞增，總成本最低點對應 Q*（紅色虛線）。允許缺貨時額外繪制缺貨成本曲線，最優批量更大而總成本更低。",
+      "reorder": "再訂貨點按 365 天/年把年需求折算為日均需求；安全庫存與需求波動、提前期和服務水平相關。",
+      "nv": "紫色曲線為期望利潤隨訂貨量的變化，紅色虛線標出最優訂貨量 Q*，其對應的期望利潤與右側讀數一致；需求標準差為 0 時利潤曲線退化為三角形。",
+      "nvReadout": "臨界比等於最優服務水平；期望利潤由缺貨成本作用下的期望缺貨損失與過剩成本作用下的期望剩餘損失共同決定，要求售價高於成本且殘值低於成本。"
+    },
+    "invalid": "請檢查輸入：需求、成本與售價需為合理正數，售價必須高於成本，殘值低於成本且非負，服務水平 50%–99.99%，提前期 1–365 天，年需求與成本不能為 0。"
+  },
+  "lp-lab": {
+    "name": "線性規劃二維圖解法實驗室",
+    "description": "輸入目標函式與若幹線性約束，即時繪制約束邊界、可行域多邊形、目標等值線並標出最優頂點，同時判斷可行域是否不可行或無界。",
+    "hint": "求解 max/min c1x + c2y，變數預設非負（x ≥ 0，y ≥ 0）。約束每行寫作“系數 a, 系數 b, 運算符, 右端項”，運算符支援 <=、>=、=，可用換行或分號分隔多條，至多 12 條。目標等值線與過最優點的等值線平行繪制，最優點通過枚舉約束交點並按可行性與目標值篩選。",
+    "presets": {
+      "product": "產品組合（max）",
+      "diet": "配料成本（min）",
+      "infeasible": "不可行範例",
+      "unbounded": "無界範例"
+    },
+    "fields": {
+      "sense": "目標類型",
+      "c1": "目標系數 c1（x）",
+      "c2": "目標系數 c2（y）",
+      "constraints": "約束列表（a, b, 運算符, 右端項）"
+    },
+    "labels": {
+      "max": "最大化 max",
+      "min": "最小化 min",
+      "chart": "圖解法示意圖",
+      "objective": "目標函式",
+      "optValue": "最優值 Z*",
+      "active": "緊約束",
+      "vertexCount": "可行頂點數",
+      "vertices": "可行頂點（按目標值排序）",
+      "noVertex": "無可行頂點"
+    },
+    "status": {
+      "optimal": "最優解",
+      "infeasible": "不可行（無可行解）",
+      "unbounded": "無界（目標值可無限增大或減小）"
+    },
+    "notes": {
+      "chart": "彩色實線為各約束邊界（標註 C1、C2…），淺藍填充區域為可行域凸多邊形，紫色虛線為過最優點的目標等值線，灰色虛線為過原點的零值線；最優頂點以紫色圓點標出。無可行域時僅顯示約束邊界。",
+      "status": "不可行表示約束相互矛盾；無界表示沿某個可行方向目標值可不斷改善（例如缺少上界約束）；出現多個等值最優頂點時只列出其中一個。"
+    },
+    "invalid": "請輸入有效輸入：目標系數需為數字，約束按“a, b, 運算符, 右端項”每行一條且至少 1 條、至多 12 條，運算符為 <=、>= 或 =。"
+  },
+  "motor-lab": {
+    "name": "三相非同步電動機特性實驗室",
+    "description": "輸入線電壓、頻率、極對數與每相等效電路參數，即時繪制轉矩–轉速曲線與定子電流曲線，計算最大轉矩、臨界轉差率、起動轉矩與電流，並在給定負載轉矩下求解穩定工作點。",
+    "hint": "採用每相等效電路：Zin = R1 + jX1 + (jXm)∥(R2/s + jX2)，轉子電流由分流求得，電磁轉矩 T = 3·I2²·(R2/s)/ωs，同步角速度 ωs = 2πns/60，同步轉速 ns = 60f/p。最大轉矩與臨界轉差率由戴維南等效計算；工作點在 [0, smax] 上二分求解 T(s) = 負載轉矩。忽略機械損耗與鐵耗。",
+    "presets": {
+      "standard": "標準 4 極電機",
+      "high-slip": "高轉子電阻（高轉差）",
+      "low-voltage": "降壓執行 300 V",
+      "overload": "重載 180 N·m"
+    },
+    "fields": {
+      "vLine": "線電壓 UL（V）",
+      "freq": "頻率 f（Hz）",
+      "pairs": "極對數 p",
+      "r1": "定子電阻 R1（Ω）",
+      "x1": "定子漏抗 X1（Ω）",
+      "x2": "轉子漏抗折算值 X2（Ω）",
+      "r2": "轉子電阻折算值 R2（Ω）",
+      "xm": "勵磁電抗 Xm（Ω）",
+      "loadTorque": "負載轉矩 TL（N·m）"
+    },
+    "labels": {
+      "torqueChart": "轉矩–轉速特性",
+      "currentChart": "定子電流–轉速特性",
+      "torqueCurve": "電磁轉矩 T",
+      "loadLine": "負載轉矩 TL",
+      "peakPoint": "最大轉矩點",
+      "currentCurve": "定子電流 I1",
+      "readouts": "極限參數與工作點",
+      "syncSpeed": "同步轉速 ns",
+      "maxTorque": "最大轉矩 Tmax",
+      "criticalSlip": "臨界轉差率 smax",
+      "startTorque": "起動轉矩 Tst",
+      "startCurrent": "起動電流 Ist",
+      "operating": "工作點（T = TL）",
+      "slip": "轉差率 s",
+      "speed": "轉速 n",
+      "current": "定子電流 I1",
+      "efficiency": "效率 η",
+      "powerFactor": "功率因數 cosφ",
+      "outputPower": "輸出功率 P2",
+      "inputPower": "輸入功率 P1",
+      "stalled": "負載轉矩超過最大轉矩，電動機堵轉",
+      "stalledHint": "此時沒有穩定工作點，需降低負載或提高電壓與轉子電阻；調整負載轉矩至 Tmax 以下可繼續查看工作點。",
+      "axisSpeed": "轉速 n（rpm）",
+      "axisTorque": "轉矩（N·m）",
+      "axisCurrent": "電流（A）"
+    },
+    "notes": {
+      "chart": "橫軸為轉速（0 到同步轉速），上圖為電磁轉矩曲線（藍）、負載轉矩水平線（橙虛線）與最大轉矩點（綠），下圖為定子電流曲線（紫）；紅點為當前負載對應的工作點。高轉子電阻使臨界轉差率增大、起動轉矩提高但滿載效率下降；降低電壓使轉矩按電壓平方下降。",
+      "readout": "工作點取轉矩–轉差率曲線上升段（0 ≤ s ≤ smax）上的穩定平衡點；空載（TL = 0）時轉差率為 0、效率記為 0。最大轉矩按戴維南等效式計算，與曲線峯值一致。"
+    },
+    "invalid": "請輸入有效參數：線電壓 10–15000 V，頻率 1–300 Hz，極對數 1–8 的整數，R1 與 R2 大於 0，Xm ≥ 0.1 Ω，漏抗非負，負載轉矩非負。"
+  },
+  "markov-lab": {
+    "name": "馬可夫鏈穩態與分布演化實驗室",
+    "description": "編輯轉移矩陣與初始分布，逐步迭代狀態分布並繪制演化曲線與柱狀圖，計算平穩分布、不可約性、周期與平均返回時間，並判斷是否收斂。",
+    "hint": "轉移矩陣每行之和須為 1（允許 1e-6 誤差），元素非負，狀態數 2–5；初始分布之和須為 1；步數 1–500。平穩分布由線性方程組 πP = π、Σπ = 1 求解，唯一性按 Pᵀ − I 的零空間維數判斷；周期由既約鏈上的層級差最大公約數得到；收斂以總變差距離首次小於 1e-4 的步數計。",
+    "presets": {
+      "weather": "天氣（2 狀態）",
+      "machine": "設備狀態（3 狀態）",
+      "cycle": "周期鏈（2 狀態）",
+      "absorbing": "吸收鏈（3 狀態）",
+      "walk4": "四狀態隨機遊走"
+    },
+    "fields": {
+      "steps": "迭代步數"
+    },
+    "labels": {
+      "historyChart": "狀態分布演化",
+      "barsChart": "終止步分布",
+      "editor": "轉移矩陣與初始分布",
+      "fromTo": "行 / 列",
+      "state": "狀態 {n}",
+      "probability": "機率",
+      "initial": "初始分布",
+      "summary": "平穩性與收斂",
+      "uniqueYes": "唯一平穩分布",
+      "uniqueNo": "平穩分布不唯一",
+      "irreducible": "不可約性",
+      "irrYes": "不可約（任意狀態可達）",
+      "irrNo": "可約（存在閉類）",
+      "period": "周期",
+      "periodicAt": "周期 {n}",
+      "aperiodic": "1（非周期）",
+      "converged": "收斂檢測",
+      "convergedAt": "第 {n} 步收斂",
+      "notConverged": "未收斂",
+      "stateCol": "狀態",
+      "finalCol": "終止分布",
+      "stationaryCol": "平穩分布 π",
+      "returnCol": "平均返回時間 1/π",
+      "fixHint": "當前矩陣或分布不合法：請檢查每行之和為 1、初始分布之和為 1，再查看圖表。",
+      "stationaryLine": "平穩分布",
+      "axisStep": "迭代步數",
+      "axisProb": "狀態機率"
+    },
+    "notes": {
+      "editor": "行為當前狀態、列為下一狀態，例如第 i 行第 j 列表示當前狀態為 i 時下一步轉到狀態 j 的轉移機率。初始分布各列為第 0 步各狀態的機率，修改後圖表與結果即時刷新。",
+      "history": "每條彩色曲線對應一個狀態的機率隨迭代步數變化；平穩分布唯一時以同色虛線標出各狀態的平穩機率。周期鏈的機率會來回振盪，不出現收斂；吸收鏈或多閉類鏈的平穩分布不唯一，不繪制虛線。",
+      "summary": "當鏈不可約且非周期（或可約但只有一個閉類）時機率收斂到唯一平穩分布；平均返回時間為平穩機率的倒數，僅對既約鏈給出。平穩分布不唯一時不顯示該列。"
+    },
+    "invalid": "輸入有誤：轉移矩陣須為 2–5 階方陣、每行非負且行和等於 1；初始分布長度一致、非負且總和為 1；步數為 1–500 的整數。"
   }
 }

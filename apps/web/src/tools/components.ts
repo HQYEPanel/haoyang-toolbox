@@ -715,4 +715,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "sampling-lab": defineAsyncComponent(() => import("./SamplingLabTool.vue")),
   "genetics-lab": defineAsyncComponent(() => import("./GeneticsLabTool.vue")),
   "cpm-lab": defineAsyncComponent(() => import("./CpmLabTool.vue")),
+  "modulation-lab": defineAsyncComponent(() => import("./ModulationLabTool.vue")),
+  "psychro-lab": defineAsyncComponent(() => import("./PsychroLabTool.vue")),
+  "inventory-lab": defineAsyncComponent(() => import("./InventoryLabTool.vue")),
+  "lp-lab": defineAsyncComponent(() => import("./LpLabTool.vue")),
+  "motor-lab": defineAsyncComponent(() => import("./MotorLabTool.vue")),
+  "markov-lab": defineAsyncComponent(() => import("./MarkovLabTool.vue")),
 };

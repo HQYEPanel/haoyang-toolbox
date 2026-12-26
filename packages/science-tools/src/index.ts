@@ -572,3 +572,72 @@ export {
   type CpmPresetKey,
   type CpmResult,
 } from "./cpm-lab";
+export {
+  MODULATION_KINDS,
+  MODULATION_MAX_RATIO,
+  MODULATION_MIN_RATIO,
+  besselJ,
+  modulationBandwidth,
+  solveModulation,
+  type ModulationInput,
+  type ModulationKind,
+  type ModulationPoint,
+  type ModulationResult,
+  type SpectralLine,
+} from "./modulation-lab";
+export {
+  PSYCHRO_DEFAULT_PRESSURE,
+  psychroChart,
+  saturationPressurePa,
+  solvePsychro,
+  type PsychroChart,
+  type PsychroCurvePoint,
+  type PsychroInput,
+  type PsychroResult,
+} from "./psychro-lab";
+export {
+  INVENTORY_MODELS,
+  eoqCostCurve,
+  newsvendorCurve,
+  newsvendorProfitAt,
+  reorderPolicy,
+  solveEoq,
+  solveNewsvendor,
+  type EoqCurvePoint,
+  type EoqInput,
+  type EoqResult,
+  type InventoryModel,
+  type NewsvendorCurvePoint,
+  type NewsvendorInput,
+  type NewsvendorResult,
+  type ReorderInput,
+  type ReorderResult,
+} from "./inventory-lab";
+export {
+  LP_MAX_CONSTRAINTS,
+  LP_OPS,
+  parseLpConstraints,
+  solveLp,
+  type LpConstraint,
+  type LpInput,
+  type LpOp,
+  type LpPoint,
+  type LpResult,
+  type LpVertex,
+} from "./lp-lab";
+export {
+  motorAtSlip,
+  solveMotor,
+  synchronousSpeedRpm,
+  type MotorInput,
+  type MotorOperating,
+  type MotorPoint,
+  type MotorResult,
+} from "./motor-lab";
+export {
+  applyTransition,
+  solveMarkov,
+  type MarkovInput,
+  type MarkovPoint,
+  type MarkovResult,
+} from "./markov-lab";
