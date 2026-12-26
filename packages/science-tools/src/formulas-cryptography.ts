@@ -663,3 +663,125 @@ export const LETTER_FREQUENCY_SPEC: FormulaSpec = {
     };
   },
 };
+
+/** SHAKE256（Keccak-f[1600] 海绵结构，rate 136 字节，域分隔 0x1F，批次 36）。 */
+
+const KECCAK_MASK = (1n << 64n) - 1n;
+const KECCAK_ROUND_CONSTANTS: readonly bigint[] = [
+  0x0000000000000001n, 0x0000000000008082n, 0x800000000000808an, 0x8000000080008000n,
+  0x000000000000808bn, 0x0000000080000001n, 0x8000000080008081n, 0x8000000000008009n,
+  0x000000000000008an, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000an,
+  0x000000008000808bn, 0x800000000000008bn, 0x8000000000008089n, 0x8000000000008003n,
+  0x8000000000008002n, 0x8000000000000080n, 0x000000000000800an, 0x800000008000000an,
+  0x8000000080008081n, 0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n,
+];
+/** 旋转偏移 r[x][y]，按 x + 5y 排列。 */
+const KECCAK_ROTATION: readonly number[] = [
+  0, 1, 62, 28, 27,
+  36, 44, 6, 55, 20,
+  3, 10, 43, 25, 39,
+  41, 45, 15, 21, 8,
+  18, 2, 61, 56, 14,
+];
+
+function keccakRotate(value: bigint, shift: number): bigint {
+  if (shift === 0) return value & KECCAK_MASK;
+  const s = BigInt(shift);
+  return ((value << s) | (value >> (64n - s))) & KECCAK_MASK;
+}
+
+function keccakPermute(state: bigint[]): void {
+  const b = new Array<bigint>(25).fill(0n);
+  const c = new Array<bigint>(5).fill(0n);
+  const d = new Array<bigint>(5).fill(0n);
+  for (let round = 0; round < 24; round += 1) {
+    // θ
+    for (let x = 0; x < 5; x += 1) {
+      c[x] = (state[x] ?? 0n) ^ (state[x + 5] ?? 0n) ^ (state[x + 10] ?? 0n) ^ (state[x + 15] ?? 0n) ^ (state[x + 20] ?? 0n);
+    }
+    for (let x = 0; x < 5; x += 1) {
+      d[x] = (c[(x + 4) % 5] ?? 0n) ^ keccakRotate(c[(x + 1) % 5] ?? 0n, 1);
+      for (let y = 0; y < 5; y += 1) {
+        const index = x + 5 * y;
+        state[index] = (state[index] ?? 0n) ^ (d[x] ?? 0n);
+      }
+    }
+    // ρ 与 π
+    for (let x = 0; x < 5; x += 1) {
+      for (let y = 0; y < 5; y += 1) {
+        const source = x + 5 * y;
+        const target = y + 5 * ((2 * x + 3 * y) % 5);
+        b[target] = keccakRotate(state[source] ?? 0n, KECCAK_ROTATION[source] ?? 0);
+      }
+    }
+    // χ
+    for (let x = 0; x < 5; x += 1) {
+      for (let y = 0; y < 5; y += 1) {
+        const current = b[x + 5 * y] ?? 0n;
+        const next1 = b[((x + 1) % 5) + 5 * y] ?? 0n;
+        const next2 = b[((x + 2) % 5) + 5 * y] ?? 0n;
+        state[x + 5 * y] = current ^ ((~next1 & KECCAK_MASK) & next2);
+      }
+    }
+    // ι
+    state[0] = (state[0] ?? 0n) ^ (KECCAK_ROUND_CONSTANTS[round] ?? 0n);
+  }
+}
+
+/** Keccak 海绵：吸收消息块后按需挤出 outputBytes 字节。 */
+function keccakSponge(rateBytes: number, suffix: number, message: Uint8Array, outputBytes: number): Uint8Array {
+  const state = new Array<bigint>(25).fill(0n);
+  const absorbBlock = (block: Uint8Array): void => {
+    for (let i = 0; i < rateBytes; i += 1) {
+      const lane = Math.floor(i / 8);
+      const shift = BigInt((i % 8) * 8);
+      state[lane] = (state[lane] ?? 0n) ^ (BigInt(block[i] ?? 0) << shift);
+    }
+    keccakPermute(state);
+  };
+  let offset = 0;
+  while (message.length - offset >= rateBytes) {
+    absorbBlock(message.subarray(offset, offset + rateBytes));
+    offset += rateBytes;
+  }
+  const finalBlock = new Uint8Array(rateBytes);
+  finalBlock.set(message.subarray(offset));
+  const padIndex = message.length - offset;
+  finalBlock[padIndex] = (finalBlock[padIndex] ?? 0) ^ suffix;
+  finalBlock[rateBytes - 1] = (finalBlock[rateBytes - 1] ?? 0) ^ 0x80;
+  absorbBlock(finalBlock);
+  const output = new Uint8Array(outputBytes);
+  let outPos = 0;
+  while (outPos < outputBytes) {
+    for (let i = 0; i < rateBytes && outPos < outputBytes; i += 1) {
+      const lane = state[Math.floor(i / 8)] ?? 0n;
+      output[outPos] = Number((lane >> BigInt((i % 8) * 8)) & 0xffn);
+      outPos += 1;
+    }
+    if (outPos < outputBytes) keccakPermute(state);
+  }
+  return output;
+}
+
+export const SHAKE256_XOF_SPEC: FormulaSpec = {
+  id: "shake256-xof",
+  fields: [
+    { key: "text", defaultValue: "abc", kind: "text" },
+    { key: "outputBytes", defaultValue: "32" },
+  ],
+  outputs: [
+    { key: "digestHex" },
+    { key: "outputBits", format: "integer" },
+    { key: "inputBytes", format: "integer" },
+  ],
+  compute: (raw) => {
+    const text = raw["text"] ?? "";
+    const outputBytes = inputNumber(raw, "outputBytes");
+    if (!Number.isInteger(outputBytes) || outputBytes < 1 || outputBytes > 512) throw new Error("input");
+    const bytes = new TextEncoder().encode(text);
+    const digest = keccakSponge(136, 0x1f, bytes, outputBytes);
+    let digestHex = "";
+    for (const byte of digest) digestHex += byte.toString(16).padStart(2, "0");
+    return { digestHex, outputBits: outputBytes * 8, inputBytes: bytes.length };
+  },
+};

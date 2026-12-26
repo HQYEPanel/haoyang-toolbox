@@ -647,3 +647,120 @@ export const ISOTOPE_DELTA_SPEC: FormulaSpec = {
     return { deltaPerMil, fractionationFactor };
   },
 };
+
+/** 地质追加公式（批次 36：静水孔隙压力、含水层导水系数、泰斯降深）。 */
+
+/** 指数积分 E1(x) = W(x)：x < 1 用级数，x ≥ 1 用 Lentz 连分式。 */
+function expintE1(x: number): number {
+  if (!(x > 0)) throw new Error("input");
+  if (x < 1) {
+    let sum = -0.5772156649015329 - Math.log(x);
+    let term = 1;
+    for (let k = 1; k <= 100; k += 1) {
+      term *= -x / k;
+      const add = -term / k;
+      sum += add;
+      if (Math.abs(add) < 1e-16 * Math.abs(sum)) break;
+    }
+    return sum;
+  }
+  const fpmin = 1e-300;
+  let b = x + 1;
+  let c = 1 / fpmin;
+  let d = 1 / b;
+  let h = d;
+  for (let i = 1; i <= 200; i += 1) {
+    const a = -i * i;
+    b += 2;
+    d = 1 / (a * d + b);
+    if (Math.abs(d) < fpmin) d = fpmin;
+    c = b + a / c;
+    if (Math.abs(c) < fpmin) c = fpmin;
+    const del = c * d;
+    h *= del;
+    if (Math.abs(del - 1) < 1e-16) break;
+  }
+  return Math.exp(-x) * h;
+}
+
+export const HYDROSTATIC_PORE_PRESSURE_SPEC: FormulaSpec = {
+  id: "hydrostatic-pore-pressure",
+  fields: [
+    { key: "depthM", defaultValue: "1000" },
+    { key: "fluidDensityKgM3", defaultValue: "1025" },
+    { key: "gravity", defaultValue: "9.80665" },
+  ],
+  outputs: [
+    { key: "pressureKpa", unit: "kPa" },
+    { key: "pressureMpa", unit: "MPa" },
+    { key: "gradientKpaPerM", unit: "kPa/m" },
+  ],
+  compute: (raw) => {
+    const depthM = inputNumber(raw, "depthM");
+    const fluidDensityKgM3 = inputNumber(raw, "fluidDensityKgM3");
+    const gravity = inputNumber(raw, "gravity");
+    requireNonNegative(depthM);
+    requirePositive(fluidDensityKgM3, gravity);
+    // 静水压力 P = ρgh，压力梯度 = ρg
+    const pressurePa = fluidDensityKgM3 * gravity * depthM;
+    const pressureKpa = pressurePa / 1000;
+    const pressureMpa = pressurePa / 1e6;
+    const gradientKpaPerM = (fluidDensityKgM3 * gravity) / 1000;
+    ensureFinite(pressureKpa, pressureMpa, gradientKpaPerM);
+    return { pressureKpa, pressureMpa, gradientKpaPerM };
+  },
+};
+
+export const HYDRAULIC_TRANSMISSIVITY_SPEC: FormulaSpec = {
+  id: "hydraulic-transmissivity",
+  fields: [
+    { key: "hydraulicConductivityMPerS", defaultValue: "1e-4" },
+    { key: "thicknessM", defaultValue: "20" },
+  ],
+  outputs: [
+    { key: "transmissivityM2S", unit: "m²/s" },
+    { key: "transmissivityM2Day", unit: "m²/d" },
+  ],
+  compute: (raw) => {
+    const hydraulicConductivityMPerS = inputNumber(raw, "hydraulicConductivityMPerS");
+    const thicknessM = inputNumber(raw, "thicknessM");
+    requirePositive(hydraulicConductivityMPerS, thicknessM);
+    // 导水系数 T = K·b
+    const transmissivityM2S = hydraulicConductivityMPerS * thicknessM;
+    const transmissivityM2Day = transmissivityM2S * 86400;
+    ensureFinite(transmissivityM2S, transmissivityM2Day);
+    return { transmissivityM2S, transmissivityM2Day };
+  },
+};
+
+export const THEIS_DRAWDOWN_SPEC: FormulaSpec = {
+  id: "theis-drawdown",
+  fields: [
+    { key: "pumpingRateM3Day", defaultValue: "1000" },
+    { key: "transmissivityM2Day", defaultValue: "500" },
+    { key: "storativity", defaultValue: "0.0001" },
+    { key: "distanceM", defaultValue: "100" },
+    { key: "timeDay", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "drawdownM", unit: "m" },
+    { key: "wellFunction" },
+    { key: "u" },
+  ],
+  compute: (raw) => {
+    const pumpingRateM3Day = inputNumber(raw, "pumpingRateM3Day");
+    const transmissivityM2Day = inputNumber(raw, "transmissivityM2Day");
+    const storativity = inputNumber(raw, "storativity");
+    const distanceM = inputNumber(raw, "distanceM");
+    const timeDay = inputNumber(raw, "timeDay");
+    requirePositive(pumpingRateM3Day, transmissivityM2Day, storativity, distanceM, timeDay);
+    if (storativity > 1) throw new Error("input");
+    // 泰斯公式：s = Q·W(u)/(4πT)，u = r²S/(4Tt)
+    const u = (distanceM * distanceM * storativity) / (4 * transmissivityM2Day * timeDay);
+    if (!(u > 0)) throw new Error("toolarge");
+    const wellFunction = expintE1(u);
+    const drawdownM = (pumpingRateM3Day * wellFunction) / (4 * Math.PI * transmissivityM2Day);
+    ensureFinite(drawdownM, wellFunction, u);
+    return { drawdownM, wellFunction, u };
+  },
+};

@@ -9747,5 +9747,191 @@
       "totalLetters": "Total letters",
       "letterEntropy": "Letter entropy (bit)"
     }
+  },
+  "hydrostatic-pore-pressure": {
+    "name": "Hydrostatic Pore Pressure",
+    "description": "Compute hydrostatic pore pressure and pressure gradient from depth, fluid density and gravitational acceleration.",
+    "hint": "P = ρgh and gradient = ρg; depth must be non-negative and fluid density and gravity must be positive (defaults are brine density 1025 kg/m³ and g = 9.80665 m/s²).",
+    "fields": {
+      "depthM": "Depth z (m)",
+      "fluidDensityKgM3": "Fluid density ρ (kg/m³)",
+      "gravity": "Gravity g (m/s²)"
+    },
+    "outputs": {
+      "pressureKpa": "Pore pressure (kPa)",
+      "pressureMpa": "Pore pressure (MPa)",
+      "gradientKpaPerM": "Pressure gradient (kPa/m)"
+    }
+  },
+  "hydraulic-transmissivity": {
+    "name": "Aquifer Transmissivity",
+    "description": "Compute aquifer transmissivity from hydraulic conductivity and aquifer thickness, also in per-day units.",
+    "hint": "T = K·b; hydraulic conductivity K is in m/s and aquifer thickness b in meters, both positive. The result is given in m²/s and m²/d (times 86400).",
+    "fields": {
+      "hydraulicConductivityMPerS": "Hydraulic conductivity K (m/s)",
+      "thicknessM": "Aquifer thickness b (m)"
+    },
+    "outputs": {
+      "transmissivityM2S": "Transmissivity T (m²/s)",
+      "transmissivityM2Day": "Transmissivity T (m²/d)"
+    }
+  },
+  "theis-drawdown": {
+    "name": "Theis Drawdown",
+    "description": "Compute drawdown near a pumping well and the well function W(u) with the Theis equation.",
+    "hint": "u = r²S/(4Tt) and s = Q·W(u)/(4πT), where W(u) is the exponential integral E1(u) evaluated by a series for u below 1 and a continued fraction otherwise. Q, T, S, r and t must be positive, storativity cannot exceed 1, and time is in days.",
+    "fields": {
+      "pumpingRateM3Day": "Pumping rate Q (m³/d)",
+      "transmissivityM2Day": "Transmissivity T (m²/d)",
+      "storativity": "Storativity S",
+      "distanceM": "Distance from well r (m)",
+      "timeDay": "Pumping time t (d)"
+    },
+    "outputs": {
+      "drawdownM": "Drawdown s (m)",
+      "wellFunction": "Well function W(u)",
+      "u": "Dimensionless u"
+    }
+  },
+  "soil-water-storage": {
+    "name": "Root-Zone Soil Water Storage",
+    "description": "Compute root-zone soil water storage as water depth in millimeters and cubic meters per hectare.",
+    "hint": "Storage = θ × Zr; 1 mm of water depth equals 10 m³ per hectare. Volumetric water content lies between 0 and 1 and root depth must be positive.",
+    "fields": {
+      "volumetricWaterContent": "Volumetric water content θ (cm³/cm³)",
+      "rootDepthMm": "Root depth Zr (mm)"
+    },
+    "outputs": {
+      "storageMm": "Water storage (mm)",
+      "storageM3PerHa": "Water storage (m³/ha)"
+    }
+  },
+  "available-water": {
+    "name": "Root-Zone Available Water",
+    "description": "Compute total available water TAW and readily available water RAW from field capacity, wilting point, root depth and depletion fraction.",
+    "hint": "TAW = (θ_FC − θ_WP)·Zr and RAW = p·TAW; field capacity must exceed wilting point and stay at or below 1, wilting point must be non-negative, and depletion fraction p lies between 0 and 1 (excluding 0, typically 0.5).",
+    "fields": {
+      "fieldCapacity": "Field capacity θ_FC",
+      "wiltingPoint": "Wilting point θ_WP",
+      "rootDepthMm": "Root depth Zr (mm)",
+      "depletionFraction": "Depletion fraction p"
+    },
+    "outputs": {
+      "totalAvailableWaterMm": "Total available water TAW (mm)",
+      "readilyAvailableWaterMm": "Readily available water RAW (mm)"
+    }
+  },
+  "pchip-interpolation": {
+    "name": "PCHIP Monotone Cubic Interpolation",
+    "description": "Evaluate a shape-preserving piecewise cubic Hermite interpolant at a query point, reporting value, slope and segment index.",
+    "hint": "Node slopes follow Fritsch–Carlson (weighted harmonic mean inside, monotonicity-adjusted endpoints) to avoid overshoot from ordinary cubic splines. x must be strictly increasing and the same length as y (at least 2 points); the query point must lie within the data range and segments are numbered from 1.",
+    "fields": {
+      "x": "x sequence",
+      "y": "y sequence",
+      "queryX": "Query x"
+    },
+    "outputs": {
+      "value": "Interpolated y",
+      "slope": "Slope at query",
+      "segment": "Segment index"
+    }
+  },
+  "fft-spectrum": {
+    "name": "Discrete Fourier Spectrum",
+    "description": "Compute the one-sided DFT magnitude spectrum of a discrete signal up to 64 points, identify the dominant frequency and list magnitudes.",
+    "hint": "X_k = Σ x_n·e^(−2πikn/N), reporting one-sided magnitudes (modulus of X_k) for k from 0 to ⌊N/2⌋ (values below 1e−9 are shown as 0). Dominant frequency = peak bin index × sample rate / point count; sample rate must be positive and the point count from 2 to 64.",
+    "fields": {
+      "signal": "Signal sequence",
+      "sampleRateHz": "Sample rate (Hz)"
+    },
+    "outputs": {
+      "dominantFrequencyBin": "Dominant bin index",
+      "dominantFrequencyHz": "Dominant frequency (Hz)",
+      "peakMagnitude": "Peak magnitude",
+      "magnitudes": "One-sided magnitudes",
+      "points": "Sample points"
+    }
+  },
+  "shake256-xof": {
+    "name": "SHAKE256 Extendable-Output Digest",
+    "description": "Compute an extendable-output digest of text of any byte length with SHAKE256 (Keccak sponge).",
+    "hint": "Absorb rate is 136 bytes with domain suffix 0x1F and 1 to 512 output bytes can be squeezed on demand. Input is UTF-8 encoded and output is hexadecimal; empty text is also valid.",
+    "fields": {
+      "text": "Text",
+      "outputBytes": "Output bytes (1–512)"
+    },
+    "outputs": {
+      "digestHex": "Digest (hex)",
+      "outputBits": "Digest bits",
+      "inputBytes": "Input bytes"
+    }
+  },
+  "hash-digest": {
+    "name": "Text Hash Digest",
+    "description": "Compute a SHA hash digest of text with browser WebCrypto and show byte and bit lengths.",
+    "hint": "Text is UTF-8 encoded and hashed through crypto.subtle.digest with SHA-256, SHA-384, SHA-512 or SHA-1; hashing is one-way and suited to integrity checks.",
+    "fields": {
+      "text": "Text",
+      "algorithm": "Hash algorithm"
+    },
+    "outputs": {
+      "digestHex": "Digest (hex)",
+      "byteLength": "Digest bytes",
+      "bitLength": "Digest bits"
+    },
+    "failed": "Calculation failed. Check that the browser supports WebCrypto."
+  },
+  "hash-avalanche": {
+    "name": "SHA-256 Avalanche Demo",
+    "description": "Compare SHA-256 digests of the original text and of the text with its last bit flipped to demonstrate the avalanche effect.",
+    "hint": "The lowest bit of the last byte is flipped and SHA-256 is computed again, then differing bits and percentage between the two 256-bit digests are counted. Under an ideal avalanche effect about half the bits change; the text cannot be empty.",
+    "fields": {
+      "text": "Text"
+    },
+    "outputs": {
+      "originalDigest": "Original digest",
+      "flippedDigest": "Digest after bit flip",
+      "differingBits": "Differing bits",
+      "totalBits": "Total bits",
+      "avalanchePercent": "Avalanche ratio (%)"
+    },
+    "empty": "Enter non-empty text.",
+    "failed": "Calculation failed. Check that the browser supports WebCrypto."
+  },
+  "hmac-test": {
+    "name": "HMAC Message Authentication Code",
+    "description": "Compute an HMAC test vector from a key, message and hash algorithm.",
+    "hint": "HMAC(K, m) hashes twice using ipad and opad and supports SHA-256, SHA-384, SHA-512 and SHA-1; the key cannot be empty. Defaults are key Jefe and message what do ya want for nothing?, matching RFC 4231 test case 2.",
+    "fields": {
+      "key": "Key",
+      "message": "Message",
+      "algorithm": "Hash algorithm"
+    },
+    "outputs": {
+      "hmacHex": "HMAC (hex)",
+      "hmacBits": "HMAC bits",
+      "messageBytes": "Message bytes"
+    },
+    "emptyKey": "Key cannot be empty.",
+    "failed": "Calculation failed. Check that the browser supports WebCrypto."
+  },
+  "pbkdf2-vector": {
+    "name": "PBKDF2 Password Key Derivation",
+    "description": "Derive a fixed-length key from a password and salt with PBKDF2 and a chosen hash, shown in hex and Base64.",
+    "hint": "WebCrypto deriveBits iterates HMAC to derive the key. Iterations range from 1 to 5000000 and derived length from 1 to 128 bytes; for real password storage use 600000 iterations or more with a random salt.",
+    "fields": {
+      "password": "Password",
+      "salt": "Salt",
+      "iterations": "Iterations",
+      "algorithm": "Hash algorithm",
+      "outputBytes": "Derived length (bytes)"
+    },
+    "outputs": {
+      "derivedHex": "Derived key (hex)",
+      "derivedBase64": "Derived key (base64)",
+      "derivedBits": "Derived bits"
+    },
+    "invalid": "Enter a valid iteration count (1–5000000) and derived length (1–128 bytes).",
+    "failed": "Calculation failed. Check that the browser supports WebCrypto."
   }
 }

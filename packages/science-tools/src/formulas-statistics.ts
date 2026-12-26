@@ -929,3 +929,146 @@ export const BAYESIAN_BINARY_SPEC: FormulaSpec = {
     return { posteriorPositive, posteriorNegative, positiveRate };
   },
 };
+
+/** 数学追加公式（批次 36：保形三次插值、离散傅里叶频谱）。 */
+
+/** Fritsch–Carlson 单调保形三次 Hermite 节点斜率。 */
+function pchipSlopes(xs: number[], ys: number[]): number[] {
+  const n = xs.length;
+  const h: number[] = [];
+  const delta: number[] = [];
+  for (let i = 0; i < n - 1; i += 1) {
+    const step = (xs[i + 1] ?? 0) - (xs[i] ?? 0);
+    if (!(step > 0)) throw new Error("input");
+    h.push(step);
+    delta.push(((ys[i + 1] ?? 0) - (ys[i] ?? 0)) / step);
+  }
+  const slopes = new Array<number>(n).fill(0);
+  if (n === 2) {
+    slopes[0] = delta[0] ?? 0;
+    slopes[1] = delta[0] ?? 0;
+    return slopes;
+  }
+  for (let k = 1; k < n - 1; k += 1) {
+    const left = delta[k - 1] ?? 0;
+    const right = delta[k] ?? 0;
+    if (left * right <= 0) {
+      slopes[k] = 0;
+    } else {
+      const w1 = 2 * (h[k] ?? 0) + (h[k - 1] ?? 0);
+      const w2 = (h[k] ?? 0) + 2 * (h[k - 1] ?? 0);
+      slopes[k] = (w1 + w2) / (w1 / left + w2 / right);
+    }
+  }
+  const endSlope = (h0: number, h1: number, d0: number, d1: number): number => {
+    let slope = ((2 * h0 + h1) * d0 - h0 * d1) / (h0 + h1);
+    if (Math.sign(slope) !== Math.sign(d0)) slope = 0;
+    else if (Math.sign(d0) !== Math.sign(d1) && Math.abs(slope) > 3 * Math.abs(d0)) slope = 3 * d0;
+    return slope;
+  };
+  slopes[0] = endSlope(h[0] ?? 1, h[1] ?? 1, delta[0] ?? 0, delta[1] ?? 0);
+  slopes[n - 1] = endSlope(h[n - 2] ?? 1, h[n - 3] ?? 1, delta[n - 2] ?? 0, delta[n - 3] ?? 0);
+  return slopes;
+}
+
+export const PCHIP_INTERPOLATION_SPEC: FormulaSpec = {
+  id: "pchip-interpolation",
+  fields: [
+    { key: "x", defaultValue: "0, 1, 2, 3, 4", kind: "text" },
+    { key: "y", defaultValue: "0, 1, 4, 9, 16", kind: "text" },
+    { key: "queryX", defaultValue: "1.5" },
+  ],
+  outputs: [
+    { key: "value" },
+    { key: "slope" },
+    { key: "segment", format: "integer" },
+  ],
+  compute: (raw) => {
+    const xs = inputList(raw, "x");
+    const ys = inputList(raw, "y");
+    const queryX = inputNumber(raw, "queryX");
+    if (xs.length !== ys.length || xs.length < 2) throw new Error("input");
+    const slopes = pchipSlopes(xs, ys);
+    const first = xs[0] ?? 0;
+    const last = xs[xs.length - 1] ?? 0;
+    if (!(queryX >= first && queryX <= last)) throw new Error("input");
+    let segment = 0;
+    for (let i = 0; i < xs.length - 1; i += 1) {
+      if (queryX >= (xs[i] ?? 0)) segment = i;
+    }
+    const x0 = xs[segment] ?? 0;
+    const x1 = xs[segment + 1] ?? 0;
+    const y0 = ys[segment] ?? 0;
+    const y1 = ys[segment + 1] ?? 0;
+    const step = x1 - x0;
+    const t = (queryX - x0) / step;
+    const d0 = slopes[segment] ?? 0;
+    const d1 = slopes[segment + 1] ?? 0;
+    const t2 = t * t;
+    const t3 = t2 * t;
+    const h00 = 2 * t3 - 3 * t2 + 1;
+    const h10 = t3 - 2 * t2 + t;
+    const h01 = -2 * t3 + 3 * t2;
+    const h11 = t3 - t2;
+    const value = h00 * y0 + h10 * step * d0 + h01 * y1 + h11 * step * d1;
+    const slope =
+      ((6 * t2 - 6 * t) * y0 + (3 * t2 - 4 * t + 1) * step * d0 + (-6 * t2 + 6 * t) * y1 + (3 * t2 - 2 * t) * step * d1) /
+      step;
+    ensureFinite(value, slope);
+    return { value, slope, segment: segment + 1 };
+  },
+};
+
+export const FFT_SPECTRUM_SPEC: FormulaSpec = {
+  id: "fft-spectrum",
+  fields: [
+    { key: "signal", defaultValue: "0, 1, 0, -1, 0, 1, 0, -1", kind: "text" },
+    { key: "sampleRateHz", defaultValue: "1" },
+  ],
+  outputs: [
+    { key: "dominantFrequencyBin", format: "integer" },
+    { key: "dominantFrequencyHz", unit: "Hz" },
+    { key: "peakMagnitude" },
+    { key: "magnitudes" },
+    { key: "points", format: "integer" },
+  ],
+  compute: (raw) => {
+    const signal = inputList(raw, "signal");
+    const sampleRateHz = inputNumber(raw, "sampleRateHz");
+    const n = signal.length;
+    if (n < 2 || n > 64) throw new Error("input");
+    requirePositive(sampleRateHz);
+    const half = Math.floor(n / 2);
+    const magnitudes: number[] = [];
+    for (let k = 0; k <= half; k += 1) {
+      let re = 0;
+      let im = 0;
+      for (let i = 0; i < n; i += 1) {
+        const angle = (-2 * Math.PI * k * i) / n;
+        const value = signal[i] ?? 0;
+        re += value * Math.cos(angle);
+        im += value * Math.sin(angle);
+      }
+      let magnitude = Math.hypot(re, im);
+      if (magnitude < 1e-9) magnitude = 0;
+      magnitudes.push(magnitude);
+    }
+    let dominantIndex = 0;
+    let peakMagnitude = 0;
+    magnitudes.forEach((magnitude, index) => {
+      if (magnitude > peakMagnitude) {
+        peakMagnitude = magnitude;
+        dominantIndex = index;
+      }
+    });
+    const dominantFrequencyHz = (dominantIndex * sampleRateHz) / n;
+    ensureFinite(dominantFrequencyHz, peakMagnitude, ...magnitudes);
+    return {
+      dominantFrequencyBin: dominantIndex,
+      dominantFrequencyHz,
+      peakMagnitude,
+      magnitudes: fmtList(magnitudes),
+      points: n,
+    };
+  },
+};

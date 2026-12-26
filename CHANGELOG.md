@@ -2,6 +2,22 @@
 
 （暂无）
 
+## [0.29.0] - 2026-12-26
+
+### 新增：批次 36 · 地球水文、农业水分、信号统计与哈希工具 12 个
+
+- 沿用 `FormulaSpec` 框架新增 8 个公式计算器，注册表由 306 个扩展到 **314 个**（科学计算 326 → 338，工具总数 661 → 673）：`formulas-geology.ts` 3 个、`formulas-agronomy.ts` 2 个、`formulas-statistics.ts` 2 个、`formulas-cryptography.ts` 1 个。
+- 新增 12 个工具：
+  - 地球与水文（3 个）：地层静水孔隙压力 `hydrostatic-pore-pressure`、含水层导水系数 `hydraulic-transmissivity`、泰斯降深与井函数 `theis-drawdown`（u 小于 1 用级数 E1，否则用连分式）。
+  - 农业与微气候（2 个）：根区土壤储水 `soil-water-storage`、根区可利用水量 `available-water`（TAW 与 RAW）。
+  - 数学与统计（2 个）：保形三次插值 PCHIP `pchip-interpolation`（Fritsch–Carlson 单调斜率）、离散傅里叶频谱 `fft-spectrum`（单边幅度谱，≤64 点）。
+  - 密码学（1 个）：SHAKE256 可变长摘要 `shake256-xof`（同步实现 Keccak-f[1600] 海绵结构，支持任意输出字节长度）。
+  - 哈希工具组件（4 个，共用 `HashLabTool.vue`，走浏览器 WebCrypto）：文本哈希摘要 `hash-digest`（SHA-256 / SHA-384 / SHA-512 / SHA-1，十六进制与字节数/位数）、SHA-256 雪崩效应演示 `hash-avalanche`（翻转最后一位统计差异比特与比例）、HMAC 消息认证码 `hmac-test`（RFC 4231 测试向量）、PBKDF2 口令密钥派生 `pbkdf2-vector`（迭代 1–5000000、派生 1–128 字节，输出十六进制与 Base64）。
+- 组件与交互：`HashLabTool.vue` 按路由 id 复用同一界面，异步计算带自增序号丢弃过期结果，算法下拉与输入实时计算，空输入与参数越界给出本地化提示，`hash-avalanche` 同时展示原文摘要、翻转后摘要、差异比特数与差异百分比。
+- 三语词条：zh-CN 7100 → 7214 条文案（工具 661 → 673）；`pnpm check:i18n` 通过。
+- 测试：新增 `science-formulas36.test.ts`（4 组 4 个用例），`science-formulas.test.ts` 的注册数量断言 306 → 314；全仓 669 → 673 用例 / 89 → 90 个测试文件。
+- 验证：`pnpm verify` 全绿；无头 Chrome 端到端校验通过；CI / Deploy Web / Desktop Build 工作流通过。
+
 ## [0.28.0] - 2026-12-26
 
 ### 新增：批次 35 · 第八批 34 个数据驱动公式计算器（数学统计与交叉学科）

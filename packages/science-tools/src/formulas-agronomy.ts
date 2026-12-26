@@ -657,3 +657,59 @@ export const PSYCHROMETRIC_CONSTANT_SPEC: FormulaSpec = {
     return { gammaKpaPerC };
   },
 };
+
+/** 农业追加公式（批次 36：根区土壤储水、根区可利用水量）。 */
+
+export const SOIL_WATER_STORAGE_SPEC: FormulaSpec = {
+  id: "soil-water-storage",
+  fields: [
+    { key: "volumetricWaterContent", defaultValue: "0.25" },
+    { key: "rootDepthMm", defaultValue: "600" },
+  ],
+  outputs: [
+    { key: "storageMm", unit: "mm" },
+    { key: "storageM3PerHa", unit: "m³/ha" },
+  ],
+  compute: (raw) => {
+    const volumetricWaterContent = inputNumber(raw, "volumetricWaterContent");
+    const rootDepthMm = inputNumber(raw, "rootDepthMm");
+    requireNonNegative(volumetricWaterContent);
+    if (volumetricWaterContent > 1) throw new Error("input");
+    requirePositive(rootDepthMm);
+    // 根区储水 = 体积含水率 × 根深（1 mm 水深相当于每公顷 10 m³）
+    const storageMm = volumetricWaterContent * rootDepthMm;
+    const storageM3PerHa = storageMm * 10;
+    ensureFinite(storageMm, storageM3PerHa);
+    return { storageMm, storageM3PerHa };
+  },
+};
+
+export const AVAILABLE_WATER_SPEC: FormulaSpec = {
+  id: "available-water",
+  fields: [
+    { key: "fieldCapacity", defaultValue: "0.32" },
+    { key: "wiltingPoint", defaultValue: "0.17" },
+    { key: "rootDepthMm", defaultValue: "600" },
+    { key: "depletionFraction", defaultValue: "0.5" },
+  ],
+  outputs: [
+    { key: "totalAvailableWaterMm", unit: "mm" },
+    { key: "readilyAvailableWaterMm", unit: "mm" },
+  ],
+  compute: (raw) => {
+    const fieldCapacity = inputNumber(raw, "fieldCapacity");
+    const wiltingPoint = inputNumber(raw, "wiltingPoint");
+    const rootDepthMm = inputNumber(raw, "rootDepthMm");
+    const depletionFraction = inputNumber(raw, "depletionFraction");
+    requireNonNegative(fieldCapacity, wiltingPoint);
+    if (fieldCapacity > 1) throw new Error("input");
+    if (!(wiltingPoint < fieldCapacity)) throw new Error("input");
+    requirePositive(rootDepthMm);
+    if (!(depletionFraction > 0 && depletionFraction <= 1)) throw new Error("input");
+    // 总可利用水 TAW = (θ_FC − θ_WP)·Zr，易利用水 RAW = p·TAW
+    const totalAvailableWaterMm = (fieldCapacity - wiltingPoint) * rootDepthMm;
+    const readilyAvailableWaterMm = depletionFraction * totalAvailableWaterMm;
+    ensureFinite(totalAvailableWaterMm, readilyAvailableWaterMm);
+    return { totalAvailableWaterMm, readilyAvailableWaterMm };
+  },
+};

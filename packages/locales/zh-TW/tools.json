@@ -9747,5 +9747,191 @@
       "totalLetters": "字母總數",
       "letterEntropy": "字母分布熵（bit）"
     }
+  },
+  "hydrostatic-pore-pressure": {
+    "name": "靜水孔隙壓力",
+    "description": "由深度、流體密度與重力加速度計算地層靜水孔隙壓力與壓力梯度。",
+    "hint": "P = ρgh，壓力梯度 = ρg；深度須非負，流體密度與重力加速度須爲正（預設鹹水密度 1025 kg/m³、g = 9.80665 m/s²）。",
+    "fields": {
+      "depthM": "深度 z（m）",
+      "fluidDensityKgM3": "流體密度 ρ（kg/m³）",
+      "gravity": "重力加速度 g（m/s²）"
+    },
+    "outputs": {
+      "pressureKpa": "孔隙壓力（kPa）",
+      "pressureMpa": "孔隙壓力（MPa）",
+      "gradientKpaPerM": "壓力梯度（kPa/m）"
+    }
+  },
+  "hydraulic-transmissivity": {
+    "name": "含水層導水系數",
+    "description": "由滲透系數與含水層厚度計算導水系數並換算爲每日單位。",
+    "hint": "T = K·b；K 爲滲透系數（m/s）、b 爲含水層厚度（m），均須爲正，結果同時給出 m²/s 與 m²/d（乘 86400）。",
+    "fields": {
+      "hydraulicConductivityMPerS": "滲透系數 K（m/s）",
+      "thicknessM": "含水層厚度 b（m）"
+    },
+    "outputs": {
+      "transmissivityM2S": "導水系數 T（m²/s）",
+      "transmissivityM2Day": "導水系數 T（m²/d）"
+    }
+  },
+  "theis-drawdown": {
+    "name": "泰斯降深",
+    "description": "由抽水量、導水系數、儲水系數、距離與時間用泰斯公式計算井附近降深與井函式 W(u)。",
+    "hint": "u = r²S/(4Tt)，s = Q·W(u)/(4πT)，W(u) 爲指數積分 E1(u)：u 小於 1 用級數、否則用連分式；Q、T、S、r、t 均須爲正，儲水系數不超過 1，時間單位爲天。",
+    "fields": {
+      "pumpingRateM3Day": "抽水量 Q（m³/d）",
+      "transmissivityM2Day": "導水系數 T（m²/d）",
+      "storativity": "儲水系數 S",
+      "distanceM": "距井距離 r（m）",
+      "timeDay": "抽水時間 t（d）"
+    },
+    "outputs": {
+      "drawdownM": "降深 s（m）",
+      "wellFunction": "井函式 W(u)",
+      "u": "無量綱參數 u"
+    }
+  },
+  "soil-water-storage": {
+    "name": "根區土壤儲水",
+    "description": "由體積含水率與根區深度計算土壤儲水量（水深毫米與每公頃立方米）。",
+    "hint": "儲水 = θ × Zr；1 mm 水深相當於每公頃 10 m³；體積含水率取 0 到 1，根區深度須爲正。",
+    "fields": {
+      "volumetricWaterContent": "體積含水率 θ（cm³/cm³）",
+      "rootDepthMm": "根區深度 Zr（mm）"
+    },
+    "outputs": {
+      "storageMm": "儲水量（mm）",
+      "storageM3PerHa": "儲水量（m³/ha）"
+    }
+  },
+  "available-water": {
+    "name": "根區可利用水量",
+    "description": "由田間持水量、凋萎點、根深與允許耗水系數計算總可利用水 TAW 與易利用水 RAW。",
+    "hint": "TAW = (θ_FC − θ_WP)·Zr，RAW = p·TAW；田間持水量須大於凋萎點且不超過 1，凋萎點非負，允許耗水系數 p 在 0 到 1 之間（不含 0，常用 0.5）。",
+    "fields": {
+      "fieldCapacity": "田間持水量 θ_FC",
+      "wiltingPoint": "凋萎點 θ_WP",
+      "rootDepthMm": "根深 Zr（mm）",
+      "depletionFraction": "允許耗水系數 p"
+    },
+    "outputs": {
+      "totalAvailableWaterMm": "總可利用水 TAW（mm）",
+      "readilyAvailableWaterMm": "易利用水 RAW（mm）"
+    }
+  },
+  "pchip-interpolation": {
+    "name": "保形三次插值 PCHIP",
+    "description": "對成對數據做保形分段三次 Hermite 插值，求查詢點的插值結果、斜率與所在段號。",
+    "hint": "按 Fritsch–Carlson 方法確定節點斜率（內部點用加權調和平均、端點按單調性調整），避免普通三次樣條的過衝；x 須嚴格遞增且與 y 等長（至少 2 點），查詢點須在數據範圍內，段號從 1 開始。",
+    "fields": {
+      "x": "x 序列",
+      "y": "y 序列",
+      "queryX": "查詢點 x"
+    },
+    "outputs": {
+      "value": "插值結果 y",
+      "slope": "插值點斜率",
+      "segment": "所在段號"
+    }
+  },
+  "fft-spectrum": {
+    "name": "離散傅裏葉頻譜",
+    "description": "對不超過 64 點的離散訊號做 DFT（單邊幅度譜），找出主頻並輸出各頻點幅度。",
+    "hint": "X_k = Σ x_n·e^(−2πikn/N)，輸出 k 從 0 到 ⌊N/2⌋ 的單邊幅度（X_k 的模，小於 1e−9 記 0）；主頻頻率 = 峯值頻點序號 × 採樣率 / 點數；採樣率須爲正、點數取 2 到 64。",
+    "fields": {
+      "signal": "訊號序列",
+      "sampleRateHz": "採樣率（Hz）"
+    },
+    "outputs": {
+      "dominantFrequencyBin": "主頻頻點序號",
+      "dominantFrequencyHz": "主頻頻率（Hz）",
+      "peakMagnitude": "峯值幅度",
+      "magnitudes": "單邊幅度譜",
+      "points": "採樣點數"
+    }
+  },
+  "shake256-xof": {
+    "name": "SHAKE256 可變長摘要",
+    "description": "用 SHAKE256（Keccak 海綿結構）對文字計算任意字節長度的摘要。",
+    "hint": "吸收階段速率 136 字節、域分隔 0x1F，可按需擠出 1 到 512 字節摘要；輸入按 UTF-8 編碼，輸出爲十六進制字串，空文字也可計算。",
+    "fields": {
+      "text": "文字",
+      "outputBytes": "輸出字節數（1–512）"
+    },
+    "outputs": {
+      "digestHex": "摘要（十六進制）",
+      "outputBits": "摘要位數",
+      "inputBytes": "輸入字節數"
+    }
+  },
+  "hash-digest": {
+    "name": "文字哈希摘要",
+    "description": "用瀏覽器 WebCrypto 計算文字的 SHA 哈希摘要，並顯示字節數與位數。",
+    "hint": "文字按 UTF-8 編碼後用 crypto.subtle.digest 計算，支援 SHA-256、SHA-384、SHA-512 與 SHA-1；哈希不可逆，適合校驗數據完整性。",
+    "fields": {
+      "text": "文字內容",
+      "algorithm": "哈希演算法"
+    },
+    "outputs": {
+      "digestHex": "摘要（十六進制）",
+      "byteLength": "摘要字節數",
+      "bitLength": "摘要位數"
+    },
+    "failed": "計算失敗，請檢查瀏覽器是否支援 WebCrypto。"
+  },
+  "hash-avalanche": {
+    "name": "SHA-256 雪崩效應演示",
+    "description": "比較原文與翻轉最後一位後的 SHA-256 摘要，統計輸出比特差異來演示雪崩效應。",
+    "hint": "將原文最後一個字節的最低比特翻轉後重新計算 SHA-256，再統計兩個 256 位摘要的不同比特數與百分比；理想雪崩效應約有一半比特發生改變，文字不能爲空。",
+    "fields": {
+      "text": "文字內容"
+    },
+    "outputs": {
+      "originalDigest": "原文摘要",
+      "flippedDigest": "翻轉一位後的摘要",
+      "differingBits": "不同位數",
+      "totalBits": "總位數",
+      "avalanchePercent": "變化比例（%）"
+    },
+    "empty": "請輸入非空文字。",
+    "failed": "計算失敗，請檢查瀏覽器是否支援 WebCrypto。"
+  },
+  "hmac-test": {
+    "name": "HMAC 消息認證碼",
+    "description": "由密鑰、消息與哈希演算法計算 HMAC 消息認證碼測試向量。",
+    "hint": "HMAC(K, m) 使用 ipad 與 opad 做兩次哈希，支援 SHA-256、SHA-384、SHA-512 與 SHA-1；密鑰不能爲空；預設 key 爲 Jefe、消息爲 what do ya want for nothing?，對應 RFC 4231 第 2 組測試向量。",
+    "fields": {
+      "key": "密鑰",
+      "message": "消息",
+      "algorithm": "哈希演算法"
+    },
+    "outputs": {
+      "hmacHex": "HMAC（十六進制）",
+      "hmacBits": "HMAC 位數",
+      "messageBytes": "消息字節數"
+    },
+    "emptyKey": "密鑰不能爲空。",
+    "failed": "計算失敗，請檢查瀏覽器是否支援 WebCrypto。"
+  },
+  "pbkdf2-vector": {
+    "name": "PBKDF2 口令密鑰派生",
+    "description": "用 PBKDF2 與指定哈希從口令和鹽派生定長密鑰，輸出十六進制與 Base64。",
+    "hint": "使用 WebCrypto deriveBits 迭代 HMAC 派生密鑰；迭代次數取 1 到 5000000 的整數，派生長度 1 到 128 字節；實際口令存儲建議 600000 次以上並配合隨機鹽。",
+    "fields": {
+      "password": "口令",
+      "salt": "鹽值",
+      "iterations": "迭代次數",
+      "algorithm": "哈希演算法",
+      "outputBytes": "派生長度（字節）"
+    },
+    "outputs": {
+      "derivedHex": "派生密鑰（十六進制）",
+      "derivedBase64": "派生密鑰（Base64）",
+      "derivedBits": "派生位數"
+    },
+    "invalid": "請輸入有效的迭代次數（1–5000000）與派生長度（1–128 字節）。",
+    "failed": "計算失敗，請檢查瀏覽器是否支援 WebCrypto。"
   }
 }
