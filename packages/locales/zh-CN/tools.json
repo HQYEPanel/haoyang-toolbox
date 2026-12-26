@@ -10388,5 +10388,283 @@
     "peakNote": "几何峰位按 2θ 升序列出，相同 d 的简并反射只保留一条；当前视窗（2θ ≤ 90°，h、k、l 绝对值不超过 3）共 {count} 条，不计算结构因子强度。",
     "invalid": "请输入有效的晶胞参数与米勒指数（a、b、c > 0，角度 0–180，h、k、l 为不全为零的整数）。",
     "tooLarge": "最近邻倒易向量候选过多，无法完成布里渊区构造。"
+  },
+  "quantum-circuit": {
+    "name": "量子线路与 Bloch 球",
+    "description": "模拟 1–3 个量子比特的门线路，逐步查看幅度、测量概率与单比特 Bloch 矢量。",
+    "hint": "状态矢量按 qubit 0 为最高位的约定排列；预设线路含贝尔态、GHZ 态与相位态，自定义模式可追加 H、X、Y、Z、S、T、Rx、Ry、Rz 与 CNOT 门。Bloch 矢量由单比特约化密度矩阵计算，旋转门默认角度为 π/2。",
+    "tabs": {
+      "preset": "预设线路",
+      "custom": "自定义线路"
+    },
+    "presets": {
+      "bell": "贝尔态（2 比特）",
+      "ghz": "GHZ 态（3 比特）",
+      "plus": "叠加态（1 比特）",
+      "s-phase": "S 相位态（1 比特）",
+      "t-phase": "T 相位态（1 比特）"
+    },
+    "fields": {
+      "preset": "选择预设线路",
+      "qubits": "量子比特数",
+      "target": "单比特门作用位",
+      "control": "CNOT 控制位",
+      "cnotTarget": "CNOT 目标位",
+      "blochQubit": "Bloch 球观察比特"
+    },
+    "labels": {
+      "gates": "线路门序列",
+      "step": "当前步骤",
+      "amplitudes": "状态幅度",
+      "probabilities": "测量概率",
+      "bloch": "Bloch 矢量",
+      "basis": "基底",
+      "real": "实部",
+      "imag": "虚部",
+      "prob": "概率",
+      "qb": "比特"
+    },
+    "buttons": {
+      "prev": "上一步",
+      "next": "下一步",
+      "reset": "回到末态",
+      "clear": "清空门",
+      "addCnot": "追加 CNOT"
+    },
+    "initialLabel": "初始态",
+    "invalid": "线路参数不合法：比特数须为 1–3，门的作用位、控制位与目标位须互不相同且在范围内。",
+    "blochNote": "箭头长度为 1 表示纯态；长度小于 1 时该比特与其余比特纠缠或处于混合态，位于球心表示完全混合。",
+    "stepNote": "切换预设或自定义门时会自动展示最后一步，可用上一步、下一步逐步查看中间态。"
+  },
+  "distillation": {
+    "name": "精馏塔理论板数（McCabe–Thiele）",
+    "description": "用图解法计算二元精馏塔的理论板数、进料位置与最小回流比，并绘制梯级图。",
+    "hint": "恒摩尔流假设下，平衡线为 y = αx / (1 + (α−1)x)，q 线反映进料热状况（饱和液体 q = 1、饱和蒸汽 q = 0、过冷液体 q > 1、过热蒸汽 q < 0）。实际回流比必须大于最小回流比，否则梯级永不收敛。",
+    "fields": {
+      "alpha": "相对挥发度 α",
+      "xf": "进料组成 xF",
+      "xd": "塔顶组成 xD",
+      "xw": "塔底组成 xW",
+      "q": "进料热状况 q",
+      "reflux": "回流比 R"
+    },
+    "outputs": {
+      "stages": "理论板数（含再沸器）",
+      "feedStage": "进料板位置",
+      "rMin": "最小回流比 Rmin",
+      "ratio": "R / Rmin",
+      "xi": "操作线交点 x",
+      "yi": "操作线交点 y",
+      "xq": "q 线与平衡线交点 x",
+      "yq": "q 线与平衡线交点 y",
+      "rectSlope": "精馏段斜率",
+      "stripSlope": "提馏段斜率"
+    },
+    "labels": {
+      "curve": "平衡线",
+      "diag": "对角线 y = x",
+      "qline": "q 线",
+      "rect": "精馏段操作线",
+      "strip": "提馏段操作线",
+      "steps": "理论板梯级",
+      "feed": "进料组成",
+      "top": "塔顶组成",
+      "bottom": "塔底组成"
+    },
+    "errors": {
+      "invalid": "请输入有效参数：α 在 1–20，组成满足 0 < xW < xF < xD < 1，q 在 −1 到 2，回流比在 0–100。",
+      "belowMin": "回流比不大于最小回流比，梯级无法收敛，请提高回流比 R。",
+      "tooMany": "理论板数超过 200 级上限，请提高回流比或检查参数。"
+    },
+    "note": "梯级从 (xD, xD) 起在平衡线与操作线之间水平、竖直交替跨步，末级跨到 x ≤ xW 时停止。"
+  },
+  "linkage": {
+    "name": "四连杆机构运动学",
+    "description": "求解平面四连杆在任意曲柄转角下的位形、传动角与连杆点轨迹，并按 Grashof 判据分类。",
+    "hint": "杆长依次为曲柄 a、连杆 b、摇杆 c 与机架 d；A 点为曲柄铰点，B 点为圆 (A, b) 与圆 (O4, c) 的交点，可切换开式或交叉装配支路。连杆点 P 以连杆局部坐标 (px, py) 表示，px 沿连杆方向。",
+    "fields": {
+      "crank": "曲柄 a",
+      "coupler": "连杆 b",
+      "rocker": "摇杆 c",
+      "ground": "机架 d",
+      "theta": "曲柄转角 θ（度）",
+      "branch": "装配支路",
+      "px": "连杆点 px",
+      "py": "连杆点 py"
+    },
+    "options": {
+      "open": "开式（open）",
+      "crossed": "交叉（crossed）"
+    },
+    "outputs": {
+      "type": "机构类型",
+      "A": "铰点 A",
+      "B": "铰点 B",
+      "P": "连杆点 P",
+      "couplerAngle": "连杆角（度）",
+      "rockerAngle": "摇杆角（度）",
+      "mu": "传动角（度）",
+      "rockerRange": "摇杆摆角范围（度）"
+    },
+    "types": {
+      "crank-rocker": "曲柄摇杆",
+      "double-crank": "双曲柄",
+      "double-rocker": "双摇杆",
+      "non-grashof": "非格拉肖夫",
+      "change-point": "变点机构"
+    },
+    "labels": {
+      "curve": "连杆点轨迹",
+      "groundLink": "机架",
+      "noSolution": "当前转角下无法装配，请调整杆长或转角。"
+    },
+    "invalid": "请输入有效杆长与参数：所有杆长须为正数且不超过 1000，转角与连杆点坐标须为有限数。"
+  },
+  "well-log": {
+    "name": "测井曲线与交会图",
+    "description": "生成合成测井剖面，绘制 GR、密度、中子与电阻率曲线道及密度–中子交会图。",
+    "hint": "数据为内置 2000–2100 m 合成剖面：砂岩、泥岩、石灰岩、白云岩与气层砂岩五段，叠加确定性正弦扰动。交会图为示意性的密度–中子矿物线（砂岩、石灰岩、白云岩），用于教学对照而非定量解释。",
+    "fields": {
+      "start": "起始深度（m）",
+      "stop": "终止深度（m）",
+      "step": "采样步长（m）"
+    },
+    "tracks": {
+      "gr": "自然伽马 GR（API）",
+      "rhob": "补偿密度 RHOB（g/cm³）",
+      "nphi": "补偿中子 NPHI（v/v）",
+      "rt": "深电阻率 RT（Ω·m，对数）"
+    },
+    "layers": {
+      "sandstone": "砂岩",
+      "shale": "泥岩",
+      "limestone": "石灰岩",
+      "dolomite": "白云岩",
+      "gas-sand": "气层砂岩"
+    },
+    "cols": {
+      "min": "最小",
+      "max": "最大",
+      "mean": "平均",
+      "layer": "岩性",
+      "count": "点数",
+      "curve": "曲线"
+    },
+    "outputs": {
+      "rows": "采样点数",
+      "layerCounts": "岩性分层"
+    },
+    "labels": {
+      "track": "测井曲线道",
+      "cross": "密度–中子交会图",
+      "stats": "曲线统计",
+      "depth": "深度（m）",
+      "rhobAxis": "RHOB（g/cm³）",
+      "nphiAxis": "NPHI（v/v）",
+      "sandstone": "砂岩线",
+      "limestone": "石灰岩线",
+      "dolomite": "白云岩线"
+    },
+    "invalid": "请输入有效深度范围：2000 ≤ 起始 < 终止 ≤ 2100，步长 0.1–10 m，且采样点不超过 5000。",
+    "note": "曲线道共享深度轴，岩层边界以横线标出；交会图点的颜色对应岩性。"
+  },
+  "plasmid-map": {
+    "name": "质粒图谱绘制",
+    "description": "解析环状 DNA 序列与注释，自动扫描限制性内切酶位点并绘制带方向箭头的质粒图谱。",
+    "hint": "序列支持 FASTA 或纯文本，只接受 A、C、G、T（U 按 T 处理），长度 10–100000 bp。注释每行格式为「名称 起始 结束 方向」，坐标从 1 起且首尾都包含，结束小于起始表示跨原点，方向可写 + 或 -。限制酶按环状序列双链扫描，回文位点记在正链，非回文位点按正义链坐标标注链向。",
+    "fields": {
+      "name": "质粒名称",
+      "sequence": "DNA 序列（FASTA 或纯文本）",
+      "features": "注释（每行：名称 起始 结束 方向）"
+    },
+    "labels": {
+      "map": "环状图谱",
+      "meta": "序列概况",
+      "length": "长度（bp）",
+      "gc": "GC 含量（%）",
+      "sites": "酶切位点",
+      "features": "注释特征",
+      "detail": "选中特征",
+      "noneSelected": "点击图谱中的特征查看详情",
+      "errors": "注释错误",
+      "overlaps": "重叠提示",
+      "noOverlap": "无重叠",
+      "nameCol": "名称",
+      "startCol": "起始",
+      "endCol": "结束",
+      "strandCol": "方向",
+      "lenCol": "长度",
+      "wrapsCol": "跨原点",
+      "posCol": "位置",
+      "siteCol": "酶",
+      "yes": "是",
+      "no": "否",
+      "wrapsDetail": "跨原点",
+      "line": "第 {n} 行"
+    },
+    "featErrors": {
+      "format": "字段数量应为 3 或 4 个",
+      "name": "名称不能为空且不超过 40 个字符",
+      "range": "坐标须为序列长度范围内的整数",
+      "strand": "方向只能是 + 或 -",
+      "duplicate": "名称重复",
+      "tooMany": "超过 200 条注释上限"
+    },
+    "seqErrors": {
+      "empty": "请输入 DNA 序列。",
+      "invalid": "序列包含非法字符，只允许 A、C、G、T（可带 FASTA 头）。",
+      "toolarge": "序列长度须在 10 到 100000 bp 之间。"
+    },
+    "note": "图谱外圈刻度为碱基坐标，外环短线为酶切位点；特征箭头方向表示转录方向，跨原点特征分段绘制但计入同一条注释。"
+  },
+  "vibration-lab": {
+    "name": "受迫振动响应实验",
+    "description": "计算单自由度有阻尼系统在简谐激励下的幅频、相频、传递率、共振峰与稳态时程。",
+    "hint": "模型为 m·ẍ + c·ẋ + k·x = F0·sin(ωt)，阻尼比 ζ = c / (2√(mk))，频率比 r = ω / ωn。位移放大系数 M = 1 / √((1−r²)² + (2ζr)²)，相位滞后 φ = atan2(2ζr, 1−r²)，传递率 TR 用于隔振分析；共振峰仅在 ζ < √2/2 时存在。",
+    "tabs": {
+      "freq": "频响曲线",
+      "time": "稳态时程"
+    },
+    "fields": {
+      "fn": "固有频率 fn（Hz）",
+      "zeta": "阻尼比 ζ",
+      "ratio": "频率比 r = f / fn",
+      "mass": "质量 m（kg）",
+      "force": "激振力幅值 F0（N）"
+    },
+    "outputs": {
+      "mag": "放大系数 M",
+      "phase": "相位滞后（度）",
+      "tr": "位移传递率 TR",
+      "amplitude": "稳态幅值（mm）",
+      "staticDef": "静位移 F0/k（mm）",
+      "stiffness": "刚度 k（N/m）",
+      "damping": "阻尼系数 c（N·s/m）",
+      "fd": "有阻尼固有频率（Hz）",
+      "q": "品质因数 Q",
+      "bandwidth": "半功率带宽（Hz）",
+      "peakRatio": "共振峰频率比",
+      "peakMag": "共振峰放大系数",
+      "omega": "激励圆频率（rad/s）",
+      "peak": "共振峰"
+    },
+    "labels": {
+      "magChart": "幅频曲线 M(r)",
+      "phaseChart": "相频曲线 φ(r)",
+      "timeChart": "稳态位移 x(t)",
+      "axisRatio": "频率比 r",
+      "axisMag": "M",
+      "axisPhase": "相位（度）",
+      "axisTime": "时间（s）",
+      "axisX": "位移（mm）",
+      "current": "当前工作点",
+      "noPeak": "无共振峰（ζ ≥ √2/2）"
+    },
+    "notes": {
+      "mag": "幅频曲线横轴为频率比 r（0–3），虚线标出共振峰位置，红点为当前工作点。",
+      "phase": "相位滞后从 0 度平滑过渡到 180 度，在 r = 1 处恒为 90 度。",
+      "time": "时程为稳态响应 x(t) = X·sin(ωt − φ)，展示 3 个激励周期。"
+    },
+    "invalid": "请输入有效参数：fn 在 0–500 Hz，ζ 在 0–2，r 在 0–5，质量 m 与激振力 F0 为正数。"
   }
 }

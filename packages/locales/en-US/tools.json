@@ -10388,5 +10388,283 @@
     "peakNote": "Geometric peaks are sorted by 2θ and degenerate reflections of equal d are listed once; the current window (2θ ≤ 90°, absolute h, k, l at most 3) contains {count} peaks. Structure-factor intensities are not computed.",
     "invalid": "Enter valid cell parameters and Miller indices (a, b, c > 0, angles 0–180, h, k, l integers not all zero).",
     "tooLarge": "Too many candidate reciprocal vectors to construct the Brillouin zone."
+  },
+  "quantum-circuit": {
+    "name": "Quantum Circuit & Bloch Sphere",
+    "description": "Simulate 1–3 qubit gate circuits and inspect amplitudes, measurement probabilities and single-qubit Bloch vectors step by step.",
+    "hint": "State vectors use qubit 0 as the most significant bit. Presets cover Bell, GHZ and phase states; custom mode supports H, X, Y, Z, S, T, Rx, Ry, Rz and CNOT gates. Bloch vectors come from the single-qubit reduced density matrix, and rotation gates default to an angle of π/2.",
+    "tabs": {
+      "preset": "Presets",
+      "custom": "Custom circuit"
+    },
+    "presets": {
+      "bell": "Bell state (2 qubits)",
+      "ghz": "GHZ state (3 qubits)",
+      "plus": "Superposition (1 qubit)",
+      "s-phase": "S phase state (1 qubit)",
+      "t-phase": "T phase state (1 qubit)"
+    },
+    "fields": {
+      "preset": "Preset circuit",
+      "qubits": "Qubit count",
+      "target": "Single-qubit gate target",
+      "control": "CNOT control",
+      "cnotTarget": "CNOT target",
+      "blochQubit": "Qubit shown on Bloch sphere"
+    },
+    "labels": {
+      "gates": "Gate sequence",
+      "step": "Current step",
+      "amplitudes": "State amplitudes",
+      "probabilities": "Measurement probabilities",
+      "bloch": "Bloch vector",
+      "basis": "Basis",
+      "real": "Real",
+      "imag": "Imag",
+      "prob": "Probability",
+      "qb": "Qubit"
+    },
+    "buttons": {
+      "prev": "Previous",
+      "next": "Next",
+      "reset": "Jump to end",
+      "clear": "Clear gates",
+      "addCnot": "Append CNOT"
+    },
+    "initialLabel": "Initial state",
+    "invalid": "Invalid circuit: qubit count must be 1–3 and gate targets, controls and angles must be valid.",
+    "blochNote": "An arrow of length 1 marks a pure state; a shorter arrow means the qubit is entangled or mixed with the rest, and the center means completely mixed.",
+    "stepNote": "Switching presets or editing custom gates jumps to the final step; use Previous and Next to walk through intermediate states."
+  },
+  "distillation": {
+    "name": "Distillation Stages (McCabe–Thiele)",
+    "description": "Compute theoretical stages, feed stage and minimum reflux for a binary column with a graphical staircase diagram.",
+    "hint": "Under constant molar overflow the equilibrium line is y = αx / (1 + (α−1)x) and the q-line reflects feed thermal condition (saturated liquid q = 1, saturated vapour q = 0, subcooled liquid q > 1, superheated vapour q < 0). The actual reflux ratio must exceed the minimum or the staircase never converges.",
+    "fields": {
+      "alpha": "Relative volatility α",
+      "xf": "Feed composition xF",
+      "xd": "Distillate composition xD",
+      "xw": "Bottoms composition xW",
+      "q": "Feed condition q",
+      "reflux": "Reflux ratio R"
+    },
+    "outputs": {
+      "stages": "Theoretical stages (incl. reboiler)",
+      "feedStage": "Feed stage",
+      "rMin": "Minimum reflux Rmin",
+      "ratio": "R / Rmin",
+      "xi": "Operating-line intersection x",
+      "yi": "Operating-line intersection y",
+      "xq": "q-line / equilibrium intersection x",
+      "yq": "q-line / equilibrium intersection y",
+      "rectSlope": "Rectifying slope",
+      "stripSlope": "Stripping slope"
+    },
+    "labels": {
+      "curve": "Equilibrium curve",
+      "diag": "Diagonal y = x",
+      "qline": "q-line",
+      "rect": "Rectifying operating line",
+      "strip": "Stripping operating line",
+      "steps": "Theoretical stages",
+      "feed": "Feed",
+      "top": "Distillate",
+      "bottom": "Bottoms"
+    },
+    "errors": {
+      "invalid": "Enter valid parameters: α in 1–20, 0 < xW < xF < xD < 1, q in −1 to 2 and reflux in 0–100.",
+      "belowMin": "The reflux ratio is not above the minimum, so the staircase cannot converge; increase R.",
+      "tooMany": "More than 200 stages were needed; raise the reflux ratio or check the inputs."
+    },
+    "note": "The staircase alternates horizontally to the equilibrium curve and vertically to the operating line from (xD, xD), stopping once x ≤ xW."
+  },
+  "linkage": {
+    "name": "Four-Bar Linkage Kinematics",
+    "description": "Solve a planar four-bar linkage at any crank angle: positions, transmission angle, coupler-point path and Grashof type.",
+    "hint": "Links are crank a, coupler b, rocker c and ground d. Point A is the crank pin and B is the intersection of circle (A, b) with circle (O4, c); switch between open and crossed assembly branches. Coupler point P uses local coordinates (px, py) with px along the coupler.",
+    "fields": {
+      "crank": "Crank a",
+      "coupler": "Coupler b",
+      "rocker": "Rocker c",
+      "ground": "Ground d",
+      "theta": "Crank angle θ (deg)",
+      "branch": "Assembly branch",
+      "px": "Coupler point px",
+      "py": "Coupler point py"
+    },
+    "options": {
+      "open": "Open",
+      "crossed": "Crossed"
+    },
+    "outputs": {
+      "type": "Mechanism type",
+      "A": "Joint A",
+      "B": "Joint B",
+      "P": "Coupler point P",
+      "couplerAngle": "Coupler angle (deg)",
+      "rockerAngle": "Rocker angle (deg)",
+      "mu": "Transmission angle (deg)",
+      "rockerRange": "Rocker swing range (deg)"
+    },
+    "types": {
+      "crank-rocker": "Crank-rocker",
+      "double-crank": "Double-crank",
+      "double-rocker": "Double-rocker",
+      "non-grashof": "Non-Grashof",
+      "change-point": "Change-point"
+    },
+    "labels": {
+      "curve": "Coupler curve",
+      "groundLink": "Ground",
+      "noSolution": "The linkage cannot be assembled at this angle; adjust the link lengths or crank angle."
+    },
+    "invalid": "Enter valid link lengths and parameters: every length must be positive and at most 1000, and the angle and coupler-point coordinates must be finite."
+  },
+  "well-log": {
+    "name": "Well Log & Crossplot",
+    "description": "Generate a synthetic well-log profile and plot GR, density, neutron and resistivity tracks plus a density–neutron crossplot.",
+    "hint": "The built-in synthetic profile spans 2000–2100 m with five intervals (sandstone, shale, limestone, dolomite, gas sand) plus deterministic sinusoidal wiggle. The crossplot uses schematic density–neutron mineral lines (sandstone, limestone, dolomite) for teaching rather than quantitative interpretation.",
+    "fields": {
+      "start": "Start depth (m)",
+      "stop": "Stop depth (m)",
+      "step": "Sampling step (m)"
+    },
+    "tracks": {
+      "gr": "Gamma ray GR (API)",
+      "rhob": "Bulk density RHOB (g/cm³)",
+      "nphi": "Neutron porosity NPHI (v/v)",
+      "rt": "Deep resistivity RT (Ω·m, log)"
+    },
+    "layers": {
+      "sandstone": "Sandstone",
+      "shale": "Shale",
+      "limestone": "Limestone",
+      "dolomite": "Dolomite",
+      "gas-sand": "Gas sand"
+    },
+    "cols": {
+      "min": "Min",
+      "max": "Max",
+      "mean": "Mean",
+      "layer": "Lithology",
+      "count": "Points",
+      "curve": "Curve"
+    },
+    "outputs": {
+      "rows": "Samples",
+      "layerCounts": "Lithology intervals"
+    },
+    "labels": {
+      "track": "Log tracks",
+      "cross": "Density–neutron crossplot",
+      "stats": "Curve statistics",
+      "depth": "Depth (m)",
+      "rhobAxis": "RHOB (g/cm³)",
+      "nphiAxis": "NPHI (v/v)",
+      "sandstone": "Sandstone line",
+      "limestone": "Limestone line",
+      "dolomite": "Dolomite line"
+    },
+    "invalid": "Enter a valid depth range: 2000 ≤ start < stop ≤ 2100, step 0.1–10 m and at most 5000 samples.",
+    "note": "Tracks share the depth axis and layer boundaries are drawn as horizontal lines; crossplot points are colored by lithology."
+  },
+  "plasmid-map": {
+    "name": "Plasmid Map Builder",
+    "description": "Parse circular DNA sequence and annotations, scan restriction enzyme sites and draw a directional plasmid map.",
+    "hint": "Sequence accepts FASTA or plain text with only A, C, G, T (U is treated as T), 10–100000 bp. Each annotation line is name start end strand; coordinates are 1-based inclusive and end smaller than start wraps across the origin, with strand + or -. Enzymes are scanned on both strands of the circular sequence; palindromic sites are reported on the plus strand and non-palindromic sites keep their strand at the forward coordinate.",
+    "fields": {
+      "name": "Plasmid name",
+      "sequence": "DNA sequence (FASTA or plain)",
+      "features": "Annotations (name start end strand per line)"
+    },
+    "labels": {
+      "map": "Circular map",
+      "meta": "Sequence summary",
+      "length": "Length (bp)",
+      "gc": "GC content (%)",
+      "sites": "Enzyme sites",
+      "features": "Features",
+      "detail": "Selected feature",
+      "noneSelected": "Click a feature on the map to see details",
+      "errors": "Annotation errors",
+      "overlaps": "Overlap warnings",
+      "noOverlap": "No overlaps",
+      "nameCol": "Name",
+      "startCol": "Start",
+      "endCol": "End",
+      "strandCol": "Strand",
+      "lenCol": "Length",
+      "wrapsCol": "Wraps",
+      "posCol": "Position",
+      "siteCol": "Enzyme",
+      "yes": "Yes",
+      "no": "No",
+      "wrapsDetail": "Wraps across origin",
+      "line": "Line {n}"
+    },
+    "featErrors": {
+      "format": "Expected 3 or 4 fields",
+      "name": "Name must be 1–40 characters",
+      "range": "Coordinates must be integers within the sequence length",
+      "strand": "Strand must be + or -",
+      "duplicate": "Duplicate name",
+      "tooMany": "More than 200 annotations"
+    },
+    "seqErrors": {
+      "empty": "Enter a DNA sequence.",
+      "invalid": "The sequence contains invalid characters; only A, C, G, T are allowed (FASTA header permitted).",
+      "toolarge": "Sequence length must be between 10 and 100000 bp."
+    },
+    "note": "Outer ticks are base coordinates and outer short lines are enzyme sites; feature arrows show transcription direction and origin-spanning features are drawn in two arcs but count as one annotation."
+  },
+  "vibration-lab": {
+    "name": "Forced Vibration Lab",
+    "description": "Compute magnification, phase lag, transmissibility, resonant peak and steady-state time history for a damped single-degree-of-freedom system.",
+    "hint": "Model: m·ẍ + c·ẋ + k·x = F0·sin(ωt), damping ratio ζ = c / (2√(mk)), frequency ratio r = ω / ωn. Magnification M = 1 / √((1−r²)² + (2ζr)²), phase lag φ = atan2(2ζr, 1−r²), and displacement transmissibility TR is used for isolation analysis; a resonant peak exists only when ζ < √2/2.",
+    "tabs": {
+      "freq": "Frequency response",
+      "time": "Steady-state history"
+    },
+    "fields": {
+      "fn": "Natural frequency fn (Hz)",
+      "zeta": "Damping ratio ζ",
+      "ratio": "Frequency ratio r = f / fn",
+      "mass": "Mass m (kg)",
+      "force": "Force amplitude F0 (N)"
+    },
+    "outputs": {
+      "mag": "Magnification M",
+      "phase": "Phase lag (deg)",
+      "tr": "Displacement transmissibility TR",
+      "amplitude": "Steady amplitude (mm)",
+      "staticDef": "Static deflection F0/k (mm)",
+      "stiffness": "Stiffness k (N/m)",
+      "damping": "Damping c (N·s/m)",
+      "fd": "Damped natural frequency (Hz)",
+      "q": "Quality factor Q",
+      "bandwidth": "Half-power bandwidth (Hz)",
+      "peakRatio": "Peak frequency ratio",
+      "peakMag": "Peak magnification",
+      "omega": "Excitation frequency (rad/s)",
+      "peak": "Resonant peak"
+    },
+    "labels": {
+      "magChart": "Magnitude M(r)",
+      "phaseChart": "Phase φ(r)",
+      "timeChart": "Steady-state displacement x(t)",
+      "axisRatio": "Frequency ratio r",
+      "axisMag": "M",
+      "axisPhase": "Phase (deg)",
+      "axisTime": "Time (s)",
+      "axisX": "Displacement (mm)",
+      "current": "Current operating point",
+      "noPeak": "No resonant peak (ζ ≥ √2/2)"
+    },
+    "notes": {
+      "mag": "The horizontal axis is the frequency ratio r (0–3); a dotted line marks the resonant peak and the red dot is the current operating point.",
+      "phase": "Phase lag moves smoothly from 0 to 180 degrees and is exactly 90 degrees at r = 1.",
+      "time": "The plot shows the steady-state response x(t) = X·sin(ωt − φ) over three excitation cycles."
+    },
+    "invalid": "Enter valid parameters: fn in 0–500 Hz, ζ in 0–2, r in 0–5, and positive mass and force."
   }
 }

@@ -691,4 +691,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   crystal: defineAsyncComponent(() => import("./CrystalLabTool.vue")),
   phase: defineAsyncComponent(() => import("./PhaseLabTool.vue")),
   reciprocal: defineAsyncComponent(() => import("./ReciprocalLabTool.vue")),
+  "quantum-circuit": defineAsyncComponent(() => import("./QuantumCircuitTool.vue")),
+  distillation: defineAsyncComponent(() => import("./DistillationTool.vue")),
+  linkage: defineAsyncComponent(() => import("./LinkageTool.vue")),
+  "well-log": defineAsyncComponent(() => import("./WellLogTool.vue")),
+  "plasmid-map": defineAsyncComponent(() => import("./PlasmidMapTool.vue")),
+  "vibration-lab": defineAsyncComponent(() => import("./VibrationLabTool.vue")),
 };

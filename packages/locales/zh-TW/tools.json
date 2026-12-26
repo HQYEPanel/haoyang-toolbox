@@ -7089,8 +7089,8 @@
   },
   "bouguer-slab": {
     "name": "布格板校正",
-    "description": "由地殼巖石密度與板厚度計算布格無限大平板的重力校正值。",
-    "hint": "Δg = 2π·G·ρ·t，G = 6.6743×10⁻¹¹ m³/(kg·s²)；結果換算爲 mGal（1 mGal = 10⁻⁵ m/s²），厚度加倍校正加倍。",
+    "description": "由地殼岩石密度與板厚度計算布格無限大平板的重力校正值。",
+    "hint": "Δg = 2π·G·ρ·t，G = 6.6743×10⁻¹¹ m³/(kg·s²)；結果換算為 mGal（1 mGal = 10⁻⁵ m/s²），厚度加倍校正加倍。",
     "fields": {
       "densityKgM3": "板密度 ρ（kg/m³）",
       "thicknessM": "板厚度 t（m）"
@@ -7100,9 +7100,9 @@
     }
   },
   "porosity-density": {
-    "name": "巖石孔隙度（密度法）",
-    "description": "由巖石體積密度與骨架密度計算密度孔隙度。",
-    "hint": "φ = 1 − ρ_b/ρ_m；體積密度不能大於骨架密度（否則報錯），兩者相等時孔隙度爲 0。",
+    "name": "岩石孔隙度（密度法）",
+    "description": "由岩石體積密度與骨架密度計算密度孔隙度。",
+    "hint": "φ = 1 − ρ_b/ρ_m；體積密度不能大於骨架密度（否則報錯），兩者相等時孔隙度為 0。",
     "fields": {
       "bulkDensity": "體積密度 ρ_b（g/cm³）",
       "matrixDensity": "骨架密度 ρ_m（g/cm³）"
@@ -7130,10 +7130,10 @@
   "slope-factor": {
     "name": "無限邊坡安全系數",
     "description": "由黏聚力、重度、坡深、坡角與內摩擦角計算幹燥無限邊坡的安全系數。",
-    "hint": "FS = c/(γ·z·sinβ·cosβ) + tanφ/tanβ；幹燥無地下水假設，坡角與內摩擦角須在 0°–90° 之間（不含端點），黏聚力爲 0 時退化爲 tanφ/tanβ。",
+    "hint": "FS = c/(γ·z·sinβ·cosβ) + tanφ/tanβ；幹燥無地下水假設，坡角與內摩擦角須在 0°–90° 之間（不含端點），黏聚力為 0 時退化為 tanφ/tanβ。",
     "fields": {
       "cohesionKpa": "黏聚力 c（kPa）",
-      "unitWeightKnM3": "巖土重度 γ（kN/m³）",
+      "unitWeightKnM3": "岩土重度 γ（kN/m³）",
       "depthM": "潛在滑面深度 z（m）",
       "slopeAngleDeg": "坡角 β（°）",
       "frictionAngleDeg": "內摩擦角 φ（°）"
@@ -7187,7 +7187,7 @@
   "geotherm-temperature": {
     "name": "地溫隨深度估算",
     "description": "由地表溫度、地溫梯度與深度計算線性地溫曲線上的溫度。",
-    "hint": "T(z) = T₀ + G·z，G 單位 °C/km、z 單位 m；深度爲 0 時返回地表溫度，結果同時給出攝氏與開氏溫度。",
+    "hint": "T(z) = T₀ + G·z，G 單位 °C/km、z 單位 m；深度為 0 時返回地表溫度，結果同時給出攝氏與開氏溫度。",
     "fields": {
       "surfaceTempC": "地表溫度 T₀（°C）",
       "gradientCPerKm": "地溫梯度 G（°C/km）",
@@ -7201,7 +7201,7 @@
   "kozeny-permeability": {
     "name": "Kozeny-Carman 滲透率估算",
     "description": "由顆粒粒徑與孔隙度估算多孔介質的滲透率。",
-    "hint": "k = d²·φ³/[180(1 − φ)²]，粒徑單位 mm 需換算爲 m；1 D = 9.869233×10⁻¹³ m²。僅適用於均勻球形顆粒堆積。",
+    "hint": "k = d²·φ³/[180(1 − φ)²]，粒徑單位 mm 需換算為 m；1 D = 9.869233×10⁻¹³ m²。僅適用於均勻球形顆粒堆積。",
     "fields": {
       "grainDiameterMm": "顆粒粒徑 d（mm）",
       "porosity": "孔隙度 φ（0–1）"
@@ -7226,21 +7226,21 @@
     }
   },
   "absolute-humidity": {
-    "name": "空氣絕對溼度",
-    "description": "由氣溫與相對溼度計算空氣絕對溼度（水汽密度）。",
+    "name": "空氣絕對濕度",
+    "description": "由氣溫與相對濕度計算空氣絕對濕度（水汽密度）。",
     "hint": "先由 Tetens 公式求飽和水汽壓，再按 ρ_v = 2167·e_a(kPa)/T(K) 計算（g/m³）；25 °C 飽和空氣約 23.0 g/m³。",
     "fields": {
       "airTempC": "氣溫 T（°C）",
-      "relativeHumidityPercent": "相對溼度 RH（%）"
+      "relativeHumidityPercent": "相對濕度 RH（%）"
     },
     "outputs": {
-      "absoluteHumidityGm3": "絕對溼度（g/m³）"
+      "absoluteHumidityGm3": "絕對濕度（g/m³）"
     }
   },
   "plant-density": {
     "name": "種植密度換算",
     "description": "由行距與株距計算每公頃與每畝的種植株數。",
-    "hint": "株數/ha = 10⁸/(行距×株距)（cm²），1 ha = 15 畝；株距與行距單位均爲 cm。",
+    "hint": "株數/ha = 10⁸/(行距×株距)（cm²），1 ha = 15 畝；株距與行距單位均為 cm。",
     "fields": {
       "rowSpacingCm": "行距（cm）",
       "plantSpacingCm": "株距（cm）"
@@ -7268,7 +7268,7 @@
   "fertilizer-npk": {
     "name": "復合肥用量與養分供給",
     "description": "由目標 N、P₂O₅、K₂O 需求量與復合肥配比計算肥料用量及各養分實際供給量。",
-    "hint": "用量 = max(各養分需求/該養分含量)；配比按 15-15-15 形式輸入百分數。若某養分需求大於 0 但復合肥中含量爲 0，則無法滿足並報錯。",
+    "hint": "用量 = max(各養分需求/該養分含量)；配比按 15-15-15 形式輸入百分數。若某養分需求大於 0 但復合肥中含量為 0，則無法滿足並報錯。",
     "fields": {
       "nKgPerHa": "目標純 N（kg/ha）",
       "p2o5KgPerHa": "目標 P₂O₅（kg/ha）",
@@ -7313,7 +7313,7 @@
   "respiration-q10": {
     "name": "Q10 溫度響應",
     "description": "由參考溫度、實際溫度、Q10 與參考速率計算溫度修正後的呼吸排放速率。",
-    "hint": "R(T) = R_ref·Q10^((T − T_ref)/10)；溫度每升高 10 °C 速率乘以 Q10，溫度等於參考溫度時倍率爲 1。",
+    "hint": "R(T) = R_ref·Q10^((T − T_ref)/10)；溫度每升高 10 °C 速率乘以 Q10，溫度等於參考溫度時倍率為 1。",
     "fields": {
       "referenceTempC": "參考溫度 T_ref（°C）",
       "tempC": "實際溫度 T（°C）",
@@ -7328,7 +7328,7 @@
   "gdd-stage-days": {
     "name": "積溫折算生育期天數",
     "description": "由階段所需積溫與日均有效積溫估算到達該階段所需天數。",
-    "hint": "天數 = 階段所需積溫 / 日均有效積溫；兩輸入均須爲正，實際天數受溫度波動影響會有偏差。",
+    "hint": "天數 = 階段所需積溫 / 日均有效積溫；兩輸入均須為正，實際天數受溫度波動影響會有偏差。",
     "fields": {
       "requiredGdd": "階段所需積溫（°C·d）",
       "dailyGdd": "日均有效積溫（°C·d/d）"
@@ -7340,7 +7340,7 @@
   "avrami-fraction": {
     "name": "Avrami 相變分數",
     "description": "由速率常數、Avrami 指數與時間計算等溫相變轉變分數。",
-    "hint": "X = 1 − exp(−K·tⁿ)，Avrami 指數 n 通常 1–4（介面控制/擴散控制）；速率常數爲 0 時轉變分數爲 0。",
+    "hint": "X = 1 − exp(−K·tⁿ)，Avrami 指數 n 通常 1–4（介面控制/擴散控制）；速率常數為 0 時轉變分數為 0。",
     "fields": {
       "rateConstant": "速率常數 K",
       "exponent": "Avrami 指數 n",
@@ -7367,7 +7367,7 @@
   "hall-carrier-density": {
     "name": "霍爾效應載流子濃度",
     "description": "由霍爾電壓、樣品厚度、電流與磁感應強度計算霍爾系數與載流子濃度。",
-    "hint": "R_H = V_H·d/(I·B)，n = 1/(q·R_H)；單載流子近似，q 爲元電荷；要求四個輸入均爲正。",
+    "hint": "R_H = V_H·d/(I·B)，n = 1/(q·R_H)；單載流子近似，q 為元電荷；要求四個輸入均為正。",
     "fields": {
       "hallVoltageV": "霍爾電壓 V_H（V）",
       "thicknessM": "樣品厚度 d（m）",
@@ -7382,7 +7382,7 @@
   "thermal-diffusivity": {
     "name": "熱擴散率",
     "description": "由導熱系數、密度與比熱容計算材料的熱擴散率。",
-    "hint": "α = k/(ρ·c_p)，單位 m²/s 與 mm²/s（1 mm²/s = 10⁻⁶ m²/s）；三個輸入均須爲正。",
+    "hint": "α = k/(ρ·c_p)，單位 m²/s 與 mm²/s（1 mm²/s = 10⁻⁶ m²/s）；三個輸入均須為正。",
     "fields": {
       "conductivity": "導熱系數 k（W/(m·K)）",
       "density": "密度 ρ（kg/m³）",
@@ -7396,7 +7396,7 @@
   "griffith-stress": {
     "name": "Griffith 斷裂應力",
     "description": "由楊氏模量、表面能與裂紋尺寸估算脆性材料的斷裂應力。",
-    "hint": "σ_f = √(2Eγ/(πa))，a 爲裂紋半長（μm 換算爲 m）；平面應力 Griffith 準則，要求表面能大於 0。",
+    "hint": "σ_f = √(2Eγ/(πa))，a 為裂紋半長（μm 換算為 m）；平面應力 Griffith 準則，要求表面能大於 0。",
     "fields": {
       "youngModulusGpa": "楊氏模量 E（GPa）",
       "surfaceEnergyJm2": "表面能 γ（J/m²）",
@@ -7409,7 +7409,7 @@
   "resolved-shear-stress": {
     "name": "Schmid 分切應力",
     "description": "由外加應力與滑移系幾何角度計算 Schmid 因子與分切應力。",
-    "hint": "τ = σ·cosφ·cosλ，Schmid 因子 m = cosφ·cosλ（最大 0.5）；φ 爲載荷與滑移面法線夾角、λ 爲載荷與滑移方向夾角，須在 (0°, 90°]。",
+    "hint": "τ = σ·cosφ·cosλ，Schmid 因子 m = cosφ·cosλ（最大 0.5）；φ 為載荷與滑移面法線夾角、λ 為載荷與滑移方向夾角，須在 (0°, 90°]。",
     "fields": {
       "sigmaMpa": "軸向應力 σ（MPa）",
       "phiDeg": "載荷與滑移面法線夾角 φ（°）",
@@ -7423,7 +7423,7 @@
   "n50-contig": {
     "name": "基因組組裝 N50",
     "description": "由 contig 長度列表計算序列條數、總長、N50 與最長序列。",
-    "hint": "將長度從大到小累加，累計達到總長一半時的序列長度即爲 N50；長度用英文或中文逗號、分號、空白分隔，須爲正整數。",
+    "hint": "將長度從大到小累加，累計達到總長一半時的序列長度即為 N50；長度用英文或中文逗號、分號、空白分隔，須為正整數。",
     "fields": {
       "lengths": "contig 長度列表（文字）"
     },
@@ -7437,7 +7437,7 @@
   "restriction-site": {
     "name": "限制酶位點查找",
     "description": "在 DNA 序列中統計 10 種常用限制酶識別位點的數量與分布。",
-    "hint": "內建 EcoRI、BamHI、HindIII、NotI、XhoI、PstI、SalI、KpnI、SacI、SmaI 十種酶切位點，按 5′→3′ 單鏈匹配並允許重疊；無命中時酶列表爲空。",
+    "hint": "內建 EcoRI、BamHI、HindIII、NotI、XhoI、PstI、SalI、KpnI、SacI、SmaI 十種酶切位點，按 5′→3′ 單鏈匹配並允許重疊；無命中時酶列表為空。",
     "fields": {
       "sequence": "DNA 序列（文字）"
     },
@@ -7448,8 +7448,8 @@
   },
   "sequence-entropy": {
     "name": "DNA 序列資訊熵",
-    "description": "由鹼基組成計算序列的香農資訊熵（以 2 爲底，單位 bit）。",
-    "hint": "H = −Σ p_i·log₂(p_i)，p_i 爲各鹼基頻率；僅含單一鹼基時熵爲 0，四種鹼基等頻時最大爲 2 bit。要求序列只含 A/C/G/T。",
+    "description": "由鹼基組成計算序列的香農資訊熵（以 2 為底，單位 bit）。",
+    "hint": "H = −Σ p_i·log₂(p_i)，p_i 為各鹼基頻率；僅含單一鹼基時熵為 0，四種鹼基等頻時最大為 2 bit。要求序列只含 A/C/G/T。",
     "fields": {
       "sequence": "DNA 序列（文字）"
     },
@@ -7461,7 +7461,7 @@
   "hardy-weinberg": {
     "name": "Hardy-Weinberg 等位基因頻率",
     "description": "由三種基因型個體數計算等位基因頻率與平衡狀態下的期望基因型數。",
-    "hint": "p = (2·AA + Aa)/(2N)，q = 1 − p；期望 AA = Np²、Aa = 2Npq、aa = Nq²。個體數須爲非負整數且總數大於 0。",
+    "hint": "p = (2·AA + Aa)/(2N)，q = 1 − p；期望 AA = Np²、Aa = 2Npq、aa = Nq²。個體數須為非負整數且總數大於 0。",
     "fields": {
       "countAA": "AA 個體數",
       "countAa": "Aa 個體數",
@@ -7493,7 +7493,7 @@
   "codon-frame-count": {
     "name": "閱讀框內密碼子計數",
     "description": "按三聯體閱讀框統計編碼序列中指定密碼子的出現次數與密碼子總數。",
-    "hint": "從序列第 1 位起每 3 個鹼基爲一個密碼子，僅統計與閱讀框對齊的完全匹配；序列長度須爲 3 的倍數，密碼子須爲 3 個鹼基（U 按 T）。",
+    "hint": "從序列第 1 位起每 3 個鹼基為一個密碼子，僅統計與閱讀框對齊的完全匹配；序列長度須為 3 的倍數，密碼子須為 3 個鹼基（U 按 T）。",
     "fields": {
       "sequence": "DNA 編碼序列（文字）",
       "codon": "目標密碼子（3 個鹼基）"
@@ -7506,7 +7506,7 @@
   "schmidt-number": {
     "name": "施密特數",
     "description": "由動力黏度、密度與質量擴散系數計算施密特數。",
-    "hint": "Sc = μ/(ρ·D)，表示動量擴散與質量擴散之比；三個輸入均須爲正。",
+    "hint": "Sc = μ/(ρ·D)，表示動量擴散與質量擴散之比；三個輸入均須為正。",
     "fields": {
       "dynamicViscosityPaS": "動力黏度 μ（Pa·s）",
       "densityKgM3": "流體密度 ρ（kg/m³）",
@@ -7519,7 +7519,7 @@
   "peclet-number": {
     "name": "佩克萊數",
     "description": "由流速、特徵長度與擴散系數計算佩克萊數。",
-    "hint": "Pe = v·L/D，表示對流與擴散之比；流速可爲 0（此時 Pe 爲 0），長度與擴散系數須爲正。",
+    "hint": "Pe = v·L/D，表示對流與擴散之比；流速可為 0（此時 Pe 為 0），長度與擴散系數須為正。",
     "fields": {
       "velocityMs": "流速 v（m/s）",
       "lengthM": "特徵長度 L（m）",
@@ -7532,7 +7532,7 @@
   "damkohler-number": {
     "name": "Damköhler 數與 CSTR 轉化率",
     "description": "由一級反應速率常數、反應器體積與流量計算 Damköhler 數與連續攪拌釜轉化率。",
-    "hint": "Da = k·V/Q，X = Da/(1 + Da)；假設等溫、恆容、一級反應 CSTR；速率常數爲 0 時轉化率爲 0。",
+    "hint": "Da = k·V/Q，X = Da/(1 + Da)；假設等溫、恆容、一級反應 CSTR；速率常數為 0 時轉化率為 0。",
     "fields": {
       "rateConstant": "速率常數 k（h⁻¹）",
       "reactorVolumeL": "反應器體積 V（L）",
@@ -7546,7 +7546,7 @@
   "sensible-heat": {
     "name": "顯熱負荷計算",
     "description": "由質量流量、比熱容與溫升計算加熱或冷卻的顯熱負荷。",
-    "hint": "Q = ṁ·c_p·ΔT，結果給出 kW 與 kJ/h；ΔT 爲負表示放熱（負負荷），兩股流量的單位需與比熱容一致。",
+    "hint": "Q = ṁ·c_p·ΔT，結果給出 kW 與 kJ/h；ΔT 為負表示放熱（負負荷），兩股流量的單位需與比熱容一致。",
     "fields": {
       "massFlowKgPerH": "質量流量 ṁ（kg/h）",
       "specificHeatKjKgK": "比熱容 c_p（kJ/(kg·K)）",
@@ -7560,7 +7560,7 @@
   "pk-vss": {
     "name": "穩態分布容積 Vss",
     "description": "由清除率與平均滯留時間計算穩態分布容積。",
-    "hint": "V_ss = CL·MRT；要求清除率與 MRT 均爲正，MRT 可由消除半衰期按一室模型 1/k 估算。",
+    "hint": "V_ss = CL·MRT；要求清除率與 MRT 均為正，MRT 可由消除半衰期按一室模型 1/k 估算。",
     "fields": {
       "clearanceLPerH": "清除率 CL（L/h）",
       "mrtH": "平均滯留時間 MRT（h）"
@@ -7587,7 +7587,7 @@
   "pk-relative-bioavailability": {
     "name": "相對生物利用度",
     "description": "由受試與參比制劑的 AUC 與劑量計算劑量校正的相對生物利用度。",
-    "hint": "F_rel = (AUC_test·Dose_ref)/(AUC_ref·Dose_test) × 100%；用於不同制劑或給藥途徑之間的比較，四個輸入均須爲正。",
+    "hint": "F_rel = (AUC_test·Dose_ref)/(AUC_ref·Dose_test) × 100%；用於不同制劑或給藥途徑之間的比較，四個輸入均須為正。",
     "fields": {
       "aucTest": "受試制劑 AUC",
       "doseTest": "受試制劑劑量",
@@ -7601,7 +7601,7 @@
   "thermal-wavelength": {
     "name": "熱德布羅意波長",
     "description": "由溫度與粒子質量計算熱德布羅意波長。",
-    "hint": "λ = h/√(2π·m·k_B·T)，k_B = 1.380649×10⁻²³ J/K；預設粒子爲電子（9.1093837×10⁻³¹ kg），300 K 時約 4.30 nm。",
+    "hint": "λ = h/√(2π·m·k_B·T)，k_B = 1.380649×10⁻²³ J/K；預設粒子為電子（9.1093837×10⁻³¹ kg），300 K 時約 4.30 nm。",
     "fields": {
       "tempK": "溫度 T（K）",
       "massKg": "粒子質量 m（kg）"
@@ -7614,7 +7614,7 @@
   "tunneling-transmission": {
     "name": "矩形勢壘隧穿機率",
     "description": "由勢壘高度、粒子能量、勢壘寬度與質量計算 WKB 近似下的透射機率。",
-    "hint": "T ≈ exp(−2κL)，κ = √(2m(V − E))/ħ；要求 0 ≤ E < V，寬度與質量爲正，E ≥ V 時該近似不適用並報錯。",
+    "hint": "T ≈ exp(−2κL)，κ = √(2m(V − E))/ħ；要求 0 ≤ E < V，寬度與質量為正，E ≥ V 時該近似不適用並報錯。",
     "fields": {
       "barrierEv": "勢壘高度 V（eV）",
       "energyEv": "粒子能量 E（eV）",
@@ -7640,7 +7640,7 @@
   "seismic-reflection": {
     "name": "法向入射反射與透射系數",
     "description": "由上下兩層的縱波速度與密度計算波阻抗、法向入射振幅反射系數與透射系數。",
-    "hint": "波阻抗 Z = ρ·v（ρ 取 g/cm³、v 取 km/s 時單位爲 MRayl）；法向入射振幅反射系數 R = (Z₂ − Z₁)/(Z₂ + Z₁)，透射系數 T = 2Z₂/(Z₁ + Z₂)。下層波阻抗高於上層時 R 爲正。",
+    "hint": "波阻抗 Z = ρ·v（ρ 取 g/cm³、v 取 km/s 時單位為 MRayl）；法向入射振幅反射系數 R = (Z₂ − Z₁)/(Z₂ + Z₁)，透射系數 T = 2Z₂/(Z₁ + Z₂)。下層波阻抗高於上層時 R 為正。",
     "fields": {
       "vp1": "上層縱波速度 v_P1（m/s）",
       "rho1": "上層密度 ρ₁（g/cm³）",
@@ -7669,8 +7669,8 @@
   },
   "mohr-coulomb-strength": {
     "name": "莫耳-庫侖抗剪強度",
-    "description": "由黏聚力、法向應力與內摩擦角計算土體或巖體的抗剪強度。",
-    "hint": "莫耳-庫侖準則 τ_f = c + σ_n·tanφ；黏聚力與法向應力不能爲負，內摩擦角須在 0° 至 90° 之間（不含 90°）。",
+    "description": "由黏聚力、法向應力與內摩擦角計算土體或岩體的抗剪強度。",
+    "hint": "莫耳-庫侖準則 τ_f = c + σ_n·tanφ；黏聚力與法向應力不能為負，內摩擦角須在 0° 至 90° 之間（不含 90°）。",
     "fields": {
       "cohesionKpa": "黏聚力 c（kPa）",
       "normalStressKpa": "法向有效應力 σ_n（kPa）",
@@ -7707,8 +7707,8 @@
   },
   "geothermal-flux": {
     "name": "地熱傳導熱流",
-    "description": "由巖石熱導率與地溫梯度計算一維穩態傳導熱流。",
-    "hint": "傅裏葉定律 q = k·(dT/dz)，地溫梯度由 °C/km 換算爲 K/m；結果同時給出 mW/m² 與 W/m²。",
+    "description": "由岩石熱導率與地溫梯度計算一維穩態傳導熱流。",
+    "hint": "傅裏葉定律 q = k·(dT/dz)，地溫梯度由 °C/km 換算為 K/m；結果同時給出 mW/m² 與 W/m²。",
     "fields": {
       "conductivityWmK": "熱導率 k（W/(m·K)）",
       "gradientCPerKm": "地溫梯度（°C/km）"
@@ -7721,7 +7721,7 @@
   "isotope-delta": {
     "name": "穩定同位素 δ 值",
     "description": "由樣品與標準的同位素比值計算 δ 值（‰）與分餾因子。",
-    "hint": "δ = (R_sample/R_standard − 1)×1000‰，分餾因子 α = R_sample/R_standard；兩個比值須爲正數，樣品與標準應使用同一同位素對。",
+    "hint": "δ = (R_sample/R_standard − 1)×1000‰，分餾因子 α = R_sample/R_standard；兩個比值須為正數，樣品與標準應使用同一同位素對。",
     "fields": {
       "sampleRatio": "樣品同位素比值 R_sample",
       "standardRatio": "標準同位素比值 R_standard"
@@ -7779,7 +7779,7 @@
   "aerodynamic-lift": {
     "name": "機翼升力",
     "description": "由空氣密度、飛行速度、機翼面積與升力系數計算升力。",
-    "hint": "升力 L = ½·ρ·v²·S·C_L；升力系數可爲負表示向下（如負迎角），密度與機翼面積須爲正。",
+    "hint": "升力 L = ½·ρ·v²·S·C_L；升力系數可為負表示向下（如負迎角），密度與機翼面積須為正。",
     "fields": {
       "densityKgM3": "空氣密度 ρ（kg/m³）",
       "speedMs": "飛行速度 v（m/s）",
@@ -7794,7 +7794,7 @@
   "stall-speed": {
     "name": "平飛失速速度",
     "description": "由質量、空氣密度、機翼面積與最大升力系數計算平飛失速速度。",
-    "hint": "v = √(2·m·g₀/(ρ·S·C_Lmax))，g₀ = 9.80665 m/s²；最大升力系數須爲正，結果換算爲 km/h 時乘 3.6。",
+    "hint": "v = √(2·m·g₀/(ρ·S·C_Lmax))，g₀ = 9.80665 m/s²；最大升力系數須為正，結果換算為 km/h 時乘 3.6。",
     "fields": {
       "massKg": "質量 m（kg）",
       "densityKgM3": "空氣密度 ρ（kg/m³）",
@@ -7809,7 +7809,7 @@
   "rocket-mass-flow": {
     "name": "火箭推進劑質量流率",
     "description": "由推力與比衝計算推進劑質量流率。",
-    "hint": "ṁ = F/(I_sp·g₀)，g₀ = 9.80665 m/s²；推力由 kN 換算爲 N，比衝單位爲秒。",
+    "hint": "ṁ = F/(I_sp·g₀)，g₀ = 9.80665 m/s²；推力由 kN 換算為 N，比衝單位為秒。",
     "fields": {
       "thrustKn": "推力 F（kN）",
       "ispS": "比衝 I_sp（s）"
@@ -7822,7 +7822,7 @@
   "shear-stress": {
     "name": "平均剪應力",
     "description": "由剪力與受剪面積計算平均剪應力。",
-    "hint": "τ = F/A；剪力由 kN 換算爲 N、面積由 mm² 換算爲 m²，結果以 MPa 表示（1 kN/mm² = 1000 MPa）。",
+    "hint": "τ = F/A；剪力由 kN 換算為 N、面積由 mm² 換算為 m²，結果以 MPa 表示（1 kN/mm² = 1000 MPa）。",
     "fields": {
       "forceKn": "剪力 F（kN）",
       "areaMm2": "受剪面積 A（mm²）"
@@ -7834,7 +7834,7 @@
   "bending-stress": {
     "name": "矩形梁彎曲正應力",
     "description": "由彎矩與矩形截面寬度、高度計算最大彎曲正應力、抗彎截面模量與慣性矩。",
-    "hint": "矩形截面 I = b·h³/12，抗彎截面模量 W = b·h²/6，最大正應力 σ = M/W；彎矩由 N·m 換算爲 N·mm，預設截面 50×100 mm。",
+    "hint": "矩形截面 I = b·h³/12，抗彎截面模量 W = b·h²/6，最大正應力 σ = M/W；彎矩由 N·m 換算為 N·mm，預設截面 50×100 mm。",
     "fields": {
       "momentNm": "彎矩 M（N·m）",
       "widthMm": "截面寬度 b（mm）",
@@ -7849,7 +7849,7 @@
   "torsional-stress": {
     "name": "實心圓軸扭轉剪應力",
     "description": "由扭矩與軸徑計算圓軸表面最大扭轉剪應力與極慣性矩。",
-    "hint": "實心圓軸 J = π·d⁴/32，表面最大剪應力 τ = 16T/(π·d³)；扭矩由 N·m 換算爲 N·mm 後以 MPa 表示。",
+    "hint": "實心圓軸 J = π·d⁴/32，表面最大剪應力 τ = 16T/(π·d³)；扭矩由 N·m 換算為 N·mm 後以 MPa 表示。",
     "fields": {
       "torqueNm": "扭矩 T（N·m）",
       "diameterMm": "軸徑 d（mm）"
@@ -7862,7 +7862,7 @@
   "cantilever-tip": {
     "name": "懸臂梁自由端撓度",
     "description": "由端部集中力、梁長、彈性模量與慣性矩計算自由端撓度與等效剛度。",
-    "hint": "δ = F·L³/(3·E·I)，等效剛度 k = F/δ；E 由 GPa 換算爲 N/mm²，慣性矩以 mm⁴ 輸入，梁長以 mm 輸入。",
+    "hint": "δ = F·L³/(3·E·I)，等效剛度 k = F/δ；E 由 GPa 換算為 N/mm²，慣性矩以 mm⁴ 輸入，梁長以 mm 輸入。",
     "fields": {
       "forceN": "端部集中力 F（N）",
       "lengthMm": "梁長 L（mm）",
@@ -7877,7 +7877,7 @@
   "simply-supported-point": {
     "name": "簡支梁跨中集中力撓度",
     "description": "由跨中集中力、梁長、彈性模量與慣性矩計算簡支梁跨中撓度與等效剛度。",
-    "hint": "δ = F·L³/(48·E·I)，等效剛度 k = F/δ；E 由 GPa 換算爲 N/mm²，慣性矩與梁長分別以 mm⁴、mm 輸入。",
+    "hint": "δ = F·L³/(48·E·I)，等效剛度 k = F/δ；E 由 GPa 換算為 N/mm²，慣性矩與梁長分別以 mm⁴、mm 輸入。",
     "fields": {
       "forceN": "跨中集中力 F（N）",
       "lengthMm": "梁長 L（mm）",
@@ -7892,7 +7892,7 @@
   "thermal-constraint": {
     "name": "完全約束熱應力",
     "description": "由彈性模量、線膨脹系數與溫差計算完全約束下的熱應力與熱應變。",
-    "hint": "σ = E·α·ΔT，熱應變 ε = α·ΔT；正溫差得到拉應力，負溫差得到壓應力（負值）；E 由 GPa 換算爲 N/mm²。",
+    "hint": "σ = E·α·ΔT，熱應變 ε = α·ΔT；正溫差得到拉應力，負溫差得到壓應力（負值）；E 由 GPa 換算為 N/mm²。",
     "fields": {
       "youngModulusGpa": "彈性模量 E（GPa）",
       "alphaPerK": "線膨脹系數 α（1/K）",
@@ -7906,7 +7906,7 @@
   "gibbs-thomson": {
     "name": "吉布斯-湯姆孫熔點降低",
     "description": "由表面能、體相熔點、密度、熔化潛熱與顆粒半徑計算奈米顆粒的熔點降幅與熔點。",
-    "hint": "ΔT = 2·γ·T_m/(ρ·L·r)，L 由 J/g 換算爲 J/kg，r 由 nm 換算爲 m；熔點降幅不得達到或超過體相熔點，否則報錯。",
+    "hint": "ΔT = 2·γ·T_m/(ρ·L·r)，L 由 J/g 換算為 J/kg，r 由 nm 換算為 m；熔點降幅不得達到或超過體相熔點，否則報錯。",
     "fields": {
       "surfaceEnergyJm2": "表面能 γ（J/m²）",
       "meltingTempK": "體相熔點 T_m（K）",
@@ -7922,7 +7922,7 @@
   "vacancy-fraction": {
     "name": "平衡空位分數",
     "description": "由空位形成能與溫度計算晶體的平衡空位分數。",
-    "hint": "n_v/N = exp(−Q_v/(k_B·T))，k_B = 8.617333262×10⁻⁵ eV/K，前因子取 1；形成能與溫度須爲正。",
+    "hint": "n_v/N = exp(−Q_v/(k_B·T))，k_B = 8.617333262×10⁻⁵ eV/K，前因子取 1；形成能與溫度須為正。",
     "fields": {
       "formationEnergyEv": "空位形成能 Q_v（eV）",
       "tempK": "溫度 T（K）"
@@ -7976,7 +7976,7 @@
   "oligo-wallace-tm": {
     "name": "短引物 Wallace 熔點",
     "description": "由短寡核苷酸序列按 Wallace 規則估算熔點並給出長度與 GC 含量。",
-    "hint": "T_m ≈ 2·(A+T) + 4·(G+C) °C，適用於約 14 nt 以下的短引物；序列只接受 A、C、G、T（U 視爲 T）且不超過 200 nt。",
+    "hint": "T_m ≈ 2·(A+T) + 4·(G+C) °C，適用於約 14 nt 以下的短引物；序列只接受 A、C、G、T（U 視為 T）且不超過 200 nt。",
     "fields": {
       "sequence": "DNA 序列"
     },
@@ -8060,7 +8060,7 @@
   "pk-well-stirred": {
     "name": "肝良攪拌模型清除率",
     "description": "由肝血流量、血液遊離分數與內在清除率計算肝清除率、提取率與 L/h 結果。",
-    "hint": "CL_h = Q·f_u·CL_int/(Q + f_u·CL_int)，提取率 E = CL_h/Q；遊離分數須在 (0, 1] 之間，內在清除率可爲 0。",
+    "hint": "CL_h = Q·f_u·CL_int/(Q + f_u·CL_int)，提取率 E = CL_h/Q；遊離分數須在 (0, 1] 之間，內在清除率可為 0。",
     "fields": {
       "liverBloodFlowMlMin": "肝血流量 Q（mL/min）",
       "unboundFraction": "血液遊離分數 f_u",
@@ -8088,7 +8088,7 @@
   "quantum-fidelity": {
     "name": "單比特純態保真度",
     "description": "由兩個純態的極角計算保真度與極角差。",
-    "hint": "F = cos²(Δθ/2)（兩純態內積模平方），Δθ 爲兩態在 Bloch 球上的極角差；極角須在 0° 至 180° 之間。",
+    "hint": "F = cos²(Δθ/2)（兩純態內積模平方），Δθ 為兩態在 Bloch 球上的極角差；極角須在 0° 至 180° 之間。",
     "fields": {
       "polarAngleDeg": "態極角 θ₁（°）",
       "targetPolarAngleDeg": "目標態極角 θ₂（°）"
@@ -8101,7 +8101,7 @@
   "bell-chsh": {
     "name": "Bell–CHSH 關聯量",
     "description": "由四個測量方向角計算單態關聯值與 CHSH 組合量。",
-    "hint": "單態關聯 E(α,β) = −cos(α − β)；S = E(a,b) − E(a,b') + E(a',b) + E(a',b')。量子力學允許 S 的絕對值最大爲 2√2 約 2.828，超過 2 違反經典貝爾不等式。",
+    "hint": "單態關聯 E(α,β) = −cos(α − β)；S = E(a,b) − E(a,b') + E(a',b) + E(a',b')。量子力學允許 S 的絕對值最大為 2√2 約 2.828，超過 2 違反經典貝爾不等式。",
     "fields": {
       "aDeg": "Alice 方向 a（°）",
       "aPrimeDeg": "Alice 方向 a'（°）",
@@ -8159,7 +8159,7 @@
   "latent-heat": {
     "name": "相變潛熱負荷",
     "description": "由質量流量與潛熱計算相變所需熱負荷。",
-    "hint": "Q = ṁ·L，結果同時以 kW 與 kJ/h 表示；預設 2257 kJ/kg 爲 100°C 水的汽化潛熱。",
+    "hint": "Q = ṁ·L，結果同時以 kW 與 kJ/h 表示；預設 2257 kJ/kg 為 100°C 水的汽化潛熱。",
     "fields": {
       "massFlowKgH": "質量流量 ṁ（kg/h）",
       "latentHeatKjKg": "潛熱 L（kJ/kg）"
@@ -8172,7 +8172,7 @@
   "cheng-prusoff": {
     "name": "Cheng–Prusoff 抑制常數",
     "description": "由 IC50、底物濃度與米氏常數計算競爭性抑制的抑制常數 Ki。",
-    "hint": "K_i = IC50/(1 + [S]/K_m)，分母 1 + [S]/K_m 一並給出；IC50 與 K_m 須爲正，底物濃度可爲 0。",
+    "hint": "K_i = IC50/(1 + [S]/K_m)，分母 1 + [S]/K_m 一並給出；IC50 與 K_m 須為正，底物濃度可為 0。",
     "fields": {
       "ic50Um": "IC50（µM）",
       "substrateUm": "底物濃度 [S]（µM）",
@@ -8186,7 +8186,7 @@
   "purification-fold": {
     "name": "蛋白純化倍數",
     "description": "由純化前後的比活力計算純化倍數。",
-    "hint": "純化倍數 = 終比活力/初比活力，輸入單位保持一致（如 U/mg）；兩個比活力須爲正。",
+    "hint": "純化倍數 = 終比活力/初比活力，輸入單位保持一致（如 U/mg）；兩個比活力須為正。",
     "fields": {
       "specificActivityInitial": "初始比活力",
       "specificActivityFinal": "最終比活力"
@@ -8212,7 +8212,7 @@
   "qubit-entropy-radius": {
     "name": "布洛赫半徑求馮諾依曼熵",
     "description": "由布洛赫向量長度計算單比特混合態的馮諾依曼熵、激發態布居與純度。",
-    "hint": "本徵值 λ± = (1 ± r)/2，熵 S = −Σ λ·log₂λ（單位 bit）；r 取 0 時爲 1 bit 最大混合態，r 取 1 時爲純態 0 bit。",
+    "hint": "本徵值 λ± = (1 ± r)/2，熵 S = −Σ λ·log₂λ（單位 bit）；r 取 0 時為 1 bit 最大混合態，r 取 1 時為純態 0 bit。",
     "fields": {
       "blochRadius": "布洛赫向量長度 r"
     },
@@ -8225,7 +8225,7 @@
   "spin-thermal-polarization": {
     "name": "自旋熱平衡極化度",
     "description": "由能階間隔與溫度計算二能階體系的熱平衡極化度與布居比。",
-    "hint": "P = tanh(ΔE/(2·k_B·T))，布居比 n₂/n₁ = exp(−ΔE/(k_B·T))，k_B = 8.617333262×10⁻⁵ eV/K；ΔE 取 0 時極化度爲 0、布居比爲 1。",
+    "hint": "P = tanh(ΔE/(2·k_B·T))，布居比 n₂/n₁ = exp(−ΔE/(k_B·T))，k_B = 8.617333262×10⁻⁵ eV/K；ΔE 取 0 時極化度為 0、布居比為 1。",
     "fields": {
       "levelGapEv": "能階間隔 ΔE（eV）",
       "tempK": "溫度 T（K）"
@@ -8236,7 +8236,7 @@
     }
   },
   "detuned-rabi": {
-    "name": "失諧拉比振蕩最大機率",
+    "name": "失諧拉比振盪最大機率",
     "description": "由共振拉比頻率與失諧量計算有效拉比頻率與最大躍遷機率。",
     "hint": "有效拉比頻率 Ω_eff = √(Ω² + Δ²)，可達最大躍遷機率 P_max = Ω²/Ω_eff²（即 Ω²/(Ω² + Δ²)）；失諧越大可達機率越低。",
     "fields": {
@@ -8251,7 +8251,7 @@
   "qubit-t1": {
     "name": "量子比特 T1 能量弛豫",
     "description": "由能量弛豫時間 T1 與演化時間計算激發態剩餘布居與衰減率。",
-    "hint": "激發態布居 P₁(t) = exp(−t/T₁)，衰減率 Γ₁ = 1/T₁；t 爲 0 時布居爲 1。",
+    "hint": "激發態布居 P₁(t) = exp(−t/T₁)，衰減率 Γ₁ = 1/T₁；t 為 0 時布居為 1。",
     "fields": {
       "t1Us": "能量弛豫時間 T₁（µs）",
       "timeUs": "演化時間 t（µs）"
@@ -8264,7 +8264,7 @@
   "qubit-t2": {
     "name": "量子比特 T2 退相幹",
     "description": "由退相幹時間 T2 與演化時間計算剩餘相幹幅度與退相幹率。",
-    "hint": "橫向相幹幅度 C(t) = exp(−t/T₂)，退相幹率 Γ₂ = 1/T₂；t 爲 0 時相幹幅度爲 1。",
+    "hint": "橫向相幹幅度 C(t) = exp(−t/T₂)，退相幹率 Γ₂ = 1/T₂；t 為 0 時相幹幅度為 1。",
     "fields": {
       "t2Us": "退相幹時間 T₂（µs）",
       "timeUs": "演化時間 t（µs）"
@@ -8301,7 +8301,7 @@
   "electron-wavelength": {
     "name": "加速電壓下電子德布羅意波長",
     "description": "由加速電壓按非相對論近似計算電子德布羅意波長。",
-    "hint": "λ = h/√(2·m_e·e·V)，h 爲普朗克常數、m_e 爲電子質量、e 爲元電荷；電壓以 kV 輸入，10 kV 約 12.26 pm（未含相對論修正）。",
+    "hint": "λ = h/√(2·m_e·e·V)，h 為普朗克常數、m_e 為電子質量、e 為元電荷；電壓以 kV 輸入，10 kV 約 12.26 pm（未含相對論修正）。",
     "fields": {
       "accelerationVoltageKv": "加速電壓 V（kV）"
     },
@@ -8313,7 +8313,7 @@
   "absorbance-transmission": {
     "name": "吸光度與透光率換算",
     "description": "由吸光度計算透光率與透光百分率。",
-    "hint": "A = −lg T，因此 T = 10^(−A)，透光百分率 = T×100%；吸光度不能爲負，A = 1 對應 T = 0.1（10%）。",
+    "hint": "A = −lg T，因此 T = 10^(−A)，透光百分率 = T×100%；吸光度不能為負，A = 1 對應 T = 0.1（10%）。",
     "fields": {
       "absorbance": "吸光度 A"
     },
@@ -8325,7 +8325,7 @@
   "absorbance-concentration": {
     "name": "由吸光度反算濃度",
     "description": "由莫耳吸光系數、光程與吸光度按比爾-朗伯定律反算溶液濃度。",
-    "hint": "c = A/(ε·l)，ε 單位爲 L/(mol·cm)、l 單位爲 cm、c 得到 mol/L；結果同時給出 µM。",
+    "hint": "c = A/(ε·l)，ε 單位為 L/(mol·cm)、l 單位為 cm、c 得到 mol/L；結果同時給出 µM。",
     "fields": {
       "molarAbsorptivity": "莫耳吸光系數 ε（L/(mol·cm)）",
       "pathCm": "光程 l（cm）",
@@ -8339,7 +8339,7 @@
   "enzyme-turnover": {
     "name": "酶轉換數 kcat",
     "description": "由最大反應速率與總酶濃度計算酶轉換數。",
-    "hint": "k_cat = V_max/[E]_t，V_max 以 µmol/min 輸入、[E]_t 以 µmol 輸入時需乘 60 換算爲每秒；結果單位爲 s⁻¹。",
+    "hint": "k_cat = V_max/[E]_t，V_max 以 µmol/min 輸入、[E]_t 以 µmol 輸入時需乘 60 換算為每秒；結果單位為 s⁻¹。",
     "fields": {
       "vmaxUmolMin": "最大反應速率 V_max（µmol/min）",
       "enzymeUmol": "總酶量 [E]_t（µmol）"
@@ -8351,7 +8351,7 @@
   "catalytic-efficiency": {
     "name": "酶催化效率 kcat/Km",
     "description": "由轉換數與米氏常數計算酶的催化效率。",
-    "hint": "k_cat/K_m 以 mM⁻¹·s⁻¹ 與 M⁻¹·s⁻¹ 同時給出（1 mM⁻¹·s⁻¹ = 1000 M⁻¹·s⁻¹）；k_cat 與 K_m 須爲正。",
+    "hint": "k_cat/K_m 以 mM⁻¹·s⁻¹ 與 M⁻¹·s⁻¹ 同時給出（1 mM⁻¹·s⁻¹ = 1000 M⁻¹·s⁻¹）；k_cat 與 K_m 須為正。",
     "fields": {
       "kcatS": "轉換數 k_cat（s⁻¹）",
       "kmMm": "米氏常數 K_m（mM）"
@@ -8364,7 +8364,7 @@
   "competitive-inhibition": {
     "name": "競爭性抑制相對活性與抑制率",
     "description": "由米氏常數、底物濃度、抑制劑濃度與抑制常數計算 α、相對活性與抑制百分率。",
-    "hint": "α = 1 + [I]/K_i，相對活性 v_i/v₀ = (K_m + [S])/(K_m·α + [S])，抑制率 = 1 − v_i/v₀；底物與抑制劑濃度不能爲負，K_m 與 K_i 須爲正。",
+    "hint": "α = 1 + [I]/K_i，相對活性 v_i/v₀ = (K_m + [S])/(K_m·α + [S])，抑制率 = 1 − v_i/v₀；底物與抑制劑濃度不能為負，K_m 與 K_i 須為正。",
     "fields": {
       "kmUm": "米氏常數 K_m（µM）",
       "substrateUm": "底物濃度 [S]（µM）",
@@ -8394,7 +8394,7 @@
   "enzyme-specific-activity": {
     "name": "酶比活力",
     "description": "由酶活力單位數與蛋白質量計算比活力。",
-    "hint": "比活力 = 酶活力（U）/ 蛋白質量（mg）；蛋白質量須爲正，活力不能爲負。",
+    "hint": "比活力 = 酶活力（U）/ 蛋白質量（mg）；蛋白質量須為正，活力不能為負。",
     "fields": {
       "activityU": "酶活力（U）",
       "proteinMg": "蛋白質量（mg）"
@@ -8420,7 +8420,7 @@
   "molarity-mass": {
     "name": "莫耳濃度法配制質量",
     "description": "由目標莫耳濃度、體積與莫耳質量計算需要稱取的質量。",
-    "hint": "m = c·V·M，體積以 mL 輸入並換算爲 L；結果同時給出 g 與 mg。",
+    "hint": "m = c·V·M，體積以 mL 輸入並換算為 L；結果同時給出 g 與 mg。",
     "fields": {
       "concentrationM": "目標濃度 c（mol/L）",
       "volumeMl": "體積 V（mL）",
@@ -8434,7 +8434,7 @@
   "counterflow-effectiveness": {
     "name": "逆流換熱器有效度",
     "description": "由傳熱單元數與熱容量比計算逆流換熱器有效度。",
-    "hint": "ε = [1 − exp(−NTU(1 − Cr))]/[1 − Cr·exp(−NTU(1 − Cr))]，Cr 取 1 時用極限式 ε = NTU/(1 + NTU)；Cr 須在 0 到 1 之間，NTU 須爲正。",
+    "hint": "ε = [1 − exp(−NTU(1 − Cr))]/[1 − Cr·exp(−NTU(1 − Cr))]，Cr 取 1 時用極限式 ε = NTU/(1 + NTU)；Cr 須在 0 到 1 之間，NTU 須為正。",
     "fields": {
       "ntu": "傳熱單元數 NTU",
       "capacityRatio": "熱容量比 Cr"
@@ -8447,7 +8447,7 @@
   "laminar-pipe-loss": {
     "name": "圓管層流壓降（泊肅葉）",
     "description": "由動力黏度、管長、體積流量與管徑計算圓管層流的摩擦壓降。",
-    "hint": "ΔP = 128·μ·L·Q/(π·d⁴)，適用於充分發展的不可壓縮層流（雷諾數較低時）；管徑以 mm 輸入，黏度單位爲 Pa·s，流量單位爲 m³/s。",
+    "hint": "ΔP = 128·μ·L·Q/(π·d⁴)，適用於充分發展的不可壓縮層流（雷諾數較低時）；管徑以 mm 輸入，黏度單位為 Pa·s，流量單位為 m³/s。",
     "fields": {
       "viscosityPaS": "動力黏度 μ（Pa·s）",
       "lengthM": "管長 L（m）",
@@ -8462,7 +8462,7 @@
   "mass-fraction-mixing": {
     "name": "兩股物流混合質量分數",
     "description": "由兩股物流的質量流量與質量分數計算混合後的總流量與質量分數。",
-    "hint": "w = (ṁ₁·w₁ + ṁ₂·w₂)/(ṁ₁ + ṁ₂)；流量不能爲負，兩股流量之和須爲正，質量分數須在 0 到 1 之間。",
+    "hint": "w = (ṁ₁·w₁ + ṁ₂·w₂)/(ṁ₁ + ṁ₂)；流量不能為負，兩股流量之和須為正，質量分數須在 0 到 1 之間。",
     "fields": {
       "massFlow1KgH": "物流 1 質量流量 ṁ₁（kg/h）",
       "fraction1": "物流 1 質量分數 w₁",
@@ -8478,7 +8478,7 @@
   "raoult-dew-pressure": {
     "name": "理想二元溶液露點壓力",
     "description": "由氣相組成與兩組分飽和蒸氣壓計算露點壓力與平衡液相組成。",
-    "hint": "P = 1/(y₁/P₁ˢᵃᵗ + y₂/P₂ˢᵃᵗ)，x₁ = y₁·P/P₁ˢᵃᵗ；y₁ 須在 0 到 1 之間，兩個飽和蒸氣壓須爲正。",
+    "hint": "P = 1/(y₁/P₁ˢᵃᵗ + y₂/P₂ˢᵃᵗ)，x₁ = y₁·P/P₁ˢᵃᵗ；y₁ 須在 0 到 1 之間，兩個飽和蒸氣壓須為正。",
     "fields": {
       "vaporFrac1": "氣相中組分 1 莫耳分數 y₁",
       "psat1Kpa": "組分 1 飽和蒸氣壓 P₁ˢᵃᵗ（kPa）",
@@ -8492,7 +8492,7 @@
   "antoine-water": {
     "name": "水的安托萬飽和蒸氣壓",
     "description": "由溫度用安托萬方程計算水的飽和蒸氣壓（mmHg 與 kPa）。",
-    "hint": "log₁₀(P/mmHg) = 8.07131 − 1730.63/(233.426 + T)，常數爲水在 1 到 100 °C 的擬合值，高溫外推誤差增大；溫度輸入範圍 −50 到 300 °C。",
+    "hint": "log₁₀(P/mmHg) = 8.07131 − 1730.63/(233.426 + T)，常數為水在 1 到 100 °C 的擬合值，高溫外推誤差增大；溫度輸入範圍 −50 到 300 °C。",
     "fields": {
       "tempC": "溫度 T（°C）"
     },
@@ -8504,7 +8504,7 @@
   "relative-volatility-y": {
     "name": "恆相對揮發度平衡氣相組成",
     "description": "由相對揮發度與液相組成計算平衡氣相組成。",
-    "hint": "y = α·x/(1 + (α − 1)·x)；相對揮發度須爲正，液相莫耳分數 x 須在 0 到 1 之間。",
+    "hint": "y = α·x/(1 + (α − 1)·x)；相對揮發度須為正，液相莫耳分數 x 須在 0 到 1 之間。",
     "fields": {
       "relativeVolatility": "相對揮發度 α",
       "liquidFracX": "液相組分莫耳分數 x"
@@ -8517,7 +8517,7 @@
   "growth-logistic": {
     "name": "邏輯斯諦生長曲線",
     "description": "由初始數量、環境容量、比增長速率與時間計算邏輯斯諦增長後的種羣數量及容量佔比。",
-    "hint": "N(t) = K/[1 + ((K − N₀)/N₀)·e^(−r·t)]；初始數量、容量與比增長速率須爲正，容量須大於初始數量，時間爲 0 時結果等於初始數量。",
+    "hint": "N(t) = K/[1 + ((K − N₀)/N₀)·e^(−r·t)]；初始數量、容量與比增長速率須為正，容量須大於初始數量，時間為 0 時結果等於初始數量。",
     "fields": {
       "initialPopulation": "初始數量 N₀",
       "carryingCapacity": "環境容量 K",
@@ -8532,7 +8532,7 @@
   "dilution-factor": {
     "name": "逐級稀釋總倍數",
     "description": "由每級稀釋倍數與級數計算總稀釋倍數與常用對數。",
-    "hint": "總倍數 = 每級倍數^級數；每級稀釋倍數須大於 1，級數須爲 0 到 15 的整數（級數 0 時總倍數爲 1）。",
+    "hint": "總倍數 = 每級倍數^級數；每級稀釋倍數須大於 1，級數須為 0 到 15 的整數（級數 0 時總倍數為 1）。",
     "fields": {
       "dilutionPerStep": "每級稀釋倍數",
       "steps": "稀釋級數"
@@ -8545,7 +8545,7 @@
   "od-biomass": {
     "name": "OD600 換算生物量",
     "description": "由 600 nm 吸光度與換算系數計算細胞幹重濃度。",
-    "hint": "DCW = OD600 × 系數；系數取決於菌種與儀器（大腸杆菌常取約 0.35 g/(L·OD)），OD600 不能爲負，系數須爲正。",
+    "hint": "DCW = OD600 × 系數；系數取決於菌種與儀器（大腸杆菌常取約 0.35 g/(L·OD)），OD600 不能為負，系數須為正。",
     "fields": {
       "od600": "OD600",
       "factorGPerLPerOd": "換算系數（g/(L·OD)）"
@@ -8558,7 +8558,7 @@
   "survival-fraction": {
     "name": "熱滅活存活分數",
     "description": "由 D 值與處理時間計算存活分數、存活百分率與對數下降值。",
-    "hint": "S = 10^(−t/D)，對數下降 = t/D；D 值須爲正，時間不能爲負，時間等於 D 時存活分數爲 0.1（1 個對數下降）。",
+    "hint": "S = 10^(−t/D)，對數下降 = t/D；D 值須為正，時間不能為負，時間等於 D 時存活分數為 0.1（1 個對數下降）。",
     "fields": {
       "dValueMin": "D 值（min）",
       "timeMin": "處理時間 t（min）"
@@ -8572,7 +8572,7 @@
   "decimal-reduction-time": {
     "name": "D 值（十進制減少時間）",
     "description": "由處理時間與處理前後的菌數計算 D 值與對數下降值。",
-    "hint": "D = t/(lg N₀ − lg N)；初始菌數須大於終菌數且均爲正、處理時間須爲正；結果表示菌數下降 10 倍所需時間。",
+    "hint": "D = t/(lg N₀ − lg N)；初始菌數須大於終菌數且均為正、處理時間須為正；結果表示菌數下降 10 倍所需時間。",
     "fields": {
       "timeMin": "處理時間 t（min）",
       "initialCount": "初始菌數 N₀",
@@ -8586,7 +8586,7 @@
   "thermal-z-correction": {
     "name": "D 值溫度修正（z 值）",
     "description": "由參考溫度下的 D 值、參考溫度、目標溫度與 z 值計算目標溫度下的 D 值。",
-    "hint": "D_T = D_ref·10^((T_ref − T)/z)，修正系數同樣輸出；D_ref 與 z 須爲正，溫度以 °C 輸入但差值即可；指數過大時會報數值過大。",
+    "hint": "D_T = D_ref·10^((T_ref − T)/z)，修正系數同樣輸出；D_ref 與 z 須為正，溫度以 °C 輸入但差值即可；指數過大時會報數值過大。",
     "fields": {
       "dRefMin": "參考溫度下的 D_ref（min）",
       "tRefC": "參考溫度 T_ref（°C）",
@@ -8601,7 +8601,7 @@
   "monod-substrate": {
     "name": "Monod 方程反解底物濃度",
     "description": "由目標比增長速率、最大比增長速率與半飽和常數計算所需底物濃度。",
-    "hint": "S = K_s·μ/(μ_max − μ)；μ 不能爲負且須小於 μ_max（等於 μ_max 時無有限底物濃度），K_s 與 μ_max 須爲正。",
+    "hint": "S = K_s·μ/(μ_max − μ)；μ 不能為負且須小於 μ_max（等於 μ_max 時無有限底物濃度），K_s 與 μ_max 須為正。",
     "fields": {
       "growthRatePerH": "比增長速率 μ（1/h）",
       "muMaxPerH": "最大比增長速率 μ_max（1/h）",
@@ -8627,7 +8627,7 @@
   "cell-productivity": {
     "name": "細胞體積生產率",
     "description": "由培養起止生物量濃度與時間計算體積生產率。",
-    "hint": "P = (X_f − X₀)/t；時間須爲正，終濃度不能小於初濃度（不能爲負增長），初濃度不能爲負。",
+    "hint": "P = (X_f − X₀)/t；時間須為正，終濃度不能小於初濃度（不能為負增長），初濃度不能為負。",
     "fields": {
       "initialBiomassGPerL": "初始生物量 X₀（g/L）",
       "finalBiomassGPerL": "終止生物量 X_f（g/L）",
@@ -8640,7 +8640,7 @@
   "biomass-yield": {
     "name": "生物量產率系數",
     "description": "由生成的生物量與消耗的底物量計算生物量產率系數 Yx/s。",
-    "hint": "Y = ΔX/ΔS，結果同時給出百分數；底物消耗量須爲正，生物量不能爲負。",
+    "hint": "Y = ΔX/ΔS，結果同時給出百分數；底物消耗量須為正，生物量不能為負。",
     "fields": {
       "biomassGPerL": "生成生物量 ΔX（g/L）",
       "substrateGPerL": "消耗底物 ΔS（g/L）"
@@ -8665,7 +8665,7 @@
   "stress-intensity": {
     "name": "I 型應力強度因子",
     "description": "由幾何因子、遠場應力與裂紋尺寸計算 I 型應力強度因子。",
-    "hint": "K_I = Y·σ·√(π·a)，a 爲裂紋尺寸（m，按所選幾何因子約定，如中心裂紋取半長、邊裂紋取全長）；Y 與 a 須爲正，σ 不能爲負。",
+    "hint": "K_I = Y·σ·√(π·a)，a 為裂紋尺寸（m，按所選幾何因子約定，如中心裂紋取半長、邊裂紋取全長）；Y 與 a 須為正，σ 不能為負。",
     "fields": {
       "geometryFactor": "幾何因子 Y",
       "stressMpa": "遠場拉應力 σ（MPa）",
@@ -8678,7 +8678,7 @@
   "linear-microstrain": {
     "name": "線應變與微應變",
     "description": "由長度變化量與原長計算線應變與微應變。",
-    "hint": "ε = ΔL/L，微應變 = ε×10⁶；原長須爲正，長度變化可爲負（壓縮）。",
+    "hint": "ε = ΔL/L，微應變 = ε×10⁶；原長須為正，長度變化可為負（壓縮）。",
     "fields": {
       "changeMm": "長度變化 ΔL（mm）",
       "originalMm": "原長 L（mm）"
@@ -8691,7 +8691,7 @@
   "thermal-resistance-slab": {
     "name": "平板導熱熱阻",
     "description": "由厚度、熱導率與面積計算平板一維導熱熱阻與熱導。",
-    "hint": "R = L/(k·A)，熱導 G = 1/R；厚度由 mm 換算爲 m，熱導率單位爲 W/(m·K)，面積單位爲 m²。",
+    "hint": "R = L/(k·A)，熱導 G = 1/R；厚度由 mm 換算為 m，熱導率單位為 W/(m·K)，面積單位為 m²。",
     "fields": {
       "thicknessMm": "厚度 L（mm）",
       "conductivityWmK": "熱導率 k（W/(m·K)）",
@@ -8705,7 +8705,7 @@
   "modular-power": {
     "name": "模冪運算 a^b mod m",
     "description": "用平方-乘快速冪計算大整數模冪 a^b mod m。",
-    "hint": "輸入須爲安全整數（絕對值不超過 2⁵³ − 1），指數 b 不能爲負，模數 m 須爲正；內部用 BigInt 計算並輸出結果與模數二進制位數。",
+    "hint": "輸入須為安全整數（絕對值不超過 2⁵³ − 1），指數 b 不能為負，模數 m 須為正；內部用 BigInt 計算並輸出結果與模數二進制位數。",
     "fields": {
       "base": "底數 a",
       "exponent": "指數 b",
@@ -8719,14 +8719,14 @@
   "extended-euclid": {
     "name": "擴展歐幾裏得與模逆",
     "description": "由兩個正整數計算最大公約數、貝祖系數及 a 模 b 的乘法逆元。",
-    "hint": "求整數 x、y 使 a·x + b·y = gcd(a,b)；當 gcd 爲 1 時 inverseMod 爲 x 模 b 的最小非負代表，否則輸出 0 表示不存在模逆。",
+    "hint": "求整數 x、y 使 a·x + b·y = gcd(a,b)；當 gcd 為 1 時 inverseMod 為 x 模 b 的最小非負代表，否則輸出 0 表示不存在模逆。",
     "fields": {
       "a": "整數 a",
       "b": "整數 b"
     },
     "outputs": {
       "gcd": "最大公約數 gcd(a,b)",
-      "inverseMod": "a 模 b 的逆元（不存在爲 0）",
+      "inverseMod": "a 模 b 的逆元（不存在為 0）",
       "bezoutX": "貝祖系數 x",
       "bezoutY": "貝祖系數 y"
     }
@@ -8747,7 +8747,7 @@
   "vigenere-cipher": {
     "name": "維吉尼亞密碼",
     "description": "用關鍵字循環移位加解密英文字母，非字母字元不消耗密鑰位置。",
-    "hint": "關鍵字僅允許英文字母，按 A = 0 轉換爲位移序列循環使用；大小寫保留，空格與標點原樣輸出且不推進關鍵字。",
+    "hint": "關鍵字僅允許英文字母，按 A = 0 轉換為位移序列循環使用；大小寫保留，空格與標點原樣輸出且不推進關鍵字。",
     "fields": {
       "text": "明文",
       "keyword": "關鍵字（僅字母）"
@@ -8760,7 +8760,7 @@
   "affine-cipher": {
     "name": "仿射密碼",
     "description": "用 y = (a·x + b) mod 26 對英文字母加密，並給出解密所需的模逆系數。",
-    "hint": "乘數 a 須爲 1 至 25 且與 26 互素（1、3、5、7、9、11、15、17、19、21、23、25），否則無法唯一還原；位移 b 自動按 26 取模。",
+    "hint": "乘數 a 須為 1 至 25 且與 26 互素（1、3、5、7、9、11、15、17、19、21、23、25），否則無法唯一還原；位移 b 自動按 26 取模。",
     "fields": {
       "text": "明文",
       "multiplierA": "乘數 a",
@@ -8773,7 +8773,7 @@
   },
   "atbash-cipher": {
     "name": "Atbash 字母鏡像",
-    "description": "把每個英文字母替換爲字母表中鏡像位置的字母（A 對 Z、B 對 Y），非字母不變。",
+    "description": "把每個英文字母替換為字母表中鏡像位置的字母（A 對 Z、B 對 Y），非字母不變。",
     "hint": "Atbash 是自反的：對密文再做一次鏡像即可還原明文；大寫與小寫分別保留。",
     "fields": {
       "text": "明文"
@@ -8798,7 +8798,7 @@
   "index-coincidence": {
     "name": "字母重合指數",
     "description": "統計文字中英文字母的重合指數，用於判斷單表代換或估計維吉尼亞密鑰長度。",
-    "hint": "IC = Σ c(c−1)/(n(n−1))，c 爲各字母出現次數、n 爲字母總數；隨機文字通常低於 0.038，單表代換英文接近 0.066；至少需要 2 個字母。",
+    "hint": "IC = Σ c(c−1)/(n(n−1))，c 為各字母出現次數、n 為字母總數；隨機文字通常低於 0.038，單表代換英文接近 0.066；至少需要 2 個字母。",
     "fields": {
       "text": "文字"
     },
@@ -8824,7 +8824,7 @@
   "crc32-checksum": {
     "name": "CRC-32 數據校驗",
     "description": "計算文字 UTF-8 字節的 CRC-32（IEEE 802.3）校驗值。",
-    "hint": "使用反射多項式 0xEDB88320，初值與最終結果異或 0xFFFFFFFF；同時輸出 8 位小寫十六進制與十進制整數，字串 123456789 的標準值爲 cbf43926；空輸入會報錯。",
+    "hint": "使用反射多項式 0xEDB88320，初值與最終結果異或 0xFFFFFFFF；同時輸出 8 位小寫十六進制與十進制整數，字串 123456789 的標準值為 cbf43926；空輸入會報錯。",
     "fields": {
       "text": "文字"
     },
@@ -8836,7 +8836,7 @@
   "gf256-multiply": {
     "name": "AES 有限域乘法 GF(2⁸)",
     "description": "在 AES 使用的有限域 GF(2⁸) 中計算兩個字節的乘積。",
-    "hint": "既約多項式爲 x⁸ + x⁴ + x³ + x + 1（0x11B）；輸入須爲 0 至 255 的整數，輸出同樣爲字節（0x57 乘 0x83 得 0xC1）。",
+    "hint": "既約多項式為 x⁸ + x⁴ + x³ + x + 1（0x11B）；輸入須為 0 至 255 的整數，輸出同樣為字節（0x57 乘 0x83 得 0xC1）。",
     "fields": {
       "a": "操作數 a（0–255）",
       "b": "操作數 b（0–255）"
@@ -8849,7 +8849,7 @@
   "chinese-remainder": {
     "name": "中國剩餘定理求解",
     "description": "求同時滿足三個同餘式的唯一最小非負解。",
-    "hint": "x ≡ a₁ (mod m₁)、x ≡ a₂ (mod m₂)、x ≡ a₃ (mod m₃)；模數須不小 2 且兩兩互素，餘數須落在 0 到 m−1 之間；解位於 0 到 M−1，M 爲三模數之積且不超過 2⁵³−1。",
+    "hint": "x ≡ a₁ (mod m₁)、x ≡ a₂ (mod m₂)、x ≡ a₃ (mod m₃)；模數須不小 2 且兩兩互素，餘數須落在 0 到 m−1 之間；解位於 0 到 M−1，M 為三模數之積且不超過 2⁵³−1。",
     "fields": {
       "a1": "餘數 a₁",
       "m1": "模數 m₁",
@@ -8865,8 +8865,8 @@
   },
   "prime-check": {
     "name": "整數素性檢驗",
-    "description": "用試除法判定不超過 10¹² 的整數是否爲素數，並給出最小因子。",
-    "hint": "對 2、3 及 6k±1 試除到平方根；素數輸出 1 且最小因子爲自身，合數輸出 0 與最小素因子，0 和 1 視爲非素數且最小因子記 0。",
+    "description": "用試除法判定不超過 10¹² 的整數是否為素數，並給出最小因子。",
+    "hint": "對 2、3 及 6k±1 試除到平方根；素數輸出 1 且最小因子為自身，合數輸出 0 與最小素因子，0 和 1 視為非素數且最小因子記 0。",
     "fields": {
       "n": "整數 n（≤ 10¹²）"
     },
@@ -8878,7 +8878,7 @@
   "euler-totient": {
     "name": "歐拉 φ 函式",
     "description": "計算不超過 10¹² 的正整數的歐拉 φ 值（不大於 n 且與 n 互素的正整數個數）。",
-    "hint": "由試除分解 n = Π p^k，φ(n) = n·Π(1 − 1/p)；n = 1 時 φ = 1、不同素因子數爲 0。",
+    "hint": "由試除分解 n = Π p^k，φ(n) = n·Π(1 − 1/p)；n = 1 時 φ = 1、不同素因子數為 0。",
     "fields": {
       "n": "正整數 n（1 至 10¹²）"
     },
@@ -8917,7 +8917,7 @@
   "byte-entropy": {
     "name": "字節經驗熵",
     "description": "按 UTF-8 字節頻率計算文字的經驗香農熵（每字節比特數）。",
-    "hint": "H = −Σ p·log₂p，p 爲各字節在該文字字節序列中的佔比；結果介於 0 到 8 bits/byte 之間，分布越均勻數值越大。",
+    "hint": "H = −Σ p·log₂p，p 為各字節在該文字字節序列中的佔比；結果介於 0 到 8 bits/byte 之間，分布越均勻數值越大。",
     "fields": {
       "text": "文字"
     },
@@ -8930,7 +8930,7 @@
   "saturation-vapor-pressure": {
     "name": "飽和水汽壓",
     "description": "由氣溫用 Tetens 公式計算飽和水汽壓。",
-    "hint": "es = 0.6108·exp(17.27T/(T + 237.3)) kPa，T 爲攝氏溫度，適用範圍 −50 至 100°C；同時輸出百帕值（1 kPa = 10 hPa）。",
+    "hint": "es = 0.6108·exp(17.27T/(T + 237.3)) kPa，T 為攝氏溫度，適用範圍 −50 至 100°C；同時輸出百帕值（1 kPa = 10 hPa）。",
     "fields": {
       "tempC": "氣溫 T（°C）"
     },
@@ -8941,11 +8941,11 @@
   },
   "actual-vapor-pressure": {
     "name": "實際水汽壓與露點",
-    "description": "由氣溫與相對溼度計算實際水汽壓，並反推露點溫度。",
+    "description": "由氣溫與相對濕度計算實際水汽壓，並反推露點溫度。",
     "hint": "es = 0.6108·exp(17.27T/(T + 237.3))，ea = es·RH/100，露點 Td = 237.3·ln(ea/0.6108)/(17.27 − ln(ea/0.6108))；RH 須大於 0 且不超過 100，T 在 −50 至 100°C 之間。",
     "fields": {
       "tempC": "氣溫 T（°C）",
-      "relativeHumidityPercent": "相對溼度 RH（%）"
+      "relativeHumidityPercent": "相對濕度 RH（%）"
     },
     "outputs": {
       "esKpa": "飽和水汽壓 es（kPa）",
@@ -8967,7 +8967,7 @@
   "altitude-air-pressure": {
     "name": "海拔大氣壓估算",
     "description": "按國際標準大氣對流層模型由海拔高度估算氣壓。",
-    "hint": "P = 101.325·(1 − 2.25577×10⁻⁵·z)^5.25588 kPa，z 爲海拔（m），取 −500 至 20000；同時給出相對海平面氣壓的比值。",
+    "hint": "P = 101.325·(1 − 2.25577×10⁻⁵·z)^5.25588 kPa，z 為海拔（m），取 −500 至 20000；同時給出相對海平面氣壓的比值。",
     "fields": {
       "altitudeM": "海拔 z（m）"
     },
@@ -8979,7 +8979,7 @@
   "crop-evapotranspiration": {
     "name": "作物需水量 ETc",
     "description": "由參考作物蒸散量與作物系數計算作物蒸散量。",
-    "hint": "ETc = Kc·ETo；ETo 須非負、Kc 須爲正，結果單位爲 mm/d。",
+    "hint": "ETc = Kc·ETo；ETo 須非負、Kc 須為正，結果單位為 mm/d。",
     "fields": {
       "etoMm": "參考蒸散量 ETo（mm/d）",
       "kc": "作物系數 Kc"
@@ -8991,7 +8991,7 @@
   "net-irrigation": {
     "name": "根區淨灌水量",
     "description": "由作物蒸散量與有效降水計算淨灌溉需水量及降水貢獻佔比。",
-    "hint": "淨灌水 = max(0, ETc − Pe)，降水貢獻 = min(100, Pe/ETc×100)%；ETc 須爲正，Pe 須非負。",
+    "hint": "淨灌水 = max(0, ETc − Pe)，降水貢獻 = min(100, Pe/ETc×100)%；ETc 須為正，Pe 須非負。",
     "fields": {
       "etcMm": "作物蒸散量 ETc（mm）",
       "effectiveRainMm": "有效降水 Pe（mm）"
@@ -9017,7 +9017,7 @@
   "irrigation-volume": {
     "name": "灌溉用水體積",
     "description": "由灌溉面積與灌水深度計算總灌溉水量。",
-    "hint": "體積 = 面積（公頃）× 水深（mm）× 10，單位 m³（1 公頃 × 1 mm 恰爲 10 m³）；同時給出升數，面積與水深均須非負。",
+    "hint": "體積 = 面積（公頃）× 水深（mm）× 10，單位 m³（1 公頃 × 1 mm 恰為 10 m³）；同時給出升數，面積與水深均須非負。",
     "fields": {
       "areaHa": "灌溉面積（公頃）",
       "depthMm": "灌水深度（mm）"
@@ -9030,7 +9030,7 @@
   "soil-porosity": {
     "name": "土壤孔隙度",
     "description": "由土壤容重與顆粒密度計算總孔隙度。",
-    "hint": "孔隙度 = 1 − 容重/顆粒密度；容重與顆粒密度須爲正且容重須小於顆粒密度（典型顆粒密度約 2.65 g/cm³），同時輸出百分比。",
+    "hint": "孔隙度 = 1 − 容重/顆粒密度；容重與顆粒密度須為正且容重須小於顆粒密度（典型顆粒密度約 2.65 g/cm³），同時輸出百分比。",
     "fields": {
       "bulkDensity": "土壤容重（g/cm³）",
       "particleDensity": "顆粒密度（g/cm³）"
@@ -9056,7 +9056,7 @@
   "leaf-area-index": {
     "name": "葉面積指數與冠層截獲",
     "description": "由葉面積與地面面積計算葉面積指數，並估算冠層光截獲比例。",
-    "hint": "LAI = 葉面積/地面積；按 Beer–Lambert 定律取消光系數 0.5，截獲比例 = (1 − exp(−0.5·LAI))×100%；葉面積須非負，地面積須爲正。",
+    "hint": "LAI = 葉面積/地面積；按 Beer–Lambert 定律取消光系數 0.5，截獲比例 = (1 − exp(−0.5·LAI))×100%；葉面積須非負，地面積須為正。",
     "fields": {
       "leafAreaM2": "葉面積（m²）",
       "groundAreaM2": "地面面積（m²）"
@@ -9083,7 +9083,7 @@
   "periapsis-radius": {
     "name": "近拱點半徑與高度",
     "description": "由半長軸與偏心率計算近拱點地心距及相對地表高度（按地球半徑 6371 km）。",
-    "hint": "r_p = a(1 − e)，高度 = r_p − 6371 km；半長軸須爲正，偏心率須在 0 到 1 之間（不含 1）；高度爲負表示軌道穿越地表。",
+    "hint": "r_p = a(1 − e)，高度 = r_p − 6371 km；半長軸須為正，偏心率須在 0 到 1 之間（不含 1）；高度為負表示軌道穿越地表。",
     "fields": {
       "semiMajorAxisKm": "半長軸 a（km）",
       "eccentricity": "偏心率 e"
@@ -9096,7 +9096,7 @@
   "apoapsis-radius": {
     "name": "遠拱點半徑與高度",
     "description": "由半長軸與偏心率計算遠拱點地心距及相對地表高度（按地球半徑 6371 km）。",
-    "hint": "r_a = a(1 + e)，高度 = r_a − 6371 km；半長軸須爲正，偏心率須在 0 到 1 之間（不含 1）。",
+    "hint": "r_a = a(1 + e)，高度 = r_a − 6371 km；半長軸須為正，偏心率須在 0 到 1 之間（不含 1）。",
     "fields": {
       "semiMajorAxisKm": "半長軸 a（km）",
       "eccentricity": "偏心率 e"
@@ -9123,7 +9123,7 @@
   "speed-of-sound": {
     "name": "理想氣體聲速",
     "description": "由溫度、絕熱指數與莫耳質量計算理想氣體聲速。",
-    "hint": "c = √(γ·R·T/M)，R = 8.314462618 J/(mol·K)，T 爲熱力學溫度（K），M 爲莫耳質量（g/mol 換算爲 kg/mol）；溫度須高於絕對零度，γ 須不小於 1。",
+    "hint": "c = √(γ·R·T/M)，R = 8.314462618 J/(mol·K)，T 為熱力學溫度（K），M 為莫耳質量（g/mol 換算為 kg/mol）；溫度須高於絕對零度，γ 須不小於 1。",
     "fields": {
       "tempC": "溫度 T（°C）",
       "gamma": "絕熱指數 γ",
@@ -9153,7 +9153,7 @@
   "aerodynamic-drag": {
     "name": "氣動阻力",
     "description": "由空氣密度、速度、阻力系數與迎風面積計算動壓與阻力。",
-    "hint": "動壓 q = ½ρv²，阻力 D = q·C_D·A；所有輸入須非負，密度爲 0 時阻力爲 0。",
+    "hint": "動壓 q = ½ρv²，阻力 D = q·C_D·A；所有輸入須非負，密度為 0 時阻力為 0。",
     "fields": {
       "densityKgM3": "空氣密度 ρ（kg/m³）",
       "speedMs": "速度 v（m/s）",
@@ -9168,7 +9168,7 @@
   "ballistic-coefficient": {
     "name": "彈道系數與截面密度",
     "description": "由質量、阻力系數與截面積計算彈道系數與截面密度。",
-    "hint": "彈道系數 β = m/(C_D·A)（kg/m²），截面密度 = m/A（kg/m²）；質量、阻力系數與面積均須爲正。",
+    "hint": "彈道系數 β = m/(C_D·A)（kg/m²），截面密度 = m/A（kg/m²）；質量、阻力系數與面積均須為正。",
     "fields": {
       "massKg": "質量 m（kg）",
       "dragCoeff": "阻力系數 C_D",
@@ -9197,7 +9197,7 @@
   "growth-generations": {
     "name": "微生物世代數與倍增時間",
     "description": "由起始與終止菌數及培養時間計算繁殖世代數與代時。",
-    "hint": "n = log₂(N_t/N_0)，代時 g = t/n；起始菌數、終止菌數與時間均須爲正，且終止菌數須大於起始菌數。",
+    "hint": "n = log₂(N_t/N_0)，代時 g = t/n；起始菌數、終止菌數與時間均須為正，且終止菌數須大於起始菌數。",
     "fields": {
       "initialCount": "起始菌數 N₀",
       "finalCount": "終止菌數 N_t",
@@ -9211,7 +9211,7 @@
   "growth-specific-rate": {
     "name": "兩點比生長速率",
     "description": "由兩個時間點的菌數及時間間隔計算比生長速率與倍增時間。",
-    "hint": "μ = ln(N₂/N₁)/Δt，t_d = ln2/μ；兩個菌數與時間間隔須爲正，且後一時點菌數須大於前一時點。",
+    "hint": "μ = ln(N₂/N₁)/Δt，t_d = ln2/μ；兩個菌數與時間間隔須為正，且後一時點菌數須大於前一時點。",
     "fields": {
       "count1": "前一時點菌數 N₁",
       "count2": "後一時點菌數 N₂",
@@ -9225,7 +9225,7 @@
   "growth-exponential": {
     "name": "指數生物量預測",
     "description": "由初始數量、比生長速率與時間預測指數生長期的數量、增長倍數與世代數。",
-    "hint": "N(t) = N₀·exp(μt)，增長倍數 = exp(μt)，世代數 = μt/ln2；初始數量須爲正，μ 與時間須非負；數值超出可表示範圍時會提示數值過大。",
+    "hint": "N(t) = N₀·exp(μt)，增長倍數 = exp(μt)，世代數 = μt/ln2；初始數量須為正，μ 與時間須非負；數值超出可表示範圍時會提示數值過大。",
     "fields": {
       "initialCount": "初始數量 N₀",
       "specificRatePerH": "比生長速率 μ（h⁻¹）",
@@ -9240,7 +9240,7 @@
   "equivalent-lethality": {
     "name": "等效致死量與等效時間",
     "description": "由實際殺菌溫度、參比溫度與 z 值計算致死因子和等效時間。",
-    "hint": "致死因子 = 10^((T − T_ref)/z)，等效時間 F = t·致死因子；z 值與處理時間須爲正；預設參比溫度 121°C、z = 10°C，實際溫度低於參比時因子小於 1。",
+    "hint": "致死因子 = 10^((T − T_ref)/z)，等效時間 F = t·致死因子；z 值與處理時間須為正；預設參比溫度 121°C、z = 10°C，實際溫度低於參比時因子小於 1。",
     "fields": {
       "actualTempC": "實際溫度 T（°C）",
       "referenceTempC": "參比溫度 T_ref（°C）",
@@ -9254,7 +9254,7 @@
   },
   "poisson-zero": {
     "name": "泊松零檢出機率",
-    "description": "由平均計數計算計數爲零的機率以及至少出現一個的機率。",
+    "description": "由平均計數計算計數為零的機率以及至少出現一個的機率。",
     "hint": "P(X = 0) = e^(−λ)，P(X ≥ 1) = 1 − e^(−λ)；λ 須非負（如平均每平板菌落數或平均污染粒子數）。",
     "fields": {
       "meanCount": "平均計數 λ"
@@ -9281,7 +9281,7 @@
   "eigen-spectrum": {
     "name": "實對稱矩陣譜分解（2 階）",
     "description": "計算 2×2 實對稱矩陣的兩個特徵值與主軸方向角。",
-    "hint": "矩陣寫成 a, b; b, d（須對稱）；特徵值爲 (a + d)/2 ± √(((a − d)/2)² + b²)，主軸角 = ½·atan2(2b, a − d)，單位爲度。",
+    "hint": "矩陣寫成 a, b; b, d（須對稱）；特徵值為 (a + d)/2 ± √(((a − d)/2)² + b²)，主軸角 = ½·atan2(2b, a − d)，單位為度。",
     "fields": {
       "matrix": "2×2 實對稱矩陣（a, b; b, d）"
     },
@@ -9294,7 +9294,7 @@
   "polynomial-roots": {
     "name": "多項式求根（含復根）",
     "description": "用 Durand–Kerner 迭代求 1 至 6 次多項式的全部實根與復根。",
-    "hint": "系數按最高次到常數項排列並用逗號分隔（如 1, -6, 11, -6 表示 x³ − 6x² + 11x − 6），首項系數不能爲 0；共軛復根以 a + bi 形式輸出，按實部降序排列。",
+    "hint": "系數按最高次到常數項排列並用逗號分隔（如 1, -6, 11, -6 表示 x³ − 6x² + 11x − 6），首項系數不能為 0；共軛復根以 a + bi 形式輸出，按實部降序排列。",
     "fields": {
       "coefficients": "多項式系數（最高次在前）"
     },
@@ -9337,7 +9337,7 @@
   "pearson-correlation": {
     "name": "皮爾遜相關系數與回歸直線",
     "description": "計算兩組等長數據的皮爾遜相關系數 r、決定系數 r² 以及一元線性回歸的斜率與截距。",
-    "hint": "x 與 y 用逗號或空格分隔且長度相同（至少 2 對）；任一組方差爲 0 時報錯；斜率 = Sxy/Sxx，截距 = ȳ − 斜率·x̄。",
+    "hint": "x 與 y 用逗號或空格分隔且長度相同（至少 2 對）；任一組方差為 0 時報錯；斜率 = Sxy/Sxx，截距 = ȳ − 斜率·x̄。",
     "fields": {
       "x": "變數 x",
       "y": "變數 y"
@@ -9352,7 +9352,7 @@
   },
   "spearman-correlation": {
     "name": "斯皮爾曼秩相關",
-    "description": "把兩組數據轉爲平均秩後計算斯皮爾曼秩相關系數 ρ，適用於單調但非線性的關系。",
+    "description": "把兩組數據轉為平均秩後計算斯皮爾曼秩相關系數 ρ，適用於單調但非線性的關系。",
     "hint": "x 與 y 等長且至少 2 對；並列值取平均秩；ρ 等於秩變數的皮爾遜相關系數，取值在 −1 到 1 之間。",
     "fields": {
       "x": "變數 x",
@@ -9367,7 +9367,7 @@
   "one-sample-t": {
     "name": "單樣本 t 檢驗",
     "description": "檢驗樣本均值是否顯著異於給定參考值 μ₀，輸出 t 統計量、自由度與雙側 p 值。",
-    "hint": "數據用逗號或空格分隔（至少 2 個且標準差大於 0）；t = (x̄ − μ₀)/(s/√n)，自由度 df = n − 1，p 值爲 t 分布雙側尾機率。",
+    "hint": "數據用逗號或空格分隔（至少 2 個且標準差大於 0）；t = (x̄ − μ₀)/(s/√n)，自由度 df = n − 1，p 值為 t 分布雙側尾機率。",
     "fields": {
       "data": "樣本數據",
       "mu0": "參考均值 μ₀"
@@ -9400,7 +9400,7 @@
   "histogram": {
     "name": "數值直方圖",
     "description": "按給定箱數把數據分箱，輸出組距、各箱頻數序列、最高頻數與樣本量。",
-    "hint": "數據用逗號或空格分隔，箱數取 1 到 50 的整數；區間左閉右開，最大值歸入最後一箱，全部數值相同時組距爲 0 且全部計入首箱。",
+    "hint": "數據用逗號或空格分隔，箱數取 1 到 50 的整數；區間左閉右開，最大值歸入最後一箱，全部數值相同時組距為 0 且全部計入首箱。",
     "fields": {
       "data": "樣本數據",
       "bins": "分箱數量"
@@ -9415,7 +9415,7 @@
   "moving-average": {
     "name": "移動平均平滑",
     "description": "用簡單移動平均對序列做平滑，輸出平滑序列、首尾值與窗口點數。",
-    "hint": "數據用逗號或空格分隔，窗口長度爲 1 到數據長度的整數；每個平滑值爲連續窗口內數據的算術平均，輸出點數爲 n − 窗口 + 1。",
+    "hint": "數據用逗號或空格分隔，窗口長度為 1 到數據長度的整數；每個平滑值為連續窗口內數據的算術平均，輸出點數為 n − 窗口 + 1。",
     "fields": {
       "data": "原始序列",
       "window": "窗口長度"
@@ -9473,7 +9473,7 @@
   "autocorrelation": {
     "name": "樣本自相關",
     "description": "計算序列在指定滯後階數上的樣本自相關系數。",
-    "hint": "數據用逗號或空格分隔（至少 3 個且不能全相等），滯後階數爲 1 到 n − 1 的整數；先中心化再按 r(k) = Σ(xᵢ − x̄)(xᵢ₊ₖ − x̄) / Σ(xᵢ − x̄)² 計算，有效數據對爲 n − k。",
+    "hint": "數據用逗號或空格分隔（至少 3 個且不能全相等），滯後階數為 1 到 n − 1 的整數；先中心化再按 r(k) = Σ(xᵢ − x̄)(xᵢ₊ₖ − x̄) / Σ(xᵢ − x̄)² 計算，有效數據對為 n − k。",
     "fields": {
       "data": "時間序列",
       "lag": "滯後階數 k"
@@ -9487,7 +9487,7 @@
   "singular-values": {
     "name": "2×2 矩陣奇異值與行列式",
     "description": "由 AᵀA 的特徵值計算 2×2 矩陣的兩個奇異值，並同時給出矩陣行列式。",
-    "hint": "矩陣寫成 a, b; c, d；奇異值 s = √λ，λ 爲 AᵀA 的兩個特徵值 (tr ± √(tr² − 4·det²))/2；奇異矩陣的較小奇異值爲 0。",
+    "hint": "矩陣寫成 a, b; c, d；奇異值 s = √λ，λ 為 AᵀA 的兩個特徵值 (tr ± √(tr² − 4·det²))/2；奇異矩陣的較小奇異值為 0。",
     "fields": {
       "matrix": "2×2 矩陣（a, b; c, d）"
     },
@@ -9500,7 +9500,7 @@
   "matrix-determinant": {
     "name": "矩陣行列式",
     "description": "用帶部分主元的高斯消元計算方陣行列式，並判斷是否可逆。",
-    "hint": "矩陣按行書寫、分號分行（如 2, 1, 0; 1, 3, 1; 0, 1, 2），階數 1 至 6；主元絕對值小於 1e-12 時視爲奇異，行列式爲 0 且不可逆。",
+    "hint": "矩陣按行書寫、分號分行（如 2, 1, 0; 1, 3, 1; 0, 1, 2），階數 1 至 6；主元絕對值小於 1e-12 時視為奇異，行列式為 0 且不可逆。",
     "fields": {
       "matrix": "方陣（分號分行）"
     },
@@ -9513,7 +9513,7 @@
   "exponential-cdf": {
     "name": "指數分布等待時間機率",
     "description": "由速率參數 λ 與時間 x 計算指數分布的累積機率、尾機率與均值。",
-    "hint": "F(x) = 1 − e^(−λx)，尾機率 = e^(−λx)，均值 = 1/λ；速率須爲正、時間須非負，CDF 用 expm1 計算以避免 x 很小時的相消誤差。",
+    "hint": "F(x) = 1 − e^(−λx)，尾機率 = e^(−λx)，均值 = 1/λ；速率須為正、時間須非負，CDF 用 expm1 計算以避免 x 很小時的相消誤差。",
     "fields": {
       "rate": "速率參數 λ",
       "x": "時間 x"
@@ -9526,8 +9526,8 @@
   },
   "normal-quantile": {
     "name": "標準正態分位數",
-    "description": "由機率 p 求標準正態分位數 z，並按給定均值與標準差換算爲一般正態分位數。",
-    "hint": "機率須嚴格在 0 到 1 之間，標準差須爲正（如 p = 0.975 對應 z ≈ 1.96）；分位數 x = μ + σ·Φ⁻¹(p)，採用 Acklam 近似加一步 Halley 修正。",
+    "description": "由機率 p 求標準正態分位數 z，並按給定均值與標準差換算為一般正態分位數。",
+    "hint": "機率須嚴格在 0 到 1 之間，標準差須為正（如 p = 0.975 對應 z ≈ 1.96）；分位數 x = μ + σ·Φ⁻¹(p)，採用 Acklam 近似加一步 Halley 修正。",
     "fields": {
       "probability": "累積機率 p",
       "mean": "均值 μ",
@@ -9541,7 +9541,7 @@
   "bayesian-binary": {
     "name": "二元貝葉斯機率更新",
     "description": "由先驗機率、靈敏度與特異度計算陽性與陰性後的患病機率以及陽性率。",
-    "hint": "先驗、靈敏度、特異度均在 0 到 1 之間；P(陽性) = 先驗×靈敏度 + (1 − 先驗)×(1 − 特異度)，陽性後患病機率 = 先驗×靈敏度 / P(陽性)，陰性後患病機率同理用陰性分支；分母爲 0 時報錯。",
+    "hint": "先驗、靈敏度、特異度均在 0 到 1 之間；P(陽性) = 先驗×靈敏度 + (1 − 先驗)×(1 − 特異度)，陽性後患病機率 = 先驗×靈敏度 / P(陽性)，陰性後患病機率同理用陰性分支；分母為 0 時報錯。",
     "fields": {
       "prior": "先驗機率",
       "sensitivity": "靈敏度（患病者檢出陽性機率）",
@@ -9556,7 +9556,7 @@
   "sequence-alignment": {
     "name": "雙序列全局比對",
     "description": "用 Needleman–Wunsch 演算法對兩條核酸或氨基酸序列做全局比對，給出比對結果、得分與一致度。",
-    "hint": "序列僅允許英文字母（大小寫均可，最長 300），按匹配 +1、錯配 −1、空位 −1 評分；回溯優先對角線再向上、向左，一致度爲匹配列數佔全部比對列數的百分比。",
+    "hint": "序列僅允許英文字母（大小寫均可，最長 300），按匹配 +1、錯配 −1、空位 −1 評分；回溯優先對角線再向上、向左，一致度為匹配列數佔全部比對列數的百分比。",
     "fields": {
       "seqA": "序列 A",
       "seqB": "序列 B"
@@ -9571,7 +9571,7 @@
   "bragg-angle": {
     "name": "晶面間距轉衍射角",
     "description": "由晶面間距、X 射線波長與衍射級數計算布拉格角 θ、2θ 與 sinθ。",
-    "hint": "nλ = 2d·sinθ；間距與波長須爲正，級數取 1 至 10 的整數；當 nλ/(2d) 大於 1 時無衍射，結果會報錯。",
+    "hint": "nλ = 2d·sinθ；間距與波長須為正，級數取 1 至 10 的整數；當 nλ/(2d) 大於 1 時無衍射，結果會報錯。",
     "fields": {
       "dSpacingAngstrom": "晶面間距 d（Å）",
       "wavelengthAngstrom": "波長 λ（Å）",
@@ -9586,7 +9586,7 @@
   "diffusion-profile": {
     "name": "半無限體擴散濃度剖面",
     "description": "按半無限體恆表面濃度模型計算給定深度與時間後的濃度、誤差函式自變數與特徵深度。",
-    "hint": "C(x,t) = Cs − (Cs − C0)·erf(x/(2√(Dt)))，x 爲深度（微米換算爲米）、t 爲時間（小時換算爲秒）；擴散系數與時間須爲正，深度非負；erf 採用 Abramowitz–Stegun 近似，誤差約 1.5×10⁻⁷。",
+    "hint": "C(x,t) = Cs − (Cs − C0)·erf(x/(2√(Dt)))，x 為深度（微米換算為米）、t 為時間（小時換算為秒）；擴散系數與時間須為正，深度非負；erf 採用 Abramowitz–Stegun 近似，誤差約 1.5×10⁻⁷。",
     "fields": {
       "surfaceConc": "表面濃度 Cs",
       "initialConc": "初始濃度 C0",
@@ -9603,7 +9603,7 @@
   "stress-strain": {
     "name": "雙線性應力應變",
     "description": "按彈性-線性硬化雙線性模型由總應變計算應力、塑性應變與是否屈服。",
-    "hint": "彈性段 σ = E·ε，屈服後 σ = σ_y + E_t·(ε − ε_y)，其中 ε_y = σ_y/E；模量單位 GPa 換算爲 MPa（乘 1000），應變以百分比輸入；彈性模量與屈服強度須爲正，切線模量非負。",
+    "hint": "彈性段 σ = E·ε，屈服後 σ = σ_y + E_t·(ε − ε_y)，其中 ε_y = σ_y/E；模量單位 GPa 換算為 MPa（乘 1000），應變以百分比輸入；彈性模量與屈服強度須為正，切線模量非負。",
     "fields": {
       "youngModulusGpa": "彈性模量 E（GPa）",
       "yieldStrengthMpa": "屈服強度 σ_y（MPa）",
@@ -9619,7 +9619,7 @@
   "circular-inertia": {
     "name": "實心圓截面慣性矩",
     "description": "由直徑計算實心圓截面的慣性矩、回轉半徑與面積。",
-    "hint": "I = πd⁴/64，回轉半徑 i = d/4，面積 A = πd²/4；直徑須爲正，單位 mm，慣性矩輸出爲 mm⁴。",
+    "hint": "I = πd⁴/64，回轉半徑 i = d/4，面積 A = πd²/4；直徑須為正，單位 mm，慣性矩輸出為 mm⁴。",
     "fields": {
       "diameterMm": "直徑 d（mm）"
     },
@@ -9632,7 +9632,7 @@
   "polar-inertia": {
     "name": "實心圓極慣性矩",
     "description": "由直徑計算實心圓截面的極慣性矩與抗扭截面系數。",
-    "hint": "J = πd⁴/32，抗扭截面系數 W_t = πd³/16；直徑須爲正，單位 mm，分別輸出 mm⁴ 與 mm³。",
+    "hint": "J = πd⁴/32，抗扭截面系數 W_t = πd³/16；直徑須為正，單位 mm，分別輸出 mm⁴ 與 mm³。",
     "fields": {
       "diameterMm": "直徑 d（mm）"
     },
@@ -9644,7 +9644,7 @@
   "screw-lead-speed": {
     "name": "絲杆直線速度",
     "description": "由導程與轉速計算絲杆傳動的直線速度。",
-    "hint": "v = 導程 × 轉速 / 60（mm/s），並換算爲 m/min；導程須爲正，轉速須非負，轉速以每分鍾轉數計。",
+    "hint": "v = 導程 × 轉速 / 60（mm/s），並換算為 m/min；導程須為正，轉速須非負，轉速以每分鍾轉數計。",
     "fields": {
       "leadMm": "導程（mm/r）",
       "rpm": "轉速（r/min）"
@@ -9655,20 +9655,20 @@
     }
   },
   "psychrometric-constant": {
-    "name": "幹溼表常數",
-    "description": "由大氣壓計算 FAO-56 幹溼表常數 γ。",
-    "hint": "γ = 0.000665·P（kPa/°C），P 爲大氣壓（kPa，須爲正）；標準海平面氣壓 101.325 kPa 對應約 0.0674 kPa/°C。",
+    "name": "幹濕表常數",
+    "description": "由大氣壓計算 FAO-56 幹濕表常數 γ。",
+    "hint": "γ = 0.000665·P（kPa/°C），P 為大氣壓（kPa，須為正）；標準海平面氣壓 101.325 kPa 對應約 0.0674 kPa/°C。",
     "fields": {
       "pressureKpa": "大氣壓 P（kPa）"
     },
     "outputs": {
-      "gammaKpaPerC": "幹溼表常數 γ（kPa/°C）"
+      "gammaKpaPerC": "幹濕表常數 γ（kPa/°C）"
     }
   },
   "pk-steady-state-time": {
     "name": "達穩態比例所需時間",
     "description": "由半衰期與目標穩態比例計算恆速給藥達到該比例所需時間、折合半衰期數與消除速率常數。",
-    "hint": "k = ln2 / t½，t = −ln(1 − f)/k，折合半衰期數 = −log₂(1 − f)；目標比例 f 須嚴格在 0 到 1 之間，半衰期須爲正（f = 0.95 約需 4.32 個半衰期）。",
+    "hint": "k = ln2 / t½，t = −ln(1 − f)/k，折合半衰期數 = −log₂(1 − f)；目標比例 f 須嚴格在 0 到 1 之間，半衰期須為正（f = 0.95 約需 4.32 個半衰期）。",
     "fields": {
       "halfLifeH": "半衰期 t½（h）",
       "fractionOfSteadyState": "目標穩態比例 f（0 到 1）"
@@ -9682,7 +9682,7 @@
   "pk-infusion-stop": {
     "name": "停止輸注後濃度",
     "description": "由穩態血藥濃度、半衰期與停藥時間計算停止恆速輸注後的殘餘濃度與剩餘百分比。",
-    "hint": "C(t) = C_ss·e^(−k·t)，k = ln2/t½；穩態濃度與半衰期須爲正，停藥時間須非負（如停藥恰好一個半衰期則剩餘 50%）。",
+    "hint": "C(t) = C_ss·e^(−k·t)，k = ln2/t½；穩態濃度與半衰期須為正，停藥時間須非負（如停藥恰好一個半衰期則剩餘 50%）。",
     "fields": {
       "steadyStateConcMgL": "穩態濃度 C_ss（mg/L）",
       "halfLifeH": "半衰期 t½（h）",
@@ -9696,7 +9696,7 @@
   "inoculum-balance": {
     "name": "接種體積物料衡算",
     "description": "由母液濃度、目標濃度與終體積計算接種體積與稀釋倍數。",
-    "hint": "C_stock·V_in = C_target·V_final，即 V_in = C_target·V_final/C_stock；母液濃度、目標濃度與終體積須爲正，目標濃度不能大於母液濃度。",
+    "hint": "C_stock·V_in = C_target·V_final，即 V_in = C_target·V_final/C_stock；母液濃度、目標濃度與終體積須為正，目標濃度不能大於母液濃度。",
     "fields": {
       "stockConc": "母液濃度 C_stock（CFU/mL）",
       "targetConc": "目標濃度 C_target（CFU/mL）",
@@ -9723,8 +9723,8 @@
   },
   "byte-encoding": {
     "name": "UTF-8 字節編碼（Hex 與 Base64）",
-    "description": "把文字按 UTF-8 編碼爲字節，並輸出十六進制、Base64 字串與字節數。",
-    "hint": "十六進制爲小寫無空格形式，Base64 使用標準字母表並以等號補齊；輸入按 UTF-8 處理，中文每個漢字通常佔 3 個字節，空輸入會報錯。",
+    "description": "把文字按 UTF-8 編碼為字節，並輸出十六進制、Base64 字串與字節數。",
+    "hint": "十六進制為小寫無空格形式，Base64 使用標準字母表並以等號補齊；輸入按 UTF-8 處理，中文每個漢字通常佔 3 個字節，空輸入會報錯。",
     "fields": {
       "text": "文字"
     },
@@ -9737,7 +9737,7 @@
   "letter-frequency": {
     "name": "字母頻率分析",
     "description": "統計文字中英文字母的出現次數，輸出最高頻字母、該字母次數、字母總數與字母分布熵。",
-    "hint": "只統計 A 到 Z（忽略大小寫與其他字元），至少需要 1 個字母；出現次數並列時取字母表順序靠前者；熵 H = −Σ p·log₂p，單位爲比特，取值 0 到 log₂26 約 4.70。",
+    "hint": "只統計 A 到 Z（忽略大小寫與其他字元），至少需要 1 個字母；出現次數並列時取字母表順序靠前者；熵 H = −Σ p·log₂p，單位為比特，取值 0 到 log₂26 約 4.70。",
     "fields": {
       "text": "文字"
     },
@@ -9751,7 +9751,7 @@
   "hydrostatic-pore-pressure": {
     "name": "靜水孔隙壓力",
     "description": "由深度、流體密度與重力加速度計算地層靜水孔隙壓力與壓力梯度。",
-    "hint": "P = ρgh，壓力梯度 = ρg；深度須非負，流體密度與重力加速度須爲正（預設鹹水密度 1025 kg/m³、g = 9.80665 m/s²）。",
+    "hint": "P = ρgh，壓力梯度 = ρg；深度須非負，流體密度與重力加速度須為正（預設鹹水密度 1025 kg/m³、g = 9.80665 m/s²）。",
     "fields": {
       "depthM": "深度 z（m）",
       "fluidDensityKgM3": "流體密度 ρ（kg/m³）",
@@ -9765,8 +9765,8 @@
   },
   "hydraulic-transmissivity": {
     "name": "含水層導水系數",
-    "description": "由滲透系數與含水層厚度計算導水系數並換算爲每日單位。",
-    "hint": "T = K·b；K 爲滲透系數（m/s）、b 爲含水層厚度（m），均須爲正，結果同時給出 m²/s 與 m²/d（乘 86400）。",
+    "description": "由滲透系數與含水層厚度計算導水系數並換算為每日單位。",
+    "hint": "T = K·b；K 為滲透系數（m/s）、b 為含水層厚度（m），均須為正，結果同時給出 m²/s 與 m²/d（乘 86400）。",
     "fields": {
       "hydraulicConductivityMPerS": "滲透系數 K（m/s）",
       "thicknessM": "含水層厚度 b（m）"
@@ -9779,7 +9779,7 @@
   "theis-drawdown": {
     "name": "泰斯降深",
     "description": "由抽水量、導水系數、儲水系數、距離與時間用泰斯公式計算井附近降深與井函式 W(u)。",
-    "hint": "u = r²S/(4Tt)，s = Q·W(u)/(4πT)，W(u) 爲指數積分 E1(u)：u 小於 1 用級數、否則用連分式；Q、T、S、r、t 均須爲正，儲水系數不超過 1，時間單位爲天。",
+    "hint": "u = r²S/(4Tt)，s = Q·W(u)/(4πT)，W(u) 為指數積分 E1(u)：u 小於 1 用級數、否則用連分式；Q、T、S、r、t 均須為正，儲水系數不超過 1，時間單位為天。",
     "fields": {
       "pumpingRateM3Day": "抽水量 Q（m³/d）",
       "transmissivityM2Day": "導水系數 T（m²/d）",
@@ -9796,7 +9796,7 @@
   "soil-water-storage": {
     "name": "根區土壤儲水",
     "description": "由體積含水率與根區深度計算土壤儲水量（水深毫米與每公頃立方米）。",
-    "hint": "儲水 = θ × Zr；1 mm 水深相當於每公頃 10 m³；體積含水率取 0 到 1，根區深度須爲正。",
+    "hint": "儲水 = θ × Zr；1 mm 水深相當於每公頃 10 m³；體積含水率取 0 到 1，根區深度須為正。",
     "fields": {
       "volumetricWaterContent": "體積含水率 θ（cm³/cm³）",
       "rootDepthMm": "根區深度 Zr（mm）"
@@ -9839,7 +9839,7 @@
   "fft-spectrum": {
     "name": "離散傅裏葉頻譜",
     "description": "對不超過 64 點的離散訊號做 DFT（單邊幅度譜），找出主頻並輸出各頻點幅度。",
-    "hint": "X_k = Σ x_n·e^(−2πikn/N)，輸出 k 從 0 到 ⌊N/2⌋ 的單邊幅度（X_k 的模，小於 1e−9 記 0）；主頻頻率 = 峯值頻點序號 × 採樣率 / 點數；採樣率須爲正、點數取 2 到 64。",
+    "hint": "X_k = Σ x_n·e^(−2πikn/N)，輸出 k 從 0 到 ⌊N/2⌋ 的單邊幅度（X_k 的模，小於 1e−9 記 0）；主頻頻率 = 峯值頻點序號 × 採樣率 / 點數；採樣率須為正、點數取 2 到 64。",
     "fields": {
       "signal": "訊號序列",
       "sampleRateHz": "採樣率（Hz）"
@@ -9855,7 +9855,7 @@
   "shake256-xof": {
     "name": "SHAKE256 可變長摘要",
     "description": "用 SHAKE256（Keccak 海綿結構）對文字計算任意字節長度的摘要。",
-    "hint": "吸收階段速率 136 字節、域分隔 0x1F，可按需擠出 1 到 512 字節摘要；輸入按 UTF-8 編碼，輸出爲十六進制字串，空文字也可計算。",
+    "hint": "吸收階段速率 136 字節、域分隔 0x1F，可按需擠出 1 到 512 字節摘要；輸入按 UTF-8 編碼，輸出為十六進制字串，空文字也可計算。",
     "fields": {
       "text": "文字",
       "outputBytes": "輸出字節數（1–512）"
@@ -9884,7 +9884,7 @@
   "hash-avalanche": {
     "name": "SHA-256 雪崩效應演示",
     "description": "比較原文與翻轉最後一位後的 SHA-256 摘要，統計輸出比特差異來演示雪崩效應。",
-    "hint": "將原文最後一個字節的最低比特翻轉後重新計算 SHA-256，再統計兩個 256 位摘要的不同比特數與百分比；理想雪崩效應約有一半比特發生改變，文字不能爲空。",
+    "hint": "將原文最後一個字節的最低比特翻轉後重新計算 SHA-256，再統計兩個 256 位摘要的不同比特數與百分比；理想雪崩效應約有一半比特發生改變，文字不能為空。",
     "fields": {
       "text": "文字內容"
     },
@@ -9901,7 +9901,7 @@
   "hmac-test": {
     "name": "HMAC 消息認證碼",
     "description": "由密鑰、消息與哈希演算法計算 HMAC 消息認證碼測試向量。",
-    "hint": "HMAC(K, m) 使用 ipad 與 opad 做兩次哈希，支援 SHA-256、SHA-384、SHA-512 與 SHA-1；密鑰不能爲空；預設 key 爲 Jefe、消息爲 what do ya want for nothing?，對應 RFC 4231 第 2 組測試向量。",
+    "hint": "HMAC(K, m) 使用 ipad 與 opad 做兩次哈希，支援 SHA-256、SHA-384、SHA-512 與 SHA-1；密鑰不能為空；預設 key 為 Jefe、消息為 what do ya want for nothing?，對應 RFC 4231 第 2 組測試向量。",
     "fields": {
       "key": "密鑰",
       "message": "消息",
@@ -9912,7 +9912,7 @@
       "hmacBits": "HMAC 位數",
       "messageBytes": "消息字節數"
     },
-    "emptyKey": "密鑰不能爲空。",
+    "emptyKey": "密鑰不能為空。",
     "failed": "計算失敗，請檢查瀏覽器是否支援 WebCrypto。"
   },
   "pbkdf2-vector": {
@@ -9954,7 +9954,7 @@
   "assembly-n50": {
     "name": "組裝 N50 與 L50",
     "description": "按組裝片段（contig）長度計算連續性指標 N50、L50、N90 與 L90。",
-    "hint": "輸入片段長度列表（逗號、空格或分號分隔，正整數）；按降序累計，達到總長 50% / 90% 時的片段長度即 N50 / N90，所需片段數爲 L50 / L90。連續性不代表組裝準確性或完整性。",
+    "hint": "輸入片段長度列表（逗號、空格或分號分隔，正整數）；按降序累計，達到總長 50% / 90% 時的片段長度即 N50 / N90，所需片段數為 L50 / L90。連續性不代表組裝準確性或完整性。",
     "fields": {
       "lengths": "片段長度列表（bp）"
     },
@@ -9972,7 +9972,7 @@
   "protein-instability": {
     "name": "蛋白不穩定指數",
     "description": "由二肽組成估算經驗不穩定指數（Guruprasad 1990），判斷蛋白在體外是否穩定。",
-    "hint": "II = 10 × Σ(DIWV) / 殘基數，逐對累加 20×20 二肽不穩定權重（Guruprasad 1990）；II < 40 判爲穩定（輸出 1），≥ 40 判爲不穩定（輸出 0）。序列至少 2 個殘基，僅接受 20 種標準氨基酸單字母。經驗指標，不等同於折疊動力學預測。",
+    "hint": "II = 10 × Σ(DIWV) / 殘基數，逐對累加 20×20 二肽不穩定權重（Guruprasad 1990）；II < 40 判為穩定（輸出 1），≥ 40 判為不穩定（輸出 0）。序列至少 2 個殘基，僅接受 20 種標準氨基酸單字母。經驗指標，不等同於折疊動力學預測。",
     "fields": {
       "sequence": "蛋白序列（單字母）"
     },
@@ -9997,7 +9997,7 @@
     "trailingLabel": "末尾未成密碼子鹼基數",
     "topLabel": "最高頻密碼子",
     "trailingNote": "末尾 {n} 個鹼基不足一個密碼子，未計入統計。",
-    "aaTitle": "對應氨基酸單字母（* 爲終止密碼子）",
+    "aaTitle": "對應氨基酸單字母（* 為終止密碼子）",
     "empty": "請輸入 DNA 序列。",
     "invalid": "序列只能包含 A、T、C、G（U 按 T 處理），請去掉其他字元。",
     "tooShort": "至少需要 3 個鹼基（一個完整密碼子）。"
@@ -10005,7 +10005,7 @@
   "scrypt-vector": {
     "name": "scrypt 測試向量",
     "description": "執行 scrypt（RFC 7914）確定性密鑰派生並導出可核驗的十六進制與 Base64 結果。",
-    "hint": "DK = scrypt(P, S, N, r, p, dkLen)，底層爲 PBKDF2-HMAC-SHA256 與 Salsa20/8；N 須爲不小於 2 的 2 的冪，內建 3 組 RFC 7914 測試向量。上限：N ≤ 65536、r ≤ 32、p ≤ 16、dkLen ≤ 256，且記憶體 128·N·r ≤ 32 MiB、計算量 N·r·p ≤ 1048576。輸入僅用於測試向量與學習，真實口令請使用成熟的密鑰派生庫。",
+    "hint": "DK = scrypt(P, S, N, r, p, dkLen)，底層為 PBKDF2-HMAC-SHA256 與 Salsa20/8；N 須為不小於 2 的 2 的冪，內建 3 組 RFC 7914 測試向量。上限：N ≤ 65536、r ≤ 32、p ≤ 16、dkLen ≤ 256，且記憶體 128·N·r ≤ 32 MiB、計算量 N·r·p ≤ 1048576。輸入僅用於測試向量與學習，真實口令請使用成熟的密鑰派生庫。",
     "presetLabel": "載入 RFC 7914 向量",
     "presetV1": "向量 1（空口令）",
     "presetV2": "向量 2（p=16）",
@@ -10025,18 +10025,18 @@
       "derivedBits": "派生位數",
       "memoryKib": "V 表記憶體（KiB）"
     },
-    "invalid": "參數無效：N 須爲不小於 2 的 2 的冪，r、p、dkLen 須爲正整數。",
+    "invalid": "參數無效：N 須為不小於 2 的 2 的冪，r、p、dkLen 須為正整數。",
     "tooLarge": "參數超出上限：N ≤ 65536、r ≤ 32、p ≤ 16、dkLen ≤ 256，記憶體 128·N·r ≤ 32 MiB 且 N·r·p ≤ 1048576。"
   },
   "ecc": {
     "name": "橢圓曲線探索",
     "description": "觀察點加與倍點在實數曲線和有限域 F_p 中的運算，配有幾何圖示與完整點集。",
-    "hint": "實數域顯示 y² = x³ + ax + b 曲線與 P、Q、P+Q、2P 的位置（割線與切線法）；有限域限定 p 爲 3–97 的素數，坐標爲 0..p−1 的整數，列出曲線全部點並給出 P+Q、2P、kP、P 的階與曲線點數 #E(F_p)。僅用於教學，不用於生成密鑰。",
+    "hint": "實數域顯示 y² = x³ + ax + b 曲線與 P、Q、P+Q、2P 的位置（割線與切線法）；有限域限定 p 為 3–97 的素數，坐標為 0..p−1 的整數，列出曲線全部點並給出 P+Q、2P、kP、P 的階與曲線點數 #E(F_p)。僅用於教學，不用於生成密鑰。",
     "tabs": {
       "real": "實數域 R",
       "finite": "有限域 F_p"
     },
-    "realNote": "幾何加法：過 P、Q 的割線與曲線交於第三點 R，P+Q 爲 R 關於 x 軸的對稱點；P=Q 時改用切線。",
+    "realNote": "幾何加法：過 P、Q 的割線與曲線交於第三點 R，P+Q 為 R 關於 x 軸的對稱點；P=Q 時改用切線。",
     "finiteNote": "網格中每個圓點都是 y² ≡ x³ + ax + b (mod p) 上的點，x、y 取 0..p−1；∞ 表示無窮遠點。",
     "finiteCountNote": "F_{p} 上共 {count} 個點（含無窮遠點）。",
     "fields": {
@@ -10058,7 +10058,7 @@
       "pointCount": "曲線點數 #E(F_p)"
     },
     "realError": "請輸入實數，且 P、Q 必須在曲線上（判別式 Δ ≠ 0）。",
-    "finiteError": "請輸入整數：p 須爲素數，坐標須在 0..p−1 範圍內且位於曲線上。",
+    "finiteError": "請輸入整數：p 須為素數，坐標須在 0..p−1 範圍內且位於曲線上。",
     "singular": "曲線奇異（判別式 ≡ 0），請更換參數。",
     "finiteTooLarge": "素數 p 過大：教學演示限定 p ≤ 97。"
   },
@@ -10093,8 +10093,8 @@
       "finalState": "加初始狀態後的最終狀態",
       "block": "64 字節密鑰流塊（Hex）"
     },
-    "aesError": "明文與密鑰須爲 32 位十六進制（16 字節）。",
-    "chachaError": "密鑰須爲 64 位十六進制、nonce 須爲 24 位十六進制，計數器須爲 0–4294967295 的整數。"
+    "aesError": "明文與密鑰須為 32 位十六進制（16 字節）。",
+    "chachaError": "密鑰須為 64 位十六進制、nonce 須為 24 位十六進制，計數器須為 0–4294967295 的整數。"
   },
   "proof-lattice": {
     "name": "零知識與格基演示",
@@ -10138,12 +10138,12 @@
     "opCol": "操作",
     "stepSwap": "交換 b1 與 b2（使 b1 更短）",
     "stepReduce": "b2 ← b2 − {mu}·b1",
-    "latticeNote": "約簡後 b1 爲格中最短向量，且 b1·b2 的絕對值不超過 b1 長度平方的一半；圖中灰色虛線爲原基，藍色與紅色實線爲約簡基。"
+    "latticeNote": "約簡後 b1 為格中最短向量，且 b1·b2 的絕對值不超過 b1 長度平方的一半；圖中灰色虛線為原基，藍色與紅色實線為約簡基。"
   },
   "rsa-lab": {
     "name": "小整數 RSA 實驗",
     "description": "用小素數演示 RSA 的公鑰與私鑰指數、模冪加解密與一致性校驗。",
-    "hint": "由素數 p、q 與公鑰指數 e 計算 n = pq、φ(n) = (p−1)(q−1)、私鑰指數 d = e⁻¹ mod φ(n)，對消息 m（0 ≤ m < n）計算密文 c = m^e mod n 並驗證 c^d mod n = m。p、q 須爲不超過 1000000 的素數且互不相同，e 須滿足 1 < e < φ(n) 且與 φ(n) 互素。裸 RSA 教學演示，不安全，請勿用於真實數據。",
+    "hint": "由素數 p、q 與公鑰指數 e 計算 n = pq、φ(n) = (p−1)(q−1)、私鑰指數 d = e⁻¹ mod φ(n)，對消息 m（0 ≤ m < n）計算密文 c = m^e mod n 並驗證 c^d mod n = m。p、q 須為不超過 1000000 的素數且互不相同，e 須滿足 1 < e < φ(n) 且與 φ(n) 互素。裸 RSA 教學演示，不安全，請勿用於真實數據。",
     "fields": {
       "p": "素數 p",
       "q": "素數 q",
@@ -10169,14 +10169,14 @@
       "primeTooLarge": "素數不能超過 {max}。",
       "expRange": "e 須滿足 1 < e < φ(n)。",
       "expCoprime": "e 必須與 φ(n) 互素。",
-      "messageRange": "消息 m 須爲 0 ≤ m < n 的整數。"
+      "messageRange": "消息 m 須為 0 ≤ m < n 的整數。"
     },
     "note": "教學用裸 RSA（無填充）：實際系統需使用 OAEP 等填充並採用 2048 位以上密鑰。"
   },
   "shamir-lab": {
     "name": "Shamir 閾值共享演示",
     "description": "在有限域 F_257 上用固定公開多項式生成教學份額，並驗證任意不少於閾值的份額可重建祕密。",
-    "hint": "多項式 f(x) = s + a1x + … + a(k−1)x^(k−1) (mod 257)，常數項爲祕密 s（0..256），系數使用固定公開的教學值；份額爲 (x, f(x))，x = 1..n。勾選不同份額組合，用拉格朗日插值在 x=0 處重建祕密：達到閾值 k 時恢復正確祕密，少於 k 個則結果無意義。固定公開系數不能保護真實祕密，請勿用於生產。",
+    "hint": "多項式 f(x) = s + a1x + … + a(k−1)x^(k−1) (mod 257)，常數項為祕密 s（0..256），系數使用固定公開的教學值；份額為 (x, f(x))，x = 1..n。勾選不同份額組合，用拉格朗日插值在 x=0 處重建祕密：達到閾值 k 時恢復正確祕密，少於 k 個則結果無意義。固定公開系數不能保護真實祕密，請勿用於生產。",
     "fields": {
       "secret": "祕密 s（0–256）",
       "threshold": "閾值 k（2–5）",
@@ -10196,7 +10196,7 @@
     "colWeight": "l_i(0) 權重",
     "colContribution": "y_i·l_i(0) mod 257",
     "noTerms": "尚未選擇份額，無插值項。",
-    "error": "參數無效：祕密爲 0–256 的整數，閾值 2–5，份額數在閾值到 8 之間。",
+    "error": "參數無效：祕密為 0–256 的整數，閾值 2–5，份額數在閾值到 8 之間。",
     "note": "份額 x 從 1 開始編址；表格給出拉格朗日基在 0 處的權重與貢獻，所有貢獻之和模 257 即重建結果。"
   },
   "chaos": {
@@ -10228,11 +10228,11 @@
       "escapedPercent": "逃逸比例",
       "maxIter": "最大迭代次數"
     },
-    "lorenzNote": "紅點爲起點，藍點爲終點；自適應步長在誤差小的區域增大、誤差超限時減半重試。",
+    "lorenzNote": "紅點為起點，藍點為終點；自適應步長在誤差小的區域增大、誤差超限時減半重試。",
     "mandelbrotNote": "視窗 x ∈ [−2.2, 0.8]、y ∈ [−1.25, 1.25]；顏色越亮表示逃逸越晚，深色像素在最大迭代內未逃逸。",
-    "invalid": "請輸入有效參數：σ、β、T 與容限須爲正，初始狀態與其餘參數須爲有限數。",
+    "invalid": "請輸入有效參數：σ、β、T 與容限須為正，初始狀態與其餘參數須為有限數。",
     "tooLarge": "積分步數超過上限，請減小積分時長或放寬容限。",
-    "mbInvalid": "最大迭代次數須爲 1 到 2000 的整數。"
+    "mbInvalid": "最大迭代次數須為 1 到 2000 的整數。"
   },
   "pde": {
     "name": "偏微分方程實驗室",
@@ -10268,22 +10268,22 @@
       "grid": "網格"
     },
     "notes": {
-      "heat": "一維周期熱方程顯式 FTCS：u_i(n+1) = u_i + r(u_(i−1) − 2u_i + u_(i+1))，穩定條件 r ≤ 0.5；初值爲中心高斯峯。",
-      "wave": "一維周期波動方程顯式三步格式，零初速度、中心高斯峯；C ≤ 1 才穩定，數值頻散會使波形輕微振蕩。",
+      "heat": "一維周期熱方程顯式 FTCS：u_i(n+1) = u_i + r(u_(i−1) − 2u_i + u_(i+1))，穩定條件 r ≤ 0.5；初值為中心高斯峯。",
+      "wave": "一維周期波動方程顯式三步格式，零初速度、中心高斯峯；C ≤ 1 才穩定，數值頻散會使波形輕微振盪。",
       "burgers": "保守型對流項 u²/2 與擴散項：CFL = max(abs(u))·dt/dx ≤ 1、ν·dt/dx² ≤ 0.5；預設正弦初值，演化中形成陡坡並由黏性抹平。",
       "gray": "Gray–Scott 二維反應擴散（周期邊界五點拉普拉斯，Du = 0.16、Dv = 0.08、dt = 1），U 補充、V 自催化；播放時每幀推進 4 步。"
     },
-    "invalidN": "網格點數須爲 8 到 256 的整數。",
+    "invalidN": "網格點數須為 8 到 256 的整數。",
     "invalid": "請輸入有效的非負參數。",
     "unstableHeat": "不穩定：熱方程顯式格式需 r ≤ 0.5。",
     "unstableWave": "不穩定：波動方程顯式格式需 Courant 數 C ≤ 1。",
     "unstableBurgers": "不穩定：需 CFL ≤ 1 且 ν·dt/dx² ≤ 0.5（可減小 CFL 或黏度、加密網格）。",
-    "invalidGray": "F 與 k 須爲 0 到 0.2 之間的數。"
+    "invalidGray": "F 與 k 須為 0 到 0.2 之間的數。"
   },
   "geometry": {
     "name": "高維幾何與切片",
     "description": "旋轉四維超立方體並觀察 w = 常數超平面切片，或調整三維環面參數與水平平面截線。",
-    "hint": "四維超立方體有 16 個頂點與 32 條棱：XW、YZ 平面旋轉角以度輸入，四維透視縮放 k = d/(d−w) 後投影，參數 w 顯示超平面與棱的交點（截面多邊形頂點）；視點距離須大於旋轉後的最大 w。三維環面（主半徑 R > 小半徑 r）以參數方程顯示線框，水平平面 z = h 的截線爲兩條圓、相切圓或無交線。",
+    "hint": "四維超立方體有 16 個頂點與 32 條棱：XW、YZ 平面旋轉角以度輸入，四維透視縮放 k = d/(d−w) 後投影，參數 w 顯示超平面與棱的交點（截面多邊形頂點）；視點距離須大於旋轉後的最大 w。三維環面（主半徑 R > 小半徑 r）以參數方程顯示線框，水平平面 z = h 的截線為兩條圓、相切圓或無交線。",
     "tabs": {
       "hyper": "四維超立方體",
       "torus": "三維環面"
@@ -10310,15 +10310,15 @@
     "sectionTwo": "兩條圓",
     "sectionTangent": "相切圓",
     "sectionNone": "無交線",
-    "hyperInvalid": "請輸入有效參數：旋轉角、切片位置與視點距離爲有限數，且距離須大於旋轉後的最大 w。",
-    "torusInvalid": "請輸入有效的環面參數：R > r > 0，截面高度爲有限數。",
-    "hyperNote": "頂點爲 (±1, ±1, ±1, ±1)；超平面 w = 常數與跨過該平面的棱相交，紅色點爲截面多邊形頂點（未旋轉且 w = 0 時爲立方體 8 個頂點）。",
-    "torusNote": "線框爲參數曲線族；紅色爲水平平面與環面的截線圓，半徑爲 R ± √(r² − h²)。"
+    "hyperInvalid": "請輸入有效參數：旋轉角、切片位置與視點距離為有限數，且距離須大於旋轉後的最大 w。",
+    "torusInvalid": "請輸入有效的環面參數：R > r > 0，截面高度為有限數。",
+    "hyperNote": "頂點為 (±1, ±1, ±1, ±1)；超平面 w = 常數與跨過該平面的棱相交，紅色點為截面多邊形頂點（未旋轉且 w = 0 時為立方體 8 個頂點）。",
+    "torusNote": "線框為參數曲線族；紅色為水平平面與環面的截線圓，半徑為 R ± √(r² − h²)。"
   },
   "crystal": {
     "name": "晶體結構工作臺",
     "description": "線上查看晶胞與超胞，點擊原子測量距離、鍵角與二面角；支援 POSCAR 與 CIF 子集（對稱操作展開）。",
-    "hint": "輸入 POSCAR（標題、縮放、3 行晶格、元素行、計數行、可選 Selective dynamics、Direct 或 Cartesian 坐標）或 CIF 子集（_cell_length_*、_cell_angle_*、_symmetry_equiv_pos_as_xyz 或 _space_group_symop_operation_xyz、_atom_site_* 位點）。CIF 按對稱操作展開並按元素與分數坐標去重（容差 1e-4），部分佔有按輸入顯示，不推斷無序微結構；原子數上限 512，超胞每維 1–4。點擊原子按順序選擇：2 個測距離、3 個測鍵角（第 2 個爲頂點）、4 個測二面角；再次點擊已選原子取消。",
+    "hint": "輸入 POSCAR（標題、縮放、3 行晶格、元素行、計數行、可選 Selective dynamics、Direct 或 Cartesian 坐標）或 CIF 子集（_cell_length_*、_cell_angle_*、_symmetry_equiv_pos_as_xyz 或 _space_group_symop_operation_xyz、_atom_site_* 位點）。CIF 按對稱操作展開並按元素與分數坐標去重（容差 1e-4），部分佔有按輸入顯示，不推斷無序微結構；原子數上限 512，超胞每維 1–4。點擊原子按順序選擇：2 個測距離、3 個測鍵角（第 2 個為頂點）、4 個測二面角；再次點擊已選原子取消。",
     "inputLabel": "結構文件內容（POSCAR 或 CIF）",
     "samplePoscar": "載入 NaCl POSCAR",
     "sampleCif": "載入 NaCl CIF",
@@ -10341,13 +10341,13 @@
     "dihedral": "二面角",
     "parseError": "結構解析失敗：請檢查 CIF 或 POSCAR 格式（晶胞參數、元素與坐標行）。",
     "tooLarge": "原子數超過上限 512，請減小超胞或晶胞內容。",
-    "dimError": "超胞倍數須爲 1 到 4 的整數。",
-    "measureNote": "測量規則：2 個原子爲距離（Å），3 個原子爲鍵角（第 2 個爲頂點），4 個原子爲二面角（前 3 個定義第一平面，後 3 個定義第二平面）。部分佔有只按輸入顯示，不推斷無序。"
+    "dimError": "超胞倍數須為 1 到 4 的整數。",
+    "measureNote": "測量規則：2 個原子為距離（Å），3 個原子為鍵角（第 2 個為頂點），4 個原子為二面角（前 3 個定義第一平面，後 3 個定義第二平面）。部分佔有只按輸入顯示，不推斷無序。"
   },
   "phase": {
     "name": "二元與三元相圖",
     "description": "用規則溶液自由能探索二元混溶間隙、旋節線與雙節線，以及三元單相組成的局部穩定性。",
-    "hint": "二元對稱規則溶液：g = G/RT = x ln x + (1−x) ln(1−x) + χ x(1−x)，χ = Ω/(RT)；χ > 2（T < T_c = Ω/(2R)）出現混溶間隙，旋節線由 g'' = 0 得 0.5 ± 0.5√(1−2/χ)，雙節線由公切線方程 ln(x/(1−x)) + χ(1−2x) = 0 求得。三元單相規則溶液：g = Σxᵢ ln xᵢ + χ(x1x2+x1x3+x2x3)，Hessian 正定（H11 > 0 且 det H > 0）判爲局部穩定；不輸出完整三元共存相平衡。",
+    "hint": "二元對稱規則溶液：g = G/RT = x ln x + (1−x) ln(1−x) + χ x(1−x)，χ = Ω/(RT)；χ > 2（T < T_c = Ω/(2R)）出現混溶間隙，旋節線由 g'' = 0 得 0.5 ± 0.5√(1−2/χ)，雙節線由公切線方程 ln(x/(1−x)) + χ(1−2x) = 0 求得。三元單相規則溶液：g = Σxᵢ ln xᵢ + χ(x1x2+x1x3+x2x3)，Hessian 正定（H11 > 0 且 det H > 0）判為局部穩定；不輸出完整三元共存相平衡。",
     "tabs": {
       "binary": "二元規則溶液",
       "ternary": "三元穩定性"
@@ -10362,13 +10362,13 @@
     "singlePhase": "完全互溶（均勻單相）",
     "ternaryStable": "局部穩定（Hessian 正定）",
     "ternaryUnstable": "局部不穩定（Hessian 非正定）",
-    "invalid": "請輸入有效參數：Ω 非負、T 爲正。",
+    "invalid": "請輸入有效參數：Ω 非負、T 為正。",
     "tooLarge": "相互作用參數過大，無法精確求解共存組成。",
-    "invalidTernary": "請輸入有效組成：x₁ > 0、x₂ > 0、x₁ + x₂ < 1，Ω 非負、T 爲正。",
-    "gCaption": "G(x)/RT 曲線：紅色陰影爲旋節區（g'' < 0），橙色圓點爲共存組成，虛線爲公切線。",
-    "tCaption": "T–x 相圖：橙色實線爲雙節線，紅色虛線爲旋節線，藍色虛線爲當前溫度。",
+    "invalidTernary": "請輸入有效組成：x₁ > 0、x₂ > 0、x₁ + x₂ < 1，Ω 非負、T 為正。",
+    "gCaption": "G(x)/RT 曲線：紅色陰影為旋節區（g'' < 0），橙色圓點為共存組成，虛線為公切線。",
+    "tCaption": "T–x 相圖：橙色實線為雙節線，紅色虛線為旋節線，藍色虛線為當前溫度。",
     "binaryNote": "對稱模型的雙節線與旋節線均關於 x = 0.5 對稱；χ ≤ 2 時曲線凸，任意組成均勻互溶。",
-    "ternaryNote": "三角圖中每個點是一種三元組成（x₁ + x₂ + x₃ = 1），綠色爲局部穩定、紅色爲局部不穩定；黑色圓點爲當前輸入組成，灰色網格步長爲 0.25。"
+    "ternaryNote": "三角圖中每個點是一種三元組成（x₁ + x₂ + x₃ = 1），綠色為局部穩定、紅色為局部不穩定；黑色圓點為當前輸入組成，灰色網格步長為 0.25。"
   },
   "reciprocal": {
     "name": "倒易空間與衍射",
@@ -10384,9 +10384,287 @@
       "vertices": "布裏淵區頂點數",
       "bzVolume": "布裏淵區體積"
     },
-    "bzNote": "線框爲第一布裏淵區的凸多邊形面（Wigner–Seitz 構造）；其體積等於倒易晶胞體積 (2π)³/V。",
+    "bzNote": "線框為第一布裏淵區的凸多邊形面（Wigner–Seitz 構造）；其體積等於倒易晶胞體積 (2π)³/V。",
     "peakNote": "幾何峯位按 2θ 升序列出，相同 d 的簡並反射只保留一條；當前視窗（2θ ≤ 90°，h、k、l 絕對值不超過 3）共 {count} 條，不計算結構因子強度。",
-    "invalid": "請輸入有效的晶胞參數與米勒指數（a、b、c > 0，角度 0–180，h、k、l 爲不全爲零的整數）。",
+    "invalid": "請輸入有效的晶胞參數與米勒指數（a、b、c > 0，角度 0–180，h、k、l 為不全為零的整數）。",
     "tooLarge": "最近鄰倒易向量候選過多，無法完成布裏淵區構造。"
+  },
+  "quantum-circuit": {
+    "name": "量子線路與 Bloch 球",
+    "description": "模擬 1–3 個量子比特的門線路，逐步查看幅度、測量機率與單比特 Bloch 向量。",
+    "hint": "狀態向量按 qubit 0 為最高位的約定排列；預設線路含貝爾態、GHZ 態與相位態，自定義模式可追加 H、X、Y、Z、S、T、Rx、Ry、Rz 與 CNOT 門。Bloch 向量由單比特約化密度矩陣計算，旋轉門預設角度為 π/2。",
+    "tabs": {
+      "preset": "預設線路",
+      "custom": "自定義線路"
+    },
+    "presets": {
+      "bell": "貝爾態（2 比特）",
+      "ghz": "GHZ 態（3 比特）",
+      "plus": "疊加態（1 比特）",
+      "s-phase": "S 相位態（1 比特）",
+      "t-phase": "T 相位態（1 比特）"
+    },
+    "fields": {
+      "preset": "選擇預設線路",
+      "qubits": "量子比特數",
+      "target": "單比特門作用位",
+      "control": "CNOT 控制位",
+      "cnotTarget": "CNOT 目標位",
+      "blochQubit": "Bloch 球觀察比特"
+    },
+    "labels": {
+      "gates": "線路門序列",
+      "step": "當前步驟",
+      "amplitudes": "狀態幅度",
+      "probabilities": "測量機率",
+      "bloch": "Bloch 向量",
+      "basis": "基底",
+      "real": "實部",
+      "imag": "虛部",
+      "prob": "機率",
+      "qb": "比特"
+    },
+    "buttons": {
+      "prev": "上一步",
+      "next": "下一步",
+      "reset": "回到末態",
+      "clear": "清空門",
+      "addCnot": "追加 CNOT"
+    },
+    "initialLabel": "初始態",
+    "invalid": "線路參數不合法：比特數須為 1–3，門的作用位、控制位與目標位須互不相同且在範圍內。",
+    "blochNote": "箭頭長度為 1 表示純態；長度小於 1 時該比特與其餘比特糾纏或處於混合態，位於球心表示完全混合。",
+    "stepNote": "切換預設或自定義門時會自動展示最後一步，可用上一步、下一步逐步查看中間態。"
+  },
+  "distillation": {
+    "name": "精餾塔理論板數（McCabe–Thiele）",
+    "description": "用圖解法計算二元精餾塔的理論板數、進料位置與最小回流比，並繪制梯級圖。",
+    "hint": "恆莫耳流假設下，平衡線為 y = αx / (1 + (α−1)x)，q 線反映進料熱狀況（飽和液體 q = 1、飽和蒸汽 q = 0、過冷液體 q > 1、過熱蒸汽 q < 0）。實際回流比必須大於最小回流比，否則梯級永不收斂。",
+    "fields": {
+      "alpha": "相對揮發度 α",
+      "xf": "進料組成 xF",
+      "xd": "塔頂組成 xD",
+      "xw": "塔底組成 xW",
+      "q": "進料熱狀況 q",
+      "reflux": "回流比 R"
+    },
+    "outputs": {
+      "stages": "理論板數（含再沸器）",
+      "feedStage": "進料板位置",
+      "rMin": "最小回流比 Rmin",
+      "ratio": "R / Rmin",
+      "xi": "操作線交點 x",
+      "yi": "操作線交點 y",
+      "xq": "q 線與平衡線交點 x",
+      "yq": "q 線與平衡線交點 y",
+      "rectSlope": "精餾段斜率",
+      "stripSlope": "提餾段斜率"
+    },
+    "labels": {
+      "curve": "平衡線",
+      "diag": "對角線 y = x",
+      "qline": "q 線",
+      "rect": "精餾段操作線",
+      "strip": "提餾段操作線",
+      "steps": "理論板梯級",
+      "feed": "進料組成",
+      "top": "塔頂組成",
+      "bottom": "塔底組成"
+    },
+    "errors": {
+      "invalid": "請輸入有效參數：α 在 1–20，組成滿足 0 < xW < xF < xD < 1，q 在 −1 到 2，回流比在 0–100。",
+      "belowMin": "回流比不大於最小回流比，梯級無法收斂，請提高回流比 R。",
+      "tooMany": "理論板數超過 200 級上限，請提高回流比或檢查參數。"
+    },
+    "note": "梯級從 (xD, xD) 起在平衡線與操作線之間水平、豎直交替跨步，末級跨到 x ≤ xW 時停止。"
+  },
+  "linkage": {
+    "name": "四連杆機構運動學",
+    "description": "求解平面四連杆在任意曲柄轉角下的位形、傳動角與連杆點軌跡，並按 Grashof 判據分類。",
+    "hint": "杆長依次為曲柄 a、連杆 b、搖杆 c 與機架 d；A 點為曲柄鉸點，B 點為圓 (A, b) 與圓 (O4, c) 的交點，可切換開式或交叉裝配支路。連杆點 P 以連杆局部座標 (px, py) 表示，px 沿連杆方向。",
+    "fields": {
+      "crank": "曲柄 a",
+      "coupler": "連杆 b",
+      "rocker": "搖杆 c",
+      "ground": "機架 d",
+      "theta": "曲柄轉角 θ（度）",
+      "branch": "裝配支路",
+      "px": "連杆點 px",
+      "py": "連杆點 py"
+    },
+    "options": {
+      "open": "開式（open）",
+      "crossed": "交叉（crossed）"
+    },
+    "outputs": {
+      "type": "機構類型",
+      "A": "鉸點 A",
+      "B": "鉸點 B",
+      "P": "連杆點 P",
+      "couplerAngle": "連杆角（度）",
+      "rockerAngle": "搖杆角（度）",
+      "mu": "傳動角（度）",
+      "rockerRange": "搖杆擺角範圍（度）"
+    },
+    "types": {
+      "crank-rocker": "曲柄搖杆",
+      "double-crank": "雙曲柄",
+      "double-rocker": "雙搖杆",
+      "non-grashof": "非格拉肖夫",
+      "change-point": "變點機構"
+    },
+    "labels": {
+      "curve": "連杆點軌跡",
+      "groundLink": "機架",
+      "noSolution": "當前轉角下無法裝配，請調整杆長或轉角。"
+    },
+    "invalid": "請輸入有效杆長與參數：所有杆長須為正數且不超過 1000，轉角與連杆點座標須為有限數。"
+  },
+  "well-log": {
+    "name": "測井曲線與交會圖",
+    "description": "生成合成測井剖面，繪制 GR、密度、中子與電阻率曲線道及密度–中子交會圖。",
+    "hint": "數據為內建 2000–2100 m 合成剖面：砂岩、泥岩、石灰岩、白雲岩與氣層砂岩五段，疊加確定性正弦擾動。交會圖為示意性的密度–中子礦物線（砂岩、石灰岩、白雲岩），用於教學對照而非定量解釋。",
+    "fields": {
+      "start": "起始深度（m）",
+      "stop": "終止深度（m）",
+      "step": "採樣步長（m）"
+    },
+    "tracks": {
+      "gr": "自然伽馬 GR（API）",
+      "rhob": "補償密度 RHOB（g/cm³）",
+      "nphi": "補償中子 NPHI（v/v）",
+      "rt": "深電阻率 RT（Ω·m，對數）"
+    },
+    "layers": {
+      "sandstone": "砂岩",
+      "shale": "泥岩",
+      "limestone": "石灰岩",
+      "dolomite": "白雲岩",
+      "gas-sand": "氣層砂岩"
+    },
+    "cols": {
+      "min": "最小",
+      "max": "最大",
+      "mean": "平均",
+      "layer": "岩性",
+      "count": "點數",
+      "curve": "曲線"
+    },
+    "outputs": {
+      "rows": "採樣點數",
+      "layerCounts": "岩性分層"
+    },
+    "labels": {
+      "track": "測井曲線道",
+      "cross": "密度–中子交會圖",
+      "stats": "曲線統計",
+      "depth": "深度（m）",
+      "rhobAxis": "RHOB（g/cm³）",
+      "nphiAxis": "NPHI（v/v）",
+      "sandstone": "砂岩線",
+      "limestone": "石灰岩線",
+      "dolomite": "白雲岩線"
+    },
+    "invalid": "請輸入有效深度範圍：2000 ≤ 起始 < 終止 ≤ 2100，步長 0.1–10 m，且採樣點不超過 5000。",
+    "note": "曲線道共享深度軸，岩層邊界以橫線標出；交會圖點的顏色對應岩性。"
+  },
+  "plasmid-map": {
+    "name": "質體圖譜繪制",
+    "description": "解析環狀 DNA 序列與注釋，自動掃描限制性內切酶位點並繪制帶方向箭頭的質體圖譜。",
+    "hint": "序列支援 FASTA 或純文字，只接受 A、C、G、T（U 按 T 處理），長度 10–100000 bp。注釋每行格式為「名稱 起始 結束 方向」，座標從 1 起且首尾都包含，結束小於起始表示跨原點，方向可寫 + 或 -。限制酶按環狀序列雙鏈掃描，回文位點記在正鏈，非回文位點按正義鏈座標標注鏈向。",
+    "fields": {
+      "name": "質體名稱",
+      "sequence": "DNA 序列（FASTA 或純文字）",
+      "features": "注釋（每行：名稱 起始 結束 方向）"
+    },
+    "labels": {
+      "map": "環狀圖譜",
+      "meta": "序列概況",
+      "length": "長度（bp）",
+      "gc": "GC 含量（%）",
+      "sites": "酶切位點",
+      "features": "注釋特徵",
+      "detail": "選中特徵",
+      "noneSelected": "點擊圖譜中的特徵查看詳情",
+      "errors": "注釋錯誤",
+      "overlaps": "重疊提示",
+      "noOverlap": "無重疊",
+      "nameCol": "名稱",
+      "startCol": "起始",
+      "endCol": "結束",
+      "strandCol": "方向",
+      "lenCol": "長度",
+      "wrapsCol": "跨原點",
+      "posCol": "位置",
+      "siteCol": "酶",
+      "yes": "是",
+      "no": "否",
+      "wrapsDetail": "跨原點",
+      "line": "第 {n} 行"
+    },
+    "featErrors": {
+      "format": "欄位數量應為 3 或 4 個",
+      "name": "名稱不能為空且不超過 40 個字元",
+      "range": "座標須為序列長度範圍內的整數",
+      "strand": "方向只能是 + 或 -",
+      "duplicate": "名稱重復",
+      "tooMany": "超過 200 條注釋上限"
+    },
+    "seqErrors": {
+      "empty": "請輸入 DNA 序列。",
+      "invalid": "序列包含非法字元，只允許 A、C、G、T（可帶 FASTA 頭）。",
+      "toolarge": "序列長度須在 10 到 100000 bp 之間。"
+    },
+    "note": "圖譜外圈刻度為鹼基座標，外環短線為酶切位點；特徵箭頭方向表示轉錄方向，跨原點特徵分段繪制但計入同一條注釋。"
+  },
+  "vibration-lab": {
+    "name": "受迫振動響應實驗",
+    "description": "計算單自由度有阻尼系統在簡諧激勵下的幅頻、相頻、傳遞率、共振峯與穩態時程。",
+    "hint": "模型為 m·ẍ + c·ẋ + k·x = F0·sin(ωt)，阻尼比 ζ = c / (2√(mk))，頻率比 r = ω / ωn。位移放大系數 M = 1 / √((1−r²)² + (2ζr)²)，相位滯後 φ = atan2(2ζr, 1−r²)，傳遞率 TR 用於隔振分析；共振峯僅在 ζ < √2/2 時存在。",
+    "tabs": {
+      "freq": "頻響曲線",
+      "time": "穩態時程"
+    },
+    "fields": {
+      "fn": "固有頻率 fn（Hz）",
+      "zeta": "阻尼比 ζ",
+      "ratio": "頻率比 r = f / fn",
+      "mass": "質量 m（kg）",
+      "force": "激振力幅值 F0（N）"
+    },
+    "outputs": {
+      "mag": "放大系數 M",
+      "phase": "相位滯後（度）",
+      "tr": "位移傳遞率 TR",
+      "amplitude": "穩態幅值（mm）",
+      "staticDef": "靜位移 F0/k（mm）",
+      "stiffness": "剛度 k（N/m）",
+      "damping": "阻尼系數 c（N·s/m）",
+      "fd": "有阻尼固有頻率（Hz）",
+      "q": "品質因數 Q",
+      "bandwidth": "半功率帶寬（Hz）",
+      "peakRatio": "共振峯頻率比",
+      "peakMag": "共振峯放大系數",
+      "omega": "激勵圓頻率（rad/s）",
+      "peak": "共振峯"
+    },
+    "labels": {
+      "magChart": "幅頻曲線 M(r)",
+      "phaseChart": "相頻曲線 φ(r)",
+      "timeChart": "穩態位移 x(t)",
+      "axisRatio": "頻率比 r",
+      "axisMag": "M",
+      "axisPhase": "相位（度）",
+      "axisTime": "時間（s）",
+      "axisX": "位移（mm）",
+      "current": "當前工作點",
+      "noPeak": "無共振峯（ζ ≥ √2/2）"
+    },
+    "notes": {
+      "mag": "幅頻曲線橫軸為頻率比 r（0–3），虛線標出共振峯位置，紅點為當前工作點。",
+      "phase": "相位滯後從 0 度平滑過渡到 180 度，在 r = 1 處恆為 90 度。",
+      "time": "時程為穩態響應 x(t) = X·sin(ωt − φ)，展示 3 個激勵周期。"
+    },
+    "invalid": "請輸入有效參數：fn 在 0–500 Hz，ζ 在 0–2，r 在 0–5，質量 m 與激振力 F0 為正數。"
   }
 }
