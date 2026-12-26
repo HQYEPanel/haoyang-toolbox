@@ -3,7 +3,7 @@
 const COMPLEMENT: Record<string, string> = { A: "T", T: "A", C: "G", G: "C" };
 
 /** 标准遗传密码表（DNA 密码子 → 氨基酸单字母，终止密码子为 *）。 */
-const CODON_TABLE: Record<string, string> = {
+export const STANDARD_CODON_TABLE: Record<string, string> = {
   TTT: "F", TTC: "F", TTA: "L", TTG: "L",
   CTT: "L", CTC: "L", CTA: "L", CTG: "L",
   ATT: "I", ATC: "I", ATA: "I", ATG: "M",
@@ -50,7 +50,7 @@ export function translateFrame(sequence: string, frame = 0): string {
   if (!Number.isInteger(frame) || frame < 0 || frame > 2) throw new Error("input");
   let out = "";
   for (let i = frame; i + 3 <= seq.length; i += 3) {
-    out += CODON_TABLE[seq.slice(i, i + 3)] ?? "X";
+    out += STANDARD_CODON_TABLE[seq.slice(i, i + 3)] ?? "X";
   }
   return out;
 }

@@ -9933,5 +9933,99 @@
     },
     "invalid": "請輸入有效的迭代次數（1–5000000）與派生長度（1–128 字節）。",
     "failed": "計算失敗，請檢查瀏覽器是否支援 WebCrypto。"
+  },
+  "oligo-nearest-tm": {
+    "name": "DNA 最近鄰熔點",
+    "description": "用 SantaLucia 1998 最近鄰參數估算完全互補 DNA 雙鏈的熔點，可調單價鹽與鏈濃度。",
+    "hint": "ΔH/ΔS 採用 SantaLucia 1998 統一參數（含起始項與末端 A·T 罰分）；自互補序列做 −1.4 cal/(mol·K) 對稱校正並用 CT，否則用 CT/4；ΔS 再按 0.368·(N−1)·ln[Na⁺] 做單價鹽校正。序列 8–200 nt，僅 A/T/C/G（U 按 T），不處理錯配、發夾或二級結構。",
+    "fields": {
+      "sequence": "DNA 序列（5'→3'）",
+      "naConcentrationMm": "Na⁺ 濃度（mM）",
+      "strandConcentrationNm": "總鏈濃度 CT（nM）"
+    },
+    "outputs": {
+      "tmC": "熔點 Tm（°C）",
+      "deltaHKcal": "焓變 ΔH（kcal/mol）",
+      "deltaSCal": "鹽校正後熵變 ΔS（cal/(mol·K)）",
+      "gcPercent": "GC 含量（%）",
+      "length": "序列長度（nt）"
+    }
+  },
+  "assembly-n50": {
+    "name": "組裝 N50 與 L50",
+    "description": "按組裝片段（contig）長度計算連續性指標 N50、L50、N90 與 L90。",
+    "hint": "輸入片段長度列表（逗號、空格或分號分隔，正整數）；按降序累計，達到總長 50% / 90% 時的片段長度即 N50 / N90，所需片段數爲 L50 / L90。連續性不代表組裝準確性或完整性。",
+    "fields": {
+      "lengths": "片段長度列表（bp）"
+    },
+    "outputs": {
+      "contigCount": "片段數",
+      "totalLength": "總長度（bp）",
+      "largest": "最長片段（bp）",
+      "smallest": "最短片段（bp）",
+      "n50": "N50（bp）",
+      "l50": "L50",
+      "n90": "N90（bp）",
+      "l90": "L90"
+    }
+  },
+  "protein-instability": {
+    "name": "蛋白不穩定指數",
+    "description": "由二肽組成估算經驗不穩定指數（Guruprasad 1990），判斷蛋白在體外是否穩定。",
+    "hint": "II = 10 × Σ(DIWV) / 殘基數，逐對累加 20×20 二肽不穩定權重（Guruprasad 1990）；II < 40 判爲穩定（輸出 1），≥ 40 判爲不穩定（輸出 0）。序列至少 2 個殘基，僅接受 20 種標準氨基酸單字母。經驗指標，不等同於折疊動力學預測。",
+    "fields": {
+      "sequence": "蛋白序列（單字母）"
+    },
+    "outputs": {
+      "instabilityIndex": "不穩定指數 II",
+      "length": "殘基數",
+      "dipeptideCount": "二肽數",
+      "isStable": "是否穩定（1 是 / 0 否）"
+    }
+  },
+  "codon-count": {
+    "name": "密碼子使用頻數",
+    "description": "統計固定 +1 閱讀框中 64 種密碼子的出現次數與佔比。",
+    "hint": "從序列第 1 個鹼基起按固定 +1 閱讀框每 3 個鹼基取一個密碼子，統計 64 種密碼子（含 TAA/TAG/TGA 終止密碼子）的次數；空白與數字忽略、U 按 T 處理，末尾不足 3 個鹼基忽略並單獨提示。僅做統計，不優化序列表達。",
+    "seqLabel": "DNA 序列",
+    "seqPlaceholder": "例如：ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG",
+    "sample": "載入範例",
+    "copy": "復制頻數",
+    "totalLabel": "完整密碼子數",
+    "uniqueLabel": "出現的密碼子種類",
+    "stopLabel": "終止密碼子數",
+    "trailingLabel": "末尾未成密碼子鹼基數",
+    "topLabel": "最高頻密碼子",
+    "trailingNote": "末尾 {n} 個鹼基不足一個密碼子，未計入統計。",
+    "aaTitle": "對應氨基酸單字母（* 爲終止密碼子）",
+    "empty": "請輸入 DNA 序列。",
+    "invalid": "序列只能包含 A、T、C、G（U 按 T 處理），請去掉其他字元。",
+    "tooShort": "至少需要 3 個鹼基（一個完整密碼子）。"
+  },
+  "scrypt-vector": {
+    "name": "scrypt 測試向量",
+    "description": "執行 scrypt（RFC 7914）確定性密鑰派生並導出可核驗的十六進制與 Base64 結果。",
+    "hint": "DK = scrypt(P, S, N, r, p, dkLen)，底層爲 PBKDF2-HMAC-SHA256 與 Salsa20/8；N 須爲不小於 2 的 2 的冪，內建 3 組 RFC 7914 測試向量。上限：N ≤ 65536、r ≤ 32、p ≤ 16、dkLen ≤ 256，且記憶體 128·N·r ≤ 32 MiB、計算量 N·r·p ≤ 1048576。輸入僅用於測試向量與學習，真實口令請使用成熟的密鑰派生庫。",
+    "presetLabel": "載入 RFC 7914 向量",
+    "presetV1": "向量 1（空口令）",
+    "presetV2": "向量 2（p=16）",
+    "presetV3": "向量 3（N=16384）",
+    "fields": {
+      "password": "口令 P",
+      "salt": "鹽 S",
+      "n": "代價參數 N（2 的冪）",
+      "r": "塊大小 r",
+      "p": "並行度 p",
+      "dkLen": "派生長度 dkLen（字節）"
+    },
+    "outputs": {
+      "derivedHex": "派生密鑰（十六進制）",
+      "derivedBase64": "派生密鑰（Base64）",
+      "derivedBytes": "派生字節數",
+      "derivedBits": "派生位數",
+      "memoryKib": "V 表記憶體（KiB）"
+    },
+    "invalid": "參數無效：N 須爲不小於 2 的 2 的冪，r、p、dkLen 須爲正整數。",
+    "tooLarge": "參數超出上限：N ≤ 65536、r ≤ 32、p ≤ 16、dkLen ≤ 256，記憶體 128·N·r ≤ 32 MiB 且 N·r·p ≤ 1048576。"
   }
 }

@@ -722,3 +722,206 @@ export const SEQUENCE_ALIGNMENT_SPEC: FormulaSpec = {
     return { alignmentA: alignedA, alignmentB: alignedB, score, identityPercent };
   },
 };
+
+/** 最近邻法 DNA 双链 Tm 参数（SantaLucia 1998 统一参数；ΔH 单位 kcal/mol，ΔS 单位 cal/(mol·K)）。 */
+const NN_DNA_PARAMS: Record<string, readonly [number, number]> = {
+  AA: [-7.9, -22.2],
+  TT: [-7.9, -22.2],
+  AT: [-7.2, -20.4],
+  TA: [-7.2, -21.3],
+  CA: [-8.5, -22.7],
+  TG: [-8.5, -22.7],
+  GT: [-8.4, -22.4],
+  AC: [-8.4, -22.4],
+  CT: [-7.8, -21.0],
+  AG: [-7.8, -21.0],
+  GA: [-8.2, -22.2],
+  TC: [-8.2, -22.2],
+  CG: [-10.6, -27.2],
+  GC: [-9.8, -24.4],
+  GG: [-8.0, -19.9],
+  CC: [-8.0, -19.9],
+};
+
+const DNA_COMPLEMENT: Record<string, string> = { A: "T", T: "A", C: "G", G: "C" };
+
+/** 判断序列是否自互补（与自身反向互补相同），用于对称校正与浓度项。 */
+function isSelfComplementary(seq: string): boolean {
+  for (let i = 0; i < seq.length; i += 1) {
+    if (seq[i] !== DNA_COMPLEMENT[seq[seq.length - 1 - i] ?? ""]) return false;
+  }
+  return true;
+}
+
+/** 最近邻法 Tm：SantaLucia 1998 统一参数 + 终端 AT 罚分 + 自互补对称校正 + 单价盐校正。 */
+export const OLIGO_NEAREST_TM_SPEC: FormulaSpec = {
+  id: "oligo-nearest-tm",
+  fields: [
+    { key: "sequence", defaultValue: "CGTTCCAAAGATGTGGGCATGAGCTTAC", kind: "text" },
+    { key: "naConcentrationMm", defaultValue: "50" },
+    { key: "strandConcentrationNm", defaultValue: "250" },
+  ],
+  outputs: [
+    { key: "tmC", unit: "°C" },
+    { key: "deltaHKcal", unit: "kcal/mol" },
+    { key: "deltaSCal", unit: "cal/(mol·K)" },
+    { key: "gcPercent", unit: "%" },
+    { key: "length", format: "integer" },
+  ],
+  compute: (raw) => {
+    const seq = dnaText(raw, "sequence");
+    if (seq.length < 8 || seq.length > 200) throw new Error("input");
+    const naMm = inputNumber(raw, "naConcentrationMm");
+    const strandNm = inputNumber(raw, "strandConcentrationNm");
+    if (!(naMm > 0 && naMm <= 5000) || !(strandNm > 0 && strandNm <= 1e7)) throw new Error("input");
+    let deltaH = 0.2;
+    let deltaS = -5.7;
+    for (let i = 0; i + 1 < seq.length; i += 1) {
+      const pair = NN_DNA_PARAMS[seq.slice(i, i + 2)];
+      if (!pair) throw new Error("input");
+      deltaH += pair[0];
+      deltaS += pair[1];
+    }
+    // 末端为 A·T 碱基对时每个末端加 +2.2 kcal/mol 与 +6.9 cal/(mol·K)（SantaLucia 1998）
+    for (const end of [seq[0], seq[seq.length - 1]]) {
+      if (end === "A" || end === "T") {
+        deltaH += 2.2;
+        deltaS += 6.9;
+      }
+    }
+    const selfComplementary = isSelfComplementary(seq);
+    if (selfComplementary) deltaS -= 1.4;
+    // 单价盐校正：ΔS_salt = ΔS + 0.368·(N−1)·ln[Na⁺]（[Na⁺] 单位 M）
+    const deltaSSalt = deltaS + 0.368 * (seq.length - 1) * Math.log(naMm / 1000);
+    const ct = strandNm * 1e-9;
+    const k = selfComplementary ? ct : ct / 4;
+    const denominator = deltaSSalt + 1.987 * Math.log(k);
+    if (!(denominator < 0)) throw new Error("input");
+    const tmC = (deltaH * 1000) / denominator - 273.15;
+    let gc = 0;
+    for (const ch of seq) if (ch === "G" || ch === "C") gc += 1;
+    const gcPercent = (gc / seq.length) * 100;
+    ensureFinite(tmC, deltaH, deltaSSalt, gcPercent);
+    return { tmC, deltaHKcal: deltaH, deltaSCal: deltaSSalt, gcPercent, length: seq.length };
+  },
+};
+
+/** 组装连续性指标：按片段长度降序累计，达到总长 50% / 90% 时的片段长度与片段数。 */
+export const ASSEMBLY_N50_SPEC: FormulaSpec = {
+  id: "assembly-n50",
+  fields: [{ key: "lengths", defaultValue: "1200,900,600,300,200", kind: "text" }],
+  outputs: [
+    { key: "contigCount", format: "integer" },
+    { key: "totalLength", format: "integer" },
+    { key: "largest", format: "integer" },
+    { key: "smallest", format: "integer" },
+    { key: "n50", format: "integer" },
+    { key: "l50", format: "integer" },
+    { key: "n90", format: "integer" },
+    { key: "l90", format: "integer" },
+  ],
+  compute: (raw) => {
+    const tokens = inputText(raw, "lengths").split(/[,，;；\s]+/).filter(Boolean);
+    if (tokens.length === 0 || tokens.length > 100000) throw new Error("input");
+    const lengths: number[] = [];
+    for (const token of tokens) {
+      const value = Number(token);
+      if (!Number.isSafeInteger(value) || value <= 0 || value > 1e12) throw new Error("input");
+      lengths.push(value);
+    }
+    lengths.sort((a, b) => b - a);
+    let totalLength = 0;
+    for (const value of lengths) totalLength += value;
+    if (!Number.isSafeInteger(totalLength) || totalLength > 1e13) throw new Error("toolarge");
+    const threshold = (percent: number): { nx: number; lx: number } => {
+      let cumulative = 0;
+      for (let i = 0; i < lengths.length; i += 1) {
+        cumulative += lengths[i]!;
+        // 整数比较避免 0.9·total 的浮点误差
+        if (cumulative * 100 >= totalLength * percent) return { nx: lengths[i]!, lx: i + 1 };
+      }
+      const last = lengths[lengths.length - 1]!;
+      return { nx: last, lx: lengths.length };
+    };
+    const half = threshold(50);
+    const ninety = threshold(90);
+    return {
+      contigCount: lengths.length,
+      totalLength,
+      largest: lengths[0]!,
+      smallest: lengths[lengths.length - 1]!,
+      n50: half.nx,
+      l50: half.lx,
+      n90: ninety.nx,
+      l90: ninety.lx,
+    };
+  },
+};
+
+/**
+ * 二肽不稳定权重表（Guruprasad, Reddy & Pandit, Protein Engineering 4:155–161, 1990）。
+ * 行、列顺序与 PROTEIN_AA_ORDER 一致，共 20×20 个权重；每个行字符串按该顺序给出 20 个值。
+ */
+const PROTEIN_AA_ORDER = "ACDEFGHIKLMNPQRSTVWY";
+const PROTEIN_DIWV_ROWS: readonly string[] = [
+  "1, 44.94, -7.49, 1, 1, 1, -7.49, 1, 1, 1, 1, 1, 20.26, 1, 1, 1, 1, 1, 1, 1",
+  "1, 1, 20.26, 1, 1, 1, 33.6, 1, 1, 20.26, 33.6, 1, 20.26, -6.54, 1, 1, 33.6, -6.54, 24.68, 1",
+  "1, 1, 1, 1, -6.54, 1, 1, 1, -7.49, 1, 1, 1, 1, 1, -6.54, 20.26, -14.03, 1, 1, 1",
+  "1, 44.94, 20.26, 33.6, 1, 1, -6.54, 20.26, 1, 1, 1, 1, 20.26, 20.26, 1, 20.26, 1, 1, -14.03, 1",
+  "1, 1, 13.34, 1, 1, 1, 1, 1, -14.03, 1, 1, 1, 20.26, 1, 1, 1, 1, 1, 1, 33.601",
+  "-7.49, 1, 1, -6.54, 1, 13.34, 1, -7.49, -7.49, 1, 1, -7.49, 1, 1, 1, 1, -7.49, 1, 13.34, -7.49",
+  "1, 1, 1, 1, -9.37, -9.37, 1, 44.94, 24.68, 1, 1, 24.68, -1.88, 1, 1, 1, -6.54, 1, -1.88, 44.94",
+  "1, 1, 1, 44.94, 1, 1, 13.34, 1, -7.49, 20.26, 1, 1, -1.88, 1, 1, 1, 1, -7.49, 1, 1",
+  "1, 1, 1, 1, 1, -7.49, 1, -7.49, 1, -7.49, 33.6, 1, -6.54, 24.64, 33.6, 1, 1, -7.49, 1, 1",
+  "1, 1, 1, 1, 1, 1, 1, 1, -7.49, 1, 1, 1, 20.26, 33.6, 20.26, 1, 1, 1, 24.68, 1",
+  "13.34, 1, 1, 1, 1, 1, 58.28, 1, 1, 1, -1.88, 1, 44.94, -6.54, -6.54, 44.94, -1.88, 1, 1, 24.68",
+  "1, -1.88, 1, 1, -14.03, -14.03, 1, 44.94, 24.68, 1, 1, 1, -1.88, -6.54, 1, 1, -7.49, 1, -9.37, 1",
+  "20.26, -6.54, -6.54, 18.38, 20.26, 1, 1, 1, 1, 1, -6.54, 1, 20.26, 20.26, -6.54, 20.26, 1, 20.26, -1.88, 1",
+  "1, -6.54, 20.26, 20.26, -6.54, 1, 1, 1, 1, 1, 1, 1, 20.26, 20.26, 1, 44.94, 1, -6.54, 1, -6.54",
+  "1, 1, 1, 1, 1, -7.49, 20.26, 1, 1, 1, 1, 13.34, 20.26, 20.26, 58.28, 44.94, 1, 1, 58.28, -6.54",
+  "1, 33.6, 1, 20.26, 1, 1, 1, 1, 1, 1, 1, 1, 44.94, 20.26, 20.26, 20.26, 1, 1, 1, 1",
+  "1, 1, 1, 20.26, 13.34, -7.49, 1, 1, 1, 1, 1, -14.03, 1, -6.54, 1, 1, 1, 1, -14.03, 1",
+  "1, 1, -14.03, 1, 1, -7.49, 1, 1, -1.88, 1, 1, 1, 20.26, 1, 1, 1, -7.49, 1, 1, -6.54",
+  "-14.03, 1, 1, 1, 1, -9.37, 24.68, 1, 1, 13.34, 24.68, 13.34, 1, 1, 1, 1, -14.03, -7.49, 1, 1",
+  "24.68, 1, 24.68, -6.54, 1, -7.49, 13.34, 1, 1, 1, 44.94, 1, 13.34, 1, -15.91, 1, -7.49, 1, -9.37, 13.34",
+];
+const PROTEIN_DIWV: readonly (readonly number[])[] = PROTEIN_DIWV_ROWS.map((row) => row.split(",").map(Number));
+const PROTEIN_AA_INDEX: Record<string, number> = Object.fromEntries(
+  [...PROTEIN_AA_ORDER].map((ch, index) => [ch, index])
+);
+// 校验表尺寸，避免维护时漏值
+if (PROTEIN_DIWV.length !== 20 || PROTEIN_DIWV.some((row) => row.length !== 20)) {
+  throw new Error("DIWV table must be 20×20");
+}
+
+export const PROTEIN_INSTABILITY_SPEC: FormulaSpec = {
+  id: "protein-instability",
+  fields: [{ key: "sequence", defaultValue: "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQ", kind: "text" }],
+  outputs: [
+    { key: "instabilityIndex" },
+    { key: "length", format: "integer" },
+    { key: "dipeptideCount", format: "integer" },
+    { key: "isStable", format: "integer" },
+  ],
+  compute: (raw) => {
+    const seq = inputText(raw, "sequence").replace(/\s+/g, "").toUpperCase();
+    if (!STANDARD_AA_RE.test(seq) || seq.length < 2) throw new Error("input");
+    if (seq.length > 100000) throw new Error("toolarge");
+    let sum = 0;
+    for (let i = 0; i + 1 < seq.length; i += 1) {
+      const row = PROTEIN_AA_INDEX[seq[i]!];
+      const col = PROTEIN_AA_INDEX[seq[i + 1]!];
+      if (row === undefined || col === undefined) throw new Error("input");
+      sum += PROTEIN_DIWV[row]?.[col] ?? 0;
+    }
+    // 不稳定指数 II = 10 × Σ(二肽权重) / 残基数；II < 40 判为稳定
+    const instabilityIndex = (sum / seq.length) * 10;
+    ensureFinite(instabilityIndex);
+    return {
+      instabilityIndex,
+      length: seq.length,
+      dipeptideCount: seq.length - 1,
+      isStable: instabilityIndex < 40 ? 1 : 0,
+    };
+  },
+};

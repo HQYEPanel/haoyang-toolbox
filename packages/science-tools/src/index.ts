@@ -51,6 +51,12 @@ export {
 export { exponentialBiomass, growthFromTwoPoints, type GrowthParams } from "./microbiology";
 export { clearanceFromHalfLife, eliminationParams, type ClearanceResult, type EliminationResult } from "./pk";
 export { dnaFrames, normalizeSequence, reverseComplement, translateFrame, type DnaFrames } from "./dna";
+export {
+  CODON_ORDER,
+  countCodons,
+  type CodonCountEntry,
+  type CodonCountResult,
+} from "./codon-count";
 export { analyzeOligo, molesFromMass, type OligoMoles, type OligoStats } from "./oligo";
 export { bufferPh, bufferRatio, hydrogenFromPh, phFromHydrogen } from "./buffer";
 export { GAS_CONSTANT_KJ, arrheniusRate, type ArrheniusResult } from "./kinetics";

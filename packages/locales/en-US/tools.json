@@ -9933,5 +9933,99 @@
     },
     "invalid": "Enter a valid iteration count (1–5000000) and derived length (1–128 bytes).",
     "failed": "Calculation failed. Check that the browser supports WebCrypto."
+  },
+  "oligo-nearest-tm": {
+    "name": "Nearest-Neighbor DNA Tm",
+    "description": "Estimate the melting temperature of a perfectly matched DNA duplex with SantaLucia 1998 nearest-neighbor parameters, sodium concentration and strand concentration.",
+    "hint": "ΔH/ΔS use the unified SantaLucia 1998 parameters (initiation plus terminal A·T penalties); self-complementary sequences get the −1.4 cal/(mol·K) symmetry correction and use CT, otherwise CT/4; ΔS is then salt-corrected by 0.368·(N−1)·ln[Na⁺]. Sequences are 8–200 nt over A/T/C/G (U treated as T); mismatches, hairpins and secondary structure are not modeled.",
+    "fields": {
+      "sequence": "DNA sequence (5'→3')",
+      "naConcentrationMm": "Na⁺ concentration (mM)",
+      "strandConcentrationNm": "Total strand concentration CT (nM)"
+    },
+    "outputs": {
+      "tmC": "Melting temperature Tm (°C)",
+      "deltaHKcal": "Enthalpy ΔH (kcal/mol)",
+      "deltaSCal": "Salt-corrected entropy ΔS (cal/(mol·K))",
+      "gcPercent": "GC content (%)",
+      "length": "Sequence length (nt)"
+    }
+  },
+  "assembly-n50": {
+    "name": "Assembly N50 and L50",
+    "description": "Compute assembly continuity metrics N50, L50, N90 and L90 from contig lengths.",
+    "hint": "Enter contig lengths (positive integers separated by commas, spaces or semicolons). Lengths are sorted in descending order and accumulated: the contig length that reaches 50% / 90% of the total is N50 / N90, and the number of contigs needed is L50 / L90. Continuity does not imply assembly accuracy or completeness.",
+    "fields": {
+      "lengths": "Contig length list (bp)"
+    },
+    "outputs": {
+      "contigCount": "Contigs",
+      "totalLength": "Total length (bp)",
+      "largest": "Longest contig (bp)",
+      "smallest": "Shortest contig (bp)",
+      "n50": "N50 (bp)",
+      "l50": "L50",
+      "n90": "N90 (bp)",
+      "l90": "L90"
+    }
+  },
+  "protein-instability": {
+    "name": "Protein Instability Index",
+    "description": "Estimate the empirical instability index from dipeptide composition (Guruprasad 1990) to judge in-vitro protein stability.",
+    "hint": "II = 10 × Σ(DIWV) / residue count, summing the 20×20 dipeptide instability weights (Guruprasad 1990). II < 40 is classified as stable (outputs 1), II ≥ 40 as unstable (outputs 0). The sequence needs at least 2 residues and only the 20 standard single-letter amino acids. This is an empirical score, not a folding-kinetics prediction.",
+    "fields": {
+      "sequence": "Protein sequence (single letter)"
+    },
+    "outputs": {
+      "instabilityIndex": "Instability index II",
+      "length": "Residues",
+      "dipeptideCount": "Dipeptides",
+      "isStable": "Stable (1 yes / 0 no)"
+    }
+  },
+  "codon-count": {
+    "name": "Codon Frequency",
+    "description": "Count occurrences and shares of all 64 codons in a fixed +1 reading frame.",
+    "hint": "Starting at the first base, every three bases in the fixed +1 frame form a codon; all 64 codons (including stops TAA/TAG/TGA) are counted. Whitespace and digits are ignored, U is treated as T, and 1–2 trailing bases are ignored and reported separately. Counting only; no expression optimization.",
+    "seqLabel": "DNA sequence",
+    "seqPlaceholder": "e.g. ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG",
+    "sample": "Load sample",
+    "copy": "Copy counts",
+    "totalLabel": "Complete codons",
+    "uniqueLabel": "Codons observed",
+    "stopLabel": "Stop codons",
+    "trailingLabel": "Trailing bases not counted",
+    "topLabel": "Most frequent codons",
+    "trailingNote": "The last {n} bases do not form a complete codon and were not counted.",
+    "aaTitle": "Amino acid single-letter code (* is a stop codon)",
+    "empty": "Enter a DNA sequence.",
+    "invalid": "Only A, T, C and G are allowed (U is treated as T); remove other characters.",
+    "tooShort": "At least 3 bases (one complete codon) are required."
+  },
+  "scrypt-vector": {
+    "name": "scrypt Test Vector",
+    "description": "Run deterministic scrypt (RFC 7914) key derivation and export verifiable hex and Base64 output.",
+    "hint": "DK = scrypt(P, S, N, r, p, dkLen) built on PBKDF2-HMAC-SHA256 and Salsa20/8; N must be a power of two of at least 2, and three RFC 7914 test vectors are built in. Caps: N ≤ 65536, r ≤ 32, p ≤ 16, dkLen ≤ 256, memory 128·N·r ≤ 32 MiB and work N·r·p ≤ 1048576. Use it for test vectors and learning only; for real passwords rely on a mature key-derivation library.",
+    "presetLabel": "Load RFC 7914 vector",
+    "presetV1": "Vector 1 (empty password)",
+    "presetV2": "Vector 2 (p=16)",
+    "presetV3": "Vector 3 (N=16384)",
+    "fields": {
+      "password": "Password P",
+      "salt": "Salt S",
+      "n": "Cost parameter N (power of two)",
+      "r": "Block size r",
+      "p": "Parallelism p",
+      "dkLen": "Derived length dkLen (bytes)"
+    },
+    "outputs": {
+      "derivedHex": "Derived key (hex)",
+      "derivedBase64": "Derived key (Base64)",
+      "derivedBytes": "Derived bytes",
+      "derivedBits": "Derived bits",
+      "memoryKib": "V-table memory (KiB)"
+    },
+    "invalid": "Invalid parameters: N must be a power of two of at least 2, and r, p, dkLen must be positive integers.",
+    "tooLarge": "Parameters exceed the limits: N ≤ 65536, r ≤ 32, p ≤ 16, dkLen ≤ 256, memory 128·N·r ≤ 32 MiB and N·r·p ≤ 1048576."
   }
 }

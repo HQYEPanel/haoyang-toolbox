@@ -2,6 +2,21 @@
 
 （暂无）
 
+## [0.30.0] - 2026-12-26
+
+### 新增：批次 37 · 生物信息与密钥派生 5 个工具
+
+- 沿用 `FormulaSpec` 框架新增 3 个公式计算器，注册表由 314 个扩展到 **317 个**（科学计算 338 → 343，工具总数 673 → 678）：`formulas-biology.ts` 新增 `oligo-nearest-tm`、`assembly-n50`、`protein-instability`。
+- 新增 5 个工具：
+  - DNA 最近邻熔点 `oligo-nearest-tm`：SantaLucia 1998 统一最近邻参数，含起始项、末端 A·T 罚分、自互补对称校正（−1.4 cal/(mol·K) 并用 CT 替代 CT/4）与单价盐校正 0.368·(N−1)·ln[Na⁺]；输入序列 8–200 nt 与 Na⁺（mM）、总链浓度（nM），输出 Tm、ΔH、校正后 ΔS、GC% 与长度。
+  - 组装 N50 与 L50 `assembly-n50`：按 contig 长度降序累计，以整数比较（`累积×100 ≥ 总长×阈值`）避免 0.9 倍总长的浮点误差，输出片段数、总长、最长/最短、N50/L50、N90/L90，总长上限 1e13 防溢出。
+  - 蛋白不稳定指数 `protein-instability`：内置 Guruprasad 1990 的 20×20 二肽不稳定权重表（400 个权重按行字符串存储并在加载时校验尺寸），II = 10·Σ(DIWV)/残基数，II < 40 判为稳定；序列须为 20 种标准氨基酸单字母、至少 2 个残基。
+  - 密码子使用频数 `codon-count`（独立组件 `CodonCountTool.vue`）：固定 +1 阅读框统计 64 种密码子，4×4 分组网格（首碱基列 × 次碱基行 × 第三碱基格）高亮非零项并标注氨基酸单字母；空白数字忽略、U 按 T 处理，末尾 1–2 个碱基单独提示，支持复制频数与载入示例。
+  - scrypt 测试向量 `scrypt-vector`（独立组件 `ScryptTool.vue`）：纯 TypeScript 同步实现 SHA-256、HMAC-SHA256、PBKDF2-HMAC-SHA256、Salsa20/8、BlockMix 与 ROMix，通过 RFC 7914 三组测试向量；内置向量 1/2/3 一键载入，输出十六进制、Base64、字节数、位数与 V 表内存；资源上限 N ≤ 65536、r ≤ 32、p ≤ 16、dkLen ≤ 256、128·N·r ≤ 32 MiB、N·r·p ≤ 1048576。
+- 三语词条：zh-CN 7214 → 7282 条文案（工具 673 → 678）；`pnpm check:i18n` 通过。
+- 测试：新增 `science-formulas37.test.ts`（4 组 9 个用例，含蛋白权重定位与密码子表顺序校验）与 `batch37.test.ts`（4 组 7 个用例，SHA-256/HMAC/PBKDF2 标准向量与 RFC 7914 scrypt 向量 1–3、参数上限校验）；`science-formulas.test.ts` 的注册数量断言 314 → 317；全仓 673 → 689 用例 / 90 → 92 个测试文件。
+- 验证：`pnpm verify` 全绿；无头 Chrome 端到端校验 24/24 通过（含 3 个公式工具默认值、密码子网格 64 格与计数、scrypt 三组向量与错误恢复）；上一批次 E2E 回归通过；CI / Deploy Web / Desktop Build 工作流通过。
+
 ## [0.29.0] - 2026-12-26
 
 ### 新增：批次 36 · 地球水文、农业水分、信号统计与哈希工具 12 个

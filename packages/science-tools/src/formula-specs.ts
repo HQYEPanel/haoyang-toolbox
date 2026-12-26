@@ -76,6 +76,9 @@ import {
   PROTEIN_AROMATICITY_SPEC,
   AMINO_ACID_GROUPS_SPEC,
   SEQUENCE_ALIGNMENT_SPEC,
+  OLIGO_NEAREST_TM_SPEC,
+  ASSEMBLY_N50_SPEC,
+  PROTEIN_INSTABILITY_SPEC,
 } from "./formulas-biology";
 import {
   LMTD_SPEC,
@@ -673,6 +676,9 @@ export const FORMULA_SPECS: readonly FormulaSpec[] = [
   PCHIP_INTERPOLATION_SPEC,
   FFT_SPECTRUM_SPEC,
   SHAKE256_XOF_SPEC,
+  OLIGO_NEAREST_TM_SPEC,
+  ASSEMBLY_N50_SPEC,
+  PROTEIN_INSTABILITY_SPEC,
 ];
 
 const SPEC_BY_ID = new Map<string, FormulaSpec>(FORMULA_SPECS.map((spec) => [spec.id, spec]));

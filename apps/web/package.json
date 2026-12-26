@@ -1,6 +1,6 @@
 {
   "name": "@haoyang/web",
-  "version": "0.29.0",
+  "version": "0.30.0",
   "private": true,
   "type": "module",
   "description": "昊炀开源工具箱 Web 端（Vue 3 + TypeScript + Vite）",

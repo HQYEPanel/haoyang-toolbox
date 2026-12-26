@@ -675,4 +675,9 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "hash-avalanche": defineAsyncComponent(() => import("./HashLabTool.vue")),
   "hmac-test": defineAsyncComponent(() => import("./HashLabTool.vue")),
   "pbkdf2-vector": defineAsyncComponent(() => import("./HashLabTool.vue")),
+  "oligo-nearest-tm": defineAsyncComponent(() => import("./FormulaTool.vue")),
+  "assembly-n50": defineAsyncComponent(() => import("./FormulaTool.vue")),
+  "protein-instability": defineAsyncComponent(() => import("./FormulaTool.vue")),
+  "codon-count": defineAsyncComponent(() => import("./CodonCountTool.vue")),
+  "scrypt-vector": defineAsyncComponent(() => import("./ScryptTool.vue")),
 };

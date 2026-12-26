@@ -242,3 +242,11 @@ export {
   type RsaKeyPairPem,
   type RsaModulusBits,
 } from "./rsa";
+export {
+  SCRYPT_LIMITS,
+  hmacSha256,
+  pbkdf2Sha256,
+  scrypt,
+  sha256,
+  type ScryptOptions,
+} from "./scrypt";
