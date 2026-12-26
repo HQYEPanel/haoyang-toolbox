@@ -10666,5 +10666,271 @@
       "time": "The plot shows the steady-state response x(t) = X·sin(ωt − φ) over three excitation cycles."
     },
     "invalid": "Enter valid parameters: fn in 0–500 Hz, ζ in 0–2, r in 0–5, and positive mass and force."
+  },
+  "logic-lab": {
+    "name": "Boolean Minimization & Karnaugh Map",
+    "description": "Enter minterms for 2–4 variables to run Quine–McCluskey minimization and inspect the minimal sum-of-products, K-map grouping, gate-level diagram and truth table.",
+    "hint": "Minterms are the indices where the function outputs 1, with variables ordered A, B, C, D from most to least significant. Separate indices with commas or spaces. The K-map uses Gray-code ordering, and cells with the same color belong to one product term.",
+    "presets": {
+      "majority": "Majority vote (3 vars)",
+      "parity": "3-bit parity",
+      "maj4": "4-bit majority"
+    },
+    "varsOption": "{n} variables",
+    "fields": {
+      "vars": "Variable count",
+      "minterms": "Minterm indices",
+      "mintermsPlaceholder": "e.g. 3, 5, 6, 7"
+    },
+    "labels": {
+      "expression": "Minimal sum-of-products",
+      "literalCount": "Literals",
+      "gateCount": "Gates",
+      "kmap": "Karnaugh map",
+      "gates": "AND–OR gate diagram",
+      "truthTable": "Truth table",
+      "covers": "Covers indices {minterms}",
+      "noTerms": "The function is identically 0 and has no product terms."
+    },
+    "gateText": "NOT {nNot}, AND {nAnd}, OR {nOr}",
+    "notes": {
+      "kmap": "Labels outside the grid show variables and Gray-code values. Shaded cells output 1 and each same-color region is one product term. This tool accepts only minterms with no don't-cares; larger merge rectangles give fewer literals.",
+      "gates": "Negated literals pass through NOT gates, product terms are formed by AND gates, and the terms are summed by an OR gate. A single term needs no OR gate; constants 1 or 0 connect directly to the output.",
+      "truth": "The truth table lists all 2ⁿ input combinations. Highlighted rows are the on-set minterms, matching the dark cells in the Karnaugh map."
+    },
+    "invalid": "Enter a valid variable count and minterm list: 2 to 4 variables and indices from 0 to 2ⁿ−1, separated by commas or spaces."
+  },
+  "control-lab": {
+    "name": "Second-Order PID Control & Bode Plot",
+    "description": "Configure a P, PI or PID controller for a second-order plant and compute the open-loop Bode plot, phase and gain margins, and closed-loop step metrics in real time.",
+    "hint": "The plant is G(s) = K / (s² + 2ζωn·s + ωn²) and the controller is C(s) = Kp + Ki/s + Kd·s in unity negative feedback. The frequency sweep spans 0.001ωn to 1000ωn. Closed-loop stability uses the Routh–Hurwitz criterion with a separate treatment when Ki is zero, and the step response is integrated with RK4.",
+    "presets": {
+      "p": "P control",
+      "pi": "PI control",
+      "pid": "PID control"
+    },
+    "fields": {
+      "gain": "Plant gain K",
+      "omegaN": "Natural frequency ωn (rad/s)",
+      "zeta": "Damping ratio ζ",
+      "kp": "Proportional gain Kp",
+      "ki": "Integral gain Ki",
+      "kd": "Derivative gain Kd"
+    },
+    "labels": {
+      "stable": "Closed-loop stable",
+      "unstable": "Closed-loop unstable",
+      "controller": "Controller",
+      "infinite": "infinite",
+      "bodeMag": "Open-loop magnitude",
+      "gainCrossover": "Gain crossover",
+      "bodePhase": "Open-loop phase",
+      "phaseCrossover": "Phase crossover",
+      "stepChart": "Unit step response",
+      "stepUnstable": "The closed loop is unstable and the step response diverges, so no curve is drawn. Reduce the gains or increase damping and try again.",
+      "steady": "Theoretical final value",
+      "overshoot": "Overshoot",
+      "riseTime": "Rise time (10%–90%)",
+      "settlingTime": "Settling time (±2%)",
+      "peakTime": "Peak time",
+      "a2": "Characteristic coefficient a2",
+      "a1": "Characteristic coefficient a1",
+      "a0": "Characteristic constant a0",
+      "axisOmega": "Angular frequency ω (rad/s, log scale)",
+      "axisMag": "Magnitude (dB)",
+      "axisPhase": "Phase (deg)",
+      "axisTime": "Time t (s)",
+      "axisY": "Output y(t)"
+    },
+    "forms": {
+      "P": "Proportional P",
+      "I": "Integral I",
+      "D": "Derivative D",
+      "PI": "Proportional–integral PI",
+      "PD": "Proportional–derivative PD",
+      "ID": "Integral–derivative ID",
+      "PID": "Proportional–integral–derivative PID"
+    },
+    "notes": {
+      "bode": "The orange dashed line marks the gain crossover ωc and the purple dashed line marks the phase crossover ωp; the 0 dB and −180° levels use dotted guides. Phase margin is 180° plus the open-loop phase at ωc, and gain margin is the negated magnitude in dB at ωp. An empty margin means the corresponding crossover does not exist and the margin is treated as infinite.",
+      "step": "The green curve is the closed-loop unit step response, the dashed line is the theoretical final value and the shaded band is the ±2% error band. Settling time is the last instant the response exits the band; if it never enters the band within the simulated horizon, the value shows a dash. Unstable loops show only the Bode plot and stability verdict."
+    },
+    "invalid": "Enter valid parameters: K from 0 to 100, ωn from 0 to 100, ζ from 0 to 5, and Kp, Ki, Kd from 0 to 100 with at least one gain nonzero."
+  },
+  "rlc-lab": {
+    "name": "Series RLC Resonance & Frequency Response",
+    "description": "Adjust resistance, inductance, capacitance and source voltage to explore the resonant frequency, quality factor, half-power bandwidth, voltage magnification and frequency response of a series RLC circuit.",
+    "hint": "The circuit connects resistor R, inductor L, capacitor C and AC source V in series. At resonance the reactances cancel, current peaks at V/R, and the inductor and capacitor voltages both reach Q times the source voltage. The frequency-ratio slider sets the probe between 0.1 and 3, while the curves span one hundredth to one hundred times f0.",
+    "fields": {
+      "resistance": "Resistance R (Ω)",
+      "inductance": "Inductance L (mH)",
+      "capacitance": "Capacitance C (µF)",
+      "voltage": "Source voltage V (V)",
+      "ratio": "Frequency ratio f / f0"
+    },
+    "labels": {
+      "frequencyRatio": "Probe frequency ratio",
+      "currentNorm": "Normalized current I / (V/R)",
+      "magChart": "Magnitude response (normalized current)",
+      "voltChart": "Inductor and capacitor voltage ratios (relative to source)",
+      "vC": "Capacitor voltage VC",
+      "vL": "Inductor voltage VL",
+      "resonance": "Resonance parameters",
+      "f0": "Resonant frequency f0",
+      "z0": "Characteristic impedance Z0",
+      "q": "Quality factor Q",
+      "bandwidth": "Half-power bandwidth BW",
+      "cutoffs": "Lower and upper cutoff frequencies",
+      "zeta": "Damping ratio ζ",
+      "regime": "Damping regime",
+      "selected": "Current probe frequency",
+      "freq": "Frequency f",
+      "impedance": "Impedance magnitude Z",
+      "current": "RMS current I",
+      "phase": "Impedance angle φ",
+      "vR": "Resistor voltage VR",
+      "axisRatio": "Frequency ratio f / f0 (log scale)",
+      "axisCurrent": "Normalized current",
+      "axisVolt": "Voltage ratio"
+    },
+    "regimes": {
+      "underdamped": "Underdamped (ζ < 1)",
+      "critically-damped": "Critically damped (ζ = 1)",
+      "overdamped": "Overdamped (ζ > 1)"
+    },
+    "notes": {
+      "resonance": "Resonant frequency f0 = 1 / (2π√(LC)), characteristic impedance Z0 = √(L/C), quality factor Q = Z0/R, and bandwidth BW = f0/Q. Here Q = {q}; at resonance both the capacitor and inductor voltages are Q times the source voltage, while the resistor voltage equals the source voltage."
+    },
+    "invalid": "Enter valid parameters: R, L, C and V must be positive within reasonable engineering ranges, and the frequency ratio must lie between 0.1 and 3."
+  },
+  "truss-lab": {
+    "name": "Planar Truss Finite Element Analysis",
+    "description": "Solve simply supported triangular, Warren and cantilever trusses with the direct stiffness method and inspect nodal displacements, member axial forces and stresses, reactions and the deformed shape.",
+    "hint": "The direct stiffness method uses node coordinates in metres, Young's modulus E in GPa, cross-section area A in cm², loads and axial forces in kN, and stress in MPa; tension is positive and compression is negative. The deformed shape is exaggerated so the maximum displacement spans about 18% of the model size, while dashed lines show the original geometry. Switch presets and edit E, A and the load factor.",
+    "fields": {
+      "preset": "Preset truss",
+      "e": "Young's modulus E (GPa)",
+      "area": "Cross-section area A (cm²)",
+      "loadFactor": "Load factor"
+    },
+    "presets": {
+      "simple": "Simply supported triangle",
+      "warren": "Warren truss (4 panels)",
+      "cantilever": "Cantilever truss"
+    },
+    "labels": {
+      "tension": "Tension",
+      "compression": "Compression",
+      "zero": "Zero-force",
+      "undeformed": "Undeformed shape",
+      "deformNote": "Deformation exaggerated about {x}× (auto-scaled to the maximum displacement)",
+      "maxDisp": "Max nodal displacement",
+      "maxTension": "Max tension",
+      "maxCompression": "Max compression",
+      "maxStress": "Max absolute stress",
+      "reactions": "Support reactions",
+      "node": "Node",
+      "memberTable": "Member forces and stresses",
+      "member": "Member",
+      "length": "Length",
+      "force": "Axial force (kN)",
+      "stress": "Stress (MPa)",
+      "state": "State",
+      "states": {
+        "tension": "Tension",
+        "compression": "Compression",
+        "zero": "Zero-force"
+      }
+    },
+    "invalid": "Enter valid parameters: E from 0 to 10000, A from 0 to 1000000, and a load factor from 0 to 1000.",
+    "singular": "The model is a mechanism or is under-constrained, so the stiffness matrix is singular. Check the supports and member connections."
+  },
+  "cstr-lab": {
+    "name": "CSTR Dynamics & Steady States",
+    "description": "Simulate a first-order irreversible exothermic CSTR: find all steady operating points, draw heat generation and removal curves, and integrate temperature and conversion over time with RK4.",
+    "hint": "The constant-volume, constant-flow model for the irreversible first-order reaction A → B is dCA/dt = (CA0 − CA)/τ − k(T)·CA and dT/dt = (T0 − T)/τ + (ΔH/ρCp)·k(T)·CA − h·(T − Tc), with k(T) = k0·exp(−Ea/(RT)) and R = 8.314×10⁻³ kJ/(mol·K). ΔH is the heat released (positive for exothermic reactions) and h is the jacket cooling coefficient. The multi-steady preset shows three steady operating points.",
+    "presets": {
+      "default": "Default exothermic case",
+      "multi": "Multiplicity case"
+    },
+    "fields": {
+      "tau": "Residence time τ (min)",
+      "t0": "Feed temperature T0 (K)",
+      "ca0": "Feed concentration CA0 (mol/L)",
+      "k0": "Pre-exponential factor k0 (1/min)",
+      "ea": "Activation energy Ea (kJ/mol)",
+      "deltaH": "Heat of reaction ΔH (kJ/mol)",
+      "rhoCp": "Volumetric heat capacity ρCp (kJ/(L·K))",
+      "h": "Cooling coefficient h (1/min)",
+      "tc": "Coolant temperature Tc (K)",
+      "initCa": "Initial concentration CA (mol/L)",
+      "initT": "Initial temperature T (K)",
+      "tEnd": "Simulation time (min)"
+    },
+    "labels": {
+      "diverged": "Temperature or concentration left the safe range and time integration stopped; only the portion before divergence is shown.",
+      "operatingChart": "Operating diagram: heat generation and removal",
+      "heatGen": "Heat generation Qgen",
+      "heatRem": "Heat removal Qrem",
+      "steadyMark": "Steady point",
+      "steadyTitle": "Steady operating points",
+      "noSteady": "No steady state exists in the current parameter range.",
+      "finalTemp": "Final temperature",
+      "finalConv": "Final conversion",
+      "finalCa": "Final concentration CA",
+      "maxTemp": "Maximum temperature",
+      "tempChart": "Temperature versus time",
+      "convChart": "Conversion versus time",
+      "axisTemp": "Temperature T (K)",
+      "axisRate": "Rate (kJ/(L·min))",
+      "axisTime": "Time t (min)",
+      "axisTempChart": "Temperature T (K)",
+      "axisConv": "Conversion X"
+    },
+    "notes": {
+      "operating": "The orange curve is the volumetric heat generation ΔH·k·CA and the blue line is the heat removal ρCp[(T − T0)/τ + h(T − Tc)]; intersections mark steady operating points (red dots). The grey dashed line marks the initial temperature.",
+      "time": "The blue curve is temperature and the green curve is conversion; horizontal dashed lines mark the final values of the steady operating points. Vary the initial temperature or residence time to watch the reactor switch from the low-temperature to the high-temperature operating point."
+    },
+    "invalid": "Enter valid parameters: τ from 0.05 to 500, T0 and Tc from 200 to 900 K, CA0 positive, Ea from 1 to 300, simulation time from 0.1 to 600, and all remaining parameters finite and non-negative."
+  },
+  "optics-lab": {
+    "name": "Double-Slit Interference & Grating Diffraction Lab",
+    "description": "Adjust wavelength, slit spacing, slit width and screen distance to plot double-slit or grating intensity profiles and a colored fringe band, together with fringe spacing, orders and resolving power.",
+    "hint": "Fraunhofer approximation is used: double-slit intensity is sinc²(πa·sinθ/λ)·cos²(πd·sinθ/λ), and the grating adds the multi-slit factor [sin(Nδ/2)/(N·sin(δ/2))]², where sinθ = y/√(L² + y²) and δ = 2πd·sinθ/λ. Wavelength spans 380 to 780 nm; defaults are d = 100 µm, a = 40 µm for double slit and d = 20 µm, a = 4 µm, N = 12 for the grating.",
+    "tabs": {
+      "double": "Double slit",
+      "grating": "Diffraction grating"
+    },
+    "fields": {
+      "wavelength": "Wavelength λ (nm)",
+      "distance": "Screen distance L (m)",
+      "dSpacing": "Slit spacing d (µm)",
+      "dWidth": "Slit width a (µm)",
+      "gSpacing": "Grating constant d (µm)",
+      "gWidth": "Transparent slit width a (µm)",
+      "gCount": "Slit count N",
+      "halfWidth": "Screen half-width (mm)"
+    },
+    "labels": {
+      "intensityChart": "Screen intensity profile",
+      "screenBand": "Simulated colored fringe band",
+      "fringeSpacing": "Fringe spacing Δy",
+      "angularSpacing": "Angular fringe spacing",
+      "envelopeZero": "Single-slit envelope zeros",
+      "maxOrder": "Maximum diffraction order",
+      "firstOrderAngle": "First-order angle",
+      "firstOrderY": "First-order principal maximum",
+      "visibleOrders": "Orders on screen",
+      "resolvingPower": "First-order resolving power R = N",
+      "dispersion": "First-order angular dispersion",
+      "axisY": "Screen position y (mm)",
+      "axisI": "Normalized intensity"
+    },
+    "notes": {
+      "double": "The cos² term sets the interference fringes with spacing Δy = λL/d, while the single-slit sinc² envelope modulates their brightness and vanishes at a·sinθ = mλ. When the slit width approaches the spacing, the central envelope narrows and higher-order fringes are strongly suppressed.",
+      "grating": "Principal maxima satisfy d·sinθ = mλ, with maximum order floor(d/λ). Larger slit count N sharpens the peaks and gives first-order resolving power R = N. Besides uniform sampling, the tool injects the exact position of every principal maximum so narrow peaks are never missed."
+    },
+    "doubleInvalid": "Enter valid double-slit parameters: wavelength 380 to 780 nm, spacing 2 to 2000 µm, width from 0.2 µm up to the spacing, screen distance 0.05 to 20 m, and half-width 0.5 to 500 mm.",
+    "gratingInvalid": "Enter valid grating parameters: wavelength 380 to 780 nm, grating constant 2 to 200 µm, width from 0.2 µm up to the constant, integer slit count 2 to 500, screen distance 0.1 to 10 m, and half-width 1 to 5000 mm."
   }
 }

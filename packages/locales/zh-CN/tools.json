@@ -10666,5 +10666,271 @@
       "time": "时程为稳态响应 x(t) = X·sin(ωt − φ)，展示 3 个激励周期。"
     },
     "invalid": "请输入有效参数：fn 在 0–500 Hz，ζ 在 0–2，r 在 0–5，质量 m 与激振力 F0 为正数。"
+  },
+  "logic-lab": {
+    "name": "布尔逻辑化简与卡诺图",
+    "description": "输入 2–4 变量最小项，自动完成 Quine–McCluskey 化简，展示最简与或式、卡诺图合并、门级连接与真值表。",
+    "hint": "最小项是使函数输出为 1 的编号，变量按 A、B、C、D 从高位到低位排列。多个编号用逗号或空格分隔；卡诺图按格雷码排布，同色方格对应同一个乘积项，可直接观察相邻合并。",
+    "presets": {
+      "majority": "多数表决（3 变量）",
+      "parity": "三位奇偶校验",
+      "maj4": "四位多数表决"
+    },
+    "varsOption": "{n} 变量",
+    "fields": {
+      "vars": "变量数",
+      "minterms": "最小项编号",
+      "mintermsPlaceholder": "例如 3, 5, 6, 7"
+    },
+    "labels": {
+      "expression": "最简与或式",
+      "literalCount": "文字数",
+      "gateCount": "门电路",
+      "kmap": "卡诺图",
+      "gates": "与或门级连接示意",
+      "truthTable": "真值表",
+      "covers": "覆盖编号 {minterms}",
+      "noTerms": "该函数恒为 0，没有乘积项。"
+    },
+    "gateText": "NOT {nNot} 个，AND {nAnd} 个，OR {nOr} 个",
+    "notes": {
+      "kmap": "外侧标注变量与格雷码取值；着色方格为输出 1 的最小项，同色区域对应同一个乘积项。本工具只输入最小项、不设任意项，矩形合并区域越大，化简后的文字数越少。",
+      "gates": "先由含反变量的文字经非门取反，再送入与门形成乘积项，最后经或门求和。单个乘积项时不需要或门；常系数 1 或 0 直接输出。",
+      "truth": "真值表列出全部 2ⁿ 种输入组合；高亮行表示输出为 1 的最小项，与卡诺图中的深色方格一一对应。"
+    },
+    "invalid": "请输入有效的变量数与最小项编号：变量为 2 到 4 个，编号为 0 到 2ⁿ−1 的整数，多个编号用逗号或空格分隔。"
+  },
+  "control-lab": {
+    "name": "二阶系统 PID 控制与伯德图",
+    "description": "为二阶对象配置 P、PI、PID 控制器，实时计算开环伯德图、相位裕度、增益裕度与闭环阶跃响应指标。",
+    "hint": "被控对象为 G(s) = K / (s² + 2ζωn·s + ωn²)，控制器为 C(s) = Kp + Ki/s + Kd·s，采用单位负反馈。频率扫描范围为 0.001ωn 到 1000ωn；闭环稳定性用 Routh–Hurwitz 判据结合 Ki 是否为零判断；阶跃响应由 RK4 积分得到。",
+    "presets": {
+      "p": "P 控制",
+      "pi": "PI 控制",
+      "pid": "PID 控制"
+    },
+    "fields": {
+      "gain": "对象增益 K",
+      "omegaN": "自然频率 ωn（rad/s）",
+      "zeta": "阻尼比 ζ",
+      "kp": "比例增益 Kp",
+      "ki": "积分增益 Ki",
+      "kd": "微分增益 Kd"
+    },
+    "labels": {
+      "stable": "闭环稳定",
+      "unstable": "闭环不稳定",
+      "controller": "控制器",
+      "infinite": "无穷大",
+      "bodeMag": "开环幅频特性",
+      "gainCrossover": "增益穿越频率",
+      "bodePhase": "开环相频特性",
+      "phaseCrossover": "相位穿越频率",
+      "stepChart": "单位阶跃响应",
+      "stepUnstable": "闭环不稳定，阶跃响应随时间发散，因此不绘制曲线。请降低增益或增大阻尼后重试。",
+      "steady": "理论终值",
+      "overshoot": "超调量",
+      "riseTime": "上升时间（10%–90%）",
+      "settlingTime": "调节时间（±2%）",
+      "peakTime": "峰值时间",
+      "a2": "特征式系数 a2",
+      "a1": "特征式系数 a1",
+      "a0": "特征式常数项 a0",
+      "axisOmega": "角频率 ω（rad/s，对数刻度）",
+      "axisMag": "幅值（dB）",
+      "axisPhase": "相位（度）",
+      "axisTime": "时间 t（s）",
+      "axisY": "输出 y(t)"
+    },
+    "forms": {
+      "P": "比例 P",
+      "I": "积分 I",
+      "D": "微分 D",
+      "PI": "比例积分 PI",
+      "PD": "比例微分 PD",
+      "ID": "积分微分 ID",
+      "PID": "比例积分微分 PID"
+    },
+    "notes": {
+      "bode": "橙色虚线标出增益穿越频率 ωc，紫色虚线标出相位穿越频率 ωp；0 dB 线与 −180° 线用短虚线参考。相位裕度为 180° 加 ωc 处的开环相位，增益裕度为 ωp 处幅值的相反数（dB）。相位裕度或增益裕度为空表示对应穿越不存在，裕度视为无穷大。",
+      "step": "绿色曲线为闭环单位阶跃响应，竖虚线为理论终值，浅色带为 ±2% 误差带。调节时间取最后一次离开误差带的时刻；在模拟时域内始终未进入误差带时显示为 —。若闭环不稳定，只给出伯德图与稳定判据结果。"
+    },
+    "invalid": "请输入有效参数：K 为 0 到 100，ωn 为 0 到 100 的正数，ζ 为 0 到 5 的正数，Kp、Ki、Kd 为 0 到 100 且不能同时为 0。"
+  },
+  "rlc-lab": {
+    "name": "串联 RLC 谐振与频率响应",
+    "description": "调节电阻、电感、电容与电源电压，查看串联 RLC 的谐振频率、品质因数、半功率带宽、电压放大与频率响应曲线。",
+    "hint": "电路为电阻 R、电感 L、电容 C 与交流电源 V 串联。谐振时感抗与容抗抵消，电流达到最大值 V/R，电感与电容上的电压均为电源电压的 Q 倍。频率比滑块在 0.1 到 3 之间调节观察点，曲线横轴覆盖 f0 的百分之一到一百倍。",
+    "fields": {
+      "resistance": "电阻 R（Ω）",
+      "inductance": "电感 L（mH）",
+      "capacitance": "电容 C（µF）",
+      "voltage": "电源电压 V（V）",
+      "ratio": "频率比 f / f0"
+    },
+    "labels": {
+      "frequencyRatio": "观察频率比",
+      "currentNorm": "归一化电流 I / (V/R)",
+      "magChart": "幅频特性（归一化电流）",
+      "voltChart": "电感与电容电压倍数（相对电源电压）",
+      "vC": "电容电压 VC",
+      "vL": "电感电压 VL",
+      "resonance": "谐振参数",
+      "f0": "谐振频率 f0",
+      "z0": "特性阻抗 Z0",
+      "q": "品质因数 Q",
+      "bandwidth": "半功率带宽 BW",
+      "cutoffs": "下限与上限截止频率",
+      "zeta": "阻尼比 ζ",
+      "regime": "阻尼状态",
+      "selected": "当前观察频率",
+      "freq": "频率 f",
+      "impedance": "阻抗模 Z",
+      "current": "电流有效值 I",
+      "phase": "阻抗角 φ",
+      "vR": "电阻电压 VR",
+      "axisRatio": "频率比 f / f0（对数刻度）",
+      "axisCurrent": "归一化电流",
+      "axisVolt": "电压倍数"
+    },
+    "regimes": {
+      "underdamped": "欠阻尼（ζ < 1）",
+      "critically-damped": "临界阻尼（ζ = 1）",
+      "overdamped": "过阻尼（ζ > 1）"
+    },
+    "notes": {
+      "resonance": "谐振频率 f0 = 1 / (2π√(LC))，特性阻抗 Z0 = √(L/C)，品质因数 Q = Z0/R，带宽 BW = f0/Q。当前 Q = {q}，谐振时电容与电感电压均为电源电压的 Q 倍，电阻电压等于电源电压。"
+    },
+    "invalid": "请输入有效参数：R、L、C、V 均为正数并处于合理工程量级，频率比在 0.1 到 3 之间。"
+  },
+  "truss-lab": {
+    "name": "平面桁架有限元分析",
+    "description": "对简支三角形、华伦式与悬臂桁架进行直接刚度法求解，显示节点位移、杆件轴力与应力、支座反力以及变形图。",
+    "hint": "采用直接刚度法：节点坐标为米，弹性模量 E 为 GPa，截面面积 A 为 cm²，荷载与轴力为 kN，应力为 MPa；拉为正、压为负。变形图按最大位移放大到跨度的约 18%，虚线为原始位置。可切换预设桁架、修改 E、A 与荷载缩放系数。",
+    "fields": {
+      "preset": "预设桁架",
+      "e": "弹性模量 E（GPa）",
+      "area": "截面面积 A（cm²）",
+      "loadFactor": "荷载缩放系数"
+    },
+    "presets": {
+      "simple": "简支三角形桁架",
+      "warren": "华伦式桁架（4 节间）",
+      "cantilever": "悬臂桁架"
+    },
+    "labels": {
+      "tension": "受拉",
+      "compression": "受压",
+      "zero": "零杆",
+      "undeformed": "原始构形",
+      "deformNote": "变形放大倍数约 {x} 倍（自动按最大位移缩放）",
+      "maxDisp": "最大节点位移",
+      "maxTension": "最大拉力",
+      "maxCompression": "最大压力",
+      "maxStress": "最大绝对应力",
+      "reactions": "支座反力",
+      "node": "节点",
+      "memberTable": "杆件内力与应力",
+      "member": "杆件",
+      "length": "长度",
+      "force": "轴力（kN）",
+      "stress": "应力（MPa）",
+      "state": "受力状态",
+      "states": {
+        "tension": "受拉",
+        "compression": "受压",
+        "zero": "零杆"
+      }
+    },
+    "invalid": "请输入有效参数：E 为 0 到 10000 的正数，A 为 0 到 1000000 的正数，荷载缩放系数在 0 到 1000 之间。",
+    "singular": "该模型为机构或约束不足，刚度矩阵奇异，无法求解。请检查支座布置与杆件连接。"
+  },
+  "cstr-lab": {
+    "name": "连续搅拌釜反应器（CSTR）动态与稳态",
+    "description": "模拟一级不可逆放热反应的 CSTR：求全部稳态操作点、绘制放热与移热操作图，并用 RK4 积分温度与转化率随时间的响应。",
+    "hint": "模型为恒容恒流一级不可逆反应 A → B：dCA/dt = (CA0 − CA)/τ − k(T)·CA，dT/dt = (T0 − T)/τ + (ΔH/ρCp)·k(T)·CA − h·(T − Tc)，k(T) = k0·exp(−Ea/(RT))，R = 8.314×10⁻³ kJ/(mol·K)。ΔH 为释放的反应热（放热为正），h 为夹套冷却系数。多稳态预设可观察三个稳态操作点。",
+    "presets": {
+      "default": "默认放热工况",
+      "multi": "多稳态工况"
+    },
+    "fields": {
+      "tau": "停留时间 τ（min）",
+      "t0": "进料温度 T0（K）",
+      "ca0": "进料浓度 CA0（mol/L）",
+      "k0": "指前因子 k0（1/min）",
+      "ea": "活化能 Ea（kJ/mol）",
+      "deltaH": "反应热 ΔH（kJ/mol）",
+      "rhoCp": "体积热容 ρCp（kJ/(L·K)）",
+      "h": "冷却系数 h（1/min）",
+      "tc": "冷却介质温度 Tc（K）",
+      "initCa": "初始浓度 CA（mol/L）",
+      "initT": "初始温度 T（K）",
+      "tEnd": "模拟时长（min）"
+    },
+    "labels": {
+      "diverged": "温度或浓度超出安全范围，数值积分已中止；结果只显示发散前的时间段。",
+      "operatingChart": "操作图：放热速率与移热速率",
+      "heatGen": "放热速率 Qgen",
+      "heatRem": "移热速率 Qrem",
+      "steadyMark": "稳态点",
+      "steadyTitle": "稳态操作点",
+      "noSteady": "当前参数范围内没有稳态点。",
+      "finalTemp": "终止温度",
+      "finalConv": "终止转化率",
+      "finalCa": "终止浓度 CA",
+      "maxTemp": "最高温度",
+      "tempChart": "温度随时间变化",
+      "convChart": "转化率随时间变化",
+      "axisTemp": "温度 T（K）",
+      "axisRate": "速率（kJ/(L·min)）",
+      "axisTime": "时间 t（min）",
+      "axisTempChart": "温度 T（K）",
+      "axisConv": "转化率 X"
+    },
+    "notes": {
+      "operating": "橙色曲线为单位体积放热速率 ΔH·k·CA，蓝色直线为移热速率 ρCp[(T − T0)/τ + h(T − Tc)]，两者交点即稳态操作点（红点）。灰色虚线标出初始温度。",
+      "time": "蓝线为温度，绿线为转化率，中间虚线为各稳态操作点对应的终值参考线。改变初始温度或停留时间可观察反应器从低温操作点切换到高温操作点的过程。"
+    },
+    "invalid": "请输入有效参数：τ 在 0.05 到 500 之间，T0 与 Tc 在 200 到 900 K 之间，CA0 大于 0，Ea 在 1 到 300 之间，模拟时长在 0.1 到 600 之间，其余参数需为非负有限数。"
+  },
+  "optics-lab": {
+    "name": "双缝干涉与光栅衍射实验室",
+    "description": "调节波长、缝距、缝宽与屏距，实时绘制双缝干涉或光栅衍射的光强分布曲线与彩色条纹带，并给出条纹间距、级次与分辨本领。",
+    "hint": "采用夫琅禾费近似：双缝光强为 sinc²(πa·sinθ/λ)·cos²(πd·sinθ/λ)，光栅光强再乘以多缝干涉因子 [sin(Nδ/2)/(N·sin(δ/2))]²，其中 sinθ = y/√(L² + y²)，δ = 2πd·sinθ/λ。波长范围 380 到 780 nm，默认双缝 d = 100 µm、a = 40 µm，光栅 d = 20 µm、a = 4 µm、N = 12。",
+    "tabs": {
+      "double": "双缝干涉",
+      "grating": "光栅衍射"
+    },
+    "fields": {
+      "wavelength": "波长 λ（nm）",
+      "distance": "屏距 L（m）",
+      "dSpacing": "双缝间距 d（µm）",
+      "dWidth": "单缝宽度 a（µm）",
+      "gSpacing": "光栅常数 d（µm）",
+      "gWidth": "透光缝宽 a（µm）",
+      "gCount": "缝数 N",
+      "halfWidth": "屏幕半宽（mm）"
+    },
+    "labels": {
+      "intensityChart": "屏上光强分布",
+      "screenBand": "模拟彩色条纹带",
+      "fringeSpacing": "相邻亮纹间距 Δy",
+      "angularSpacing": "亮纹角间距",
+      "envelopeZero": "单缝包络零点",
+      "maxOrder": "最高衍射级次",
+      "firstOrderAngle": "第一级衍射角",
+      "firstOrderY": "第一级主极大位置",
+      "visibleOrders": "屏内可见级次",
+      "resolvingPower": "第一级分辨本领 R = N",
+      "dispersion": "第一级角色散",
+      "axisY": "屏上位置 y（mm）",
+      "axisI": "归一化光强"
+    },
+    "notes": {
+      "double": "双缝干涉条纹由 cos² 项决定，亮纹间距 Δy = λL/d；单缝衍射 sinc² 包络调制条纹亮度，包络零点满足 a·sinθ = mλ。当缝宽接近缝距时，包络中央亮区变窄，高级条纹被明显压制。",
+      "grating": "光栅主极大满足 d·sinθ = mλ，最高级次为 floor(d/λ)；缝数 N 越大，主极大越尖锐，第一级分辨本领 R = N。本工具在均匀采样之外额外补充了各级主极大的精确位置，避免窄峰漏采。"
+    },
+    "doubleInvalid": "请输入有效的双缝参数：波长 380 到 780 nm，缝距 2 到 2000 µm，缝宽 0.2 µm 到缝距，屏距 0.05 到 20 m，屏幕半宽 0.5 到 500 mm。",
+    "gratingInvalid": "请输入有效的光栅参数：波长 380 到 780 nm，光栅常数 2 到 200 µm，缝宽 0.2 µm 到光栅常数，缝数 2 到 500 的整数，屏距 0.1 到 10 m，屏幕半宽 1 到 5000 mm。"
   }
 }

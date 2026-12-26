@@ -697,4 +697,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "well-log": defineAsyncComponent(() => import("./WellLogTool.vue")),
   "plasmid-map": defineAsyncComponent(() => import("./PlasmidMapTool.vue")),
   "vibration-lab": defineAsyncComponent(() => import("./VibrationLabTool.vue")),
+  "logic-lab": defineAsyncComponent(() => import("./LogicLabTool.vue")),
+  "control-lab": defineAsyncComponent(() => import("./ControlLabTool.vue")),
+  "rlc-lab": defineAsyncComponent(() => import("./RlcLabTool.vue")),
+  "truss-lab": defineAsyncComponent(() => import("./TrussLabTool.vue")),
+  "cstr-lab": defineAsyncComponent(() => import("./CstrLabTool.vue")),
+  "optics-lab": defineAsyncComponent(() => import("./OpticsLabTool.vue")),
 };

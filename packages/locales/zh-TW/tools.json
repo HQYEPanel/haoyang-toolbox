@@ -10666,5 +10666,271 @@
       "time": "時程為穩態響應 x(t) = X·sin(ωt − φ)，展示 3 個激勵周期。"
     },
     "invalid": "請輸入有效參數：fn 在 0–500 Hz，ζ 在 0–2，r 在 0–5，質量 m 與激振力 F0 為正數。"
+  },
+  "logic-lab": {
+    "name": "布爾邏輯化簡與卡諾圖",
+    "description": "輸入 2–4 變數最小項，自動完成 Quine–McCluskey 化簡，展示最簡與或式、卡諾圖合併、門級連接與真值表。",
+    "hint": "最小項是使函式輸出為 1 的編號，變數按 A、B、C、D 從高位到低位排列。多個編號用逗號或空格分隔；卡諾圖按格雷碼排布，同色方格對應同一個乘積項，可直接觀察相鄰合併。",
+    "presets": {
+      "majority": "多數表決（3 變數）",
+      "parity": "三位奇偶校驗",
+      "maj4": "四位多數表決"
+    },
+    "varsOption": "{n} 變數",
+    "fields": {
+      "vars": "變數數",
+      "minterms": "最小項編號",
+      "mintermsPlaceholder": "例如 3, 5, 6, 7"
+    },
+    "labels": {
+      "expression": "最簡與或式",
+      "literalCount": "文字數",
+      "gateCount": "閘電路",
+      "kmap": "卡諾圖",
+      "gates": "與或門級連接示意",
+      "truthTable": "真值表",
+      "covers": "覆蓋編號 {minterms}",
+      "noTerms": "該函式恆為 0，沒有乘積項。"
+    },
+    "gateText": "NOT {nNot} 個，AND {nAnd} 個，OR {nOr} 個",
+    "notes": {
+      "kmap": "外側標註變數與格雷碼取值；著色方格為輸出 1 的最小項，同色區域對應同一個乘積項。本工具只輸入最小項、不設任意項，矩形合併區域越大，化簡後的文字數越少。",
+      "gates": "先由含反變數的文字經非門取反，再送入與門形成乘積項，最後經或門求和。單個乘積項時不需要或門；常系數 1 或 0 直接輸出。",
+      "truth": "真值表列出全部 2ⁿ 種輸入組合；高亮行表示輸出為 1 的最小項，與卡諾圖中的深色方格一一對應。"
+    },
+    "invalid": "請輸入有效的變數數與最小項編號：變數為 2 到 4 個，編號為 0 到 2ⁿ−1 的整數，多個編號用逗號或空格分隔。"
+  },
+  "control-lab": {
+    "name": "二階系統 PID 控制與波德圖",
+    "description": "為二階物件配置 P、PI、PID 控制器，實時計算開迴路波德圖、相位裕度、增益裕度與閉迴路階躍響應指標。",
+    "hint": "被控物件為 G(s) = K / (s² + 2ζωn·s + ωn²)，控制器為 C(s) = Kp + Ki/s + Kd·s，採用單位負回饋。頻率掃描範圍為 0.001ωn 到 1000ωn；閉迴路穩定性用 Routh–Hurwitz 判據結合 Ki 是否為零判斷；階躍響應由 RK4 積分得到。",
+    "presets": {
+      "p": "P 控制",
+      "pi": "PI 控制",
+      "pid": "PID 控制"
+    },
+    "fields": {
+      "gain": "物件增益 K",
+      "omegaN": "自然頻率 ωn（rad/s）",
+      "zeta": "阻尼比 ζ",
+      "kp": "比例增益 Kp",
+      "ki": "積分增益 Ki",
+      "kd": "微分增益 Kd"
+    },
+    "labels": {
+      "stable": "閉迴路穩定",
+      "unstable": "閉迴路不穩定",
+      "controller": "控制器",
+      "infinite": "無窮大",
+      "bodeMag": "開迴路幅頻特性",
+      "gainCrossover": "增益穿越頻率",
+      "bodePhase": "開迴路相頻特性",
+      "phaseCrossover": "相位穿越頻率",
+      "stepChart": "單位階躍響應",
+      "stepUnstable": "閉迴路不穩定，階躍響應隨時間發散，因此不繪制曲線。請降低增益或增大阻尼後重試。",
+      "steady": "理論終值",
+      "overshoot": "超調量",
+      "riseTime": "上升時間（10%–90%）",
+      "settlingTime": "調節時間（±2%）",
+      "peakTime": "峯值時間",
+      "a2": "特徵式系數 a2",
+      "a1": "特徵式系數 a1",
+      "a0": "特徵式常數項 a0",
+      "axisOmega": "角頻率 ω（rad/s，對數刻度）",
+      "axisMag": "幅值（dB）",
+      "axisPhase": "相位（度）",
+      "axisTime": "時間 t（s）",
+      "axisY": "輸出 y(t)"
+    },
+    "forms": {
+      "P": "比例 P",
+      "I": "積分 I",
+      "D": "微分 D",
+      "PI": "比例積分 PI",
+      "PD": "比例微分 PD",
+      "ID": "積分微分 ID",
+      "PID": "比例積分微分 PID"
+    },
+    "notes": {
+      "bode": "橙色虛線標出增益穿越頻率 ωc，紫色虛線標出相位穿越頻率 ωp；0 dB 線與 −180° 線用短虛線參考。相位裕度為 180° 加 ωc 處的開迴路相位，增益裕度為 ωp 處幅值的相反數（dB）。相位裕度或增益裕度為空表示對應穿越不存在，裕度視為無窮大。",
+      "step": "綠色曲線為閉迴路單位階躍響應，豎虛線為理論終值，淺色帶為 ±2% 誤差帶。調節時間取最後一次離開誤差帶的時刻；在模擬時域內始終未進入誤差帶時顯示為 —。若閉迴路不穩定，只給出波德圖與穩定判據結果。"
+    },
+    "invalid": "請輸入有效參數：K 為 0 到 100，ωn 為 0 到 100 的正數，ζ 為 0 到 5 的正數，Kp、Ki、Kd 為 0 到 100 且不能同時為 0。"
+  },
+  "rlc-lab": {
+    "name": "串聯 RLC 共振與頻率響應",
+    "description": "調節電阻、電感、電容與電源電壓，查看串聯 RLC 的共振頻率、品質因數、半功率頻寬、電壓放大與頻率響應曲線。",
+    "hint": "電路為電阻 R、電感 L、電容 C 與交流電源 V 串聯。共振時感抗與容抗抵消，電流達到最大值 V/R，電感與電容上的電壓均為電源電壓的 Q 倍。頻率比滑塊在 0.1 到 3 之間調節觀察點，曲線橫軸覆蓋 f0 的百分之一到一百倍。",
+    "fields": {
+      "resistance": "電阻 R（Ω）",
+      "inductance": "電感 L（mH）",
+      "capacitance": "電容 C（µF）",
+      "voltage": "電源電壓 V（V）",
+      "ratio": "頻率比 f / f0"
+    },
+    "labels": {
+      "frequencyRatio": "觀察頻率比",
+      "currentNorm": "正規化電流 I / (V/R)",
+      "magChart": "幅頻特性（正規化電流）",
+      "voltChart": "電感與電容電壓倍數（相對電源電壓）",
+      "vC": "電容電壓 VC",
+      "vL": "電感電壓 VL",
+      "resonance": "共振參數",
+      "f0": "共振頻率 f0",
+      "z0": "特性阻抗 Z0",
+      "q": "品質因數 Q",
+      "bandwidth": "半功率頻寬 BW",
+      "cutoffs": "下限與上限截止頻率",
+      "zeta": "阻尼比 ζ",
+      "regime": "阻尼狀態",
+      "selected": "當前觀察頻率",
+      "freq": "頻率 f",
+      "impedance": "阻抗模 Z",
+      "current": "電流有效值 I",
+      "phase": "阻抗角 φ",
+      "vR": "電阻電壓 VR",
+      "axisRatio": "頻率比 f / f0（對數刻度）",
+      "axisCurrent": "正規化電流",
+      "axisVolt": "電壓倍數"
+    },
+    "regimes": {
+      "underdamped": "欠阻尼（ζ < 1）",
+      "critically-damped": "臨界阻尼（ζ = 1）",
+      "overdamped": "過阻尼（ζ > 1）"
+    },
+    "notes": {
+      "resonance": "共振頻率 f0 = 1 / (2π√(LC))，特性阻抗 Z0 = √(L/C)，品質因數 Q = Z0/R，頻寬 BW = f0/Q。當前 Q = {q}，共振時電容與電感電壓均為電源電壓的 Q 倍，電阻電壓等於電源電壓。"
+    },
+    "invalid": "請輸入有效參數：R、L、C、V 均為正數並處於合理工程量級，頻率比在 0.1 到 3 之間。"
+  },
+  "truss-lab": {
+    "name": "平面桁架有限元分析",
+    "description": "對簡支三角形、華倫式與懸臂桁架進行直接剛度法求解，顯示節點位移、杆件軸力與應力、支座反力以及變形圖。",
+    "hint": "採用直接剛度法：節點座標為米，彈性模量 E 為 GPa，截面面積 A 為 cm²，荷載與軸力為 kN，應力為 MPa；拉為正、壓為負。變形圖按最大位移放大到跨度的約 18%，虛線為原始位置。可切換預設桁架、修改 E、A 與荷載縮放系數。",
+    "fields": {
+      "preset": "預設桁架",
+      "e": "彈性模量 E（GPa）",
+      "area": "截面面積 A（cm²）",
+      "loadFactor": "荷載縮放系數"
+    },
+    "presets": {
+      "simple": "簡支三角形桁架",
+      "warren": "華倫式桁架（4 節間）",
+      "cantilever": "懸臂桁架"
+    },
+    "labels": {
+      "tension": "受拉",
+      "compression": "受壓",
+      "zero": "零杆",
+      "undeformed": "原始構形",
+      "deformNote": "變形放大倍數約 {x} 倍（自動按最大位移縮放）",
+      "maxDisp": "最大節點位移",
+      "maxTension": "最大拉力",
+      "maxCompression": "最大壓力",
+      "maxStress": "最大絕對應力",
+      "reactions": "支座反力",
+      "node": "節點",
+      "memberTable": "杆件內力與應力",
+      "member": "杆件",
+      "length": "長度",
+      "force": "軸力（kN）",
+      "stress": "應力（MPa）",
+      "state": "受力狀態",
+      "states": {
+        "tension": "受拉",
+        "compression": "受壓",
+        "zero": "零杆"
+      }
+    },
+    "invalid": "請輸入有效參數：E 為 0 到 10000 的正數，A 為 0 到 1000000 的正數，荷載縮放系數在 0 到 1000 之間。",
+    "singular": "該模型為機構或約束不足，剛度矩陣奇異，無法求解。請檢查支座布置與杆件連接。"
+  },
+  "cstr-lab": {
+    "name": "連續攪拌槽反應器（CSTR）動態與穩態",
+    "description": "模擬一級不可逆放熱反應的 CSTR：求全部穩態操作點、繪制放熱與移熱操作圖，並用 RK4 積分溫度與轉化率隨時間的響應。",
+    "hint": "模型為恆容恆流一級不可逆反應 A → B：dCA/dt = (CA0 − CA)/τ − k(T)·CA，dT/dt = (T0 − T)/τ + (ΔH/ρCp)·k(T)·CA − h·(T − Tc)，k(T) = k0·exp(−Ea/(RT))，R = 8.314×10⁻³ kJ/(mol·K)。ΔH 為釋放的反應熱（放熱為正），h 為夾套冷卻系數。多穩態預設可觀察三個穩態操作點。",
+    "presets": {
+      "default": "預設放熱工況",
+      "multi": "多穩態工況"
+    },
+    "fields": {
+      "tau": "停留時間 τ（min）",
+      "t0": "進料溫度 T0（K）",
+      "ca0": "進料濃度 CA0（mol/L）",
+      "k0": "指前因子 k0（1/min）",
+      "ea": "活化能 Ea（kJ/mol）",
+      "deltaH": "反應熱 ΔH（kJ/mol）",
+      "rhoCp": "體積熱容 ρCp（kJ/(L·K)）",
+      "h": "冷卻系數 h（1/min）",
+      "tc": "冷卻介質溫度 Tc（K）",
+      "initCa": "初始濃度 CA（mol/L）",
+      "initT": "初始溫度 T（K）",
+      "tEnd": "模擬時長（min）"
+    },
+    "labels": {
+      "diverged": "溫度或濃度超出安全範圍，數值積分已中止；結果只顯示發散前的時間段。",
+      "operatingChart": "操作圖：放熱速率與移熱速率",
+      "heatGen": "放熱速率 Qgen",
+      "heatRem": "移熱速率 Qrem",
+      "steadyMark": "穩態點",
+      "steadyTitle": "穩態操作點",
+      "noSteady": "當前參數範圍內沒有穩態點。",
+      "finalTemp": "終止溫度",
+      "finalConv": "終止轉化率",
+      "finalCa": "終止濃度 CA",
+      "maxTemp": "最高溫度",
+      "tempChart": "溫度隨時間變化",
+      "convChart": "轉化率隨時間變化",
+      "axisTemp": "溫度 T（K）",
+      "axisRate": "速率（kJ/(L·min)）",
+      "axisTime": "時間 t（min）",
+      "axisTempChart": "溫度 T（K）",
+      "axisConv": "轉化率 X"
+    },
+    "notes": {
+      "operating": "橙色曲線為單位體積放熱速率 ΔH·k·CA，藍色直線為移熱速率 ρCp[(T − T0)/τ + h(T − Tc)]，兩者交點即穩態操作點（紅點）。灰色虛線標出初始溫度。",
+      "time": "藍線為溫度，綠線為轉化率，中間虛線為各穩態操作點對應的終值參考線。改變初始溫度或停留時間可觀察反應器從低溫操作點切換到高溫操作點的過程。"
+    },
+    "invalid": "請輸入有效參數：τ 在 0.05 到 500 之間，T0 與 Tc 在 200 到 900 K 之間，CA0 大於 0，Ea 在 1 到 300 之間，模擬時長在 0.1 到 600 之間，其餘參數需為非負有限數。"
+  },
+  "optics-lab": {
+    "name": "雙縫幹涉與光柵繞射實驗室",
+    "description": "調節波長、縫距、縫寬與屏距，實時繪制雙縫幹涉或光柵繞射的光強分布曲線與彩色條紋帶，並給出條紋間距、級次與分辨本領。",
+    "hint": "採用夫琅禾費近似：雙縫光強為 sinc²(πa·sinθ/λ)·cos²(πd·sinθ/λ)，光柵光強再乘以多縫幹涉因子 [sin(Nδ/2)/(N·sin(δ/2))]²，其中 sinθ = y/√(L² + y²)，δ = 2πd·sinθ/λ。波長範圍 380 到 780 nm，預設雙縫 d = 100 µm、a = 40 µm，光柵 d = 20 µm、a = 4 µm、N = 12。",
+    "tabs": {
+      "double": "雙縫幹涉",
+      "grating": "光柵繞射"
+    },
+    "fields": {
+      "wavelength": "波長 λ（nm）",
+      "distance": "屏距 L（m）",
+      "dSpacing": "雙縫間距 d（µm）",
+      "dWidth": "單縫寬度 a（µm）",
+      "gSpacing": "光柵常數 d（µm）",
+      "gWidth": "透光縫寬 a（µm）",
+      "gCount": "縫數 N",
+      "halfWidth": "螢幕半寬（mm）"
+    },
+    "labels": {
+      "intensityChart": "屏上光強分布",
+      "screenBand": "模擬彩色條紋帶",
+      "fringeSpacing": "相鄰亮紋間距 Δy",
+      "angularSpacing": "亮紋角間距",
+      "envelopeZero": "單縫包絡零點",
+      "maxOrder": "最高繞射級次",
+      "firstOrderAngle": "第一級繞射角",
+      "firstOrderY": "第一級主極大位置",
+      "visibleOrders": "屏內可見級次",
+      "resolvingPower": "第一級分辨本領 R = N",
+      "dispersion": "第一級角色散",
+      "axisY": "屏上位置 y（mm）",
+      "axisI": "正規化光強"
+    },
+    "notes": {
+      "double": "雙縫幹涉條紋由 cos² 項決定，亮紋間距 Δy = λL/d；單縫繞射 sinc² 包絡調制條紋亮度，包絡零點滿足 a·sinθ = mλ。當縫寬接近縫距時，包絡中央亮區變窄，高級條紋被明顯壓制。",
+      "grating": "光柵主極大滿足 d·sinθ = mλ，最高級次為 floor(d/λ)；縫數 N 越大，主極大越尖銳，第一級分辨本領 R = N。本工具在均勻採樣之外額外補充了各級主極大的精確位置，避免窄峯漏採。"
+    },
+    "doubleInvalid": "請輸入有效的雙縫參數：波長 380 到 780 nm，縫距 2 到 2000 µm，縫寬 0.2 µm 到縫距，屏距 0.05 到 20 m，螢幕半寬 0.5 到 500 mm。",
+    "gratingInvalid": "請輸入有效的光柵參數：波長 380 到 780 nm，光柵常數 2 到 200 µm，縫寬 0.2 µm 到光柵常數，縫數 2 到 500 的整數，屏距 0.1 到 10 m，螢幕半寬 1 到 5000 mm。"
   }
 }
