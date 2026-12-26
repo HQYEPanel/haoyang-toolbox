@@ -79,3 +79,58 @@ export {
   type FormulaSpec,
 } from "./formula-core";
 export { FORMULA_SPECS, getFormulaSpec } from "./formula-specs";
+
+export {
+  ECC_MAX_PRIME,
+  addFinite,
+  addReal,
+  curveDiscriminant,
+  curveOrder,
+  isOnCurveFinite,
+  isOnCurveReal,
+  isPrimeInteger,
+  listCurvePoints,
+  modInverse,
+  mulFinite,
+  pointOrder,
+  type Point as EccPoint,
+} from "./ecc-lab";
+export {
+  AES_SBOX,
+  CHACHA_CONSTANTS,
+  aesExpandKey,
+  aesTrace,
+  bytesToHex,
+  chacha20Block,
+  hexToBytes,
+  type AesRoundTrace,
+  type AesTrace,
+  type Bytes,
+  type ChaChaTrace,
+} from "./block-cipher-lab";
+export {
+  SCHNORR_GROUP,
+  gaussReduce,
+  powMod,
+  schnorrTranscript,
+  type GaussResult,
+  type GaussStep,
+  type SchnorrInput,
+  type SchnorrTranscript,
+  type Vec2 as LatticeVec2,
+} from "./proof-lattice";
+export { RSA_MAX_PRIME, isPrimeTrial, rsaLab, type RsaLabResult } from "./rsa-lab";
+export {
+  SHAMIR_FIELD_PRIME,
+  SHAMIR_MAX_SHARES,
+  SHAMIR_MAX_THRESHOLD,
+  SHAMIR_MIN_THRESHOLD,
+  SHAMIR_TEACHING_COEFFICIENTS,
+  lagrangeAtZero,
+  lagrangeTermsAtZero,
+  polyEvalMod,
+  shamirPolynomial,
+  shamirShares,
+  type LagrangeTerm,
+  type ShamirShare,
+} from "./shamir-lab";

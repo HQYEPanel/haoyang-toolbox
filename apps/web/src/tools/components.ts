@@ -680,4 +680,9 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "protein-instability": defineAsyncComponent(() => import("./FormulaTool.vue")),
   "codon-count": defineAsyncComponent(() => import("./CodonCountTool.vue")),
   "scrypt-vector": defineAsyncComponent(() => import("./ScryptTool.vue")),
+  ecc: defineAsyncComponent(() => import("./EccLabTool.vue")),
+  cipher: defineAsyncComponent(() => import("./CipherLabTool.vue")),
+  "proof-lattice": defineAsyncComponent(() => import("./ProofLabTool.vue")),
+  "rsa-lab": defineAsyncComponent(() => import("./RsaLabTool.vue")),
+  "shamir-lab": defineAsyncComponent(() => import("./ShamirLabTool.vue")),
 };

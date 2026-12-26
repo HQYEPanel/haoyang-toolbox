@@ -10027,5 +10027,176 @@
     },
     "invalid": "Invalid parameters: N must be a power of two of at least 2, and r, p, dkLen must be positive integers.",
     "tooLarge": "Parameters exceed the limits: N ≤ 65536, r ≤ 32, p ≤ 16, dkLen ≤ 256, memory 128·N·r ≤ 32 MiB and N·r·p ≤ 1048576."
+  },
+  "ecc": {
+    "name": "Elliptic Curve Explorer",
+    "description": "Explore point addition and doubling on a real elliptic curve and over a finite field F_p with geometric plots and the full point set.",
+    "hint": "The real mode plots y² = x³ + ax + b with P, Q, P+Q and 2P using the chord-and-tangent construction. The finite mode restricts p to a prime from 3 to 97 with coordinates 0..p−1, lists all curve points and reports P+Q, 2P, kP, the order of P and the curve point count #E(F_p). For teaching only; not for key generation.",
+    "tabs": {
+      "real": "Real numbers R",
+      "finite": "Finite field F_p"
+    },
+    "realNote": "Geometric addition: the chord through P and Q meets the curve at a third point R, and P+Q is the reflection of R across the x-axis; a tangent is used when P = Q.",
+    "finiteNote": "Every dot is a point on y² ≡ x³ + ax + b (mod p) with x and y in 0..p−1; ∞ denotes the point at infinity.",
+    "finiteCountNote": "There are {count} points on F_{p} including the point at infinity.",
+    "fields": {
+      "a": "a",
+      "b": "b",
+      "modP": "Prime p",
+      "px": "P x",
+      "py": "P y",
+      "qx": "Q x",
+      "qy": "Q y",
+      "scalar": "Scalar k"
+    },
+    "outputs": {
+      "sum": "P + Q",
+      "double": "2P",
+      "discriminant": "Discriminant Δ",
+      "scalarMul": "kP",
+      "order": "Order of P",
+      "pointCount": "Curve points #E(F_p)"
+    },
+    "realError": "Enter real numbers; P and Q must lie on the curve (discriminant Δ ≠ 0).",
+    "finiteError": "Enter integers: p must be prime, coordinates must lie in 0..p−1 and on the curve.",
+    "singular": "The curve is singular (discriminant ≡ 0); change the parameters.",
+    "finiteTooLarge": "Prime p is too large: the teaching demo limits p to 97."
+  },
+  "cipher": {
+    "name": "Cipher Round Workbench",
+    "description": "Step through AES-128 single-block encryption or the ChaCha20 block function state by state (teaching demo).",
+    "hint": "AES-128: enter a 16-byte plaintext and key in hex (32 hex digits each) and use the slider or previous/next buttons to inspect the initial AddRoundKey and each round's SubBytes, ShiftRows, MixColumns (omitted in the final round) and AddRoundKey 4×4 state. ChaCha20: enter a 32-byte key, 12-byte nonce and 32-bit counter, then pick a double round from 1 to 10 to view the 16-word state, the final state after adding the initial state and the 64-byte keystream block. For teaching only; no message encryption is provided.",
+    "fields": {
+      "plaintext": "Plaintext (16-byte hex)",
+      "key128": "Key (16-byte hex)",
+      "key256": "Key (32-byte hex)",
+      "nonce": "Nonce (12-byte hex)",
+      "counter": "Counter (32-bit)",
+      "round": "Double round (1–10)"
+    },
+    "labels": {
+      "initial": "Initial AddRoundKey",
+      "subBytes": "Round {round} · SubBytes",
+      "shiftRows": "Round {round} · ShiftRows",
+      "mixColumns": "Round {round} · MixColumns",
+      "addRoundKey": "Round {round} · AddRoundKey",
+      "finalAdd": "Round 10 · AddRoundKey (ciphertext)"
+    },
+    "prev": "Previous",
+    "next": "Next",
+    "stateTitle": "Current state (column-major 4×4)",
+    "roundKeyTitle": "Round key",
+    "roundLabel": "State after double round {round}",
+    "outputs": {
+      "ciphertext": "AES ciphertext (hex)",
+      "stateAfterRounds": "State after the double round (16 words)",
+      "finalState": "Final state after adding the initial state",
+      "block": "64-byte keystream block (hex)"
+    },
+    "aesError": "Plaintext and key must be 32 hex digits (16 bytes).",
+    "chachaError": "Key must be 64 hex digits, nonce 24 hex digits, and the counter an integer from 0 to 4294967295."
+  },
+  "proof-lattice": {
+    "name": "Zero-Knowledge and Lattice Demo",
+    "description": "Verify the Schnorr interactive proof equation g^s ≡ t·y^c (mod p) or watch Lagrange–Gauss reduction of a 2D lattice basis step by step.",
+    "hint": "Schnorr uses the small fixed group p=23, q=11, g=2: enter private key x, nonce k and challenge c (0..q−1) to compute public key y, commitment t and response s=(k+c·x) mod q and compare both sides of the equation; ticking the tamper option shows a failed verification. Lattice reduction takes two nonzero, linearly independent integer vectors (absolute coordinates at most 1000000) and reports the reduced basis, absolute determinant, squared shortest-vector length and every step. For teaching only; not production-secure.",
+    "tabs": {
+      "schnorr": "Schnorr proof",
+      "lattice": "2D lattice reduction"
+    },
+    "groupLine": "Fixed group: p = {p}, q = {q}, g = {g}",
+    "fields": {
+      "x": "Private key x",
+      "k": "Nonce k",
+      "c": "Challenge c",
+      "tamper": "Tamper response (s' = s + 1)",
+      "b1x": "b1 x",
+      "b1y": "b1 y",
+      "b2x": "b2 x",
+      "b2y": "b2 y"
+    },
+    "outputs": {
+      "y": "Public key y = g^x mod p",
+      "t": "Commitment t = g^k mod p",
+      "s": "Response s = (k + c·x) mod q",
+      "effectiveS": "Effective s' used for verification",
+      "left": "Left side g^s' mod p",
+      "right": "Right side t·y^c mod p",
+      "verified": "Verification",
+      "b1": "Reduced b1 (shortest vector)",
+      "b2": "Reduced b2",
+      "det": "Absolute determinant",
+      "normSq": "Squared shortest-vector length",
+      "iterations": "Iterations"
+    },
+    "verifiedYes": "Verified",
+    "verifiedNo": "Failed",
+    "schnorrEquation": "Verification equation: g^s ≡ t · y^c (mod p), where y = g^x.",
+    "schnorrError": "Enter integers between 0 and q−1 for x, k and c.",
+    "latticeError": "Enter two nonzero, linearly independent integer vectors (absolute coordinates at most 1000000).",
+    "stepCol": "Step",
+    "opCol": "Operation",
+    "stepSwap": "Swap b1 and b2 (shorter vector first)",
+    "stepReduce": "b2 ← b2 − {mu}·b1",
+    "latticeNote": "After reduction b1 is the shortest vector of the lattice and the absolute value of b1·b2 is at most half of the squared length of b1; dashed grey arrows are the original basis, blue and red arrows the reduced basis."
+  },
+  "rsa-lab": {
+    "name": "Small-Integer RSA Lab",
+    "description": "Demonstrate RSA public and private exponents, modular encryption and decryption consistency with small primes.",
+    "hint": "From primes p, q and public exponent e compute n = pq, φ(n) = (p−1)(q−1) and private exponent d = e⁻¹ mod φ(n); for message m (0 ≤ m < n) compute c = m^e mod n and verify c^d mod n = m. p and q must be distinct primes up to 1000000, and e must satisfy 1 < e < φ(n) with gcd(e, φ(n)) = 1. Textbook RSA for teaching only; insecure, never use for real data.",
+    "fields": {
+      "p": "Prime p",
+      "q": "Prime q",
+      "e": "Public exponent e",
+      "m": "Message m"
+    },
+    "outputs": {
+      "n": "Modulus n = pq",
+      "phi": "Totient φ(n)",
+      "d": "Private exponent d = e⁻¹ mod φ(n)",
+      "ciphertext": "Ciphertext c = m^e mod n",
+      "decrypted": "Decrypted c^d mod n",
+      "product": "e·d mod φ(n)",
+      "consistent": "Consistency"
+    },
+    "consistentYes": "Decryption matches the message",
+    "consistentNo": "Decryption does not match",
+    "errors": {
+      "input": "Enter integers.",
+      "notPrimeP": "p must be a prime.",
+      "notPrimeQ": "q must be a prime.",
+      "samePrime": "p and q must differ.",
+      "primeTooLarge": "Primes must not exceed {max}.",
+      "expRange": "e must satisfy 1 < e < φ(n).",
+      "expCoprime": "e must be coprime to φ(n).",
+      "messageRange": "Message m must be an integer with 0 ≤ m < n."
+    },
+    "note": "Textbook RSA without padding: real systems need OAEP padding and keys of 2048 bits or more."
+  },
+  "shamir-lab": {
+    "name": "Shamir Threshold Sharing Demo",
+    "description": "Create small teaching shares in F_257 with a fixed public polynomial and verify that any threshold number of shares reconstructs the secret.",
+    "hint": "The polynomial is f(x) = s + a1x + … + a_(k−1)x^(k−1) (mod 257) with the secret s (0..256) as its constant term and fixed public teaching coefficients; shares are (x, f(x)) for x = 1..n. Tick any subset of shares to reconstruct the secret at x=0 by Lagrange interpolation: k or more shares recover it, fewer than k give a meaningless value. Fixed public coefficients cannot protect real secrets; do not use in production.",
+    "fields": {
+      "secret": "Secret s (0–256)",
+      "threshold": "Threshold k (2–5)",
+      "count": "Share count n (k–8)"
+    },
+    "outputs": {
+      "selected": "Selected shares",
+      "recon": "Reconstructed f(0)",
+      "status": "Status"
+    },
+    "statusEmpty": "Select at least one share.",
+    "statusInsufficient": "Not enough shares (fewer than {k}); the reconstructed value is meaningless.",
+    "statusOk": "Threshold reached; secret recovered.",
+    "statusMismatch": "Reconstruction differs from the secret (should not happen).",
+    "secretPoint": "Secret",
+    "colX": "Share x",
+    "colWeight": "Weight l_i(0)",
+    "colContribution": "y_i·l_i(0) mod 257",
+    "noTerms": "No share selected yet; no interpolation terms.",
+    "error": "Invalid parameters: secret 0–256, threshold 2–5, share count from threshold to 8.",
+    "note": "Shares are indexed from x=1; the table lists Lagrange basis weights at 0 and their contributions, whose sum mod 257 is the reconstructed value."
   }
 }

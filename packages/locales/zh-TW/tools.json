@@ -10027,5 +10027,176 @@
     },
     "invalid": "參數無效：N 須爲不小於 2 的 2 的冪，r、p、dkLen 須爲正整數。",
     "tooLarge": "參數超出上限：N ≤ 65536、r ≤ 32、p ≤ 16、dkLen ≤ 256，記憶體 128·N·r ≤ 32 MiB 且 N·r·p ≤ 1048576。"
+  },
+  "ecc": {
+    "name": "橢圓曲線探索",
+    "description": "觀察點加與倍點在實數曲線和有限域 F_p 中的運算，配有幾何圖示與完整點集。",
+    "hint": "實數域顯示 y² = x³ + ax + b 曲線與 P、Q、P+Q、2P 的位置（割線與切線法）；有限域限定 p 爲 3–97 的素數，坐標爲 0..p−1 的整數，列出曲線全部點並給出 P+Q、2P、kP、P 的階與曲線點數 #E(F_p)。僅用於教學，不用於生成密鑰。",
+    "tabs": {
+      "real": "實數域 R",
+      "finite": "有限域 F_p"
+    },
+    "realNote": "幾何加法：過 P、Q 的割線與曲線交於第三點 R，P+Q 爲 R 關於 x 軸的對稱點；P=Q 時改用切線。",
+    "finiteNote": "網格中每個圓點都是 y² ≡ x³ + ax + b (mod p) 上的點，x、y 取 0..p−1；∞ 表示無窮遠點。",
+    "finiteCountNote": "F_{p} 上共 {count} 個點（含無窮遠點）。",
+    "fields": {
+      "a": "a",
+      "b": "b",
+      "modP": "素數 p",
+      "px": "P 的 x",
+      "py": "P 的 y",
+      "qx": "Q 的 x",
+      "qy": "Q 的 y",
+      "scalar": "標量 k"
+    },
+    "outputs": {
+      "sum": "P + Q",
+      "double": "2P",
+      "discriminant": "判別式 Δ",
+      "scalarMul": "kP",
+      "order": "P 的階",
+      "pointCount": "曲線點數 #E(F_p)"
+    },
+    "realError": "請輸入實數，且 P、Q 必須在曲線上（判別式 Δ ≠ 0）。",
+    "finiteError": "請輸入整數：p 須爲素數，坐標須在 0..p−1 範圍內且位於曲線上。",
+    "singular": "曲線奇異（判別式 ≡ 0），請更換參數。",
+    "finiteTooLarge": "素數 p 過大：教學演示限定 p ≤ 97。"
+  },
+  "cipher": {
+    "name": "密碼輪狀態工作臺",
+    "description": "逐輪查看 AES-128 單塊加密或 ChaCha20 塊函式的狀態變化（教學演示）。",
+    "hint": "AES-128：輸入 16 字節明文與密鑰的十六進制（各 32 位），用滑塊或上一步/下一步查看初始 AddRoundKey 與每輪 SubBytes、ShiftRows、MixColumns（末輪省略）、AddRoundKey 的 4×4 狀態。ChaCha20：輸入 32 字節密鑰、12 字節 nonce 與 32 位計數器，選擇雙輪 1–10 查看 16 字狀態、加初始狀態後的最終狀態與 64 字節密鑰流塊。僅用於教學，不提供消息加解密。",
+    "fields": {
+      "plaintext": "明文（16 字節 Hex）",
+      "key128": "密鑰（16 字節 Hex）",
+      "key256": "密鑰（32 字節 Hex）",
+      "nonce": "Nonce（12 字節 Hex）",
+      "counter": "計數器（32 位）",
+      "round": "雙輪（1–10）"
+    },
+    "labels": {
+      "initial": "初始 AddRoundKey",
+      "subBytes": "第 {round} 輪 · SubBytes 字節代換",
+      "shiftRows": "第 {round} 輪 · ShiftRows 行移位",
+      "mixColumns": "第 {round} 輪 · MixColumns 列混合",
+      "addRoundKey": "第 {round} 輪 · AddRoundKey 輪密鑰加",
+      "finalAdd": "第 10 輪 · AddRoundKey（輸出密文）"
+    },
+    "prev": "上一步",
+    "next": "下一步",
+    "stateTitle": "當前狀態（列主序 4×4）",
+    "roundKeyTitle": "本輪輪密鑰",
+    "roundLabel": "第 {round} 雙輪後的狀態",
+    "outputs": {
+      "ciphertext": "AES 密文（Hex）",
+      "stateAfterRounds": "雙輪後的狀態（16 個字）",
+      "finalState": "加初始狀態後的最終狀態",
+      "block": "64 字節密鑰流塊（Hex）"
+    },
+    "aesError": "明文與密鑰須爲 32 位十六進制（16 字節）。",
+    "chachaError": "密鑰須爲 64 位十六進制、nonce 須爲 24 位十六進制，計數器須爲 0–4294967295 的整數。"
+  },
+  "proof-lattice": {
+    "name": "零知識與格基演示",
+    "description": "驗證 Schnorr 交互證明等式 g^s ≡ t·y^c (mod p)，或用 Lagrange–Gauss 演算法逐步觀察二維格基約簡。",
+    "hint": "Schnorr 使用小型固定羣 p=23、q=11、g=2：輸入私鑰 x、隨機數 k 與挑戰 c（0..q−1），計算公鑰 y、承諾 t、響應 s=(k+c·x) mod q 並比較等式兩邊；勾選篡改響應可看到驗證失敗。格基約簡輸入兩個非零且線性無關的整數向量（坐標絕對值不超過 1000000），輸出約簡基、行列式絕對值、最短向量平方長度與逐步記錄。僅用於教學，不具備生產安全性。",
+    "tabs": {
+      "schnorr": "Schnorr 證明",
+      "lattice": "二維格約簡"
+    },
+    "groupLine": "固定羣：p = {p}，q = {q}，g = {g}",
+    "fields": {
+      "x": "私鑰 x",
+      "k": "隨機數 k",
+      "c": "挑戰 c",
+      "tamper": "篡改響應（s' = s + 1）",
+      "b1x": "b1 的 x",
+      "b1y": "b1 的 y",
+      "b2x": "b2 的 x",
+      "b2y": "b2 的 y"
+    },
+    "outputs": {
+      "y": "公鑰 y = g^x mod p",
+      "t": "承諾 t = g^k mod p",
+      "s": "響應 s = (k + c·x) mod q",
+      "effectiveS": "實際驗證用的 s'",
+      "left": "等式左邊 g^s' mod p",
+      "right": "等式右邊 t·y^c mod p",
+      "verified": "驗證結果",
+      "b1": "約簡基 b1（最短向量）",
+      "b2": "約簡基 b2",
+      "det": "行列式絕對值",
+      "normSq": "最短向量平方長度",
+      "iterations": "迭代步數"
+    },
+    "verifiedYes": "驗證通過",
+    "verifiedNo": "驗證失敗",
+    "schnorrEquation": "驗證等式：g^s ≡ t · y^c (mod p)，其中 y = g^x。",
+    "schnorrError": "請輸入 0 到 q−1 之間的整數（x、k、c）。",
+    "latticeError": "請輸入兩個非零且線性無關的整數向量（坐標絕對值不超過 1000000）。",
+    "stepCol": "步",
+    "opCol": "操作",
+    "stepSwap": "交換 b1 與 b2（使 b1 更短）",
+    "stepReduce": "b2 ← b2 − {mu}·b1",
+    "latticeNote": "約簡後 b1 爲格中最短向量，且 b1·b2 的絕對值不超過 b1 長度平方的一半；圖中灰色虛線爲原基，藍色與紅色實線爲約簡基。"
+  },
+  "rsa-lab": {
+    "name": "小整數 RSA 實驗",
+    "description": "用小素數演示 RSA 的公鑰與私鑰指數、模冪加解密與一致性校驗。",
+    "hint": "由素數 p、q 與公鑰指數 e 計算 n = pq、φ(n) = (p−1)(q−1)、私鑰指數 d = e⁻¹ mod φ(n)，對消息 m（0 ≤ m < n）計算密文 c = m^e mod n 並驗證 c^d mod n = m。p、q 須爲不超過 1000000 的素數且互不相同，e 須滿足 1 < e < φ(n) 且與 φ(n) 互素。裸 RSA 教學演示，不安全，請勿用於真實數據。",
+    "fields": {
+      "p": "素數 p",
+      "q": "素數 q",
+      "e": "公鑰指數 e",
+      "m": "消息 m"
+    },
+    "outputs": {
+      "n": "模數 n = pq",
+      "phi": "歐拉函式 φ(n)",
+      "d": "私鑰指數 d = e⁻¹ mod φ(n)",
+      "ciphertext": "密文 c = m^e mod n",
+      "decrypted": "解密結果 c^d mod n",
+      "product": "e·d mod φ(n)",
+      "consistent": "一致性檢查"
+    },
+    "consistentYes": "解密與原文一致",
+    "consistentNo": "解密與原文不一致",
+    "errors": {
+      "input": "請輸入整數。",
+      "notPrimeP": "p 必須是素數。",
+      "notPrimeQ": "q 必須是素數。",
+      "samePrime": "p 與 q 必須不同。",
+      "primeTooLarge": "素數不能超過 {max}。",
+      "expRange": "e 須滿足 1 < e < φ(n)。",
+      "expCoprime": "e 必須與 φ(n) 互素。",
+      "messageRange": "消息 m 須爲 0 ≤ m < n 的整數。"
+    },
+    "note": "教學用裸 RSA（無填充）：實際系統需使用 OAEP 等填充並採用 2048 位以上密鑰。"
+  },
+  "shamir-lab": {
+    "name": "Shamir 閾值共享演示",
+    "description": "在有限域 F_257 上用固定公開多項式生成教學份額，並驗證任意不少於閾值的份額可重建祕密。",
+    "hint": "多項式 f(x) = s + a1x + … + a(k−1)x^(k−1) (mod 257)，常數項爲祕密 s（0..256），系數使用固定公開的教學值；份額爲 (x, f(x))，x = 1..n。勾選不同份額組合，用拉格朗日插值在 x=0 處重建祕密：達到閾值 k 時恢復正確祕密，少於 k 個則結果無意義。固定公開系數不能保護真實祕密，請勿用於生產。",
+    "fields": {
+      "secret": "祕密 s（0–256）",
+      "threshold": "閾值 k（2–5）",
+      "count": "份額數 n（k–8）"
+    },
+    "outputs": {
+      "selected": "已選份額數",
+      "recon": "重建結果 f(0)",
+      "status": "狀態"
+    },
+    "statusEmpty": "請至少選擇一個份額。",
+    "statusInsufficient": "份額不足（少於 {k} 個），重建數值沒有意義。",
+    "statusOk": "達到閾值，成功恢復祕密。",
+    "statusMismatch": "重建結果與祕密不一致（理論上不會出現）。",
+    "secretPoint": "祕密",
+    "colX": "份額 x",
+    "colWeight": "l_i(0) 權重",
+    "colContribution": "y_i·l_i(0) mod 257",
+    "noTerms": "尚未選擇份額，無插值項。",
+    "error": "參數無效：祕密爲 0–256 的整數，閾值 2–5，份額數在閾值到 8 之間。",
+    "note": "份額 x 從 1 開始編址；表格給出拉格朗日基在 0 處的權重與貢獻，所有貢獻之和模 257 即重建結果。"
   }
 }
