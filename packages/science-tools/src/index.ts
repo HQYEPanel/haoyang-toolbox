@@ -509,3 +509,66 @@ export {
   type QueueInput,
   type QueueMetrics,
 } from "./queue-lab";
+export {
+  CAM_LAWS,
+  camMotion,
+  camProfile,
+  type CamInput,
+  type CamLaw,
+  type CamProfilePoint,
+  type CamResult,
+  type CamState,
+} from "./cam-lab";
+export {
+  HX_MODES,
+  hxEffectivenessCounterflow,
+  hxEffectivenessCurve,
+  hxEffectivenessParallel,
+  solveHeatExchanger,
+  type HxInput,
+  type HxMode,
+  type HxPoint,
+  type HxResult,
+} from "./hx-lab";
+export {
+  OPTION_KINDS,
+  blackScholes,
+  optionProfile,
+  type OptionInput,
+  type OptionKind,
+  type OptionProfilePoint,
+  type OptionResult,
+} from "./option-lab";
+export {
+  aliasFrequency,
+  quantizationStep,
+  quantizeSample,
+  sampleSignal,
+  theoreticalSnrDb,
+  type SampledPoint,
+  type SamplingInput,
+  type SamplingResult,
+  type SpectrumPoint,
+} from "./sampling-lab";
+export {
+  genotypeFrequencies,
+  meanFitness,
+  selectionStep,
+  simulateGenetics,
+  type FitnessSet,
+  type GeneticsInput,
+  type GeneticsPoint,
+  type GeneticsResult,
+  type GenotypeFreq,
+  type SelectionStepResult,
+} from "./genetics-lab";
+export {
+  CPM_PRESETS,
+  CPM_PRESET_KEYS,
+  parseDependencies,
+  solveCpm,
+  type CpmActivityInput,
+  type CpmActivityResult,
+  type CpmPresetKey,
+  type CpmResult,
+} from "./cpm-lab";

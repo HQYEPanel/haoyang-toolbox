@@ -709,4 +709,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "filter-lab": defineAsyncComponent(() => import("./FilterLabTool.vue")),
   "titration-lab": defineAsyncComponent(() => import("./TitrationLabTool.vue")),
   "queue-lab": defineAsyncComponent(() => import("./QueueLabTool.vue")),
+  "cam-lab": defineAsyncComponent(() => import("./CamLabTool.vue")),
+  "hx-lab": defineAsyncComponent(() => import("./HxLabTool.vue")),
+  "option-lab": defineAsyncComponent(() => import("./OptionLabTool.vue")),
+  "sampling-lab": defineAsyncComponent(() => import("./SamplingLabTool.vue")),
+  "genetics-lab": defineAsyncComponent(() => import("./GeneticsLabTool.vue")),
+  "cpm-lab": defineAsyncComponent(() => import("./CpmLabTool.vue")),
 };

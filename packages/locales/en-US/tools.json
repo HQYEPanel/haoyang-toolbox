@@ -11213,5 +11213,281 @@
     },
     "invalid": "Enter valid parameters: λ and μ positive up to 1000000, and an integer server count c from 1 to 16.",
     "unstable": "The system is unstable: the offered load a = λ/μ is greater than or equal to the server count c (utilization ρ ≥ 1), so the queue grows without bound. Increase c or μ, or reduce λ."
+  },
+  "cam-lab": {
+    "name": "Cam Motion Laws & Profile Design",
+    "description": "Choose harmonic, cycloidal or parabolic motion, adjust base circle, roller, lift and phase angles to plot the radial translating roller cam profile and motion curves, with pressure-angle and undercut checks.",
+    "hint": "The 360-degree cycle is split into rise, high dwell, return and low dwell angles. The profile uses the inversion method: the cam is fixed while the roller centre travels along the pitch curve and lifts radially; the actual profile is the inner offset of the pitch curve by the roller radius. Pressure angle is checked against 30 degrees, and undercut risk appears when the roller radius is not smaller than the minimum pitch-curve curvature radius.",
+    "laws": {
+      "harmonic": "Harmonic",
+      "cycloidal": "Cycloidal",
+      "parabolic": "Constant acceleration"
+    },
+    "phases": {
+      "rise": "Rise",
+      "high": "High dwell",
+      "return": "Return",
+      "low": "Low dwell"
+    },
+    "fields": {
+      "baseRadius": "Base radius r0 (mm)",
+      "rollerRadius": "Roller radius rr (mm)",
+      "lift": "Lift h (mm)",
+      "riseAngle": "Rise angle β1 (deg)",
+      "highDwell": "High dwell β2 (deg)",
+      "returnAngle": "Return angle β3 (deg)",
+      "speed": "Cam speed (rpm)",
+      "angle": "Current cam angle θ (deg)"
+    },
+    "labels": {
+      "play": "Play",
+      "pause": "Pause",
+      "reset": "Reset angle",
+      "profile": "Actual cam profile",
+      "baseCircle": "Base circle",
+      "pitchCurve": "Pitch curve",
+      "roller": "Roller",
+      "current": "Current state",
+      "phase": "Motion phase",
+      "displacement": "Displacement s",
+      "velocity": "Velocity v",
+      "acceleration": "Acceleration a",
+      "pressureAngle": "Pressure angle α",
+      "pitchRadius": "Pitch radius r",
+      "check": "Design checks",
+      "maxPressure": "Max pressure angle (at)",
+      "minCurvature": "Min pitch curvature radius",
+      "lowDwell": "Low dwell angle",
+      "undercutOk": "No undercut: roller radius is below the minimum curvature radius",
+      "undercutWarn": "Undercut risk: roller radius is not below the minimum pitch curvature radius",
+      "pressureOk": "Pressure angle stays within the 30° limit",
+      "pressureWarn": "Max pressure angle exceeds 30°; enlarge the base circle or change the motion law",
+      "displacementChart": "Displacement s(θ)",
+      "velocityChart": "Velocity v(θ)",
+      "accelerationChart": "Acceleration a(θ)",
+      "axisAngle": "Cam angle θ (deg)"
+    },
+    "notes": {
+      "profile": "The inversion method keeps the cam fixed: the dashed base circle has radius r0, the green dashed pitch curve is r(θ) = r0 + s(θ), and the blue closed curve is the actual profile formed by the inner envelope of roller circles. The orange roller follows the pitch curve as you drag the slider or play the animation.",
+      "motion": "All three curves share a 0° to 360° axis. Grey vertical dashed lines mark the rise, high-dwell and return boundaries, and the red line marks the current angle while the readouts show displacement, velocity, acceleration and pressure angle. Velocity and acceleration follow from ω = 2πn/60."
+    },
+    "invalid": "Enter valid parameters: base radius 10 to 1000 mm, roller radius non-negative and below the base radius, lift 1 to 500 mm, rise and return angles 10 to 300 degrees, total phase angles at most 360 degrees, and speed 0.1 to 10000 rpm."
+  },
+  "hx-lab": {
+    "name": "Heat Exchanger ε-NTU & Temperature Profiles",
+    "description": "Enter hot and cold inlet temperatures, capacity rates and UA to compare counterflow and parallel-flow effectiveness, heat duty, outlet temperatures, LMTD and temperature profiles.",
+    "hint": "Heat capacity rates Ch and Cc use kW/K, UA uses kW/K and heat duty uses kW. Cmin is the smaller capacity rate, Cr = Cmin/Cmax and NTU = UA/Cmin. Both arrangements use the ε-NTU analytic formulas and are cross-checked with Q = UA·LMTD. The profile position starts at the hot inlet, so the cold inlet sits at position 1 for counterflow.",
+    "modes": {
+      "counterflow": "Counterflow",
+      "parallel": "Parallel flow"
+    },
+    "presets": {
+      "balanced": "Balanced counterflow",
+      "unbalanced": "Unbalanced counterflow",
+      "parallel": "Balanced parallel"
+    },
+    "fields": {
+      "mode": "Flow arrangement",
+      "hotInlet": "Hot inlet temperature (°C)",
+      "hotCapacity": "Hot capacity rate Ch (kW/K)",
+      "coldInlet": "Cold inlet temperature (°C)",
+      "coldCapacity": "Cold capacity rate Cc (kW/K)",
+      "ua": "Overall conductance UA (kW/K)"
+    },
+    "labels": {
+      "profileChart": "Temperature profiles along the exchanger",
+      "hot": "Hot fluid",
+      "cold": "Cold fluid",
+      "axisPosition": "Position (hot inlet at 0)",
+      "axisTemp": "Temperature (°C)",
+      "ntuChart": "Effectiveness versus NTU (current Cr)",
+      "counterCurve": "Counterflow",
+      "parallelCurve": "Parallel flow",
+      "readouts": "Performance readouts",
+      "mode": "Flow arrangement",
+      "effectiveness": "Effectiveness ε",
+      "heatDuty": "Heat duty Q",
+      "maxHeat": "Maximum possible heat Cmin·ΔTmax",
+      "hotOutlet": "Hot outlet temperature",
+      "coldOutlet": "Cold outlet temperature",
+      "lmtd": "Log-mean temperature difference LMTD",
+      "lmtdCheck": "Check value Q / (UA·LMTD)",
+      "crossYes": "Temperature cross: hot outlet is below cold outlet",
+      "crossNo": "No temperature cross: hot outlet is not below cold outlet"
+    },
+    "notes": {
+      "profile": "Red is the hot fluid and blue is the cold fluid. In counterflow the fluids move in opposite directions so the cold profile is reversed along the hot-flow axis, while in parallel flow both move together and their temperature difference shrinks along the length.",
+      "check": "The effectiveness method Q = ε·Cmin·(Th,in − Tc,in) is exactly equivalent to the LMTD method Q = UA·LMTD, so the check value should equal 1. Counterflow allows the hot outlet to fall below the cold outlet (temperature cross); parallel flow cannot cross."
+    },
+    "invalid": "Enter valid parameters: hot inlet temperature greater than cold inlet temperature, and positive capacity rates and UA within reasonable ranges."
+  },
+  "option-lab": {
+    "name": "Black–Scholes Option Pricing & Greeks",
+    "description": "Adjust spot, strike, volatility, rate, dividend yield and maturity to compute European call or put prices, Greeks, expiry payoff and value curves in real time.",
+    "hint": "This continuous-compounding Black–Scholes European model supports a continuous dividend yield q. Maturity T is in years and volatility σ and rate r are decimals (for example write 20% as 0.2). Vega and Rho are quoted per 1 percentage point, while Theta is shown per year and per day. Expiry profit equals intrinsic value minus the premium.",
+    "kinds": {
+      "call": "Call option",
+      "put": "Put option"
+    },
+    "fields": {
+      "spot": "Spot price S",
+      "strike": "Strike price K",
+      "volatility": "Annual volatility σ (decimal)",
+      "rate": "Risk-free rate r (decimal)",
+      "dividend": "Dividend yield q (decimal)",
+      "time": "Time to maturity T (years)"
+    },
+    "labels": {
+      "chart": "Option value and expiry payoff",
+      "priceCurve": "Current theoretical value",
+      "payoffLine": "Expiry intrinsic value",
+      "profitLine": "Expiry profit net of premium",
+      "axisSpot": "Underlying price S",
+      "axisValue": "Option value and profit",
+      "priceGroup": "Price and probability",
+      "price": "Option price",
+      "intrinsic": "Current intrinsic value",
+      "timeValue": "Time value",
+      "d1": "d1",
+      "d2": "d2",
+      "probabilityItm": "Risk-neutral ITM probability",
+      "breakeven": "Expiry breakeven spot",
+      "greeks": "Greeks",
+      "vegaPct": "Vega (per 1% volatility)",
+      "thetaDay": "Theta (per day)",
+      "rhoPct": "Rho (per 1% rate)"
+    },
+    "notes": {
+      "chart": "The solid blue curve is the current theoretical value, the grey dashed line is expiry intrinsic value, and the orange dotted line is expiry profit after subtracting the current premium. The red vertical line marks the current spot and the thin dashed line marks strike K. The three curves show time-value decay and leverage as spot moves.",
+      "greeks": "Delta is the sensitivity to a one-unit spot move, Gamma is the rate of change of Delta, Vega is the effect of a one-percentage-point volatility move, Theta is the daily time decay (usually negative), and Rho is the effect of a one-percentage-point rate move. Calls and puts have opposite-sign Delta, Theta and Rho but identical Gamma and Vega."
+    },
+    "invalid": "Enter valid parameters: spot and strike positive, volatility from 0.01 to 5, rate from −0.2 to 0.5, dividend yield from 0 to 0.5, and maturity from 0.005 to 50 years."
+  },
+  "sampling-lab": {
+    "name": "Sampling Theorem, Quantization & Aliasing Lab",
+    "description": "Enter analog frequency, sample rate and bit depth to inspect samples, the aliased reconstructed wave, spectrum peak, quantization error and SNR in real time.",
+    "hint": "The analog signal is a 1 V amplitude sine wave. When its frequency exceeds the Nyquist frequency fs/2, aliasing occurs and the samples match a low-frequency sine at r = f0 − round(f0/fs)·fs. Quantization uses a uniform mid-rise quantizer with step Δ = 2A/2^b and maximum error Δ/2. The wave window shows 20 samples: grey stems are sample values, blue dots are quantized values and red short lines show quantization error.",
+    "presets": {
+      "alias": "Aliasing example (875 Hz at 1 kHz, 3 bits)",
+      "clean": "No aliasing (250 Hz at 2 kHz, 8 bits)",
+      "lowbit": "Low-bit quantization (2 bits)"
+    },
+    "fields": {
+      "signalFreq": "Signal frequency f0 (Hz)",
+      "sampleRate": "Sample rate fs (Hz)",
+      "bits": "Quantization bits b",
+      "sampleCount": "Sample count N"
+    },
+    "labels": {
+      "waveChart": "Analog wave, samples and reconstructed wave",
+      "analogWave": "Original analog wave",
+      "reconstructedWave": "Aliased reconstructed wave",
+      "axisTime": "Time t (ms)",
+      "axisVoltage": "Voltage (V)",
+      "spectrumChart": "Sampled spectrum (0 to fs/2)",
+      "axisFreq": "Frequency (Hz)",
+      "axisMagnitude": "Normalized magnitude",
+      "readouts": "Sampling and quantization readouts",
+      "aliasedYes": "Aliasing: signal frequency is above Nyquist",
+      "aliasedNo": "No aliasing: signal frequency is below Nyquist",
+      "nyquist": "Nyquist frequency fs/2",
+      "aliasFreq": "Aliased (reconstructed) frequency",
+      "spectrumPeak": "Spectrum peak frequency",
+      "quantStep": "Quantization step Δ",
+      "rmsError": "RMS quantization error",
+      "snr": "Measured quantization SNR",
+      "snrTheory": "Theoretical SNR 6.02b + 1.76"
+    },
+    "notes": {
+      "wave": "The solid orange line is the original analog wave and the dashed blue curve is the ideal low-pass reconstruction from the samples. Under aliasing the two curves meet at sample instants yet have completely different shapes and frequencies; longer red segments mean larger quantization error at that sample.",
+      "spectrum": "The spectrum is a Hann-windowed DFT of all N samples, showing 0 to fs/2 with magnitude normalized to a peak of 1. The red dashed line marks the theoretical aliased frequency; with too low a sample rate the original high-frequency tone appears as a peak indistinguishable from a genuine low-frequency tone.",
+      "quant": "The uniform mid-rise quantizer divides the 2A full scale into 2^b equal intervals and represents each by its midpoint. Measured SNR is the ratio of RMS sine signal to RMS quantization error, and each extra bit raises the theoretical SNR by about 6.02 dB.",
+      "alias": "The Nyquist–Shannon sampling theorem requires the sample rate to exceed twice the highest signal frequency. With f0 = 875 Hz and fs = 1000 Hz the Nyquist frequency is 500 Hz, so the tone folds to 125 Hz with reversed phase, and the sample sequence alone cannot distinguish 125 Hz from 875 Hz."
+    },
+    "invalid": "Enter valid parameters: signal frequency 0.1 to 50000 Hz, sample rate 1 to 200000 Hz, integer bit depth 2 to 16, and a sample count of 32, 64 or 128."
+  },
+  "genetics-lab": {
+    "name": "Population Genetics: Selection, Drift & Hardy–Weinberg",
+    "description": "Set initial allele frequency, relative fitness of the three genotypes, effective population size and generations to simulate viability selection and binomial drift and inspect allele and genotype trajectories.",
+    "hint": "Each generation forms Hardy–Weinberg zygotes (AA = p², Aa = 2pq, aa = q²), then applies viability selection: p' = (p²·wAA + p·q·wAa) / mean fitness. When Ne > 0, genetic drift samples 2Ne alleles binomially from p' every generation; Ne = 0 means an infinite population with deterministic selection only. The seed makes results reproducible.",
+    "presets": {
+      "overdominance": "Overdominance (p tends to 2/3)",
+      "neutral-drift": "Neutral drift (Ne = 50)",
+      "recessive-lethal": "Recessive lethal (waa = 0)",
+      "directional": "Directional selection"
+    },
+    "fields": {
+      "initialP": "Initial allele frequency p0",
+      "fitnessAA": "Relative fitness wAA",
+      "fitnessAa": "Relative fitness wAa",
+      "fitnessaa": "Relative fitness waa",
+      "generations": "Generations",
+      "populationSize": "Effective size Ne (0 = no drift)",
+      "seed": "Random seed"
+    },
+    "labels": {
+      "chart": "Allele A frequency over generations",
+      "actualPath": "Actual trajectory with drift",
+      "expectedPath": "Deterministic selection expectation",
+      "axisGeneration": "Generation",
+      "axisP": "Allele A frequency p",
+      "readouts": "Simulation result",
+      "finalP": "Final frequency p",
+      "expectedP": "Deterministic final frequency",
+      "finalQ": "Allele a frequency q",
+      "meanFitness": "Final mean fitness",
+      "heterozygosity": "Heterozygosity 2pq",
+      "initialDelta": "First-generation selection Δp",
+      "fixedStatus": "Fixation status",
+      "notFixed": "Not fixed (0 < p < 1)",
+      "fixedAt": "Fixed at generation {gen}, p = {p}",
+      "genotypes": "Final genotype frequencies",
+      "genotypeAA": "AA frequency p²",
+      "genotypeAa": "Aa frequency 2pq",
+      "genotypeaa": "aa frequency q²"
+    },
+    "notes": {
+      "chart": "The solid blue curve is the actual trajectory and the dashed orange curve is the deterministic selection expectation from the same start; with Ne = 0 they coincide. Reaching 0 or 1 means allele loss or fixation.",
+      "drift": "Genetic drift comes from random gamete sampling in finite populations: smaller Ne produces stronger fluctuations and faster loss or fixation. Overdominance (highest heterozygote fitness) holds frequency at an interior equilibrium, while recessive lethal selection slowly drives the deleterious allele toward 0."
+    },
+    "invalid": "Enter valid parameters: initial frequency from 0 to 1, integer generations from 1 to 500, relative fitness from 0 to 10 with not all zero, Ne equal to 0 or an integer from 2 to 2000, and a non-negative integer seed."
+  },
+  "cpm-lab": {
+    "name": "Critical Path Method (CPM) Project Scheduling",
+    "description": "Edit activity durations and predecessors to compute earliest and latest times, total and free float, and draw an activity-on-node network and Gantt chart with the critical path highlighted.",
+    "hint": "This activity-on-node network uses IDs starting with a letter and predecessors separated by commas or spaces; duration 0 is allowed for milestones. Forward pass gives ES and EF, backward pass gives LS and LF; total float TF = LS − ES and free float FF = min successor ES − EF. Activities with zero total float are critical, and their links form the critical path.",
+    "presets": {
+      "software": "Software project (8 activities)",
+      "construction": "Building project (8 activities)",
+      "event": "Event planning (7 activities)"
+    },
+    "labels": {
+      "network": "Activity-on-node network",
+      "gantt": "Gantt chart with float bars",
+      "legendCritical": "Critical activity",
+      "legendNormal": "Non-critical activity",
+      "legendEdge": "Critical path link",
+      "summary": "Project summary",
+      "duration": "Project duration",
+      "criticalPath": "Critical path",
+      "criticalCount": "Critical activities",
+      "editor": "Activity editor",
+      "activity": "Activity",
+      "durationCol": "Duration",
+      "predecessors": "Predecessors",
+      "none": "none",
+      "fixHint": "The network has invalid parameters; fix durations or predecessors in the editor on the right.",
+      "yes": "Critical",
+      "no": "—",
+      "criticalCol": "Critical",
+      "axisTime": "Time (days)"
+    },
+    "notes": {
+      "network": "Each node shows the activity ID, duration, earliest start ES, earliest finish EF and total float TF. Red nodes and links form the critical path, while grey links are feasible paths with positive float. Nodes are layered from left to right.",
+      "gantt": "Bars run from earliest start to earliest finish; red marks critical activities and blue marks non-critical ones. The light orange dashed box is the total float from earliest finish to latest finish. Critical activities have no slack, so any delay pushes the project completion date.",
+      "editor": "Editing any duration or predecessor recalculates immediately and refreshes both the network and Gantt chart. Use the preset buttons to restart from a built-in project. If predecessors form a cycle, a cyclic-dependency warning appears and charts are hidden."
+    },
+    "invalid": "Invalid activity parameters: durations must be non-negative finite numbers, predecessors must reference existing activities and not themselves, and the activity count must be 1 to 20.",
+    "cycle": "Cyclic dependency detected: predecessors form a directed cycle, so topological sorting is impossible. Adjust the predecessor links and try again."
   }
 }
