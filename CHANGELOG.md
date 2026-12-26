@@ -2,6 +2,20 @@
 
 （暂无）
 
+## [0.27.0] - 2026-12-26
+
+### 新增：批次 34 · 第七批 40 个数据驱动公式计算器
+
+- 沿用 `FormulaSpec` 框架，在 4 个既有公式模块追加 40 个 spec：`formulas-cryptography.ts` 15 个、`formulas-agronomy.ts` 11 个、`formulas-aerospace.ts` 9 个、`formulas-microbiology.ts` 5 个；`formula-specs.ts` 注册表由 232 个扩展到 **272 个**公式工具（科学计算 252 → 292，工具总数 587 → 627）。
+- 新增 40 个工具：
+  - 密码学（15 个）：凯撒移位加密 `caesar-cipher`、维吉尼亚密码 `vigenere-cipher`、仿射密码 `affine-cipher`、Atbash 字母镜像 `atbash-cipher`、栅栏换位 `rail-fence`、字母重合指数 `index-coincidence`、字节比特汉明距离 `bit-hamming`、CRC-32 数据校验 `crc32-checksum`、AES 有限域乘法 `gf256-multiply`、中国剩余定理求解 `chinese-remainder`、整数素性检验 `prime-check`、欧拉 φ 函数 `euler-totient`、模乘法阶 `multiplicative-order`、PKCS#7 填充长度 `pkcs7-padding`、字节经验熵 `byte-entropy`。
+  - 农业与微气候（11 个）：饱和水汽压 `saturation-vapor-pressure`、实际水汽压与露点 `actual-vapor-pressure`、饱和水汽压曲线斜率 `saturation-slope`、海拔大气压估算 `altitude-air-pressure`、作物需水量 ETc `crop-evapotranspiration`、根区净灌水量 `net-irrigation`、毛灌水量与输水损失 `gross-irrigation`、灌溉用水体积 `irrigation-volume`、土壤孔隙度 `soil-porosity`、土壤水填充孔隙比例 `soil-water-filled`、叶面积指数与冠层截获 `leaf-area-index`。
+  - 航空航天（9 个）：圆轨道速度与周期 `circular-speed`、近拱点半径与高度 `periapsis-radius`、远拱点半径与高度 `apoapsis-radius`、卫星地平线覆盖范围 `horizon-footprint`、理想气体声速 `speed-of-sound`、速度转马赫数 `mach-conversion`、气动阻力 `aerodynamic-drag`、弹道系数与截面密度 `ballistic-coefficient`、J2 轨道进动 `j2-precession`。
+  - 微生物（5 个）：微生物世代数与倍增时间 `growth-generations`、两点比生长速率 `growth-specific-rate`、指数生物量预测 `growth-exponential`、等效致死量与等效时间 `equivalent-lethality`、泊松零检出概率 `poisson-zero`。
+- 三语词条：zh-CN 6527 → 6820 条文案（工具 587 → 627）；`pnpm check:i18n` 通过。
+- 测试：新增 `science-formulas34.test.ts`（7 组 7 个用例），`science-formulas.test.ts` 的注册数量断言 232 → 272；全仓 653 → 660 用例 / 87 → 88 个测试文件。
+- 验证：`pnpm verify` 全绿；无头 Chrome 端到端校验通过；CI / Deploy Web / Desktop Build 工作流通过。
+
 ## [0.26.0] - 2026-12-26
 
 ### 新增：批次 33 · 第六批 40 个数据驱动公式计算器

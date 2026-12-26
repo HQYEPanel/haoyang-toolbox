@@ -414,3 +414,250 @@ export const ROCKET_MASS_FLOW_SPEC: FormulaSpec = {
     return { massFlowKgS, massFlowKgPerMin };
   },
 };
+
+/** 航空航天追加公式（批次 34：圆轨道、拱点半径、覆盖、声速、阻力与 J2 进动）。 */
+
+const EARTH_RADIUS_KM = 6371;
+
+export const CIRCULAR_SPEED_SPEC: FormulaSpec = {
+  id: "circular-speed",
+  fields: [
+    { key: "altitudeKm", defaultValue: "400" },
+    { key: "earthRadiusKm", defaultValue: "6371" },
+    { key: "mu", defaultValue: EARTH_MU },
+  ],
+  outputs: [
+    { key: "speedKms", unit: "km/s" },
+    { key: "periodMin", unit: "min" },
+  ],
+  compute: (raw) => {
+    const altitudeKm = inputNumber(raw, "altitudeKm");
+    const earthRadiusKm = inputNumber(raw, "earthRadiusKm");
+    const mu = inputNumber(raw, "mu");
+    requireNonNegative(altitudeKm);
+    requirePositive(earthRadiusKm, mu);
+    const radius = earthRadiusKm + altitudeKm;
+    const speedKms = Math.sqrt(mu / radius);
+    const periodMin = (2 * Math.PI * Math.sqrt((radius * radius * radius) / mu)) / 60;
+    ensureFinite(speedKms, periodMin);
+    return { speedKms, periodMin };
+  },
+};
+
+export const PERIAPSIS_RADIUS_SPEC: FormulaSpec = {
+  id: "periapsis-radius",
+  fields: [
+    { key: "semiMajorAxisKm", defaultValue: "7000" },
+    { key: "eccentricity", defaultValue: "0.1" },
+  ],
+  outputs: [
+    { key: "periapsisKm", unit: "km" },
+    { key: "periapsisAltitudeKm", unit: "km" },
+  ],
+  compute: (raw) => {
+    const semiMajorAxisKm = inputNumber(raw, "semiMajorAxisKm");
+    const eccentricity = inputNumber(raw, "eccentricity");
+    requirePositive(semiMajorAxisKm);
+    if (eccentricity < 0 || eccentricity >= 1) throw new Error("input");
+    // 近拱点半径 r_p = a(1 − e)
+    const periapsisKm = semiMajorAxisKm * (1 - eccentricity);
+    const periapsisAltitudeKm = periapsisKm - EARTH_RADIUS_KM;
+    ensureFinite(periapsisKm, periapsisAltitudeKm);
+    return { periapsisKm, periapsisAltitudeKm };
+  },
+};
+
+export const APOAPSIS_RADIUS_SPEC: FormulaSpec = {
+  id: "apoapsis-radius",
+  fields: [
+    { key: "semiMajorAxisKm", defaultValue: "7000" },
+    { key: "eccentricity", defaultValue: "0.1" },
+  ],
+  outputs: [
+    { key: "apoapsisKm", unit: "km" },
+    { key: "apoapsisAltitudeKm", unit: "km" },
+  ],
+  compute: (raw) => {
+    const semiMajorAxisKm = inputNumber(raw, "semiMajorAxisKm");
+    const eccentricity = inputNumber(raw, "eccentricity");
+    requirePositive(semiMajorAxisKm);
+    if (eccentricity < 0 || eccentricity >= 1) throw new Error("input");
+    // 远拱点半径 r_a = a(1 + e)
+    const apoapsisKm = semiMajorAxisKm * (1 + eccentricity);
+    const apoapsisAltitudeKm = apoapsisKm - EARTH_RADIUS_KM;
+    ensureFinite(apoapsisKm, apoapsisAltitudeKm);
+    return { apoapsisKm, apoapsisAltitudeKm };
+  },
+};
+
+export const HORIZON_FOOTPRINT_SPEC: FormulaSpec = {
+  id: "horizon-footprint",
+  fields: [
+    { key: "altitudeKm", defaultValue: "500" },
+    { key: "minElevationDeg", defaultValue: "0" },
+  ],
+  outputs: [
+    { key: "groundRadiusKm", unit: "km" },
+    { key: "centralAngleDeg", unit: "°" },
+    { key: "footprintAreaKm2", unit: "km²" },
+  ],
+  compute: (raw) => {
+    const altitudeKm = inputNumber(raw, "altitudeKm");
+    const minElevationDeg = inputNumber(raw, "minElevationDeg");
+    requireNonNegative(altitudeKm);
+    if (minElevationDeg < 0 || minElevationDeg >= 90) throw new Error("input");
+    // 地球中心角 ψ = acos(R·cosε/(R + h)) − ε
+    const eps = (minElevationDeg * Math.PI) / 180;
+    const ratio = (EARTH_RADIUS_KM * Math.cos(eps)) / (EARTH_RADIUS_KM + altitudeKm);
+    if (ratio > 1) throw new Error("input");
+    const psi = Math.acos(ratio) - eps;
+    const groundRadiusKm = EARTH_RADIUS_KM * psi;
+    const centralAngleDeg = (psi * 180) / Math.PI;
+    const footprintAreaKm2 = 2 * Math.PI * EARTH_RADIUS_KM * EARTH_RADIUS_KM * (1 - Math.cos(psi));
+    ensureFinite(groundRadiusKm, centralAngleDeg, footprintAreaKm2);
+    return { groundRadiusKm, centralAngleDeg, footprintAreaKm2 };
+  },
+};
+
+export const SPEED_OF_SOUND_SPEC: FormulaSpec = {
+  id: "speed-of-sound",
+  fields: [
+    { key: "tempC", defaultValue: "20" },
+    { key: "gamma", defaultValue: "1.4" },
+    { key: "molarMassGmol", defaultValue: "28.97" },
+  ],
+  outputs: [
+    { key: "speedMs", unit: "m/s" },
+    { key: "speedKmh", unit: "km/h" },
+  ],
+  compute: (raw) => {
+    const tempC = inputNumber(raw, "tempC");
+    const gamma = inputNumber(raw, "gamma");
+    const molarMassGmol = inputNumber(raw, "molarMassGmol");
+    const tempK = tempC + 273.15;
+    if (tempK <= 0 || gamma < 1) throw new Error("input");
+    requirePositive(molarMassGmol);
+    // c = √(γ·R·T/M)，R = 8.314462618 J/(mol·K)
+    const speedMs = Math.sqrt((gamma * 8.314462618 * tempK) / (molarMassGmol / 1000));
+    const speedKmh = speedMs * 3.6;
+    ensureFinite(speedMs, speedKmh);
+    return { speedMs, speedKmh };
+  },
+};
+
+export const MACH_CONVERSION_SPEC: FormulaSpec = {
+  id: "mach-conversion",
+  fields: [
+    { key: "speedMs", defaultValue: "300" },
+    { key: "tempC", defaultValue: "15" },
+    { key: "gamma", defaultValue: "1.4" },
+    { key: "molarMassGmol", defaultValue: "28.97" },
+  ],
+  outputs: [
+    { key: "mach" },
+    { key: "soundSpeedMs", unit: "m/s" },
+    { key: "speedKmh", unit: "km/h" },
+  ],
+  compute: (raw) => {
+    const speedMs = inputNumber(raw, "speedMs");
+    const tempC = inputNumber(raw, "tempC");
+    const gamma = inputNumber(raw, "gamma");
+    const molarMassGmol = inputNumber(raw, "molarMassGmol");
+    requireNonNegative(speedMs);
+    const tempK = tempC + 273.15;
+    if (tempK <= 0 || gamma < 1) throw new Error("input");
+    requirePositive(molarMassGmol);
+    const soundSpeedMs = Math.sqrt((gamma * 8.314462618 * tempK) / (molarMassGmol / 1000));
+    const mach = speedMs / soundSpeedMs;
+    const speedKmh = speedMs * 3.6;
+    ensureFinite(mach, soundSpeedMs, speedKmh);
+    return { mach, soundSpeedMs, speedKmh };
+  },
+};
+
+export const AERODYNAMIC_DRAG_SPEC: FormulaSpec = {
+  id: "aerodynamic-drag",
+  fields: [
+    { key: "densityKgM3", defaultValue: "1.225" },
+    { key: "speedMs", defaultValue: "50" },
+    { key: "dragCoeff", defaultValue: "0.3" },
+    { key: "areaM2", defaultValue: "1" },
+  ],
+  outputs: [
+    { key: "dragN", unit: "N" },
+    { key: "dynamicPressurePa", unit: "Pa" },
+  ],
+  compute: (raw) => {
+    const densityKgM3 = inputNumber(raw, "densityKgM3");
+    const speedMs = inputNumber(raw, "speedMs");
+    const dragCoeff = inputNumber(raw, "dragCoeff");
+    const areaM2 = inputNumber(raw, "areaM2");
+    requireNonNegative(densityKgM3, speedMs, dragCoeff, areaM2);
+    // 动压 q = ½ρv²，阻力 D = q·C_D·A
+    const dynamicPressurePa = 0.5 * densityKgM3 * speedMs * speedMs;
+    const dragN = dynamicPressurePa * dragCoeff * areaM2;
+    ensureFinite(dragN, dynamicPressurePa);
+    return { dragN, dynamicPressurePa };
+  },
+};
+
+export const BALLISTIC_COEFFICIENT_SPEC: FormulaSpec = {
+  id: "ballistic-coefficient",
+  fields: [
+    { key: "massKg", defaultValue: "5" },
+    { key: "dragCoeff", defaultValue: "0.3" },
+    { key: "areaM2", defaultValue: "0.01" },
+  ],
+  outputs: [
+    { key: "ballisticCoeffKgM2", unit: "kg/m²" },
+    { key: "sectionalDensityKgM2", unit: "kg/m²" },
+  ],
+  compute: (raw) => {
+    const massKg = inputNumber(raw, "massKg");
+    const dragCoeff = inputNumber(raw, "dragCoeff");
+    const areaM2 = inputNumber(raw, "areaM2");
+    requirePositive(massKg, dragCoeff, areaM2);
+    // 弹道系数 β = m/(C_D·A)，截面密度 m/A
+    const ballisticCoeffKgM2 = massKg / (dragCoeff * areaM2);
+    const sectionalDensityKgM2 = massKg / areaM2;
+    ensureFinite(ballisticCoeffKgM2, sectionalDensityKgM2);
+    return { ballisticCoeffKgM2, sectionalDensityKgM2 };
+  },
+};
+
+export const J2_PRECESSION_SPEC: FormulaSpec = {
+  id: "j2-precession",
+  fields: [
+    { key: "semiMajorAxisKm", defaultValue: "7000" },
+    { key: "eccentricity", defaultValue: "0.001" },
+    { key: "inclinationDeg", defaultValue: "98" },
+  ],
+  outputs: [
+    { key: "raanRateDegDay", unit: "°/d" },
+    { key: "argPerigeeRateDegDay", unit: "°/d" },
+    { key: "periodMin", unit: "min" },
+  ],
+  compute: (raw) => {
+    const semiMajorAxisKm = inputNumber(raw, "semiMajorAxisKm");
+    const eccentricity = inputNumber(raw, "eccentricity");
+    const inclinationDeg = inputNumber(raw, "inclinationDeg");
+    if (!(semiMajorAxisKm > EARTH_RADIUS_KM)) throw new Error("input");
+    if (eccentricity < 0 || eccentricity >= 1) throw new Error("input");
+    if (inclinationDeg < 0 || inclinationDeg > 180) throw new Error("input");
+    // 地球 J2 摄动：Ω̇ 与 ω̇ 的一阶长期项
+    const j2 = 1.08263e-3;
+    const mu = Number(EARTH_MU);
+    const a = semiMajorAxisKm;
+    const inc = (inclinationDeg * Math.PI) / 180;
+    const n = Math.sqrt(mu / (a * a * a));
+    const p = a * (1 - eccentricity * eccentricity);
+    const ratio = (EARTH_RADIUS_KM / p) * (EARTH_RADIUS_KM / p);
+    const cosI = Math.cos(inc);
+    const toDegPerDay = (180 / Math.PI) * 86400;
+    const raanRateDegDay = -1.5 * j2 * ratio * n * cosI * toDegPerDay;
+    const argPerigeeRateDegDay = 0.75 * j2 * ratio * n * (5 * cosI * cosI - 1) * toDegPerDay;
+    const periodMin = (2 * Math.PI) / n / 60;
+    ensureFinite(raanRateDegDay, argPerigeeRateDegDay, periodMin);
+    return { raanRateDegDay, argPerigeeRateDegDay, periodMin };
+  },
+};

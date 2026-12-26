@@ -8730,5 +8730,538 @@
       "bezoutX": "贝祖系数 x",
       "bezoutY": "贝祖系数 y"
     }
+  },
+  "caesar-cipher": {
+    "name": "凯撒移位加密",
+    "description": "按固定位移对英文字母做循环移位，非字母字符原样保留。",
+    "hint": "加密时字母按 y = (x + shift) mod 26 后移，负位移即解密；位移会先对 26 取模，数字、空格与标点保持不变。",
+    "fields": {
+      "text": "明文",
+      "shift": "位移量"
+    },
+    "outputs": {
+      "cipherText": "密文",
+      "effectiveShift": "实际移位量"
+    }
+  },
+  "vigenere-cipher": {
+    "name": "维吉尼亚密码",
+    "description": "用关键字循环移位加解密英文字母，非字母字符不消耗密钥位置。",
+    "hint": "关键字仅允许英文字母，按 A = 0 转换为位移序列循环使用；大小写保留，空格与标点原样输出且不推进关键字。",
+    "fields": {
+      "text": "明文",
+      "keyword": "关键字（仅字母）"
+    },
+    "outputs": {
+      "cipherText": "密文",
+      "keywordLength": "关键字长度"
+    }
+  },
+  "affine-cipher": {
+    "name": "仿射密码",
+    "description": "用 y = (a·x + b) mod 26 对英文字母加密，并给出解密所需的模逆系数。",
+    "hint": "乘数 a 须为 1 至 25 且与 26 互素（1、3、5、7、9、11、15、17、19、21、23、25），否则无法唯一还原；位移 b 自动按 26 取模。",
+    "fields": {
+      "text": "明文",
+      "multiplierA": "乘数 a",
+      "shiftB": "位移 b"
+    },
+    "outputs": {
+      "cipherText": "密文",
+      "inverseA": "解密乘数（a 的模逆）"
+    }
+  },
+  "atbash-cipher": {
+    "name": "Atbash 字母镜像",
+    "description": "把每个英文字母替换为字母表中镜像位置的字母（A 对 Z、B 对 Y），非字母不变。",
+    "hint": "Atbash 是自反的：对密文再做一次镜像即可还原明文；大写与小写分别保留。",
+    "fields": {
+      "text": "明文"
+    },
+    "outputs": {
+      "cipherText": "密文"
+    }
+  },
+  "rail-fence": {
+    "name": "栅栏密码（换位）",
+    "description": "按之字形把文本分到若干行，再逐行拼读得到密文。",
+    "hint": "行数取 2 至 20；字符按上下往返走线依次写入各行，最后从上到下读出。行数不小于字符个数时密文与明文相同。",
+    "fields": {
+      "text": "明文",
+      "rails": "栅栏行数"
+    },
+    "outputs": {
+      "cipherText": "密文",
+      "railCount": "行数"
+    }
+  },
+  "index-coincidence": {
+    "name": "字母重合指数",
+    "description": "统计文本中英文字母的重合指数，用于判断单表代换或估计维吉尼亚密钥长度。",
+    "hint": "IC = Σ c(c−1)/(n(n−1))，c 为各字母出现次数、n 为字母总数；随机文本通常低于 0.038，单表代换英文接近 0.066；至少需要 2 个字母。",
+    "fields": {
+      "text": "文本"
+    },
+    "outputs": {
+      "letters": "字母总数",
+      "distinctLetters": "不同字母数",
+      "indexOfCoincidence": "重合指数"
+    }
+  },
+  "bit-hamming": {
+    "name": "字节比特汉明距离",
+    "description": "比较两个 0 至 255 的字节，给出按位不同的位数与相同位数。",
+    "hint": "对两字节做异或后统计 1 的个数即汉明距离（0 至 8），相同位数 = 8 − 汉明距离。",
+    "fields": {
+      "byteA": "字节 A（0–255）",
+      "byteB": "字节 B（0–255）"
+    },
+    "outputs": {
+      "hammingDistance": "汉明距离",
+      "commonBits": "相同位个数"
+    }
+  },
+  "crc32-checksum": {
+    "name": "CRC-32 数据校验",
+    "description": "计算文本 UTF-8 字节的 CRC-32（IEEE 802.3）校验值。",
+    "hint": "使用反射多项式 0xEDB88320，初值与最终结果异或 0xFFFFFFFF；同时输出 8 位小写十六进制与十进制整数，字符串 123456789 的标准值为 cbf43926；空输入会报错。",
+    "fields": {
+      "text": "文本"
+    },
+    "outputs": {
+      "crc32Hex": "校验值（十六进制）",
+      "crc32Decimal": "校验值（十进制整数）"
+    }
+  },
+  "gf256-multiply": {
+    "name": "AES 有限域乘法 GF(2⁸)",
+    "description": "在 AES 使用的有限域 GF(2⁸) 中计算两个字节的乘积。",
+    "hint": "既约多项式为 x⁸ + x⁴ + x³ + x + 1（0x11B）；输入须为 0 至 255 的整数，输出同样为字节（0x57 乘 0x83 得 0xC1）。",
+    "fields": {
+      "a": "操作数 a（0–255）",
+      "b": "操作数 b（0–255）"
+    },
+    "outputs": {
+      "product": "乘积（十进制）",
+      "productHex": "乘积（十六进制）"
+    }
+  },
+  "chinese-remainder": {
+    "name": "中国剩余定理求解",
+    "description": "求同时满足三个同余式的唯一最小非负解。",
+    "hint": "x ≡ a₁ (mod m₁)、x ≡ a₂ (mod m₂)、x ≡ a₃ (mod m₃)；模数须不小 2 且两两互素，余数须落在 0 到 m−1 之间；解位于 0 到 M−1，M 为三模数之积且不超过 2⁵³−1。",
+    "fields": {
+      "a1": "余数 a₁",
+      "m1": "模数 m₁",
+      "a2": "余数 a₂",
+      "m2": "模数 m₂",
+      "a3": "余数 a₃",
+      "m3": "模数 m₃"
+    },
+    "outputs": {
+      "solution": "解 x",
+      "modulus": "模数乘积 M"
+    }
+  },
+  "prime-check": {
+    "name": "整数素性检验",
+    "description": "用试除法判定不超过 10¹² 的整数是否为素数，并给出最小因子。",
+    "hint": "对 2、3 及 6k±1 试除到平方根；素数输出 1 且最小因子为自身，合数输出 0 与最小素因子，0 和 1 视为非素数且最小因子记 0。",
+    "fields": {
+      "n": "整数 n（≤ 10¹²）"
+    },
+    "outputs": {
+      "isPrime": "是否素数（1 表示是，0 表示否）",
+      "smallestFactor": "最小因子"
+    }
+  },
+  "euler-totient": {
+    "name": "欧拉 φ 函数",
+    "description": "计算不超过 10¹² 的正整数的欧拉 φ 值（不大于 n 且与 n 互素的正整数个数）。",
+    "hint": "由试除分解 n = Π p^k，φ(n) = n·Π(1 − 1/p)；n = 1 时 φ = 1、不同素因子数为 0。",
+    "fields": {
+      "n": "正整数 n（1 至 10¹²）"
+    },
+    "outputs": {
+      "totient": "欧拉 φ 值",
+      "distinctPrimes": "不同素因子个数"
+    }
+  },
+  "multiplicative-order": {
+    "name": "模乘法阶",
+    "description": "求满足 a^k ≡ 1 (mod m) 的最小正整数 k，即 a 在模 m 下的乘法阶。",
+    "hint": "要求模数在 2 至 10⁹ 之间且 a 与 m 互素；阶整除 φ(m)，先算 φ(m) 再逐一除以 φ 的素因子检验，同时给出 φ(m)。",
+    "fields": {
+      "a": "整数 a",
+      "modulus": "模数 m（2 至 10⁹）"
+    },
+    "outputs": {
+      "order": "乘法阶 k",
+      "phi": "欧拉 φ(m)"
+    }
+  },
+  "pkcs7-padding": {
+    "name": "PKCS#7 填充长度",
+    "description": "计算数据按块对齐时 PKCS#7 填充的字节数、填充后总长与块数。",
+    "hint": "块大小取 1 至 255；填充长度 = 块大小 −（数据长度 mod 块大小），数据长度恰好整除块大小时填充整整一块；填充后长度 = 数据长度 + 填充长度。",
+    "fields": {
+      "dataLength": "数据长度（字节）",
+      "blockSize": "块大小（1–255）"
+    },
+    "outputs": {
+      "paddingLength": "填充字节数",
+      "paddedLength": "填充后长度",
+      "blocks": "块数"
+    }
+  },
+  "byte-entropy": {
+    "name": "字节经验熵",
+    "description": "按 UTF-8 字节频率计算文本的经验香农熵（每字节比特数）。",
+    "hint": "H = −Σ p·log₂p，p 为各字节在该文本字节序列中的占比；结果介于 0 到 8 bits/byte 之间，分布越均匀数值越大。",
+    "fields": {
+      "text": "文本"
+    },
+    "outputs": {
+      "byteLength": "UTF-8 字节数",
+      "distinctBytes": "不同字节种类数",
+      "entropyBitsPerByte": "经验熵（bits/byte）"
+    }
+  },
+  "saturation-vapor-pressure": {
+    "name": "饱和水汽压",
+    "description": "由气温用 Tetens 公式计算饱和水汽压。",
+    "hint": "es = 0.6108·exp(17.27T/(T + 237.3)) kPa，T 为摄氏温度，适用范围 −50 至 100°C；同时输出百帕值（1 kPa = 10 hPa）。",
+    "fields": {
+      "tempC": "气温 T（°C）"
+    },
+    "outputs": {
+      "esKpa": "饱和水汽压 es（kPa）",
+      "esHpa": "饱和水汽压 es（hPa）"
+    }
+  },
+  "actual-vapor-pressure": {
+    "name": "实际水汽压与露点",
+    "description": "由气温与相对湿度计算实际水汽压，并反推露点温度。",
+    "hint": "es = 0.6108·exp(17.27T/(T + 237.3))，ea = es·RH/100，露点 Td = 237.3·ln(ea/0.6108)/(17.27 − ln(ea/0.6108))；RH 须大于 0 且不超过 100，T 在 −50 至 100°C 之间。",
+    "fields": {
+      "tempC": "气温 T（°C）",
+      "relativeHumidityPercent": "相对湿度 RH（%）"
+    },
+    "outputs": {
+      "esKpa": "饱和水汽压 es（kPa）",
+      "eaKpa": "实际水汽压 ea（kPa）",
+      "dewPointC": "露点温度 Td（°C）"
+    }
+  },
+  "saturation-slope": {
+    "name": "饱和水汽压曲线斜率",
+    "description": "计算饱和水汽压随温度变化的斜率，即 Penman–Monteith 公式中的 Δ。",
+    "hint": "Δ = 4098·es/(T + 237.3)²，单位 kPa/°C，其中 es 由 Tetens 公式计算；温度范围 −50 至 100°C。",
+    "fields": {
+      "tempC": "气温 T（°C）"
+    },
+    "outputs": {
+      "slopeKpaPerC": "曲线斜率 Δ（kPa/°C）"
+    }
+  },
+  "altitude-air-pressure": {
+    "name": "海拔大气压估算",
+    "description": "按国际标准大气对流层模型由海拔高度估算气压。",
+    "hint": "P = 101.325·(1 − 2.25577×10⁻⁵·z)^5.25588 kPa，z 为海拔（m），取 −500 至 20000；同时给出相对海平面气压的比值。",
+    "fields": {
+      "altitudeM": "海拔 z（m）"
+    },
+    "outputs": {
+      "pressureKpa": "气压 P（kPa）",
+      "ratioToSeaLevel": "相对海平面气压比"
+    }
+  },
+  "crop-evapotranspiration": {
+    "name": "作物需水量 ETc",
+    "description": "由参考作物蒸散量与作物系数计算作物蒸散量。",
+    "hint": "ETc = Kc·ETo；ETo 须非负、Kc 须为正，结果单位为 mm/d。",
+    "fields": {
+      "etoMm": "参考蒸散量 ETo（mm/d）",
+      "kc": "作物系数 Kc"
+    },
+    "outputs": {
+      "etcMm": "作物蒸散量 ETc（mm/d）"
+    }
+  },
+  "net-irrigation": {
+    "name": "根区净灌水量",
+    "description": "由作物蒸散量与有效降水计算净灌溉需水量及降水贡献占比。",
+    "hint": "净灌水 = max(0, ETc − Pe)，降水贡献 = min(100, Pe/ETc×100)%；ETc 须为正，Pe 须非负。",
+    "fields": {
+      "etcMm": "作物蒸散量 ETc（mm）",
+      "effectiveRainMm": "有效降水 Pe（mm）"
+    },
+    "outputs": {
+      "netIrrigationMm": "净灌水量（mm）",
+      "rainSharePercent": "降水贡献占比（%）"
+    }
+  },
+  "gross-irrigation": {
+    "name": "毛灌水量与输水损失",
+    "description": "由净灌水量与灌溉水利用效率计算毛灌水量和损失水量。",
+    "hint": "毛灌水 = 净灌水 ÷（效率/100），损失 = 毛灌水 − 净灌水；净灌水须非负，效率须大于 0 且不超过 100%。",
+    "fields": {
+      "netMm": "净灌水量（mm）",
+      "efficiencyPercent": "灌溉水利用效率（%）"
+    },
+    "outputs": {
+      "grossMm": "毛灌水量（mm）",
+      "lossMm": "损失水量（mm）"
+    }
+  },
+  "irrigation-volume": {
+    "name": "灌溉用水体积",
+    "description": "由灌溉面积与灌水深度计算总灌溉水量。",
+    "hint": "体积 = 面积（公顷）× 水深（mm）× 10，单位 m³（1 公顷 × 1 mm 恰为 10 m³）；同时给出升数，面积与水深均须非负。",
+    "fields": {
+      "areaHa": "灌溉面积（公顷）",
+      "depthMm": "灌水深度（mm）"
+    },
+    "outputs": {
+      "volumeM3": "体积（m³）",
+      "volumeLiters": "体积（L）"
+    }
+  },
+  "soil-porosity": {
+    "name": "土壤孔隙度",
+    "description": "由土壤容重与颗粒密度计算总孔隙度。",
+    "hint": "孔隙度 = 1 − 容重/颗粒密度；容重与颗粒密度须为正且容重须小于颗粒密度（典型颗粒密度约 2.65 g/cm³），同时输出百分比。",
+    "fields": {
+      "bulkDensity": "土壤容重（g/cm³）",
+      "particleDensity": "颗粒密度（g/cm³）"
+    },
+    "outputs": {
+      "porosity": "孔隙度（小数）",
+      "porosityPercent": "孔隙度（%）"
+    }
+  },
+  "soil-water-filled": {
+    "name": "土壤水填充孔隙比例",
+    "description": "由体积含水率与孔隙度计算孔隙中水与空气所占比例。",
+    "hint": "水填充比例 = θ/φ×100%，空气填充 = 100% − 水填充；要求 0 < φ ≤ 1 且 0 ≤ θ ≤ φ。",
+    "fields": {
+      "volumetricWaterContent": "体积含水率 θ（cm³/cm³）",
+      "porosity": "孔隙度 φ（小数）"
+    },
+    "outputs": {
+      "waterFilledPercent": "水填充孔隙比例（%）",
+      "airFilledPercent": "空气填充孔隙比例（%）"
+    }
+  },
+  "leaf-area-index": {
+    "name": "叶面积指数与冠层截获",
+    "description": "由叶面积与地面面积计算叶面积指数，并估算冠层光截获比例。",
+    "hint": "LAI = 叶面积/地面积；按 Beer–Lambert 定律取消光系数 0.5，截获比例 = (1 − exp(−0.5·LAI))×100%；叶面积须非负，地面积须为正。",
+    "fields": {
+      "leafAreaM2": "叶面积（m²）",
+      "groundAreaM2": "地面面积（m²）"
+    },
+    "outputs": {
+      "lai": "叶面积指数",
+      "interceptedPercent": "冠层截获比例（%）"
+    }
+  },
+  "circular-speed": {
+    "name": "圆轨道速度与周期",
+    "description": "由轨道高度、天体半径与引力参数计算圆轨道速度与运行周期。",
+    "hint": "v = √(μ/(R + h))，T = 2π√((R + h)³/μ)；默认 μ = 398600.4418 km³/s²、R = 6371 km，高度须非负，结果单位 km/s 与 min。",
+    "fields": {
+      "altitudeKm": "轨道高度 h（km）",
+      "earthRadiusKm": "天体半径 R（km）",
+      "mu": "引力参数 μ（km³/s²）"
+    },
+    "outputs": {
+      "speedKms": "圆轨道速度（km/s）",
+      "periodMin": "轨道周期（min）"
+    }
+  },
+  "periapsis-radius": {
+    "name": "近拱点半径与高度",
+    "description": "由半长轴与偏心率计算近拱点地心距及相对地表高度（按地球半径 6371 km）。",
+    "hint": "r_p = a(1 − e)，高度 = r_p − 6371 km；半长轴须为正，偏心率须在 0 到 1 之间（不含 1）；高度为负表示轨道穿越地表。",
+    "fields": {
+      "semiMajorAxisKm": "半长轴 a（km）",
+      "eccentricity": "偏心率 e"
+    },
+    "outputs": {
+      "periapsisKm": "近拱点地心距（km）",
+      "periapsisAltitudeKm": "近拱点高度（km）"
+    }
+  },
+  "apoapsis-radius": {
+    "name": "远拱点半径与高度",
+    "description": "由半长轴与偏心率计算远拱点地心距及相对地表高度（按地球半径 6371 km）。",
+    "hint": "r_a = a(1 + e)，高度 = r_a − 6371 km；半长轴须为正，偏心率须在 0 到 1 之间（不含 1）。",
+    "fields": {
+      "semiMajorAxisKm": "半长轴 a（km）",
+      "eccentricity": "偏心率 e"
+    },
+    "outputs": {
+      "apoapsisKm": "远拱点地心距（km）",
+      "apoapsisAltitudeKm": "远拱点高度（km）"
+    }
+  },
+  "horizon-footprint": {
+    "name": "卫星地平线覆盖范围",
+    "description": "由轨道高度与最小仰角计算卫星对地覆盖的地面半径、地心角与覆盖面积。",
+    "hint": "地心角 ψ = arccos(R·cosε/(R + h)) − ε，地面半径 = R·ψ，覆盖面积 = 2πR²(1 − cosψ)；取 R = 6371 km，高度非负，仰角在 0 至 90° 之间（不含 90°）。",
+    "fields": {
+      "altitudeKm": "轨道高度 h（km）",
+      "minElevationDeg": "最小仰角 ε（°）"
+    },
+    "outputs": {
+      "groundRadiusKm": "地面覆盖半径（km）",
+      "centralAngleDeg": "地心角 ψ（°）",
+      "footprintAreaKm2": "覆盖面积（km²）"
+    }
+  },
+  "speed-of-sound": {
+    "name": "理想气体声速",
+    "description": "由温度、绝热指数与摩尔质量计算理想气体声速。",
+    "hint": "c = √(γ·R·T/M)，R = 8.314462618 J/(mol·K)，T 为热力学温度（K），M 为摩尔质量（g/mol 换算为 kg/mol）；温度须高于绝对零度，γ 须不小于 1。",
+    "fields": {
+      "tempC": "温度 T（°C）",
+      "gamma": "绝热指数 γ",
+      "molarMassGmol": "摩尔质量 M（g/mol）"
+    },
+    "outputs": {
+      "speedMs": "声速（m/s）",
+      "speedKmh": "声速（km/h）"
+    }
+  },
+  "mach-conversion": {
+    "name": "速度转马赫数",
+    "description": "由飞行速度与当地气温计算马赫数，同时给出当地声速。",
+    "hint": "Ma = v/c，c = √(γ·R·T/M)；速度须非负、温度须高于绝对零度、γ 须不小于 1；默认干空气 γ = 1.4、M = 28.97 g/mol。",
+    "fields": {
+      "speedMs": "飞行速度 v（m/s）",
+      "tempC": "气温 T（°C）",
+      "gamma": "绝热指数 γ",
+      "molarMassGmol": "摩尔质量 M（g/mol）"
+    },
+    "outputs": {
+      "mach": "马赫数 Ma",
+      "soundSpeedMs": "当地声速 c（m/s）",
+      "speedKmh": "飞行速度（km/h）"
+    }
+  },
+  "aerodynamic-drag": {
+    "name": "气动阻力",
+    "description": "由空气密度、速度、阻力系数与迎风面积计算动压与阻力。",
+    "hint": "动压 q = ½ρv²，阻力 D = q·C_D·A；所有输入须非负，密度为 0 时阻力为 0。",
+    "fields": {
+      "densityKgM3": "空气密度 ρ（kg/m³）",
+      "speedMs": "速度 v（m/s）",
+      "dragCoeff": "阻力系数 C_D",
+      "areaM2": "参考面积 A（m²）"
+    },
+    "outputs": {
+      "dragN": "阻力 D（N）",
+      "dynamicPressurePa": "动压 q（Pa）"
+    }
+  },
+  "ballistic-coefficient": {
+    "name": "弹道系数与截面密度",
+    "description": "由质量、阻力系数与截面积计算弹道系数与截面密度。",
+    "hint": "弹道系数 β = m/(C_D·A)（kg/m²），截面密度 = m/A（kg/m²）；质量、阻力系数与面积均须为正。",
+    "fields": {
+      "massKg": "质量 m（kg）",
+      "dragCoeff": "阻力系数 C_D",
+      "areaM2": "参考面积 A（m²）"
+    },
+    "outputs": {
+      "ballisticCoeffKgM2": "弹道系数 β（kg/m²）",
+      "sectionalDensityKgM2": "截面密度（kg/m²）"
+    }
+  },
+  "j2-precession": {
+    "name": "J2 轨道进动",
+    "description": "计算地球扁率 J2 引起的一阶升交点赤经与近地点幅角长期进动率。",
+    "hint": "Ω̇ = −1.5·J2·n·(R/p)²·cos i，ω̇ = 0.75·J2·n·(R/p)²·(5cos²i − 1)，p = a(1 − e²)，n = √(μ/a³)；取 J2 = 1.08263×10⁻³、R = 6371 km、μ = 398600.4418 km³/s²。要求 a 大于 6371 km、0 ≤ e < 1、倾角 0 至 180°。",
+    "fields": {
+      "semiMajorAxisKm": "半长轴 a（km）",
+      "eccentricity": "偏心率 e",
+      "inclinationDeg": "轨道倾角 i（°）"
+    },
+    "outputs": {
+      "raanRateDegDay": "升交点赤经进动率（°/d）",
+      "argPerigeeRateDegDay": "近地点幅角进动率（°/d）",
+      "periodMin": "轨道周期（min）"
+    }
+  },
+  "growth-generations": {
+    "name": "微生物世代数与倍增时间",
+    "description": "由起始与终止菌数及培养时间计算繁殖世代数与代时。",
+    "hint": "n = log₂(N_t/N_0)，代时 g = t/n；起始菌数、终止菌数与时间均须为正，且终止菌数须大于起始菌数。",
+    "fields": {
+      "initialCount": "起始菌数 N₀",
+      "finalCount": "终止菌数 N_t",
+      "timeH": "培养时间 t（h）"
+    },
+    "outputs": {
+      "generations": "世代数 n",
+      "doublingTimeH": "代时 g（h）"
+    }
+  },
+  "growth-specific-rate": {
+    "name": "两点比生长速率",
+    "description": "由两个时间点的菌数及时间间隔计算比生长速率与倍增时间。",
+    "hint": "μ = ln(N₂/N₁)/Δt，t_d = ln2/μ；两个菌数与时间间隔须为正，且后一时点菌数须大于前一时点。",
+    "fields": {
+      "count1": "前一时点菌数 N₁",
+      "count2": "后一时点菌数 N₂",
+      "intervalH": "时间间隔 Δt（h）"
+    },
+    "outputs": {
+      "specificRatePerH": "比生长速率 μ（h⁻¹）",
+      "doublingTimeH": "倍增时间 t_d（h）"
+    }
+  },
+  "growth-exponential": {
+    "name": "指数生物量预测",
+    "description": "由初始数量、比生长速率与时间预测指数生长期的数量、增长倍数与世代数。",
+    "hint": "N(t) = N₀·exp(μt)，增长倍数 = exp(μt)，世代数 = μt/ln2；初始数量须为正，μ 与时间须非负；数值超出可表示范围时会提示数值过大。",
+    "fields": {
+      "initialCount": "初始数量 N₀",
+      "specificRatePerH": "比生长速率 μ（h⁻¹）",
+      "timeH": "时间 t（h）"
+    },
+    "outputs": {
+      "finalCount": "预测数量 N(t)",
+      "foldIncrease": "增长倍数",
+      "generations": "世代数"
+    }
+  },
+  "equivalent-lethality": {
+    "name": "等效致死量与等效时间",
+    "description": "由实际杀菌温度、参比温度与 z 值计算致死因子和等效时间。",
+    "hint": "致死因子 = 10^((T − T_ref)/z)，等效时间 F = t·致死因子；z 值与处理时间须为正；默认参比温度 121°C、z = 10°C，实际温度低于参比时因子小于 1。",
+    "fields": {
+      "actualTempC": "实际温度 T（°C）",
+      "referenceTempC": "参比温度 T_ref（°C）",
+      "zValueC": "z 值（°C）",
+      "timeMin": "处理时间 t（min）"
+    },
+    "outputs": {
+      "lethalFactor": "致死因子",
+      "equivalentTimeMin": "等效时间 F（min）"
+    }
+  },
+  "poisson-zero": {
+    "name": "泊松零检出概率",
+    "description": "由平均计数计算计数为零的概率以及至少出现一个的概率。",
+    "hint": "P(X = 0) = e^(−λ)，P(X ≥ 1) = 1 − e^(−λ)；λ 须非负（如平均每平板菌落数或平均污染粒子数）。",
+    "fields": {
+      "meanCount": "平均计数 λ"
+    },
+    "outputs": {
+      "zeroProbability": "零计数概率 P(X = 0)",
+      "atLeastOneProbability": "至少一次概率 P(X ≥ 1)"
+    }
   }
 }

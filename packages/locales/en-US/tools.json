@@ -8730,5 +8730,538 @@
       "bezoutX": "Bezout coefficient x",
       "bezoutY": "Bezout coefficient y"
     }
+  },
+  "caesar-cipher": {
+    "name": "Caesar Shift Cipher",
+    "description": "Shift English letters cyclically by a fixed offset while leaving non-letter characters unchanged.",
+    "hint": "Each letter moves by shift positions modulo 26 (y = (x + shift) mod 26); a negative shift decrypts. The shift is reduced modulo 26 first, and digits, spaces and punctuation are untouched.",
+    "fields": {
+      "text": "Plaintext",
+      "shift": "Shift"
+    },
+    "outputs": {
+      "cipherText": "Ciphertext",
+      "effectiveShift": "Effective shift"
+    }
+  },
+  "vigenere-cipher": {
+    "name": "Vigenère Cipher",
+    "description": "Encrypt or decrypt English letters with a repeating keyword shift; non-letters do not consume key positions.",
+    "hint": "The keyword may contain ASCII letters only and is mapped to shifts with A = 0, then cycled. Letter case is preserved, and spaces or punctuation are copied without advancing the key.",
+    "fields": {
+      "text": "Plaintext",
+      "keyword": "Keyword (letters only)"
+    },
+    "outputs": {
+      "cipherText": "Ciphertext",
+      "keywordLength": "Keyword length"
+    }
+  },
+  "affine-cipher": {
+    "name": "Affine Cipher",
+    "description": "Encrypt English letters with y = (a·x + b) mod 26 and show the modular inverse needed for decryption.",
+    "hint": "The multiplier a must be between 1 and 25 and coprime to 26 (1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25), otherwise decoding is not unique; shift b is reduced modulo 26.",
+    "fields": {
+      "text": "Plaintext",
+      "multiplierA": "Multiplier a",
+      "shiftB": "Shift b"
+    },
+    "outputs": {
+      "cipherText": "Ciphertext",
+      "inverseA": "Decryption multiplier (inverse of a)"
+    }
+  },
+  "atbash-cipher": {
+    "name": "Atbash Cipher",
+    "description": "Replace each English letter with its mirrored counterpart in the alphabet (A with Z, B with Y); other characters stay the same.",
+    "hint": "Atbash is self-inverse: applying the mirror again recovers the plaintext. Upper and lower case are preserved separately.",
+    "fields": {
+      "text": "Plaintext"
+    },
+    "outputs": {
+      "cipherText": "Ciphertext"
+    }
+  },
+  "rail-fence": {
+    "name": "Rail Fence Cipher",
+    "description": "Distribute the text in a zigzag across several rails and read the rows off in order.",
+    "hint": "Choose 2 to 20 rails: characters are placed along the up-and-down path and then concatenated top to bottom. When rails is at least the number of characters, the ciphertext equals the plaintext.",
+    "fields": {
+      "text": "Plaintext",
+      "rails": "Number of rails"
+    },
+    "outputs": {
+      "cipherText": "Ciphertext",
+      "railCount": "Rail count"
+    }
+  },
+  "index-coincidence": {
+    "name": "Index of Coincidence",
+    "description": "Compute the index of coincidence of English letters to detect monoalphabetic substitution or estimate a Vigenère key length.",
+    "hint": "IC = Σ c(c−1)/(n(n−1)) where c is each letter count and n the total letters; random text is usually below 0.038 while monoalphabetic English nears 0.066. At least 2 letters are required.",
+    "fields": {
+      "text": "Text"
+    },
+    "outputs": {
+      "letters": "Letter count",
+      "distinctLetters": "Distinct letters",
+      "indexOfCoincidence": "Index of coincidence"
+    }
+  },
+  "bit-hamming": {
+    "name": "Byte Hamming Distance",
+    "description": "Compare two bytes in the range 0 to 255 and count differing and matching bits.",
+    "hint": "XOR the two bytes and count the set bits to get the Hamming distance (0 to 8); matching bits = 8 minus the distance.",
+    "fields": {
+      "byteA": "Byte A (0–255)",
+      "byteB": "Byte B (0–255)"
+    },
+    "outputs": {
+      "hammingDistance": "Hamming distance",
+      "commonBits": "Matching bits"
+    }
+  },
+  "crc32-checksum": {
+    "name": "CRC-32 Checksum",
+    "description": "Compute the CRC-32 (IEEE 802.3) checksum of the UTF-8 bytes of the text.",
+    "hint": "Uses reflected polynomial 0xEDB88320 with initial and final XOR 0xFFFFFFFF; outputs an 8-digit lowercase hex string and a decimal integer. The standard check value for 123456789 is cbf43926; empty input is rejected.",
+    "fields": {
+      "text": "Text"
+    },
+    "outputs": {
+      "crc32Hex": "Checksum (hex)",
+      "crc32Decimal": "Checksum (decimal integer)"
+    }
+  },
+  "gf256-multiply": {
+    "name": "AES GF(2⁸) Finite-Field Multiply",
+    "description": "Multiply two bytes in the GF(2⁸) field used by AES.",
+    "hint": "The reduction polynomial is x⁸ + x⁴ + x³ + x + 1 (0x11B). Inputs must be integers from 0 to 255 and the product is a byte as well (0x57 times 0x83 yields 0xC1).",
+    "fields": {
+      "a": "Operand a (0–255)",
+      "b": "Operand b (0–255)"
+    },
+    "outputs": {
+      "product": "Product (decimal)",
+      "productHex": "Product (hex)"
+    }
+  },
+  "chinese-remainder": {
+    "name": "Chinese Remainder Theorem Solver",
+    "description": "Find the unique least non-negative solution satisfying three congruences.",
+    "hint": "x ≡ a₁ (mod m₁), x ≡ a₂ (mod m₂), x ≡ a₃ (mod m₃); moduli must be at least 2 and pairwise coprime, remainders must lie from 0 to m−1. The solution lies in 0 to M−1 where M is the product of the three moduli and at most 2⁵³−1.",
+    "fields": {
+      "a1": "Remainder a₁",
+      "m1": "Modulus m₁",
+      "a2": "Remainder a₂",
+      "m2": "Modulus m₂",
+      "a3": "Remainder a₃",
+      "m3": "Modulus m₃"
+    },
+    "outputs": {
+      "solution": "Solution x",
+      "modulus": "Combined modulus M"
+    }
+  },
+  "prime-check": {
+    "name": "Integer Primality Check",
+    "description": "Test whether an integer up to 10¹² is prime using trial division and report its smallest factor.",
+    "hint": "Divides by 2, 3 and 6k±1 up to the square root. Primes return 1 with the number itself as the smallest factor; composites return 0 and their smallest prime factor; 0 and 1 are non-prime with smallest factor 0.",
+    "fields": {
+      "n": "Integer n (≤ 10¹²)"
+    },
+    "outputs": {
+      "isPrime": "Is prime (1 for yes, 0 for no)",
+      "smallestFactor": "Smallest factor"
+    }
+  },
+  "euler-totient": {
+    "name": "Euler Totient Function",
+    "description": "Compute the Euler totient φ(n) for a positive integer up to 10¹²: the count of positive integers up to n that are coprime to n.",
+    "hint": "Factor n = Π p^k by trial division and use φ(n) = n·Π(1 − 1/p); for n = 1, φ = 1 with zero distinct prime factors.",
+    "fields": {
+      "n": "Positive integer n (1 to 10¹²)"
+    },
+    "outputs": {
+      "totient": "Euler φ value",
+      "distinctPrimes": "Distinct prime factors"
+    }
+  },
+  "multiplicative-order": {
+    "name": "Multiplicative Order",
+    "description": "Find the smallest positive k with a^k ≡ 1 (mod m), the multiplicative order of a modulo m.",
+    "hint": "The modulus must lie between 2 and 10⁹ and a must be coprime to m. The order divides φ(m); compute φ(m) first, then repeatedly divide it by each prime factor of φ while the congruence still holds, and report both the order and φ(m).",
+    "fields": {
+      "a": "Integer a",
+      "modulus": "Modulus m (2 to 10⁹)"
+    },
+    "outputs": {
+      "order": "Order k",
+      "phi": "Euler phi of m"
+    }
+  },
+  "pkcs7-padding": {
+    "name": "PKCS#7 Padding Length",
+    "description": "Compute the PKCS#7 padding bytes, padded total length and block count for aligning data to a block size.",
+    "hint": "Block size ranges from 1 to 255. Padding length = block size minus (data length mod block size), so an exact multiple of the block size adds a full block; padded length = data length + padding length.",
+    "fields": {
+      "dataLength": "Data length (bytes)",
+      "blockSize": "Block size (1–255)"
+    },
+    "outputs": {
+      "paddingLength": "Padding bytes",
+      "paddedLength": "Padded length",
+      "blocks": "Block count"
+    }
+  },
+  "byte-entropy": {
+    "name": "Empirical Byte Entropy",
+    "description": "Compute the empirical Shannon entropy per UTF-8 byte from byte frequencies in the text.",
+    "hint": "H = −Σ p·log₂p where p is the share of each byte value in the UTF-8 byte sequence; the result lies between 0 and 8 bits per byte and rises as the distribution gets more uniform.",
+    "fields": {
+      "text": "Text"
+    },
+    "outputs": {
+      "byteLength": "UTF-8 bytes",
+      "distinctBytes": "Distinct byte values",
+      "entropyBitsPerByte": "Empirical entropy (bits/byte)"
+    }
+  },
+  "saturation-vapor-pressure": {
+    "name": "Saturation Vapor Pressure",
+    "description": "Compute saturation vapor pressure from air temperature with the Tetens formula.",
+    "hint": "es = 0.6108·exp(17.27T/(T + 237.3)) kPa for temperature T in Celsius, valid from −50 to 100°C; the value in hectopascals is also shown (1 kPa = 10 hPa).",
+    "fields": {
+      "tempC": "Air temperature T (°C)"
+    },
+    "outputs": {
+      "esKpa": "Saturation vapor pressure es (kPa)",
+      "esHpa": "Saturation vapor pressure es (hPa)"
+    }
+  },
+  "actual-vapor-pressure": {
+    "name": "Actual Vapor Pressure and Dew Point",
+    "description": "Compute actual vapor pressure from air temperature and relative humidity, and invert it to the dew point.",
+    "hint": "es = 0.6108·exp(17.27T/(T + 237.3)), ea = es·RH/100, and dew point Td = 237.3·ln(ea/0.6108)/(17.27 − ln(ea/0.6108)); RH must be above 0 and at most 100, and T must lie between −50 and 100°C.",
+    "fields": {
+      "tempC": "Air temperature T (°C)",
+      "relativeHumidityPercent": "Relative humidity RH (%)"
+    },
+    "outputs": {
+      "esKpa": "Saturation vapor pressure es (kPa)",
+      "eaKpa": "Actual vapor pressure ea (kPa)",
+      "dewPointC": "Dew point Td (°C)"
+    }
+  },
+  "saturation-slope": {
+    "name": "Slope of the Saturation Vapor Pressure Curve",
+    "description": "Compute the slope of saturation vapor pressure versus temperature, the Δ term in Penman–Monteith.",
+    "hint": "Δ = 4098·es/(T + 237.3)² in kPa/°C, where es comes from the Tetens formula; temperature must lie between −50 and 100°C.",
+    "fields": {
+      "tempC": "Air temperature T (°C)"
+    },
+    "outputs": {
+      "slopeKpaPerC": "Curve slope Δ (kPa/°C)"
+    }
+  },
+  "altitude-air-pressure": {
+    "name": "Air Pressure from Altitude",
+    "description": "Estimate air pressure from altitude with the International Standard Atmosphere troposphere model.",
+    "hint": "P = 101.325·(1 − 2.25577×10⁻⁵·z)^5.25588 kPa for altitude z in meters from −500 to 20000; the ratio to sea-level pressure is also reported.",
+    "fields": {
+      "altitudeM": "Altitude z (m)"
+    },
+    "outputs": {
+      "pressureKpa": "Air pressure P (kPa)",
+      "ratioToSeaLevel": "Ratio to sea-level pressure"
+    }
+  },
+  "crop-evapotranspiration": {
+    "name": "Crop Evapotranspiration ETc",
+    "description": "Compute crop evapotranspiration from reference evapotranspiration and a crop coefficient.",
+    "hint": "ETc = Kc·ETo; ETo must be non-negative and Kc must be positive, and the result is in mm per day.",
+    "fields": {
+      "etoMm": "Reference evapotranspiration ETo (mm/d)",
+      "kc": "Crop coefficient Kc"
+    },
+    "outputs": {
+      "etcMm": "Crop evapotranspiration ETc (mm/d)"
+    }
+  },
+  "net-irrigation": {
+    "name": "Net Irrigation Requirement",
+    "description": "Compute net irrigation water need and the rainfall contribution from crop evapotranspiration and effective rainfall.",
+    "hint": "Net irrigation = max(0, ETc − Pe) and rainfall share = min(100, Pe/ETc×100)%; ETc must be positive and Pe non-negative.",
+    "fields": {
+      "etcMm": "Crop evapotranspiration ETc (mm)",
+      "effectiveRainMm": "Effective rainfall Pe (mm)"
+    },
+    "outputs": {
+      "netIrrigationMm": "Net irrigation (mm)",
+      "rainSharePercent": "Rainfall share (%)"
+    }
+  },
+  "gross-irrigation": {
+    "name": "Gross Irrigation and Water Loss",
+    "description": "Compute gross irrigation amount and losses from the net requirement and irrigation efficiency.",
+    "hint": "Gross irrigation = net irrigation divided by (efficiency/100), and losses = gross minus net; net must be non-negative and efficiency must be above 0 and at most 100%.",
+    "fields": {
+      "netMm": "Net irrigation (mm)",
+      "efficiencyPercent": "Irrigation efficiency (%)"
+    },
+    "outputs": {
+      "grossMm": "Gross irrigation (mm)",
+      "lossMm": "Water loss (mm)"
+    }
+  },
+  "irrigation-volume": {
+    "name": "Irrigation Water Volume",
+    "description": "Compute total irrigation water volume from irrigated area and applied water depth.",
+    "hint": "Volume = area in hectares times depth in mm times 10, in cubic meters (1 ha times 1 mm is exactly 10 m³); liters are also given. Area and depth must be non-negative.",
+    "fields": {
+      "areaHa": "Irrigated area (ha)",
+      "depthMm": "Water depth (mm)"
+    },
+    "outputs": {
+      "volumeM3": "Volume (m³)",
+      "volumeLiters": "Volume (L)"
+    }
+  },
+  "soil-porosity": {
+    "name": "Soil Porosity",
+    "description": "Compute total soil porosity from bulk density and particle density.",
+    "hint": "Porosity = 1 − bulk density/particle density; both must be positive and bulk density must be below particle density (typically near 2.65 g/cm³). The percentage is also reported.",
+    "fields": {
+      "bulkDensity": "Bulk density (g/cm³)",
+      "particleDensity": "Particle density (g/cm³)"
+    },
+    "outputs": {
+      "porosity": "Porosity (fraction)",
+      "porosityPercent": "Porosity (%)"
+    }
+  },
+  "soil-water-filled": {
+    "name": "Soil Water-Filled Pore Space",
+    "description": "Compute the share of pore space occupied by water and by air from volumetric water content and porosity.",
+    "hint": "Water-filled share = θ/φ×100% and air-filled share = 100% minus that; requires 0 < φ ≤ 1 and 0 ≤ θ ≤ φ.",
+    "fields": {
+      "volumetricWaterContent": "Volumetric water content θ (cm³/cm³)",
+      "porosity": "Porosity φ (fraction)"
+    },
+    "outputs": {
+      "waterFilledPercent": "Water-filled pore space (%)",
+      "airFilledPercent": "Air-filled pore space (%)"
+    }
+  },
+  "leaf-area-index": {
+    "name": "Leaf Area Index and Canopy Interception",
+    "description": "Compute leaf area index from leaf and ground area and estimate canopy light interception.",
+    "hint": "LAI = leaf area/ground area. Using the Beer–Lambert law with extinction coefficient 0.5, interception = (1 − exp(−0.5·LAI))×100%; leaf area must be non-negative and ground area positive.",
+    "fields": {
+      "leafAreaM2": "Leaf area (m²)",
+      "groundAreaM2": "Ground area (m²)"
+    },
+    "outputs": {
+      "lai": "Leaf area index",
+      "interceptedPercent": "Canopy interception (%)"
+    }
+  },
+  "circular-speed": {
+    "name": "Circular Orbit Speed and Period",
+    "description": "Compute circular orbit speed and period from altitude, body radius and gravitational parameter.",
+    "hint": "v = √(μ/(R + h)) and T = 2π√((R + h)³/μ); defaults are μ = 398600.4418 km³/s² and R = 6371 km, altitude must be non-negative, and results are in km/s and minutes.",
+    "fields": {
+      "altitudeKm": "Orbit altitude h (km)",
+      "earthRadiusKm": "Body radius R (km)",
+      "mu": "Gravitational parameter μ (km³/s²)"
+    },
+    "outputs": {
+      "speedKms": "Circular speed (km/s)",
+      "periodMin": "Orbital period (min)"
+    }
+  },
+  "periapsis-radius": {
+    "name": "Periapsis Radius and Altitude",
+    "description": "Compute periapsis distance from the focus and altitude above a 6371 km Earth radius from semi-major axis and eccentricity.",
+    "hint": "r_p = a(1 − e) and altitude = r_p − 6371 km; semi-major axis must be positive and eccentricity must lie between 0 and 1 (excluding 1). A negative altitude means the orbit intersects the surface.",
+    "fields": {
+      "semiMajorAxisKm": "Semi-major axis a (km)",
+      "eccentricity": "Eccentricity e"
+    },
+    "outputs": {
+      "periapsisKm": "Periapsis radius (km)",
+      "periapsisAltitudeKm": "Periapsis altitude (km)"
+    }
+  },
+  "apoapsis-radius": {
+    "name": "Apoapsis Radius and Altitude",
+    "description": "Compute apoapsis distance from the focus and altitude above a 6371 km Earth radius from semi-major axis and eccentricity.",
+    "hint": "r_a = a(1 + e) and altitude = r_a − 6371 km; semi-major axis must be positive and eccentricity must lie between 0 and 1 (excluding 1).",
+    "fields": {
+      "semiMajorAxisKm": "Semi-major axis a (km)",
+      "eccentricity": "Eccentricity e"
+    },
+    "outputs": {
+      "apoapsisKm": "Apoapsis radius (km)",
+      "apoapsisAltitudeKm": "Apoapsis altitude (km)"
+    }
+  },
+  "horizon-footprint": {
+    "name": "Satellite Horizon Footprint",
+    "description": "Compute the ground coverage radius, Earth central angle and footprint area from orbit altitude and minimum elevation.",
+    "hint": "Central angle ψ = arccos(R·cosε/(R + h)) − ε, ground radius = R·ψ and area = 2πR²(1 − cosψ), with R = 6371 km. Altitude must be non-negative and elevation must lie from 0 to 90° (excluding 90°).",
+    "fields": {
+      "altitudeKm": "Orbit altitude h (km)",
+      "minElevationDeg": "Minimum elevation ε (°)"
+    },
+    "outputs": {
+      "groundRadiusKm": "Ground coverage radius (km)",
+      "centralAngleDeg": "Central angle ψ (°)",
+      "footprintAreaKm2": "Footprint area (km²)"
+    }
+  },
+  "speed-of-sound": {
+    "name": "Ideal-Gas Speed of Sound",
+    "description": "Compute ideal-gas speed of sound from temperature, heat capacity ratio and molar mass.",
+    "hint": "c = √(γ·R·T/M) with R = 8.314462618 J/(mol·K), T in kelvin and M in kg/mol (converted from g/mol); temperature must be above absolute zero and γ must be at least 1.",
+    "fields": {
+      "tempC": "Temperature T (°C)",
+      "gamma": "Heat capacity ratio γ",
+      "molarMassGmol": "Molar mass M (g/mol)"
+    },
+    "outputs": {
+      "speedMs": "Speed of sound (m/s)",
+      "speedKmh": "Speed of sound (km/h)"
+    }
+  },
+  "mach-conversion": {
+    "name": "Speed to Mach Number",
+    "description": "Compute Mach number from flight speed and local air temperature, together with the local speed of sound.",
+    "hint": "Ma = v/c with c = √(γ·R·T/M); speed must be non-negative, temperature above absolute zero and γ at least 1. Defaults are dry air with γ = 1.4 and M = 28.97 g/mol.",
+    "fields": {
+      "speedMs": "Flight speed v (m/s)",
+      "tempC": "Air temperature T (°C)",
+      "gamma": "Heat capacity ratio γ",
+      "molarMassGmol": "Molar mass M (g/mol)"
+    },
+    "outputs": {
+      "mach": "Mach number Ma",
+      "soundSpeedMs": "Local speed of sound c (m/s)",
+      "speedKmh": "Flight speed (km/h)"
+    }
+  },
+  "aerodynamic-drag": {
+    "name": "Aerodynamic Drag",
+    "description": "Compute dynamic pressure and drag from air density, speed, drag coefficient and reference area.",
+    "hint": "Dynamic pressure q = ½ρv² and drag D = q·C_D·A; all inputs must be non-negative and density 0 gives zero drag.",
+    "fields": {
+      "densityKgM3": "Air density ρ (kg/m³)",
+      "speedMs": "Speed v (m/s)",
+      "dragCoeff": "Drag coefficient C_D",
+      "areaM2": "Reference area A (m²)"
+    },
+    "outputs": {
+      "dragN": "Drag D (N)",
+      "dynamicPressurePa": "Dynamic pressure q (Pa)"
+    }
+  },
+  "ballistic-coefficient": {
+    "name": "Ballistic Coefficient and Sectional Density",
+    "description": "Compute ballistic coefficient and sectional density from mass, drag coefficient and cross-sectional area.",
+    "hint": "Ballistic coefficient β = m/(C_D·A) (kg/m²) and sectional density = m/A (kg/m²); mass, drag coefficient and area must all be positive.",
+    "fields": {
+      "massKg": "Mass m (kg)",
+      "dragCoeff": "Drag coefficient C_D",
+      "areaM2": "Reference area A (m²)"
+    },
+    "outputs": {
+      "ballisticCoeffKgM2": "Ballistic coefficient β (kg/m²)",
+      "sectionalDensityKgM2": "Sectional density (kg/m²)"
+    }
+  },
+  "j2-precession": {
+    "name": "J2 Orbital Precession",
+    "description": "Compute first-order secular rates of the right ascension of ascending node and argument of perigee due to Earth J2 oblateness.",
+    "hint": "Ω̇ = −1.5·J2·n·(R/p)²·cos i and ω̇ = 0.75·J2·n·(R/p)²·(5cos²i − 1) with p = a(1 − e²) and n = √(μ/a³), using J2 = 1.08263×10⁻³, R = 6371 km and μ = 398600.4418 km³/s². Requires a above 6371 km, 0 ≤ e < 1 and inclination 0 to 180°.",
+    "fields": {
+      "semiMajorAxisKm": "Semi-major axis a (km)",
+      "eccentricity": "Eccentricity e",
+      "inclinationDeg": "Inclination i (°)"
+    },
+    "outputs": {
+      "raanRateDegDay": "RAAN rate (°/d)",
+      "argPerigeeRateDegDay": "Argument of perigee rate (°/d)",
+      "periodMin": "Orbital period (min)"
+    }
+  },
+  "growth-generations": {
+    "name": "Microbial Generations and Doubling Time",
+    "description": "Compute the number of generations and generation time from initial and final counts and incubation time.",
+    "hint": "n = log₂(N_t/N_0) and generation time g = t/n; initial count, final count and time must be positive and the final count must exceed the initial count.",
+    "fields": {
+      "initialCount": "Initial count N₀",
+      "finalCount": "Final count N_t",
+      "timeH": "Incubation time t (h)"
+    },
+    "outputs": {
+      "generations": "Generations n",
+      "doublingTimeH": "Generation time g (h)"
+    }
+  },
+  "growth-specific-rate": {
+    "name": "Two-Point Specific Growth Rate",
+    "description": "Compute specific growth rate and doubling time from biomass at two time points and the interval between them.",
+    "hint": "μ = ln(N₂/N₁)/Δt and t_d = ln2/μ; both counts and the interval must be positive and the later count must exceed the earlier one.",
+    "fields": {
+      "count1": "Earlier count N₁",
+      "count2": "Later count N₂",
+      "intervalH": "Time interval Δt (h)"
+    },
+    "outputs": {
+      "specificRatePerH": "Specific growth rate μ (h⁻¹)",
+      "doublingTimeH": "Doubling time t_d (h)"
+    }
+  },
+  "growth-exponential": {
+    "name": "Exponential Biomass Prediction",
+    "description": "Predict the count, fold increase and generations during exponential growth from the initial count, specific growth rate and time.",
+    "hint": "N(t) = N₀·exp(μt), fold increase = exp(μt) and generations = μt/ln2; the initial count must be positive and μ and time must be non-negative. Values beyond the representable range report an overflow.",
+    "fields": {
+      "initialCount": "Initial count N₀",
+      "specificRatePerH": "Specific growth rate μ (h⁻¹)",
+      "timeH": "Time t (h)"
+    },
+    "outputs": {
+      "finalCount": "Predicted count N(t)",
+      "foldIncrease": "Fold increase",
+      "generations": "Generations"
+    }
+  },
+  "equivalent-lethality": {
+    "name": "Equivalent Lethality and Equivalent Time",
+    "description": "Compute the lethal factor and equivalent time from actual process temperature, reference temperature and z value.",
+    "hint": "Lethal factor = 10^((T − T_ref)/z) and equivalent time F = t times the factor; z value and holding time must be positive. Defaults are 121°C and z = 10°C, and temperatures below the reference give factors below 1.",
+    "fields": {
+      "actualTempC": "Actual temperature T (°C)",
+      "referenceTempC": "Reference temperature T_ref (°C)",
+      "zValueC": "z value (°C)",
+      "timeMin": "Holding time t (min)"
+    },
+    "outputs": {
+      "lethalFactor": "Lethal factor",
+      "equivalentTimeMin": "Equivalent time F (min)"
+    }
+  },
+  "poisson-zero": {
+    "name": "Poisson Zero-Count Probability",
+    "description": "Compute the probability of observing zero counts and the probability of at least one count from the mean count.",
+    "hint": "P(X = 0) = e^(−λ) and P(X ≥ 1) = 1 − e^(−λ); λ must be non-negative, such as the mean colonies per plate or mean contaminating particles.",
+    "fields": {
+      "meanCount": "Mean count λ"
+    },
+    "outputs": {
+      "zeroProbability": "Zero-count probability P(X = 0)",
+      "atLeastOneProbability": "At-least-one probability P(X ≥ 1)"
+    }
   }
 }

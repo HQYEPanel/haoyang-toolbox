@@ -406,3 +406,238 @@ export const GDD_STAGE_DAYS_SPEC: FormulaSpec = {
     return { daysToStage };
   },
 };
+
+/** 农业与微气候追加公式（批次 34：饱和/实际水汽压、气压、灌溉与土壤物理）。 */
+
+export const SATURATION_VAPOR_PRESSURE_SPEC: FormulaSpec = {
+  id: "saturation-vapor-pressure",
+  fields: [{ key: "tempC", defaultValue: "25" }],
+  outputs: [
+    { key: "esKpa", unit: "kPa" },
+    { key: "esHpa", unit: "hPa" },
+  ],
+  compute: (raw) => {
+    const tempC = inputNumber(raw, "tempC");
+    if (tempC <= -50 || tempC >= 100) throw new Error("input");
+    // Tetens 公式（FAO-56）：es = 0.6108·exp(17.27T/(T + 237.3))
+    const esKpa = 0.6108 * Math.exp((17.27 * tempC) / (tempC + 237.3));
+    const esHpa = esKpa * 10;
+    ensureFinite(esKpa, esHpa);
+    return { esKpa, esHpa };
+  },
+};
+
+export const ACTUAL_VAPOR_PRESSURE_SPEC: FormulaSpec = {
+  id: "actual-vapor-pressure",
+  fields: [
+    { key: "tempC", defaultValue: "25" },
+    { key: "relativeHumidityPercent", defaultValue: "60" },
+  ],
+  outputs: [
+    { key: "esKpa", unit: "kPa" },
+    { key: "eaKpa", unit: "kPa" },
+    { key: "dewPointC", unit: "°C" },
+  ],
+  compute: (raw) => {
+    const tempC = inputNumber(raw, "tempC");
+    const rh = inputNumber(raw, "relativeHumidityPercent");
+    if (tempC <= -50 || tempC >= 100) throw new Error("input");
+    if (rh <= 0 || rh > 100) throw new Error("input");
+    const esKpa = 0.6108 * Math.exp((17.27 * tempC) / (tempC + 237.3));
+    const eaKpa = (esKpa * rh) / 100;
+    const ratio = eaKpa / 0.6108;
+    if (!(ratio > 0)) throw new Error("toolarge");
+    const lnRatio = Math.log(ratio);
+    const dewPointC = (237.3 * lnRatio) / (17.27 - lnRatio);
+    ensureFinite(esKpa, eaKpa, dewPointC);
+    return { esKpa, eaKpa, dewPointC };
+  },
+};
+
+export const SATURATION_SLOPE_SPEC: FormulaSpec = {
+  id: "saturation-slope",
+  fields: [{ key: "tempC", defaultValue: "25" }],
+  outputs: [{ key: "slopeKpaPerC", unit: "kPa/°C" }],
+  compute: (raw) => {
+    const tempC = inputNumber(raw, "tempC");
+    if (tempC <= -50 || tempC >= 100) throw new Error("input");
+    const esKpa = 0.6108 * Math.exp((17.27 * tempC) / (tempC + 237.3));
+    // Δ = 4098·es/(T + 237.3)²
+    const slopeKpaPerC = (4098 * esKpa) / ((tempC + 237.3) * (tempC + 237.3));
+    ensureFinite(slopeKpaPerC);
+    return { slopeKpaPerC };
+  },
+};
+
+export const ALTITUDE_AIR_PRESSURE_SPEC: FormulaSpec = {
+  id: "altitude-air-pressure",
+  fields: [{ key: "altitudeM", defaultValue: "1000" }],
+  outputs: [
+    { key: "pressureKpa", unit: "kPa" },
+    { key: "ratioToSeaLevel" },
+  ],
+  compute: (raw) => {
+    const altitudeM = inputNumber(raw, "altitudeM");
+    if (altitudeM < -500 || altitudeM > 20000) throw new Error("input");
+    // 国际标准大气对流层：P = 101.325·(1 − 2.25577×10⁻⁵·z)^5.25588
+    const base = 1 - 2.25577e-5 * altitudeM;
+    if (!(base > 0)) throw new Error("input");
+    const ratioToSeaLevel = Math.pow(base, 5.25588);
+    const pressureKpa = 101.325 * ratioToSeaLevel;
+    ensureFinite(pressureKpa, ratioToSeaLevel);
+    return { pressureKpa, ratioToSeaLevel };
+  },
+};
+
+export const CROP_EVAPOTRANSPIRATION_SPEC: FormulaSpec = {
+  id: "crop-evapotranspiration",
+  fields: [
+    { key: "etoMm", defaultValue: "5" },
+    { key: "kc", defaultValue: "1.1" },
+  ],
+  outputs: [{ key: "etcMm", unit: "mm/d" }],
+  compute: (raw) => {
+    const etoMm = inputNumber(raw, "etoMm");
+    const kc = inputNumber(raw, "kc");
+    requireNonNegative(etoMm);
+    requirePositive(kc);
+    const etcMm = kc * etoMm;
+    ensureFinite(etcMm);
+    return { etcMm };
+  },
+};
+
+export const NET_IRRIGATION_SPEC: FormulaSpec = {
+  id: "net-irrigation",
+  fields: [
+    { key: "etcMm", defaultValue: "6" },
+    { key: "effectiveRainMm", defaultValue: "2" },
+  ],
+  outputs: [
+    { key: "netIrrigationMm", unit: "mm" },
+    { key: "rainSharePercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const etcMm = inputNumber(raw, "etcMm");
+    const effectiveRainMm = inputNumber(raw, "effectiveRainMm");
+    requirePositive(etcMm);
+    requireNonNegative(effectiveRainMm);
+    const netIrrigationMm = Math.max(0, etcMm - effectiveRainMm);
+    const rainSharePercent = Math.min(100, (effectiveRainMm / etcMm) * 100);
+    ensureFinite(netIrrigationMm, rainSharePercent);
+    return { netIrrigationMm, rainSharePercent };
+  },
+};
+
+export const GROSS_IRRIGATION_SPEC: FormulaSpec = {
+  id: "gross-irrigation",
+  fields: [
+    { key: "netMm", defaultValue: "4" },
+    { key: "efficiencyPercent", defaultValue: "80" },
+  ],
+  outputs: [
+    { key: "grossMm", unit: "mm" },
+    { key: "lossMm", unit: "mm" },
+  ],
+  compute: (raw) => {
+    const netMm = inputNumber(raw, "netMm");
+    const efficiencyPercent = inputNumber(raw, "efficiencyPercent");
+    requireNonNegative(netMm);
+    if (efficiencyPercent <= 0 || efficiencyPercent > 100) throw new Error("input");
+    const grossMm = netMm / (efficiencyPercent / 100);
+    const lossMm = grossMm - netMm;
+    ensureFinite(grossMm, lossMm);
+    return { grossMm, lossMm };
+  },
+};
+
+export const IRRIGATION_VOLUME_SPEC: FormulaSpec = {
+  id: "irrigation-volume",
+  fields: [
+    { key: "areaHa", defaultValue: "1" },
+    { key: "depthMm", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "volumeM3", unit: "m³" },
+    { key: "volumeLiters", unit: "L" },
+  ],
+  compute: (raw) => {
+    const areaHa = inputNumber(raw, "areaHa");
+    const depthMm = inputNumber(raw, "depthMm");
+    requireNonNegative(areaHa, depthMm);
+    // 1 公顷 × 1 mm = 10 m³
+    const volumeM3 = areaHa * depthMm * 10;
+    const volumeLiters = volumeM3 * 1000;
+    ensureFinite(volumeM3, volumeLiters);
+    return { volumeM3, volumeLiters };
+  },
+};
+
+export const SOIL_POROSITY_SPEC: FormulaSpec = {
+  id: "soil-porosity",
+  fields: [
+    { key: "bulkDensity", defaultValue: "1.3" },
+    { key: "particleDensity", defaultValue: "2.65" },
+  ],
+  outputs: [
+    { key: "porosity" },
+    { key: "porosityPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const bulkDensity = inputNumber(raw, "bulkDensity");
+    const particleDensity = inputNumber(raw, "particleDensity");
+    requirePositive(bulkDensity, particleDensity);
+    if (bulkDensity >= particleDensity) throw new Error("input");
+    const porosity = 1 - bulkDensity / particleDensity;
+    const porosityPercent = porosity * 100;
+    ensureFinite(porosity, porosityPercent);
+    return { porosity, porosityPercent };
+  },
+};
+
+export const SOIL_WATER_FILLED_SPEC: FormulaSpec = {
+  id: "soil-water-filled",
+  fields: [
+    { key: "volumetricWaterContent", defaultValue: "0.25" },
+    { key: "porosity", defaultValue: "0.45" },
+  ],
+  outputs: [
+    { key: "waterFilledPercent", unit: "%" },
+    { key: "airFilledPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const volumetricWaterContent = inputNumber(raw, "volumetricWaterContent");
+    const porosity = inputNumber(raw, "porosity");
+    requireNonNegative(volumetricWaterContent);
+    requirePositive(porosity);
+    if (porosity > 1) throw new Error("input");
+    if (volumetricWaterContent > porosity) throw new Error("input");
+    const waterFilledPercent = (volumetricWaterContent / porosity) * 100;
+    const airFilledPercent = 100 - waterFilledPercent;
+    ensureFinite(waterFilledPercent, airFilledPercent);
+    return { waterFilledPercent, airFilledPercent };
+  },
+};
+
+export const LEAF_AREA_INDEX_SPEC: FormulaSpec = {
+  id: "leaf-area-index",
+  fields: [
+    { key: "leafAreaM2", defaultValue: "4" },
+    { key: "groundAreaM2", defaultValue: "1" },
+  ],
+  outputs: [
+    { key: "lai" },
+    { key: "interceptedPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const leafAreaM2 = inputNumber(raw, "leafAreaM2");
+    const groundAreaM2 = inputNumber(raw, "groundAreaM2");
+    requireNonNegative(leafAreaM2);
+    requirePositive(groundAreaM2);
+    const lai = leafAreaM2 / groundAreaM2;
+    // Beer–Lambert 冠层截获（消光系数取 0.5）：1 − exp(−0.5·LAI)
+    const interceptedPercent = (1 - Math.exp(-0.5 * lai)) * 100;
+    ensureFinite(lai, interceptedPercent);
+    return { lai, interceptedPercent };
+  },
+};

@@ -419,3 +419,126 @@ export const BIOMASS_YIELD_SPEC: FormulaSpec = {
     return { yieldGG: yieldGG, yieldPercent };
   },
 };
+
+/** 微生物追加公式（批次 34：世代数、比生长速率、指数预测、等效致死与泊松零检出）。 */
+
+export const GROWTH_GENERATIONS_SPEC: FormulaSpec = {
+  id: "growth-generations",
+  fields: [
+    { key: "initialCount", defaultValue: "1000" },
+    { key: "finalCount", defaultValue: "64000" },
+    { key: "timeH", defaultValue: "5" },
+  ],
+  outputs: [
+    { key: "generations" },
+    { key: "doublingTimeH", unit: "h" },
+  ],
+  compute: (raw) => {
+    const initialCount = inputNumber(raw, "initialCount");
+    const finalCount = inputNumber(raw, "finalCount");
+    const timeH = inputNumber(raw, "timeH");
+    requirePositive(initialCount, finalCount, timeH);
+    if (finalCount <= initialCount) throw new Error("input");
+    // 世代数 n = log₂(N_t/N_0)，倍增时间 g = t/n
+    const generations = Math.log2(finalCount / initialCount);
+    const doublingTimeH = timeH / generations;
+    ensureFinite(generations, doublingTimeH);
+    return { generations, doublingTimeH };
+  },
+};
+
+export const GROWTH_SPECIFIC_RATE_SPEC: FormulaSpec = {
+  id: "growth-specific-rate",
+  fields: [
+    { key: "count1", defaultValue: "1000" },
+    { key: "count2", defaultValue: "64000" },
+    { key: "intervalH", defaultValue: "5" },
+  ],
+  outputs: [
+    { key: "specificRatePerH", unit: "h⁻¹" },
+    { key: "doublingTimeH", unit: "h" },
+  ],
+  compute: (raw) => {
+    const count1 = inputNumber(raw, "count1");
+    const count2 = inputNumber(raw, "count2");
+    const intervalH = inputNumber(raw, "intervalH");
+    requirePositive(count1, count2, intervalH);
+    if (count2 <= count1) throw new Error("input");
+    // 两点比生长速率 μ = ln(N₂/N₁)/Δt，倍增时间 t_d = ln2/μ
+    const specificRatePerH = Math.log(count2 / count1) / intervalH;
+    const doublingTimeH = Math.LN2 / specificRatePerH;
+    ensureFinite(specificRatePerH, doublingTimeH);
+    return { specificRatePerH, doublingTimeH };
+  },
+};
+
+export const GROWTH_EXPONENTIAL_SPEC: FormulaSpec = {
+  id: "growth-exponential",
+  fields: [
+    { key: "initialCount", defaultValue: "1000" },
+    { key: "specificRatePerH", defaultValue: "0.5" },
+    { key: "timeH", defaultValue: "6" },
+  ],
+  outputs: [
+    { key: "finalCount" },
+    { key: "foldIncrease" },
+    { key: "generations" },
+  ],
+  compute: (raw) => {
+    const initialCount = inputNumber(raw, "initialCount");
+    const specificRatePerH = inputNumber(raw, "specificRatePerH");
+    const timeH = inputNumber(raw, "timeH");
+    requirePositive(initialCount);
+    requireNonNegative(specificRatePerH, timeH);
+    // 指数期 N(t) = N₀·exp(μt)，世代数 = μt/ln2
+    const foldIncrease = Math.exp(specificRatePerH * timeH);
+    const finalCount = initialCount * foldIncrease;
+    const generations = (specificRatePerH * timeH) / Math.LN2;
+    ensureFinite(finalCount, foldIncrease, generations);
+    return { finalCount, foldIncrease, generations };
+  },
+};
+
+export const EQUIVALENT_LETHALITY_SPEC: FormulaSpec = {
+  id: "equivalent-lethality",
+  fields: [
+    { key: "actualTempC", defaultValue: "115" },
+    { key: "referenceTempC", defaultValue: "121" },
+    { key: "zValueC", defaultValue: "10" },
+    { key: "timeMin", defaultValue: "1" },
+  ],
+  outputs: [
+    { key: "lethalFactor" },
+    { key: "equivalentTimeMin", unit: "min" },
+  ],
+  compute: (raw) => {
+    const actualTempC = inputNumber(raw, "actualTempC");
+    const referenceTempC = inputNumber(raw, "referenceTempC");
+    const zValueC = inputNumber(raw, "zValueC");
+    const timeMin = inputNumber(raw, "timeMin");
+    requirePositive(zValueC, timeMin);
+    // 等效致死因子 = 10^((T − T_ref)/z)，等效时间 F = t·因子
+    const lethalFactor = Math.pow(10, (actualTempC - referenceTempC) / zValueC);
+    const equivalentTimeMin = timeMin * lethalFactor;
+    ensureFinite(lethalFactor, equivalentTimeMin);
+    return { lethalFactor, equivalentTimeMin };
+  },
+};
+
+export const POISSON_ZERO_SPEC: FormulaSpec = {
+  id: "poisson-zero",
+  fields: [{ key: "meanCount", defaultValue: "2" }],
+  outputs: [
+    { key: "zeroProbability" },
+    { key: "atLeastOneProbability" },
+  ],
+  compute: (raw) => {
+    const meanCount = inputNumber(raw, "meanCount");
+    requireNonNegative(meanCount);
+    // 泊松分布 P(X = 0) = e^(−λ)，至少一个 P(X ≥ 1) = 1 − e^(−λ) = −expm1(−λ)
+    const zeroProbability = Math.exp(-meanCount);
+    const atLeastOneProbability = -Math.expm1(-meanCount);
+    ensureFinite(zeroProbability, atLeastOneProbability);
+    return { zeroProbability, atLeastOneProbability };
+  },
+};
