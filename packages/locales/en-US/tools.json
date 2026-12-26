@@ -8194,5 +8194,541 @@
     "outputs": {
       "fold": "Purification fold"
     }
+  },
+  "qubit-purity-radius": {
+    "name": "Bloch Vector Radius and Purity",
+    "description": "Compute Bloch vector length and state purity from its three components.",
+    "hint": "r = √(x² + y² + z²) and purity Tr(ρ²) = (1 + r²)/2; each component must lie between −1 and 1 and the total length cannot exceed 1 (otherwise the state is unphysical).",
+    "fields": {
+      "bx": "Bloch component x",
+      "by": "Bloch component y",
+      "bz": "Bloch component z"
+    },
+    "outputs": {
+      "blochRadius": "Vector length r",
+      "purity": "Purity Tr(ρ²)"
+    }
+  },
+  "qubit-entropy-radius": {
+    "name": "Von Neumann Entropy from Bloch Radius",
+    "description": "Compute von Neumann entropy, excited population and purity of a single-qubit mixed state from the Bloch vector length.",
+    "hint": "Eigenvalues λ± = (1 ± r)/2 and entropy S = −Σ λ·log₂λ in bits; r = 0 gives the maximally mixed state with 1 bit while r = 1 gives a pure state with 0 bit.",
+    "fields": {
+      "blochRadius": "Bloch vector length r"
+    },
+    "outputs": {
+      "entropyBits": "Von Neumann entropy S (bit)",
+      "excitedPopulation": "Excited population λ+",
+      "purity": "Purity Tr(ρ²)"
+    }
+  },
+  "spin-thermal-polarization": {
+    "name": "Spin Thermal-Equilibrium Polarization",
+    "description": "Compute thermal-equilibrium polarization and population ratio of a two-level system from level splitting and temperature.",
+    "hint": "P = tanh(ΔE/(2·kB·T)) and population ratio n2/n1 = exp(−ΔE/(kB·T)) with kB = 8.617333262×10⁻⁵ eV/K; ΔE = 0 gives zero polarization and a ratio of 1.",
+    "fields": {
+      "levelGapEv": "Level splitting ΔE (eV)",
+      "tempK": "Temperature T (K)"
+    },
+    "outputs": {
+      "polarization": "Polarization P",
+      "populationRatio": "Population ratio n2/n1"
+    }
+  },
+  "detuned-rabi": {
+    "name": "Detuned Rabi Maximum Transition Probability",
+    "description": "Compute effective Rabi frequency and maximum transition probability from resonant Rabi frequency and detuning.",
+    "hint": "Effective Rabi frequency Ωeff = √(Ω² + Δ²) and maximum transition probability Pmax = Ω²/(Ω² + Δ²); larger detuning lowers the reachable probability.",
+    "fields": {
+      "rabiMhz": "Resonant Rabi frequency Ω/2π (MHz)",
+      "detuningMhz": "Detuning Δ/2π (MHz)"
+    },
+    "outputs": {
+      "maxProbability": "Maximum transition probability Pmax",
+      "effectiveRabiMhz": "Effective Rabi frequency Ωeff/2π (MHz)"
+    }
+  },
+  "qubit-t1": {
+    "name": "Qubit T1 Energy Relaxation",
+    "description": "Compute remaining excited-state population and decay rate from energy relaxation time T1 and evolution time.",
+    "hint": "Excited population P1(t) = exp(−t/T1) and decay rate Γ1 = 1/T1; at t = 0 the population is 1.",
+    "fields": {
+      "t1Us": "Energy relaxation time T1 (µs)",
+      "timeUs": "Evolution time t (µs)"
+    },
+    "outputs": {
+      "excitedPopulation": "Excited population P1(t)",
+      "decayRatePerUs": "Decay rate Γ1 (µs⁻¹)"
+    }
+  },
+  "qubit-t2": {
+    "name": "Qubit T2 Dephasing",
+    "description": "Compute remaining coherence amplitude and dephasing rate from coherence time T2 and evolution time.",
+    "hint": "Transverse coherence C(t) = exp(−t/T2) and dephasing rate Γ2 = 1/T2; at t = 0 the coherence amplitude is 1.",
+    "fields": {
+      "t2Us": "Coherence time T2 (µs)",
+      "timeUs": "Evolution time t (µs)"
+    },
+    "outputs": {
+      "coherence": "Coherence amplitude C(t)",
+      "dephasingRatePerUs": "Dephasing rate Γ2 (µs⁻¹)"
+    }
+  },
+  "photon-frequency": {
+    "name": "Photon Frequency from Wavelength",
+    "description": "Compute optical frequency and angular frequency from vacuum wavelength.",
+    "hint": "f = c/λ and ω = 2πf with c = 299792458 m/s; the wavelength is entered in nm and 532 nm corresponds to about 563.52 THz.",
+    "fields": {
+      "wavelengthNm": "Vacuum wavelength λ (nm)"
+    },
+    "outputs": {
+      "frequencyThz": "Frequency f (THz)",
+      "angularRadS": "Angular frequency ω (rad/s)"
+    }
+  },
+  "photon-wavelength": {
+    "name": "Photon Wavelength from Frequency",
+    "description": "Compute vacuum wavelength and wavenumber from optical frequency.",
+    "hint": "λ = c/f and wavenumber = 1/λ in cm⁻¹ with c = 299792458 m/s; frequency is entered in THz and 500 THz corresponds to about 599.58 nm.",
+    "fields": {
+      "frequencyThz": "Frequency f (THz)"
+    },
+    "outputs": {
+      "wavelengthNm": "Vacuum wavelength λ (nm)",
+      "wavenumberPerCm": "Wavenumber (cm⁻¹)"
+    }
+  },
+  "electron-wavelength": {
+    "name": "Electron de Broglie Wavelength from Acceleration Voltage",
+    "description": "Compute electron de Broglie wavelength from acceleration voltage using the non-relativistic approximation.",
+    "hint": "λ = h/√(2·me·e·V) with Planck's constant h, electron mass me and elementary charge e; voltage is entered in kV and 10 kV gives about 12.26 pm without relativistic correction.",
+    "fields": {
+      "accelerationVoltageKv": "Acceleration voltage V (kV)"
+    },
+    "outputs": {
+      "wavelengthPm": "Electron wavelength λ (pm)",
+      "wavelengthNm": "Electron wavelength λ (nm)"
+    }
+  },
+  "absorbance-transmission": {
+    "name": "Absorbance to Transmittance",
+    "description": "Compute transmittance and transmittance percentage from absorbance.",
+    "hint": "A = −log10 T, so T = 10^(−A) and transmittance percentage = T×100%; absorbance cannot be negative and A = 1 gives T = 0.1 (10%).",
+    "fields": {
+      "absorbance": "Absorbance A"
+    },
+    "outputs": {
+      "transmittance": "Transmittance T",
+      "transmittancePercent": "Transmittance (%)"
+    }
+  },
+  "absorbance-concentration": {
+    "name": "Concentration from Absorbance",
+    "description": "Compute concentration from molar absorptivity, path length and absorbance using the Beer-Lambert law.",
+    "hint": "c = A/(ε·l) with ε in L/(mol·cm), l in cm and c in mol/L; the result is also shown in µM.",
+    "fields": {
+      "molarAbsorptivity": "Molar absorptivity ε (L/(mol·cm))",
+      "pathCm": "Path length l (cm)",
+      "absorbance": "Absorbance A"
+    },
+    "outputs": {
+      "concentrationM": "Concentration c (M)",
+      "concentrationUm": "Concentration c (µM)"
+    }
+  },
+  "enzyme-turnover": {
+    "name": "Enzyme Turnover Number kcat",
+    "description": "Compute enzyme turnover number from maximum velocity and total enzyme amount.",
+    "hint": "kcat = Vmax/[E]t; Vmax in µmol/min and [E]t in µmol are converted to per second by multiplying by 60, giving results in s⁻¹.",
+    "fields": {
+      "vmaxUmolMin": "Maximum velocity Vmax (µmol/min)",
+      "enzymeUmol": "Total enzyme amount [E]t (µmol)"
+    },
+    "outputs": {
+      "kcatPerS": "Turnover number kcat (s⁻¹)"
+    }
+  },
+  "catalytic-efficiency": {
+    "name": "Catalytic Efficiency kcat/Km",
+    "description": "Compute enzyme catalytic efficiency from turnover number and Michaelis constant.",
+    "hint": "kcat/Km is reported in both mM⁻¹·s⁻¹ and M⁻¹·s⁻¹ (1 mM⁻¹·s⁻¹ = 1000 M⁻¹·s⁻¹); kcat and Km must be positive.",
+    "fields": {
+      "kcatS": "Turnover number kcat (s⁻¹)",
+      "kmMm": "Michaelis constant Km (mM)"
+    },
+    "outputs": {
+      "efficiencyPerMms": "Catalytic efficiency (mM⁻¹·s⁻¹)",
+      "efficiencyPerMs": "Catalytic efficiency (M⁻¹·s⁻¹)"
+    }
+  },
+  "competitive-inhibition": {
+    "name": "Competitive Inhibition Relative Activity and Inhibition",
+    "description": "Compute alpha, relative velocity and inhibition percentage from Michaelis constant, substrate, inhibitor and inhibition constant.",
+    "hint": "α = 1 + [I]/Ki, relative velocity vi/v0 = (Km + [S])/(Km·α + [S]) and inhibition = 1 − vi/v0; substrate and inhibitor must be non-negative and Km and Ki positive.",
+    "fields": {
+      "kmUm": "Michaelis constant Km (µM)",
+      "substrateUm": "Substrate concentration [S] (µM)",
+      "inhibitorUm": "Inhibitor concentration [I] (µM)",
+      "kiUm": "Inhibition constant Ki (µM)"
+    },
+    "outputs": {
+      "alpha": "α = 1 + [I]/Ki",
+      "relativeVelocity": "Relative velocity vi/v0",
+      "inhibitionPercent": "Inhibition (%)"
+    }
+  },
+  "competitive-apparent-km": {
+    "name": "Competitive Inhibition Apparent Km",
+    "description": "Compute alpha and apparent Michaelis constant from Km, inhibitor concentration and inhibition constant.",
+    "hint": "Km_app = Km·(1 + [I]/Ki); higher inhibitor concentration raises the apparent Km while Vmax stays unchanged.",
+    "fields": {
+      "kmUm": "Michaelis constant Km (µM)",
+      "inhibitorUm": "Inhibitor concentration [I] (µM)",
+      "kiUm": "Inhibition constant Ki (µM)"
+    },
+    "outputs": {
+      "alpha": "α = 1 + [I]/Ki",
+      "apparentKmUm": "Apparent Km (µM)"
+    }
+  },
+  "enzyme-specific-activity": {
+    "name": "Enzyme Specific Activity",
+    "description": "Compute specific activity from enzyme activity units and protein mass.",
+    "hint": "Specific activity = activity in U / protein mass in mg; protein mass must be positive and activity cannot be negative.",
+    "fields": {
+      "activityU": "Enzyme activity (U)",
+      "proteinMg": "Protein mass (mg)"
+    },
+    "outputs": {
+      "specificActivityUmg": "Specific activity (U/mg)"
+    }
+  },
+  "buffer-ratio": {
+    "name": "Buffer Base-to-Acid Ratio",
+    "description": "Compute conjugate base to weak acid ratio and the base and acid fractions from pH and pKa.",
+    "hint": "Ratio = 10^(pH − pKa) from Henderson-Hasselbalch; base fraction = ratio/(1 + ratio) and acid fraction = 1/(1 + ratio); pH and pKa must lie between 0 and 14.",
+    "fields": {
+      "ph": "pH",
+      "pka": "Weak acid pKa"
+    },
+    "outputs": {
+      "baseToAcidRatio": "Base/acid ratio",
+      "baseFraction": "Base fraction",
+      "acidFraction": "Acid fraction"
+    }
+  },
+  "molarity-mass": {
+    "name": "Mass for Molarity Preparation",
+    "description": "Compute the mass needed from target molarity, volume and molar mass.",
+    "hint": "m = c·V·M with volume entered in mL and converted to L; the mass is reported in both g and mg.",
+    "fields": {
+      "concentrationM": "Target concentration c (mol/L)",
+      "volumeMl": "Volume V (mL)",
+      "molarMassGmol": "Molar mass M (g/mol)"
+    },
+    "outputs": {
+      "massG": "Required mass m (g)",
+      "massMg": "Required mass m (mg)"
+    }
+  },
+  "counterflow-effectiveness": {
+    "name": "Counterflow Heat Exchanger Effectiveness",
+    "description": "Compute counterflow heat exchanger effectiveness from NTU and heat capacity ratio.",
+    "hint": "ε = [1 − exp(−NTU(1 − Cr))]/[1 − Cr·exp(−NTU(1 − Cr))], with the limit ε = NTU/(1 + NTU) at Cr = 1; Cr must lie between 0 and 1 and NTU must be positive.",
+    "fields": {
+      "ntu": "Number of transfer units NTU",
+      "capacityRatio": "Heat capacity ratio Cr"
+    },
+    "outputs": {
+      "effectiveness": "Effectiveness ε",
+      "effectivenessPercent": "Effectiveness (%)"
+    }
+  },
+  "laminar-pipe-loss": {
+    "name": "Laminar Pipe Pressure Drop (Hagen-Poiseuille)",
+    "description": "Compute laminar frictional pressure drop in a circular pipe from dynamic viscosity, length, volumetric flow and diameter.",
+    "hint": "ΔP = 128·μ·L·Q/(π·d⁴) for fully developed incompressible laminar flow (low Reynolds number); diameter is entered in mm, viscosity in Pa·s and flow in m³/s.",
+    "fields": {
+      "viscosityPaS": "Dynamic viscosity μ (Pa·s)",
+      "lengthM": "Pipe length L (m)",
+      "flowM3S": "Volumetric flow Q (m³/s)",
+      "diameterMm": "Pipe diameter d (mm)"
+    },
+    "outputs": {
+      "pressureDropPa": "Pressure drop ΔP (Pa)",
+      "pressureDropKpa": "Pressure drop ΔP (kPa)"
+    }
+  },
+  "mass-fraction-mixing": {
+    "name": "Mass Fraction of Two-Stream Mixing",
+    "description": "Compute mixed total flow and mass fraction from the mass flows and fractions of two streams.",
+    "hint": "w = (m1·w1 + m2·w2)/(m1 + m2); flows must be non-negative, their sum positive, and fractions between 0 and 1.",
+    "fields": {
+      "massFlow1KgH": "Stream 1 mass flow m1 (kg/h)",
+      "fraction1": "Stream 1 mass fraction w1",
+      "massFlow2KgH": "Stream 2 mass flow m2 (kg/h)",
+      "fraction2": "Stream 2 mass fraction w2"
+    },
+    "outputs": {
+      "totalMassFlowKgH": "Total mixed flow (kg/h)",
+      "mixedFraction": "Mixed mass fraction w",
+      "mixedFractionPercent": "Mixed mass fraction (%)"
+    }
+  },
+  "raoult-dew-pressure": {
+    "name": "Ideal Binary Dew Pressure",
+    "description": "Compute dew pressure and equilibrium liquid composition from vapor composition and pure-component saturation pressures.",
+    "hint": "P = 1/(y1/P1sat + y2/P2sat) and x1 = y1·P/P1sat; y1 must lie between 0 and 1 and both saturation pressures must be positive.",
+    "fields": {
+      "vaporFrac1": "Vapor mole fraction of component 1 y1",
+      "psat1Kpa": "Saturation pressure of component 1 P1sat (kPa)",
+      "psat2Kpa": "Saturation pressure of component 2 P2sat (kPa)"
+    },
+    "outputs": {
+      "dewPressureKpa": "Dew pressure P (kPa)",
+      "liquidFrac1": "Liquid mole fraction of component 1 x1"
+    }
+  },
+  "antoine-water": {
+    "name": "Water Saturation Pressure (Antoine)",
+    "description": "Compute water saturation vapor pressure in mmHg and kPa from temperature with the Antoine equation.",
+    "hint": "log10(P/mmHg) = 8.07131 − 1730.63/(233.426 + T) using parameters fitted for water at 1 to 100 °C; extrapolation at higher temperature loses accuracy; input range is −50 to 300 °C.",
+    "fields": {
+      "tempC": "Temperature T (°C)"
+    },
+    "outputs": {
+      "pressureMmhg": "Saturation pressure (mmHg)",
+      "pressureKpa": "Saturation pressure (kPa)"
+    }
+  },
+  "relative-volatility-y": {
+    "name": "Vapor Composition from Constant Relative Volatility",
+    "description": "Compute equilibrium vapor composition from relative volatility and liquid composition.",
+    "hint": "y = α·x/(1 + (α − 1)·x); relative volatility must be positive and liquid mole fraction x must lie between 0 and 1.",
+    "fields": {
+      "relativeVolatility": "Relative volatility α",
+      "liquidFracX": "Liquid mole fraction x"
+    },
+    "outputs": {
+      "vaporFracY": "Vapor mole fraction y",
+      "vaporFracPercent": "Vapor composition (%)"
+    }
+  },
+  "growth-logistic": {
+    "name": "Logistic Growth Curve",
+    "description": "Compute population size and fraction of carrying capacity after logistic growth from initial size, capacity, specific growth rate and time.",
+    "hint": "N(t) = K/[1 + ((K − N0)/N0)·e^(−r·t)]; initial size, capacity and specific growth rate must be positive, capacity must exceed the initial size, and at time 0 the result equals the initial size.",
+    "fields": {
+      "initialPopulation": "Initial population N0",
+      "carryingCapacity": "Carrying capacity K",
+      "growthRatePerH": "Specific growth rate r (1/h)",
+      "timeH": "Time t (h)"
+    },
+    "outputs": {
+      "population": "Population N(t)",
+      "fractionOfCapacity": "Fraction of carrying capacity"
+    }
+  },
+  "dilution-factor": {
+    "name": "Serial Dilution Total Factor",
+    "description": "Compute total dilution factor and its base-10 logarithm from per-step dilution factor and number of steps.",
+    "hint": "Total factor = per-step factor raised to the number of steps; the per-step factor must exceed 1 and the number of steps must be an integer from 0 to 15 (step 0 gives a factor of 1).",
+    "fields": {
+      "dilutionPerStep": "Dilution factor per step",
+      "steps": "Number of dilution steps"
+    },
+    "outputs": {
+      "totalDilutionFactor": "Total dilution factor",
+      "log10Dilution": "Base-10 logarithm of total factor"
+    }
+  },
+  "od-biomass": {
+    "name": "OD600 to Biomass",
+    "description": "Compute dry cell weight concentration from absorbance at 600 nm and a calibration factor.",
+    "hint": "DCW = OD600 × factor; the factor depends on strain and instrument (about 0.35 g/(L·OD) for E. coli); OD600 cannot be negative and the factor must be positive.",
+    "fields": {
+      "od600": "OD600",
+      "factorGPerLPerOd": "Calibration factor (g/(L·OD))"
+    },
+    "outputs": {
+      "biomassGPerL": "Dry cell weight (g/L)",
+      "biomassMgPerL": "Dry cell weight (mg/L)"
+    }
+  },
+  "survival-fraction": {
+    "name": "Thermal Inactivation Survival Fraction",
+    "description": "Compute survival fraction, survival percentage and log reduction from D-value and treatment time.",
+    "hint": "S = 10^(−t/D) and log reduction = t/D; D-value must be positive and time non-negative; at time equal to D the survival fraction is 0.1 (one log reduction).",
+    "fields": {
+      "dValueMin": "D-value (min)",
+      "timeMin": "Treatment time t (min)"
+    },
+    "outputs": {
+      "survivalFraction": "Survival fraction S",
+      "survivalPercent": "Survival (%)",
+      "logReduction": "Log reduction"
+    }
+  },
+  "decimal-reduction-time": {
+    "name": "D-Value (Decimal Reduction Time)",
+    "description": "Compute D-value and log reduction from treatment time and counts before and after treatment.",
+    "hint": "D = t/(log10 N0 − log10 N); initial count must exceed final count, both must be positive and treatment time must be positive; the result is the time for a tenfold reduction.",
+    "fields": {
+      "timeMin": "Treatment time t (min)",
+      "initialCount": "Initial count N0",
+      "finalCount": "Final count N"
+    },
+    "outputs": {
+      "dValueMin": "D-value (min)",
+      "logReduction": "Log reduction log10(N0/N)"
+    }
+  },
+  "thermal-z-correction": {
+    "name": "D-Value Temperature Correction (z-Value)",
+    "description": "Compute D-value at a target temperature from reference D-value, reference temperature, target temperature and z-value.",
+    "hint": "DT = Dref·10^((Tref − T)/z) and the correction factor is also reported; Dref and z must be positive and temperatures are entered in °C (only the difference matters); an extreme exponent reports overflow.",
+    "fields": {
+      "dRefMin": "Dref at reference temperature (min)",
+      "tRefC": "Reference temperature Tref (°C)",
+      "tempC": "Target temperature T (°C)",
+      "zC": "z-value (°C)"
+    },
+    "outputs": {
+      "dValueMin": "D-value at target temperature (min)",
+      "factor": "Correction factor 10^((Tref − T)/z)"
+    }
+  },
+  "monod-substrate": {
+    "name": "Monod Substrate Concentration",
+    "description": "Compute required substrate concentration from target specific growth rate, maximum specific growth rate and half-saturation constant.",
+    "hint": "S = Ks·μ/(μmax − μ); μ must be non-negative and strictly less than μmax (equal values give no finite substrate), and Ks and μmax must be positive.",
+    "fields": {
+      "growthRatePerH": "Specific growth rate μ (1/h)",
+      "muMaxPerH": "Maximum specific growth rate μmax (1/h)",
+      "ksMgL": "Half-saturation constant Ks (mg/L)"
+    },
+    "outputs": {
+      "substrateMgL": "Substrate concentration S (mg/L)"
+    }
+  },
+  "oxygen-uptake": {
+    "name": "Volumetric Oxygen Uptake Rate",
+    "description": "Compute volumetric oxygen uptake rate from specific oxygen uptake rate and biomass concentration.",
+    "hint": "OUR = qO2·X; qO2 in mmol/(g·h) and X in g/L give mmol/(L·h), and oxygen molar mass of 32 g/mol converts it to mg/(L·h).",
+    "fields": {
+      "specificOxygenUptake": "Specific oxygen uptake rate qO2 (mmol/(g·h))",
+      "biomassGPerL": "Biomass concentration X (g/L)"
+    },
+    "outputs": {
+      "ourMmolLh": "Volumetric OUR (mmol/(L·h))",
+      "ourMgLh": "Volumetric OUR (mg/(L·h))"
+    }
+  },
+  "cell-productivity": {
+    "name": "Cell Volumetric Productivity",
+    "description": "Compute volumetric productivity from initial and final biomass concentrations and culture time.",
+    "hint": "P = (Xf − X0)/t; time must be positive, final concentration cannot be below initial (no negative growth) and initial concentration cannot be negative.",
+    "fields": {
+      "initialBiomassGPerL": "Initial biomass X0 (g/L)",
+      "finalBiomassGPerL": "Final biomass Xf (g/L)",
+      "timeH": "Culture time t (h)"
+    },
+    "outputs": {
+      "productivityGPerLh": "Volumetric productivity (g/(L·h))"
+    }
+  },
+  "biomass-yield": {
+    "name": "Biomass Yield Coefficient",
+    "description": "Compute biomass yield coefficient Yx/s from produced biomass and consumed substrate.",
+    "hint": "Y = ΔX/ΔS, also shown as a percentage; consumed substrate must be positive and biomass cannot be negative.",
+    "fields": {
+      "biomassGPerL": "Biomass produced ΔX (g/L)",
+      "substrateGPerL": "Substrate consumed ΔS (g/L)"
+    },
+    "outputs": {
+      "yieldGG": "Yield coefficient Y (g/g)",
+      "yieldPercent": "Yield (%)"
+    }
+  },
+  "xray-photon-energy": {
+    "name": "X-ray Photon Energy",
+    "description": "Compute photon energy in keV and frequency in PHz from X-ray wavelength.",
+    "hint": "E = hc/λ with hc = 1239.841984 eV·nm = 1.239841984 keV·nm; wavelength is entered in pm and Cu Kα at 154.06 pm gives about 8.05 keV.",
+    "fields": {
+      "wavelengthPm": "Wavelength λ (pm)"
+    },
+    "outputs": {
+      "energyKev": "Photon energy E (keV)",
+      "frequencyPHz": "Frequency f (PHz)"
+    }
+  },
+  "stress-intensity": {
+    "name": "Mode I Stress Intensity Factor",
+    "description": "Compute mode I stress intensity factor from geometry factor, far-field stress and crack size.",
+    "hint": "KI = Y·σ·√(π·a) where a is the crack size in m (half-length for a center crack or full length for an edge crack per the chosen geometry factor); Y and a must be positive and σ cannot be negative.",
+    "fields": {
+      "geometryFactor": "Geometry factor Y",
+      "stressMpa": "Far-field tensile stress σ (MPa)",
+      "crackSizeMm": "Crack size a (mm)"
+    },
+    "outputs": {
+      "stressIntensityMpaSqrtM": "Stress intensity factor KI (MPa·√m)"
+    }
+  },
+  "linear-microstrain": {
+    "name": "Linear Strain and Microstrain",
+    "description": "Compute linear strain and microstrain from length change and original length.",
+    "hint": "ε = ΔL/L and microstrain = ε×10⁶; original length must be positive and the length change may be negative (compression).",
+    "fields": {
+      "changeMm": "Length change ΔL (mm)",
+      "originalMm": "Original length L (mm)"
+    },
+    "outputs": {
+      "strain": "Linear strain ε",
+      "microstrain": "Microstrain (µε)"
+    }
+  },
+  "thermal-resistance-slab": {
+    "name": "Slab Thermal Resistance",
+    "description": "Compute one-dimensional thermal resistance and conductance of a slab from thickness, conductivity and area.",
+    "hint": "R = L/(k·A) and conductance G = 1/R; thickness is converted from mm to m, conductivity is in W/(m·K) and area in m².",
+    "fields": {
+      "thicknessMm": "Thickness L (mm)",
+      "conductivityWmK": "Thermal conductivity k (W/(m·K))",
+      "areaM2": "Area A (m²)"
+    },
+    "outputs": {
+      "thermalResistanceKW": "Thermal resistance R (K/W)",
+      "conductanceWK": "Conductance G (W/K)"
+    }
+  },
+  "modular-power": {
+    "name": "Modular Exponentiation a^b mod m",
+    "description": "Compute modular exponentiation a^b mod m with binary square-and-multiply.",
+    "hint": "Inputs must be safe integers (absolute value at most 2⁵³ − 1); exponent b cannot be negative and modulus m must be positive; computation uses BigInt and also reports the bit length of the modulus.",
+    "fields": {
+      "base": "Base a",
+      "exponent": "Exponent b",
+      "modulus": "Modulus m"
+    },
+    "outputs": {
+      "result": "Result a^b mod m",
+      "modulusBits": "Bit length of the modulus"
+    }
+  },
+  "extended-euclid": {
+    "name": "Extended Euclid and Modular Inverse",
+    "description": "Compute greatest common divisor, Bezout coefficients and modular inverse of a modulo b for two positive integers.",
+    "hint": "Finds integers x and y with a·x + b·y = gcd(a,b); when the gcd is 1, inverseMod is x reduced modulo b to the least non-negative residue, otherwise 0 is returned meaning no inverse exists.",
+    "fields": {
+      "a": "Integer a",
+      "b": "Integer b"
+    },
+    "outputs": {
+      "gcd": "Greatest common divisor gcd(a,b)",
+      "inverseMod": "Inverse of a modulo b (0 if none)",
+      "bezoutX": "Bezout coefficient x",
+      "bezoutY": "Bezout coefficient y"
+    }
   }
 }

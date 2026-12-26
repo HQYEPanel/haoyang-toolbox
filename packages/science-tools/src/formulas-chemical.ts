@@ -484,3 +484,167 @@ export const LATENT_HEAT_SPEC: FormulaSpec = {
     return { dutyKw, dutyKjPerH };
   },
 };
+
+export const COUNTERFLOW_EFFECTIVENESS_SPEC: FormulaSpec = {
+  id: "counterflow-effectiveness",
+  fields: [
+    { key: "ntu", defaultValue: "2.5" },
+    { key: "capacityRatio", defaultValue: "0.5" },
+  ],
+  outputs: [
+    { key: "effectiveness" },
+    { key: "effectivenessPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const ntu = inputNumber(raw, "ntu");
+    const capacityRatio = inputNumber(raw, "capacityRatio");
+    requirePositive(ntu);
+    if (capacityRatio < 0 || capacityRatio > 1) throw new Error("input");
+    let effectiveness: number;
+    if (Math.abs(capacityRatio - 1) < 1e-12) {
+      // Cr = 1 的极限形式：ε = NTU/(1 + NTU)
+      effectiveness = ntu / (1 + ntu);
+    } else {
+      const expTerm = Math.exp(-ntu * (1 - capacityRatio));
+      // 逆流换热器：ε = [1 − exp(−NTU(1 − Cr))]/[1 − Cr·exp(−NTU(1 − Cr))]
+      effectiveness = (1 - expTerm) / (1 - capacityRatio * expTerm);
+    }
+    const effectivenessPercent = effectiveness * 100;
+    ensureFinite(effectiveness, effectivenessPercent);
+    return { effectiveness, effectivenessPercent };
+  },
+};
+
+export const LAMINAR_PIPE_LOSS_SPEC: FormulaSpec = {
+  id: "laminar-pipe-loss",
+  fields: [
+    { key: "viscosityPaS", defaultValue: "0.001" },
+    { key: "lengthM", defaultValue: "10" },
+    { key: "flowM3S", defaultValue: "0.0001" },
+    { key: "diameterMm", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "pressureDropPa", unit: "Pa" },
+    { key: "pressureDropKpa", unit: "kPa" },
+  ],
+  compute: (raw) => {
+    const viscosityPaS = inputNumber(raw, "viscosityPaS");
+    const lengthM = inputNumber(raw, "lengthM");
+    const flowM3S = inputNumber(raw, "flowM3S");
+    const diameterMm = inputNumber(raw, "diameterMm");
+    requirePositive(viscosityPaS, lengthM, flowM3S, diameterMm);
+    const dM = diameterMm / 1000;
+    // 圆管层流哈根-泊肃叶方程：ΔP = 128·μ·L·Q/(π·d⁴)
+    const pressureDropPa = (128 * viscosityPaS * lengthM * flowM3S) / (Math.PI * Math.pow(dM, 4));
+    const pressureDropKpa = pressureDropPa / 1000;
+    ensureFinite(pressureDropPa, pressureDropKpa);
+    return { pressureDropPa, pressureDropKpa };
+  },
+};
+
+export const MASS_FRACTION_MIXING_SPEC: FormulaSpec = {
+  id: "mass-fraction-mixing",
+  fields: [
+    { key: "massFlow1KgH", defaultValue: "100" },
+    { key: "fraction1", defaultValue: "0.2" },
+    { key: "massFlow2KgH", defaultValue: "300" },
+    { key: "fraction2", defaultValue: "0.6" },
+  ],
+  outputs: [
+    { key: "totalMassFlowKgH", unit: "kg/h" },
+    { key: "mixedFraction" },
+    { key: "mixedFractionPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const massFlow1KgH = inputNumber(raw, "massFlow1KgH");
+    const fraction1 = inputNumber(raw, "fraction1");
+    const massFlow2KgH = inputNumber(raw, "massFlow2KgH");
+    const fraction2 = inputNumber(raw, "fraction2");
+    requireNonNegative(massFlow1KgH, massFlow2KgH);
+    if (fraction1 < 0 || fraction1 > 1 || fraction2 < 0 || fraction2 > 1) throw new Error("input");
+    const totalMassFlowKgH = massFlow1KgH + massFlow2KgH;
+    if (totalMassFlowKgH <= 0) throw new Error("input");
+    // 两股物流混合：w = (ṁ₁w₁ + ṁ₂w₂)/(ṁ₁ + ṁ₂)
+    const mixedFraction = (massFlow1KgH * fraction1 + massFlow2KgH * fraction2) / totalMassFlowKgH;
+    const mixedFractionPercent = mixedFraction * 100;
+    ensureFinite(totalMassFlowKgH, mixedFraction, mixedFractionPercent);
+    return { totalMassFlowKgH, mixedFraction, mixedFractionPercent };
+  },
+};
+
+export const RAOULT_DEW_PRESSURE_SPEC: FormulaSpec = {
+  id: "raoult-dew-pressure",
+  fields: [
+    { key: "vaporFrac1", defaultValue: "0.4" },
+    { key: "psat1Kpa", defaultValue: "50" },
+    { key: "psat2Kpa", defaultValue: "20" },
+  ],
+  outputs: [
+    { key: "dewPressureKpa", unit: "kPa" },
+    { key: "liquidFrac1" },
+  ],
+  compute: (raw) => {
+    const vaporFrac1 = inputNumber(raw, "vaporFrac1");
+    const psat1Kpa = inputNumber(raw, "psat1Kpa");
+    const psat2Kpa = inputNumber(raw, "psat2Kpa");
+    if (vaporFrac1 < 0 || vaporFrac1 > 1) throw new Error("input");
+    requirePositive(psat1Kpa, psat2Kpa);
+    const vaporFrac2 = 1 - vaporFrac1;
+    // 理想二元溶液露点压力：P = 1/(y₁/P₁ˢᵃᵗ + y₂/P₂ˢᵃᵗ)，液相组成 x₁ = y₁·P/P₁ˢᵃᵗ
+    const dewPressureKpa = 1 / (vaporFrac1 / psat1Kpa + vaporFrac2 / psat2Kpa);
+    const liquidFrac1 = (vaporFrac1 * dewPressureKpa) / psat1Kpa;
+    ensureFinite(dewPressureKpa, liquidFrac1);
+    return { dewPressureKpa, liquidFrac1 };
+  },
+};
+
+/** 水的 Antoine 常数（1–100 °C，mmHg）：log₁₀P = A − B/(C + T) */
+const WATER_ANTOINE_A = 8.07131;
+const WATER_ANTOINE_B = 1730.63;
+const WATER_ANTOINE_C = 233.426;
+/** mmHg 转 kPa */
+const MMHG_TO_KPA = 0.133322368;
+
+export const ANTOINE_WATER_SPEC: FormulaSpec = {
+  id: "antoine-water",
+  fields: [{ key: "tempC", defaultValue: "100" }],
+  outputs: [
+    { key: "pressureMmhg", unit: "mmHg" },
+    { key: "pressureKpa", unit: "kPa" },
+  ],
+  compute: (raw) => {
+    const tempC = inputNumber(raw, "tempC");
+    if (tempC < -50 || tempC > 300) throw new Error("input");
+    const denominator = WATER_ANTOINE_C + tempC;
+    if (denominator <= 0) throw new Error("input");
+    // Antoine 方程（水，1–100 °C 参数）：log₁₀(P/mmHg) = A − B/(C + T)
+    const logP = WATER_ANTOINE_A - WATER_ANTOINE_B / denominator;
+    const pressureMmhg = Math.pow(10, logP);
+    const pressureKpa = pressureMmhg * MMHG_TO_KPA;
+    ensureFinite(pressureMmhg, pressureKpa);
+    return { pressureMmhg, pressureKpa };
+  },
+};
+
+export const RELATIVE_VOLATILITY_Y_SPEC: FormulaSpec = {
+  id: "relative-volatility-y",
+  fields: [
+    { key: "relativeVolatility", defaultValue: "2.5" },
+    { key: "liquidFracX", defaultValue: "0.3" },
+  ],
+  outputs: [
+    { key: "vaporFracY" },
+    { key: "vaporFracPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const relativeVolatility = inputNumber(raw, "relativeVolatility");
+    const liquidFracX = inputNumber(raw, "liquidFracX");
+    requirePositive(relativeVolatility);
+    if (liquidFracX < 0 || liquidFracX > 1) throw new Error("input");
+    // 恒相对挥发度平衡曲线：y = αx/(1 + (α − 1)x)
+    const vaporFracY = (relativeVolatility * liquidFracX) / (1 + (relativeVolatility - 1) * liquidFracX);
+    const vaporFracPercent = vaporFracY * 100;
+    ensureFinite(vaporFracY, vaporFracPercent);
+    return { vaporFracY, vaporFracPercent };
+  },
+};

@@ -2,6 +2,22 @@
 
 （暂无）
 
+## [0.26.0] - 2026-12-26
+
+### 新增：批次 33 · 第六批 40 个数据驱动公式计算器
+
+- 沿用 `FormulaSpec` 框架，在 5 个既有公式模块追加 38 个 spec 并新建 `formulas-cryptography.ts`（2 个），`formula-specs.ts` 注册表由 192 个扩展到 **232 个**公式工具（科学计算 212 → 252）。
+- 新增 40 个工具：
+  - 量子物理（9 个）：布洛赫向量半径与纯度 `qubit-purity-radius`、布洛赫半径求冯诺依曼熵 `qubit-entropy-radius`、自旋热平衡极化度 `spin-thermal-polarization`、失谐拉比振荡最大概率 `detuned-rabi`、量子比特 T1 能量弛豫 `qubit-t1`、量子比特 T2 退相干 `qubit-t2`、由波长求光子频率 `photon-frequency`、由频率求光子波长 `photon-wavelength`、加速电压下电子德布罗意波长 `electron-wavelength`。
+  - 生物化学（9 个）：吸光度与透光率换算 `absorbance-transmission`、由吸光度反算浓度 `absorbance-concentration`、酶转换数 kcat `enzyme-turnover`、催化效率 kcat/Km `catalytic-efficiency`、竞争性抑制相对活性与抑制率 `competitive-inhibition`、竞争性抑制表观 Km `competitive-apparent-km`、酶比活力 `enzyme-specific-activity`、缓冲液碱酸比 `buffer-ratio`、摩尔浓度法配制质量 `molarity-mass`。
+  - 化学工程（6 个）：逆流换热器有效度 `counterflow-effectiveness`、圆管层流压降 `laminar-pipe-loss`、两股物流混合质量分数 `mass-fraction-mixing`、理想二元溶液露点压力 `raoult-dew-pressure`、水的安托万饱和蒸气压 `antoine-water`、恒相对挥发度平衡气相组成 `relative-volatility-y`。
+  - 微生物（10 个）：逻辑斯谛生长曲线 `growth-logistic`、逐级稀释总倍数 `dilution-factor`、OD600 换算生物量 `od-biomass`、热灭活存活分数 `survival-fraction`、D 值 `decimal-reduction-time`、D 值温度修正 `thermal-z-correction`、Monod 方程反解底物浓度 `monod-substrate`、体积耗氧速率 OUR `oxygen-uptake`、细胞体积生产率 `cell-productivity`、生物量产率系数 `biomass-yield`。
+  - 材料（4 个）：X 射线光子能量 `xray-photon-energy`、I 型应力强度因子 `stress-intensity`、线应变与微应变 `linear-microstrain`、平板导热热阻 `thermal-resistance-slab`。
+  - 密码学（2 个）：模幂运算 `modular-power`、扩展欧几里得与模逆 `extended-euclid`（新建 `formulas-cryptography.ts`，用 BigInt 实现平方-乘快速幂与扩展欧几里得，涉及大整数模运算）。
+- 三语词条：zh-CN 6231 → 6527 条文案（工具 547 → 587）；`pnpm check:i18n` 通过。
+- 测试：新增 `science-formulas33.test.ts`（7 组 10 个用例），`science-formulas.test.ts` 的注册数量断言 192 → 232；全仓 643 → 653 用例 / 86 → 87 个测试文件。
+- 验证：`pnpm verify` 全绿；无头 Chrome 端到端校验通过；CI / Deploy Web / Desktop Build 工作流通过。
+
 ## [0.25.0] - 2026-12-26
 
 ### 新增：批次 32 · 第五批 40 个数据驱动公式计算器

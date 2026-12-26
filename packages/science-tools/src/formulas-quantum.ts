@@ -463,3 +463,205 @@ export const OSCILLATOR_ZERO_POINT_SPEC: FormulaSpec = {
     return { zeroPointEv, zeroPointJ, photonEnergyEv };
   },
 };
+
+export const QUBIT_PURITY_RADIUS_SPEC: FormulaSpec = {
+  id: "qubit-purity-radius",
+  fields: [
+    { key: "bx", defaultValue: "0.6" },
+    { key: "by", defaultValue: "0" },
+    { key: "bz", defaultValue: "0.6" },
+  ],
+  outputs: [
+    { key: "blochRadius" },
+    { key: "purity" },
+  ],
+  compute: (raw) => {
+    const bx = inputNumber(raw, "bx");
+    const by = inputNumber(raw, "by");
+    const bz = inputNumber(raw, "bz");
+    if (Math.abs(bx) > 1 || Math.abs(by) > 1 || Math.abs(bz) > 1) throw new Error("input");
+    // Bloch 向量长度 r = √(x² + y² + z²) 须不超过 1；纯度 Tr(ρ²) = (1 + r²)/2
+    const blochRadius = Math.hypot(bx, by, bz);
+    if (blochRadius > 1 + 1e-9) throw new Error("input");
+    const purity = (1 + blochRadius * blochRadius) / 2;
+    ensureFinite(blochRadius, purity);
+    return { blochRadius, purity };
+  },
+};
+
+export const QUBIT_ENTROPY_RADIUS_SPEC: FormulaSpec = {
+  id: "qubit-entropy-radius",
+  fields: [{ key: "blochRadius", defaultValue: "0.8" }],
+  outputs: [
+    { key: "entropyBits", unit: "bit" },
+    { key: "excitedPopulation" },
+    { key: "purity" },
+  ],
+  compute: (raw) => {
+    const blochRadius = inputNumber(raw, "blochRadius");
+    if (blochRadius < 0 || blochRadius > 1) throw new Error("input");
+    // 本征值 λ± = (1 ± r)/2；冯·诺依曼熵 S = −Σ λ log₂λ
+    const excitedPopulation = (1 + blochRadius) / 2;
+    const pMinus = (1 - blochRadius) / 2;
+    let entropyBits = 0;
+    if (excitedPopulation > 0) entropyBits -= excitedPopulation * Math.log2(excitedPopulation);
+    if (pMinus > 0) entropyBits -= pMinus * Math.log2(pMinus);
+    const purity = (1 + blochRadius * blochRadius) / 2;
+    ensureFinite(entropyBits, excitedPopulation, purity);
+    return { entropyBits, excitedPopulation, purity };
+  },
+};
+
+export const SPIN_THERMAL_POLARIZATION_SPEC: FormulaSpec = {
+  id: "spin-thermal-polarization",
+  fields: [
+    { key: "levelGapEv", defaultValue: "0.0001" },
+    { key: "tempK", defaultValue: "300" },
+  ],
+  outputs: [
+    { key: "polarization" },
+    { key: "populationRatio" },
+  ],
+  compute: (raw) => {
+    const levelGapEv = inputNumber(raw, "levelGapEv");
+    const tempK = inputNumber(raw, "tempK");
+    requireNonNegative(levelGapEv);
+    requirePositive(tempK);
+    const kB = 8.617333262e-5;
+    const x = levelGapEv / (kB * tempK);
+    if (x > 700) throw new Error("toolarge");
+    // 二能级热平衡极化 P = tanh(ΔE/(2k_B T))，布居比 n₂/n₁ = exp(−ΔE/(k_B T))
+    const polarization = Math.tanh(x / 2);
+    const populationRatio = Math.exp(-x);
+    ensureFinite(polarization, populationRatio);
+    return { polarization, populationRatio };
+  },
+};
+
+export const DETUNED_RABI_SPEC: FormulaSpec = {
+  id: "detuned-rabi",
+  fields: [
+    { key: "rabiMhz", defaultValue: "10" },
+    { key: "detuningMhz", defaultValue: "5" },
+  ],
+  outputs: [
+    { key: "maxProbability" },
+    { key: "effectiveRabiMhz", unit: "MHz" },
+  ],
+  compute: (raw) => {
+    const rabiMhz = inputNumber(raw, "rabiMhz");
+    const detuningMhz = inputNumber(raw, "detuningMhz");
+    requirePositive(rabiMhz);
+    // 失谐驱动：有效拉比频率 Ω_eff = √(Ω² + Δ²)，可达最大跃迁概率 P_max = Ω²/Ω_eff²
+    const effectiveRabiMhz = Math.hypot(rabiMhz, detuningMhz);
+    const maxProbability = Math.pow(rabiMhz / effectiveRabiMhz, 2);
+    ensureFinite(effectiveRabiMhz, maxProbability);
+    return { maxProbability, effectiveRabiMhz };
+  },
+};
+
+export const QUBIT_T1_SPEC: FormulaSpec = {
+  id: "qubit-t1",
+  fields: [
+    { key: "t1Us", defaultValue: "50" },
+    { key: "timeUs", defaultValue: "25" },
+  ],
+  outputs: [
+    { key: "excitedPopulation" },
+    { key: "decayRatePerUs", unit: "µs⁻¹" },
+  ],
+  compute: (raw) => {
+    const t1Us = inputNumber(raw, "t1Us");
+    const timeUs = inputNumber(raw, "timeUs");
+    requirePositive(t1Us);
+    requireNonNegative(timeUs);
+    // 能量弛豫：激发态布居 P₁(t) = exp(−t/T₁)，衰减率 Γ₁ = 1/T₁
+    const excitedPopulation = Math.exp(-timeUs / t1Us);
+    const decayRatePerUs = 1 / t1Us;
+    ensureFinite(excitedPopulation, decayRatePerUs);
+    return { excitedPopulation, decayRatePerUs };
+  },
+};
+
+export const QUBIT_T2_SPEC: FormulaSpec = {
+  id: "qubit-t2",
+  fields: [
+    { key: "t2Us", defaultValue: "40" },
+    { key: "timeUs", defaultValue: "20" },
+  ],
+  outputs: [
+    { key: "coherence" },
+    { key: "dephasingRatePerUs", unit: "µs⁻¹" },
+  ],
+  compute: (raw) => {
+    const t2Us = inputNumber(raw, "t2Us");
+    const timeUs = inputNumber(raw, "timeUs");
+    requirePositive(t2Us);
+    requireNonNegative(timeUs);
+    // 退相干：横向相干幅度 C(t) = exp(−t/T₂)，退相干率 Γ₂ = 1/T₂
+    const coherence = Math.exp(-timeUs / t2Us);
+    const dephasingRatePerUs = 1 / t2Us;
+    ensureFinite(coherence, dephasingRatePerUs);
+    return { coherence, dephasingRatePerUs };
+  },
+};
+
+export const PHOTON_FREQUENCY_SPEC: FormulaSpec = {
+  id: "photon-frequency",
+  fields: [{ key: "wavelengthNm", defaultValue: "532" }],
+  outputs: [
+    { key: "frequencyThz", unit: "THz" },
+    { key: "angularRadS", unit: "rad/s" },
+  ],
+  compute: (raw) => {
+    const wavelengthNm = inputNumber(raw, "wavelengthNm");
+    requirePositive(wavelengthNm);
+    // 频率 f = c/λ，角频率 ω = 2πf
+    const frequencyHz = C_LIGHT / (wavelengthNm * 1e-9);
+    const frequencyThz = frequencyHz / 1e12;
+    const angularRadS = 2 * Math.PI * frequencyHz;
+    ensureFinite(frequencyThz, angularRadS);
+    return { frequencyThz, angularRadS };
+  },
+};
+
+export const PHOTON_WAVELENGTH_SPEC: FormulaSpec = {
+  id: "photon-wavelength",
+  fields: [{ key: "frequencyThz", defaultValue: "500" }],
+  outputs: [
+    { key: "wavelengthNm", unit: "nm" },
+    { key: "wavenumberPerCm", unit: "cm⁻¹" },
+  ],
+  compute: (raw) => {
+    const frequencyThz = inputNumber(raw, "frequencyThz");
+    requirePositive(frequencyThz);
+    // 波长 λ = c/f，波数 = 1/λ（每厘米）
+    const wavelengthNm = (C_LIGHT / (frequencyThz * 1e12)) * 1e9;
+    const wavenumberPerCm = 1e7 / wavelengthNm;
+    ensureFinite(wavelengthNm, wavenumberPerCm);
+    return { wavelengthNm, wavenumberPerCm };
+  },
+};
+
+export const ELECTRON_WAVELENGTH_SPEC: FormulaSpec = {
+  id: "electron-wavelength",
+  fields: [{ key: "accelerationVoltageKv", defaultValue: "10" }],
+  outputs: [
+    { key: "wavelengthPm", unit: "pm" },
+    { key: "wavelengthNm", unit: "nm" },
+  ],
+  compute: (raw) => {
+    const accelerationVoltageKv = inputNumber(raw, "accelerationVoltageKv");
+    requirePositive(accelerationVoltageKv);
+    // 非相对论电子德布罗意波长 λ = h/√(2meV)，V = 电压（V）
+    const h = PLANCK;
+    const m = 9.1093837e-31;
+    const e = ELECTRON_CHARGE;
+    const voltageV = accelerationVoltageKv * 1000;
+    const wavelengthM = h / Math.sqrt(2 * m * e * voltageV);
+    const wavelengthNm = wavelengthM * 1e9;
+    const wavelengthPm = wavelengthM * 1e12;
+    ensureFinite(wavelengthNm, wavelengthPm);
+    return { wavelengthPm, wavelengthNm };
+  },
+};

@@ -473,3 +473,90 @@ export const THEORETICAL_POROSITY_SPEC: FormulaSpec = {
     return { porosityPercent, relativeDensityPercent };
   },
 };
+
+export const XRAY_PHOTON_ENERGY_SPEC: FormulaSpec = {
+  id: "xray-photon-energy",
+  fields: [{ key: "wavelengthPm", defaultValue: "154.06" }],
+  outputs: [
+    { key: "energyKev", unit: "keV" },
+    { key: "frequencyPHz", unit: "PHz" },
+  ],
+  compute: (raw) => {
+    const wavelengthPm = inputNumber(raw, "wavelengthPm");
+    requirePositive(wavelengthPm);
+    // E = hc/λ；hc = 1239.841984 eV·nm = 1.239841984 keV·nm；λ 由 pm 换算为 nm
+    const energyKev = 1239.841984 / wavelengthPm;
+    const frequencyPHz = 299792458 / (wavelengthPm * 1e-12) / 1e15;
+    ensureFinite(energyKev, frequencyPHz);
+    return { energyKev, frequencyPHz };
+  },
+};
+
+export const STRESS_INTENSITY_SPEC: FormulaSpec = {
+  id: "stress-intensity",
+  fields: [
+    { key: "geometryFactor", defaultValue: "1.12" },
+    { key: "stressMpa", defaultValue: "100" },
+    { key: "crackSizeMm", defaultValue: "1" },
+  ],
+  outputs: [{ key: "stressIntensityMpaSqrtM", unit: "MPa·√m" }],
+  compute: (raw) => {
+    const geometryFactor = inputNumber(raw, "geometryFactor");
+    const stressMpa = inputNumber(raw, "stressMpa");
+    const crackSizeMm = inputNumber(raw, "crackSizeMm");
+    requirePositive(geometryFactor, crackSizeMm);
+    requireNonNegative(stressMpa);
+    // 线弹性断裂力学：K_I = Y·σ·√(π·a)，a 为裂纹尺寸（m）
+    const crackSizeM = crackSizeMm / 1000;
+    const stressIntensityMpaSqrtM = geometryFactor * stressMpa * Math.sqrt(Math.PI * crackSizeM);
+    ensureFinite(stressIntensityMpaSqrtM);
+    return { stressIntensityMpaSqrtM };
+  },
+};
+
+export const LINEAR_MICROSTRAIN_SPEC: FormulaSpec = {
+  id: "linear-microstrain",
+  fields: [
+    { key: "changeMm", defaultValue: "0.012" },
+    { key: "originalMm", defaultValue: "1000" },
+  ],
+  outputs: [
+    { key: "strain" },
+    { key: "microstrain", unit: "µε" },
+  ],
+  compute: (raw) => {
+    const changeMm = inputNumber(raw, "changeMm");
+    const originalMm = inputNumber(raw, "originalMm");
+    requirePositive(originalMm);
+    // 线应变 ε = ΔL/L，微应变 = ε×10⁶
+    const strain = changeMm / originalMm;
+    const microstrain = strain * 1e6;
+    ensureFinite(strain, microstrain);
+    return { strain, microstrain };
+  },
+};
+
+export const THERMAL_RESISTANCE_SLAB_SPEC: FormulaSpec = {
+  id: "thermal-resistance-slab",
+  fields: [
+    { key: "thicknessMm", defaultValue: "10" },
+    { key: "conductivityWmK", defaultValue: "2.5" },
+    { key: "areaM2", defaultValue: "1" },
+  ],
+  outputs: [
+    { key: "thermalResistanceKW", unit: "K/W" },
+    { key: "conductanceWK", unit: "W/K" },
+  ],
+  compute: (raw) => {
+    const thicknessMm = inputNumber(raw, "thicknessMm");
+    const conductivityWmK = inputNumber(raw, "conductivityWmK");
+    const areaM2 = inputNumber(raw, "areaM2");
+    requirePositive(thicknessMm, conductivityWmK, areaM2);
+    // 平板导热热阻 R = L/(k·A)，热导 G = 1/R
+    const thicknessM = thicknessMm / 1000;
+    const thermalResistanceKW = thicknessM / (conductivityWmK * areaM2);
+    const conductanceWK = 1 / thermalResistanceKW;
+    ensureFinite(thermalResistanceKW, conductanceWK);
+    return { thermalResistanceKW, conductanceWK };
+  },
+};

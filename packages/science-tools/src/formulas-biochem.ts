@@ -216,3 +216,207 @@ export const PURIFICATION_FOLD_SPEC: FormulaSpec = {
     return { fold };
   },
 };
+
+export const ABSORBANCE_TRANSMISSION_SPEC: FormulaSpec = {
+  id: "absorbance-transmission",
+  fields: [{ key: "absorbance", defaultValue: "1" }],
+  outputs: [
+    { key: "transmittance" },
+    { key: "transmittancePercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const absorbance = inputNumber(raw, "absorbance");
+    requireNonNegative(absorbance);
+    // A = −lg T  ⇒  T = 10^(−A)
+    const transmittance = Math.pow(10, -absorbance);
+    const transmittancePercent = transmittance * 100;
+    ensureFinite(transmittance, transmittancePercent);
+    return { transmittance, transmittancePercent };
+  },
+};
+
+export const ABSORBANCE_CONCENTRATION_SPEC: FormulaSpec = {
+  id: "absorbance-concentration",
+  fields: [
+    { key: "molarAbsorptivity", defaultValue: "10000" },
+    { key: "pathCm", defaultValue: "1" },
+    { key: "absorbance", defaultValue: "0.5" },
+  ],
+  outputs: [
+    { key: "concentrationM", unit: "M" },
+    { key: "concentrationUm", unit: "µM" },
+  ],
+  compute: (raw) => {
+    const molarAbsorptivity = inputNumber(raw, "molarAbsorptivity");
+    const pathCm = inputNumber(raw, "pathCm");
+    const absorbance = inputNumber(raw, "absorbance");
+    requirePositive(molarAbsorptivity, pathCm);
+    requireNonNegative(absorbance);
+    // 比尔-朗伯定律反解：c = A/(ε·l)
+    const concentrationM = absorbance / (molarAbsorptivity * pathCm);
+    const concentrationUm = concentrationM * 1e6;
+    ensureFinite(concentrationM, concentrationUm);
+    return { concentrationM, concentrationUm };
+  },
+};
+
+export const ENZYME_TURNOVER_SPEC: FormulaSpec = {
+  id: "enzyme-turnover",
+  fields: [
+    { key: "vmaxUmolMin", defaultValue: "120" },
+    { key: "enzymeUmol", defaultValue: "0.2" },
+  ],
+  outputs: [{ key: "kcatPerS", unit: "s⁻¹" }],
+  compute: (raw) => {
+    const vmaxUmolMin = inputNumber(raw, "vmaxUmolMin");
+    const enzymeUmol = inputNumber(raw, "enzymeUmol");
+    requirePositive(vmaxUmolMin, enzymeUmol);
+    // 转换数 k_cat = V_max/[E]_t，V_max 由 µmol/min 换算为 µmol/s
+    const kcatPerS = vmaxUmolMin / (enzymeUmol * 60);
+    ensureFinite(kcatPerS);
+    return { kcatPerS };
+  },
+};
+
+export const CATALYTIC_EFFICIENCY_SPEC: FormulaSpec = {
+  id: "catalytic-efficiency",
+  fields: [
+    { key: "kcatS", defaultValue: "50" },
+    { key: "kmMm", defaultValue: "0.5" },
+  ],
+  outputs: [
+    { key: "efficiencyPerMms", unit: "mM⁻¹·s⁻¹" },
+    { key: "efficiencyPerMs", unit: "M⁻¹·s⁻¹" },
+  ],
+  compute: (raw) => {
+    const kcatS = inputNumber(raw, "kcatS");
+    const kmMm = inputNumber(raw, "kmMm");
+    requirePositive(kcatS, kmMm);
+    // 催化效率 k_cat/K_m；1 mM⁻¹·s⁻¹ = 1000 M⁻¹·s⁻¹
+    const efficiencyPerMms = kcatS / kmMm;
+    const efficiencyPerMs = efficiencyPerMms * 1000;
+    ensureFinite(efficiencyPerMms, efficiencyPerMs);
+    return { efficiencyPerMms, efficiencyPerMs };
+  },
+};
+
+export const COMPETITIVE_INHIBITION_SPEC: FormulaSpec = {
+  id: "competitive-inhibition",
+  fields: [
+    { key: "kmUm", defaultValue: "50" },
+    { key: "substrateUm", defaultValue: "100" },
+    { key: "inhibitorUm", defaultValue: "20" },
+    { key: "kiUm", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "alpha" },
+    { key: "relativeVelocity" },
+    { key: "inhibitionPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const kmUm = inputNumber(raw, "kmUm");
+    const substrateUm = inputNumber(raw, "substrateUm");
+    const inhibitorUm = inputNumber(raw, "inhibitorUm");
+    const kiUm = inputNumber(raw, "kiUm");
+    requirePositive(kmUm, kiUm);
+    requireNonNegative(substrateUm, inhibitorUm);
+    // 竞争性抑制：α = 1 + [I]/K_i，相对活性 v_i/v₀ = (K_m + [S])/(K_m·α + [S])
+    const alpha = 1 + inhibitorUm / kiUm;
+    const relativeVelocity = (kmUm + substrateUm) / (kmUm * alpha + substrateUm);
+    const inhibitionPercent = (1 - relativeVelocity) * 100;
+    ensureFinite(alpha, relativeVelocity, inhibitionPercent);
+    return { alpha, relativeVelocity, inhibitionPercent };
+  },
+};
+
+export const COMPETITIVE_APPARENT_KM_SPEC: FormulaSpec = {
+  id: "competitive-apparent-km",
+  fields: [
+    { key: "kmUm", defaultValue: "50" },
+    { key: "inhibitorUm", defaultValue: "20" },
+    { key: "kiUm", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "alpha" },
+    { key: "apparentKmUm", unit: "µM" },
+  ],
+  compute: (raw) => {
+    const kmUm = inputNumber(raw, "kmUm");
+    const inhibitorUm = inputNumber(raw, "inhibitorUm");
+    const kiUm = inputNumber(raw, "kiUm");
+    requirePositive(kmUm, kiUm);
+    requireNonNegative(inhibitorUm);
+    // 竞争性抑制表观米氏常数：K_m'app = K_m·(1 + [I]/K_i)
+    const alpha = 1 + inhibitorUm / kiUm;
+    const apparentKmUm = kmUm * alpha;
+    ensureFinite(alpha, apparentKmUm);
+    return { alpha, apparentKmUm };
+  },
+};
+
+export const ENZYME_SPECIFIC_ACTIVITY_SPEC: FormulaSpec = {
+  id: "enzyme-specific-activity",
+  fields: [
+    { key: "activityU", defaultValue: "500" },
+    { key: "proteinMg", defaultValue: "2" },
+  ],
+  outputs: [{ key: "specificActivityUmg", unit: "U/mg" }],
+  compute: (raw) => {
+    const activityU = inputNumber(raw, "activityU");
+    const proteinMg = inputNumber(raw, "proteinMg");
+    requireNonNegative(activityU);
+    requirePositive(proteinMg);
+    // 比活力 = 酶活力（U）/ 蛋白质量（mg）
+    const specificActivityUmg = activityU / proteinMg;
+    ensureFinite(specificActivityUmg);
+    return { specificActivityUmg };
+  },
+};
+
+export const BUFFER_RATIO_SPEC: FormulaSpec = {
+  id: "buffer-ratio",
+  fields: [
+    { key: "ph", defaultValue: "7.4" },
+    { key: "pka", defaultValue: "6.8" },
+  ],
+  outputs: [
+    { key: "baseToAcidRatio" },
+    { key: "baseFraction" },
+    { key: "acidFraction" },
+  ],
+  compute: (raw) => {
+    const ph = inputNumber(raw, "ph");
+    const pka = inputNumber(raw, "pka");
+    if (ph < 0 || ph > 14 || pka < 0 || pka > 14) throw new Error("input");
+    // Henderson–Hasselbalch：pH = pKa + lg([A⁻]/[HA])  ⇒  比值 = 10^(pH − pKa)
+    const baseToAcidRatio = Math.pow(10, ph - pka);
+    const baseFraction = baseToAcidRatio / (1 + baseToAcidRatio);
+    const acidFraction = 1 / (1 + baseToAcidRatio);
+    ensureFinite(baseToAcidRatio, baseFraction, acidFraction);
+    return { baseToAcidRatio, baseFraction, acidFraction };
+  },
+};
+
+export const MOLARITY_MASS_SPEC: FormulaSpec = {
+  id: "molarity-mass",
+  fields: [
+    { key: "concentrationM", defaultValue: "0.5" },
+    { key: "volumeMl", defaultValue: "500" },
+    { key: "molarMassGmol", defaultValue: "58.44" },
+  ],
+  outputs: [
+    { key: "massG", unit: "g" },
+    { key: "massMg", unit: "mg" },
+  ],
+  compute: (raw) => {
+    const concentrationM = inputNumber(raw, "concentrationM");
+    const volumeMl = inputNumber(raw, "volumeMl");
+    const molarMassGmol = inputNumber(raw, "molarMassGmol");
+    requirePositive(concentrationM, volumeMl, molarMassGmol);
+    // 配制所需质量：m = c·V·M，体积由 mL 换算为 L
+    const massG = (concentrationM * volumeMl * molarMassGmol) / 1000;
+    const massMg = massG * 1000;
+    ensureFinite(massG, massMg);
+    return { massG, massMg };
+  },
+};

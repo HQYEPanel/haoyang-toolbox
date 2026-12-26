@@ -8194,5 +8194,541 @@
     "outputs": {
       "fold": "纯化倍数"
     }
+  },
+  "qubit-purity-radius": {
+    "name": "布洛赫向量半径与纯度",
+    "description": "由布洛赫向量的三个分量计算向量长度与量子态纯度。",
+    "hint": "r = √(x² + y² + z²)，纯度 Tr(ρ²) = (1 + r²)/2；各分量须在 −1 到 1 之间且总长度不超过 1（超出不是物理量子态）。",
+    "fields": {
+      "bx": "布洛赫分量 x",
+      "by": "布洛赫分量 y",
+      "bz": "布洛赫分量 z"
+    },
+    "outputs": {
+      "blochRadius": "向量长度 r",
+      "purity": "纯度 Tr(ρ²)"
+    }
+  },
+  "qubit-entropy-radius": {
+    "name": "布洛赫半径求冯诺依曼熵",
+    "description": "由布洛赫向量长度计算单比特混合态的冯诺依曼熵、激发态布居与纯度。",
+    "hint": "本征值 λ± = (1 ± r)/2，熵 S = −Σ λ·log₂λ（单位 bit）；r 取 0 时为 1 bit 最大混合态，r 取 1 时为纯态 0 bit。",
+    "fields": {
+      "blochRadius": "布洛赫向量长度 r"
+    },
+    "outputs": {
+      "entropyBits": "冯诺依曼熵 S（bit）",
+      "excitedPopulation": "激发态布居 λ+",
+      "purity": "纯度 Tr(ρ²)"
+    }
+  },
+  "spin-thermal-polarization": {
+    "name": "自旋热平衡极化度",
+    "description": "由能级间隔与温度计算二能级体系的热平衡极化度与布居比。",
+    "hint": "P = tanh(ΔE/(2·k_B·T))，布居比 n₂/n₁ = exp(−ΔE/(k_B·T))，k_B = 8.617333262×10⁻⁵ eV/K；ΔE 取 0 时极化度为 0、布居比为 1。",
+    "fields": {
+      "levelGapEv": "能级间隔 ΔE（eV）",
+      "tempK": "温度 T（K）"
+    },
+    "outputs": {
+      "polarization": "极化度 P",
+      "populationRatio": "高/低能级布居比 n₂/n₁"
+    }
+  },
+  "detuned-rabi": {
+    "name": "失谐拉比振荡最大概率",
+    "description": "由共振拉比频率与失谐量计算有效拉比频率与最大跃迁概率。",
+    "hint": "有效拉比频率 Ω_eff = √(Ω² + Δ²)，可达最大跃迁概率 P_max = Ω²/Ω_eff²（即 Ω²/(Ω² + Δ²)）；失谐越大可达概率越低。",
+    "fields": {
+      "rabiMhz": "共振拉比频率 Ω/2π（MHz）",
+      "detuningMhz": "失谐 Δ/2π（MHz）"
+    },
+    "outputs": {
+      "maxProbability": "最大跃迁概率 P_max",
+      "effectiveRabiMhz": "有效拉比频率 Ω_eff/2π（MHz）"
+    }
+  },
+  "qubit-t1": {
+    "name": "量子比特 T1 能量弛豫",
+    "description": "由能量弛豫时间 T1 与演化时间计算激发态剩余布居与衰减率。",
+    "hint": "激发态布居 P₁(t) = exp(−t/T₁)，衰减率 Γ₁ = 1/T₁；t 为 0 时布居为 1。",
+    "fields": {
+      "t1Us": "能量弛豫时间 T₁（µs）",
+      "timeUs": "演化时间 t（µs）"
+    },
+    "outputs": {
+      "excitedPopulation": "激发态布居 P₁(t)",
+      "decayRatePerUs": "衰减率 Γ₁（µs⁻¹）"
+    }
+  },
+  "qubit-t2": {
+    "name": "量子比特 T2 退相干",
+    "description": "由退相干时间 T2 与演化时间计算剩余相干幅度与退相干率。",
+    "hint": "横向相干幅度 C(t) = exp(−t/T₂)，退相干率 Γ₂ = 1/T₂；t 为 0 时相干幅度为 1。",
+    "fields": {
+      "t2Us": "退相干时间 T₂（µs）",
+      "timeUs": "演化时间 t（µs）"
+    },
+    "outputs": {
+      "coherence": "相干幅度 C(t)",
+      "dephasingRatePerUs": "退相干率 Γ₂（µs⁻¹）"
+    }
+  },
+  "photon-frequency": {
+    "name": "由波长求光子频率",
+    "description": "由真空波长计算光波频率与角频率。",
+    "hint": "f = c/λ，ω = 2πf，c = 299792458 m/s，波长以 nm 输入；532 nm 对应约 563.52 THz。",
+    "fields": {
+      "wavelengthNm": "真空波长 λ（nm）"
+    },
+    "outputs": {
+      "frequencyThz": "频率 f（THz）",
+      "angularRadS": "角频率 ω（rad/s）"
+    }
+  },
+  "photon-wavelength": {
+    "name": "由频率求光子波长",
+    "description": "由光波频率计算真空波长与波数。",
+    "hint": "λ = c/f，波数 = 1/λ（cm⁻¹），c = 299792458 m/s，频率以 THz 输入；500 THz 对应约 599.58 nm。",
+    "fields": {
+      "frequencyThz": "频率 f（THz）"
+    },
+    "outputs": {
+      "wavelengthNm": "真空波长 λ（nm）",
+      "wavenumberPerCm": "波数（cm⁻¹）"
+    }
+  },
+  "electron-wavelength": {
+    "name": "加速电压下电子德布罗意波长",
+    "description": "由加速电压按非相对论近似计算电子德布罗意波长。",
+    "hint": "λ = h/√(2·m_e·e·V)，h 为普朗克常数、m_e 为电子质量、e 为元电荷；电压以 kV 输入，10 kV 约 12.26 pm（未含相对论修正）。",
+    "fields": {
+      "accelerationVoltageKv": "加速电压 V（kV）"
+    },
+    "outputs": {
+      "wavelengthPm": "电子波长 λ（pm）",
+      "wavelengthNm": "电子波长 λ（nm）"
+    }
+  },
+  "absorbance-transmission": {
+    "name": "吸光度与透光率换算",
+    "description": "由吸光度计算透光率与透光百分率。",
+    "hint": "A = −lg T，因此 T = 10^(−A)，透光百分率 = T×100%；吸光度不能为负，A = 1 对应 T = 0.1（10%）。",
+    "fields": {
+      "absorbance": "吸光度 A"
+    },
+    "outputs": {
+      "transmittance": "透光率 T",
+      "transmittancePercent": "透光百分率（%）"
+    }
+  },
+  "absorbance-concentration": {
+    "name": "由吸光度反算浓度",
+    "description": "由摩尔吸光系数、光程与吸光度按比尔-朗伯定律反算溶液浓度。",
+    "hint": "c = A/(ε·l)，ε 单位为 L/(mol·cm)、l 单位为 cm、c 得到 mol/L；结果同时给出 µM。",
+    "fields": {
+      "molarAbsorptivity": "摩尔吸光系数 ε（L/(mol·cm)）",
+      "pathCm": "光程 l（cm）",
+      "absorbance": "吸光度 A"
+    },
+    "outputs": {
+      "concentrationM": "浓度 c（M）",
+      "concentrationUm": "浓度 c（µM）"
+    }
+  },
+  "enzyme-turnover": {
+    "name": "酶转换数 kcat",
+    "description": "由最大反应速率与总酶浓度计算酶转换数。",
+    "hint": "k_cat = V_max/[E]_t，V_max 以 µmol/min 输入、[E]_t 以 µmol 输入时需乘 60 换算为每秒；结果单位为 s⁻¹。",
+    "fields": {
+      "vmaxUmolMin": "最大反应速率 V_max（µmol/min）",
+      "enzymeUmol": "总酶量 [E]_t（µmol）"
+    },
+    "outputs": {
+      "kcatPerS": "转换数 k_cat（s⁻¹）"
+    }
+  },
+  "catalytic-efficiency": {
+    "name": "酶催化效率 kcat/Km",
+    "description": "由转换数与米氏常数计算酶的催化效率。",
+    "hint": "k_cat/K_m 以 mM⁻¹·s⁻¹ 与 M⁻¹·s⁻¹ 同时给出（1 mM⁻¹·s⁻¹ = 1000 M⁻¹·s⁻¹）；k_cat 与 K_m 须为正。",
+    "fields": {
+      "kcatS": "转换数 k_cat（s⁻¹）",
+      "kmMm": "米氏常数 K_m（mM）"
+    },
+    "outputs": {
+      "efficiencyPerMms": "催化效率（mM⁻¹·s⁻¹）",
+      "efficiencyPerMs": "催化效率（M⁻¹·s⁻¹）"
+    }
+  },
+  "competitive-inhibition": {
+    "name": "竞争性抑制相对活性与抑制率",
+    "description": "由米氏常数、底物浓度、抑制剂浓度与抑制常数计算 α、相对活性与抑制百分率。",
+    "hint": "α = 1 + [I]/K_i，相对活性 v_i/v₀ = (K_m + [S])/(K_m·α + [S])，抑制率 = 1 − v_i/v₀；底物与抑制剂浓度不能为负，K_m 与 K_i 须为正。",
+    "fields": {
+      "kmUm": "米氏常数 K_m（µM）",
+      "substrateUm": "底物浓度 [S]（µM）",
+      "inhibitorUm": "抑制剂浓度 [I]（µM）",
+      "kiUm": "抑制常数 K_i（µM）"
+    },
+    "outputs": {
+      "alpha": "α = 1 + [I]/K_i",
+      "relativeVelocity": "相对活性 v_i/v₀",
+      "inhibitionPercent": "抑制率（%）"
+    }
+  },
+  "competitive-apparent-km": {
+    "name": "竞争性抑制表观 K_m",
+    "description": "由米氏常数、抑制剂浓度与抑制常数计算 α 与表观米氏常数。",
+    "hint": "K_m'app = K_m·(1 + [I]/K_i)；抑制剂浓度越大表观 K_m 越大，而 V_max 不变。",
+    "fields": {
+      "kmUm": "米氏常数 K_m（µM）",
+      "inhibitorUm": "抑制剂浓度 [I]（µM）",
+      "kiUm": "抑制常数 K_i（µM）"
+    },
+    "outputs": {
+      "alpha": "α = 1 + [I]/K_i",
+      "apparentKmUm": "表观 K_m（µM）"
+    }
+  },
+  "enzyme-specific-activity": {
+    "name": "酶比活力",
+    "description": "由酶活力单位数与蛋白质量计算比活力。",
+    "hint": "比活力 = 酶活力（U）/ 蛋白质量（mg）；蛋白质量须为正，活力不能为负。",
+    "fields": {
+      "activityU": "酶活力（U）",
+      "proteinMg": "蛋白质量（mg）"
+    },
+    "outputs": {
+      "specificActivityUmg": "比活力（U/mg）"
+    }
+  },
+  "buffer-ratio": {
+    "name": "缓冲液碱酸比",
+    "description": "由 pH 与 pKa 计算共轭碱与弱酸的浓度比以及碱、酸所占分数。",
+    "hint": "比值 = 10^(pH − pKa)（Henderson–Hasselbalch）；碱分数 = 比值/(1 + 比值)，酸分数 = 1/(1 + 比值)；pH 与 pKa 须在 0 到 14 之间。",
+    "fields": {
+      "ph": "pH",
+      "pka": "弱酸 pKa"
+    },
+    "outputs": {
+      "baseToAcidRatio": "碱/酸浓度比",
+      "baseFraction": "碱（共轭碱）分数",
+      "acidFraction": "酸（弱酸）分数"
+    }
+  },
+  "molarity-mass": {
+    "name": "摩尔浓度法配制质量",
+    "description": "由目标摩尔浓度、体积与摩尔质量计算需要称取的质量。",
+    "hint": "m = c·V·M，体积以 mL 输入并换算为 L；结果同时给出 g 与 mg。",
+    "fields": {
+      "concentrationM": "目标浓度 c（mol/L）",
+      "volumeMl": "体积 V（mL）",
+      "molarMassGmol": "摩尔质量 M（g/mol）"
+    },
+    "outputs": {
+      "massG": "所需质量 m（g）",
+      "massMg": "所需质量 m（mg）"
+    }
+  },
+  "counterflow-effectiveness": {
+    "name": "逆流换热器有效度",
+    "description": "由传热单元数与热容量比计算逆流换热器有效度。",
+    "hint": "ε = [1 − exp(−NTU(1 − Cr))]/[1 − Cr·exp(−NTU(1 − Cr))]，Cr 取 1 时用极限式 ε = NTU/(1 + NTU)；Cr 须在 0 到 1 之间，NTU 须为正。",
+    "fields": {
+      "ntu": "传热单元数 NTU",
+      "capacityRatio": "热容量比 Cr"
+    },
+    "outputs": {
+      "effectiveness": "有效度 ε",
+      "effectivenessPercent": "有效度（%）"
+    }
+  },
+  "laminar-pipe-loss": {
+    "name": "圆管层流压降（泊肃叶）",
+    "description": "由动力黏度、管长、体积流量与管径计算圆管层流的摩擦压降。",
+    "hint": "ΔP = 128·μ·L·Q/(π·d⁴)，适用于充分发展的不可压缩层流（雷诺数较低时）；管径以 mm 输入，黏度单位为 Pa·s，流量单位为 m³/s。",
+    "fields": {
+      "viscosityPaS": "动力黏度 μ（Pa·s）",
+      "lengthM": "管长 L（m）",
+      "flowM3S": "体积流量 Q（m³/s）",
+      "diameterMm": "管径 d（mm）"
+    },
+    "outputs": {
+      "pressureDropPa": "压降 ΔP（Pa）",
+      "pressureDropKpa": "压降 ΔP（kPa）"
+    }
+  },
+  "mass-fraction-mixing": {
+    "name": "两股物流混合质量分数",
+    "description": "由两股物流的质量流量与质量分数计算混合后的总流量与质量分数。",
+    "hint": "w = (ṁ₁·w₁ + ṁ₂·w₂)/(ṁ₁ + ṁ₂)；流量不能为负，两股流量之和须为正，质量分数须在 0 到 1 之间。",
+    "fields": {
+      "massFlow1KgH": "物流 1 质量流量 ṁ₁（kg/h）",
+      "fraction1": "物流 1 质量分数 w₁",
+      "massFlow2KgH": "物流 2 质量流量 ṁ₂（kg/h）",
+      "fraction2": "物流 2 质量分数 w₂"
+    },
+    "outputs": {
+      "totalMassFlowKgH": "混合后总流量（kg/h）",
+      "mixedFraction": "混合后质量分数 w",
+      "mixedFractionPercent": "混合后质量分数（%）"
+    }
+  },
+  "raoult-dew-pressure": {
+    "name": "理想二元溶液露点压力",
+    "description": "由气相组成与两组分饱和蒸气压计算露点压力与平衡液相组成。",
+    "hint": "P = 1/(y₁/P₁ˢᵃᵗ + y₂/P₂ˢᵃᵗ)，x₁ = y₁·P/P₁ˢᵃᵗ；y₁ 须在 0 到 1 之间，两个饱和蒸气压须为正。",
+    "fields": {
+      "vaporFrac1": "气相中组分 1 摩尔分数 y₁",
+      "psat1Kpa": "组分 1 饱和蒸气压 P₁ˢᵃᵗ（kPa）",
+      "psat2Kpa": "组分 2 饱和蒸气压 P₂ˢᵃᵗ（kPa）"
+    },
+    "outputs": {
+      "dewPressureKpa": "露点压力 P（kPa）",
+      "liquidFrac1": "液相组分 1 摩尔分数 x₁"
+    }
+  },
+  "antoine-water": {
+    "name": "水的安托万饱和蒸气压",
+    "description": "由温度用安托万方程计算水的饱和蒸气压（mmHg 与 kPa）。",
+    "hint": "log₁₀(P/mmHg) = 8.07131 − 1730.63/(233.426 + T)，常数为水在 1 到 100 °C 的拟合值，高温外推误差增大；温度输入范围 −50 到 300 °C。",
+    "fields": {
+      "tempC": "温度 T（°C）"
+    },
+    "outputs": {
+      "pressureMmhg": "饱和蒸气压（mmHg）",
+      "pressureKpa": "饱和蒸气压（kPa）"
+    }
+  },
+  "relative-volatility-y": {
+    "name": "恒相对挥发度平衡气相组成",
+    "description": "由相对挥发度与液相组成计算平衡气相组成。",
+    "hint": "y = α·x/(1 + (α − 1)·x)；相对挥发度须为正，液相摩尔分数 x 须在 0 到 1 之间。",
+    "fields": {
+      "relativeVolatility": "相对挥发度 α",
+      "liquidFracX": "液相组分摩尔分数 x"
+    },
+    "outputs": {
+      "vaporFracY": "气相组分摩尔分数 y",
+      "vaporFracPercent": "气相组成（%）"
+    }
+  },
+  "growth-logistic": {
+    "name": "逻辑斯谛生长曲线",
+    "description": "由初始数量、环境容量、比增长速率与时间计算逻辑斯谛增长后的种群数量及容量占比。",
+    "hint": "N(t) = K/[1 + ((K − N₀)/N₀)·e^(−r·t)]；初始数量、容量与比增长速率须为正，容量须大于初始数量，时间为 0 时结果等于初始数量。",
+    "fields": {
+      "initialPopulation": "初始数量 N₀",
+      "carryingCapacity": "环境容量 K",
+      "growthRatePerH": "比增长速率 r（1/h）",
+      "timeH": "时间 t（h）"
+    },
+    "outputs": {
+      "population": "种群数量 N(t)",
+      "fractionOfCapacity": "占环境容量比例 K 占比"
+    }
+  },
+  "dilution-factor": {
+    "name": "逐级稀释总倍数",
+    "description": "由每级稀释倍数与级数计算总稀释倍数与常用对数。",
+    "hint": "总倍数 = 每级倍数^级数；每级稀释倍数须大于 1，级数须为 0 到 15 的整数（级数 0 时总倍数为 1）。",
+    "fields": {
+      "dilutionPerStep": "每级稀释倍数",
+      "steps": "稀释级数"
+    },
+    "outputs": {
+      "totalDilutionFactor": "总稀释倍数",
+      "log10Dilution": "总倍数的常用对数 lg"
+    }
+  },
+  "od-biomass": {
+    "name": "OD600 换算生物量",
+    "description": "由 600 nm 吸光度与换算系数计算细胞干重浓度。",
+    "hint": "DCW = OD600 × 系数；系数取决于菌种与仪器（大肠杆菌常取约 0.35 g/(L·OD)），OD600 不能为负，系数须为正。",
+    "fields": {
+      "od600": "OD600",
+      "factorGPerLPerOd": "换算系数（g/(L·OD)）"
+    },
+    "outputs": {
+      "biomassGPerL": "细胞干重浓度（g/L）",
+      "biomassMgPerL": "细胞干重浓度（mg/L）"
+    }
+  },
+  "survival-fraction": {
+    "name": "热灭活存活分数",
+    "description": "由 D 值与处理时间计算存活分数、存活百分率与对数下降值。",
+    "hint": "S = 10^(−t/D)，对数下降 = t/D；D 值须为正，时间不能为负，时间等于 D 时存活分数为 0.1（1 个对数下降）。",
+    "fields": {
+      "dValueMin": "D 值（min）",
+      "timeMin": "处理时间 t（min）"
+    },
+    "outputs": {
+      "survivalFraction": "存活分数 S",
+      "survivalPercent": "存活百分率（%）",
+      "logReduction": "对数下降值"
+    }
+  },
+  "decimal-reduction-time": {
+    "name": "D 值（十进制减少时间）",
+    "description": "由处理时间与处理前后的菌数计算 D 值与对数下降值。",
+    "hint": "D = t/(lg N₀ − lg N)；初始菌数须大于终菌数且均为正、处理时间须为正；结果表示菌数下降 10 倍所需时间。",
+    "fields": {
+      "timeMin": "处理时间 t（min）",
+      "initialCount": "初始菌数 N₀",
+      "finalCount": "终菌数 N"
+    },
+    "outputs": {
+      "dValueMin": "D 值（min）",
+      "logReduction": "对数下降值 lg(N₀/N)"
+    }
+  },
+  "thermal-z-correction": {
+    "name": "D 值温度修正（z 值）",
+    "description": "由参考温度下的 D 值、参考温度、目标温度与 z 值计算目标温度下的 D 值。",
+    "hint": "D_T = D_ref·10^((T_ref − T)/z)，修正系数同样输出；D_ref 与 z 须为正，温度以 °C 输入但差值即可；指数过大时会报数值过大。",
+    "fields": {
+      "dRefMin": "参考温度下的 D_ref（min）",
+      "tRefC": "参考温度 T_ref（°C）",
+      "tempC": "目标温度 T（°C）",
+      "zC": "z 值（°C）"
+    },
+    "outputs": {
+      "dValueMin": "目标温度 D 值（min）",
+      "factor": "修正系数 10^((T_ref − T)/z)"
+    }
+  },
+  "monod-substrate": {
+    "name": "Monod 方程反解底物浓度",
+    "description": "由目标比增长速率、最大比增长速率与半饱和常数计算所需底物浓度。",
+    "hint": "S = K_s·μ/(μ_max − μ)；μ 不能为负且须小于 μ_max（等于 μ_max 时无有限底物浓度），K_s 与 μ_max 须为正。",
+    "fields": {
+      "growthRatePerH": "比增长速率 μ（1/h）",
+      "muMaxPerH": "最大比增长速率 μ_max（1/h）",
+      "ksMgL": "半饱和常数 K_s（mg/L）"
+    },
+    "outputs": {
+      "substrateMgL": "底物浓度 S（mg/L）"
+    }
+  },
+  "oxygen-uptake": {
+    "name": "体积耗氧速率 OUR",
+    "description": "由比耗氧速率与生物量浓度计算体积耗氧速率。",
+    "hint": "OUR = qO₂·X；qO₂ 以 mmol/(g·h)、X 以 g/L 输入时得 mmol/(L·h)，再按 O₂ 摩尔质量 32 g/mol 给出 mg/(L·h)。",
+    "fields": {
+      "specificOxygenUptake": "比耗氧速率 qO₂（mmol/(g·h)）",
+      "biomassGPerL": "生物量浓度 X（g/L）"
+    },
+    "outputs": {
+      "ourMmolLh": "体积耗氧速率 OUR（mmol/(L·h)）",
+      "ourMgLh": "体积耗氧速率 OUR（mg/(L·h)）"
+    }
+  },
+  "cell-productivity": {
+    "name": "细胞体积生产率",
+    "description": "由培养起止生物量浓度与时间计算体积生产率。",
+    "hint": "P = (X_f − X₀)/t；时间须为正，终浓度不能小于初浓度（不能为负增长），初浓度不能为负。",
+    "fields": {
+      "initialBiomassGPerL": "初始生物量 X₀（g/L）",
+      "finalBiomassGPerL": "终止生物量 X_f（g/L）",
+      "timeH": "培养时间 t（h）"
+    },
+    "outputs": {
+      "productivityGPerLh": "体积生产率（g/(L·h)）"
+    }
+  },
+  "biomass-yield": {
+    "name": "生物量产率系数",
+    "description": "由生成的生物量与消耗的底物量计算生物量产率系数 Yx/s。",
+    "hint": "Y = ΔX/ΔS，结果同时给出百分数；底物消耗量须为正，生物量不能为负。",
+    "fields": {
+      "biomassGPerL": "生成生物量 ΔX（g/L）",
+      "substrateGPerL": "消耗底物 ΔS（g/L）"
+    },
+    "outputs": {
+      "yieldGG": "产率系数 Y（g/g）",
+      "yieldPercent": "产率（%）"
+    }
+  },
+  "xray-photon-energy": {
+    "name": "X 射线光子能量",
+    "description": "由 X 射线波长计算光子能量（keV）与频率（PHz）。",
+    "hint": "E = hc/λ，hc = 1239.841984 eV·nm = 1.239841984 keV·nm；波长以 pm 输入，Cu Kα 的 154.06 pm 约对应 8.05 keV。",
+    "fields": {
+      "wavelengthPm": "波长 λ（pm）"
+    },
+    "outputs": {
+      "energyKev": "光子能量 E（keV）",
+      "frequencyPHz": "频率 f（PHz）"
+    }
+  },
+  "stress-intensity": {
+    "name": "I 型应力强度因子",
+    "description": "由几何因子、远场应力与裂纹尺寸计算 I 型应力强度因子。",
+    "hint": "K_I = Y·σ·√(π·a)，a 为裂纹尺寸（m，按所选几何因子约定，如中心裂纹取半长、边裂纹取全长）；Y 与 a 须为正，σ 不能为负。",
+    "fields": {
+      "geometryFactor": "几何因子 Y",
+      "stressMpa": "远场拉应力 σ（MPa）",
+      "crackSizeMm": "裂纹尺寸 a（mm）"
+    },
+    "outputs": {
+      "stressIntensityMpaSqrtM": "应力强度因子 K_I（MPa·√m）"
+    }
+  },
+  "linear-microstrain": {
+    "name": "线应变与微应变",
+    "description": "由长度变化量与原长计算线应变与微应变。",
+    "hint": "ε = ΔL/L，微应变 = ε×10⁶；原长须为正，长度变化可为负（压缩）。",
+    "fields": {
+      "changeMm": "长度变化 ΔL（mm）",
+      "originalMm": "原长 L（mm）"
+    },
+    "outputs": {
+      "strain": "线应变 ε",
+      "microstrain": "微应变（µε）"
+    }
+  },
+  "thermal-resistance-slab": {
+    "name": "平板导热热阻",
+    "description": "由厚度、热导率与面积计算平板一维导热热阻与热导。",
+    "hint": "R = L/(k·A)，热导 G = 1/R；厚度由 mm 换算为 m，热导率单位为 W/(m·K)，面积单位为 m²。",
+    "fields": {
+      "thicknessMm": "厚度 L（mm）",
+      "conductivityWmK": "热导率 k（W/(m·K)）",
+      "areaM2": "面积 A（m²）"
+    },
+    "outputs": {
+      "thermalResistanceKW": "热阻 R（K/W）",
+      "conductanceWK": "热导 G（W/K）"
+    }
+  },
+  "modular-power": {
+    "name": "模幂运算 a^b mod m",
+    "description": "用平方-乘快速幂计算大整数模幂 a^b mod m。",
+    "hint": "输入须为安全整数（绝对值不超过 2⁵³ − 1），指数 b 不能为负，模数 m 须为正；内部用 BigInt 计算并输出结果与模数二进制位数。",
+    "fields": {
+      "base": "底数 a",
+      "exponent": "指数 b",
+      "modulus": "模数 m"
+    },
+    "outputs": {
+      "result": "结果 a^b mod m",
+      "modulusBits": "模数二进制位数"
+    }
+  },
+  "extended-euclid": {
+    "name": "扩展欧几里得与模逆",
+    "description": "由两个正整数计算最大公约数、贝祖系数及 a 模 b 的乘法逆元。",
+    "hint": "求整数 x、y 使 a·x + b·y = gcd(a,b)；当 gcd 为 1 时 inverseMod 为 x 模 b 的最小非负代表，否则输出 0 表示不存在模逆。",
+    "fields": {
+      "a": "整数 a",
+      "b": "整数 b"
+    },
+    "outputs": {
+      "gcd": "最大公约数 gcd(a,b)",
+      "inverseMod": "a 模 b 的逆元（不存在为 0）",
+      "bezoutX": "贝祖系数 x",
+      "bezoutY": "贝祖系数 y"
+    }
   }
 }

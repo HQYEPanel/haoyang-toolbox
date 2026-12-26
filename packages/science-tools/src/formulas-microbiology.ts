@@ -175,3 +175,247 @@ export const OXYGEN_TRANSFER_SPEC: FormulaSpec = {
     return { otr, drivingForce };
   },
 };
+
+export const GROWTH_LOGISTIC_SPEC: FormulaSpec = {
+  id: "growth-logistic",
+  fields: [
+    { key: "initialPopulation", defaultValue: "100000" },
+    { key: "carryingCapacity", defaultValue: "1000000000" },
+    { key: "growthRatePerH", defaultValue: "0.8" },
+    { key: "timeH", defaultValue: "24" },
+  ],
+  outputs: [
+    { key: "population" },
+    { key: "fractionOfCapacity" },
+  ],
+  compute: (raw) => {
+    const initialPopulation = inputNumber(raw, "initialPopulation");
+    const carryingCapacity = inputNumber(raw, "carryingCapacity");
+    const growthRatePerH = inputNumber(raw, "growthRatePerH");
+    const timeH = inputNumber(raw, "timeH");
+    requirePositive(initialPopulation, carryingCapacity, growthRatePerH);
+    requireNonNegative(timeH);
+    if (carryingCapacity <= initialPopulation) throw new Error("input");
+    // 逻辑斯谛增长：N(t) = K/[1 + ((K − N₀)/N₀)·e^(−rt)]
+    const exponent = -growthRatePerH * timeH;
+    const denominator = 1 + ((carryingCapacity - initialPopulation) / initialPopulation) * Math.exp(exponent);
+    const population = carryingCapacity / denominator;
+    const fractionOfCapacity = population / carryingCapacity;
+    ensureFinite(population, fractionOfCapacity);
+    return { population, fractionOfCapacity };
+  },
+};
+
+export const DILUTION_FACTOR_SPEC: FormulaSpec = {
+  id: "dilution-factor",
+  fields: [
+    { key: "dilutionPerStep", defaultValue: "10" },
+    { key: "steps", defaultValue: "6" },
+  ],
+  outputs: [
+    { key: "totalDilutionFactor" },
+    { key: "log10Dilution" },
+  ],
+  compute: (raw) => {
+    const dilutionPerStep = inputNumber(raw, "dilutionPerStep");
+    const steps = inputNumber(raw, "steps");
+    if (dilutionPerStep <= 1) throw new Error("input");
+    if (!Number.isInteger(steps) || steps < 0 || steps > 15) throw new Error("input");
+    // 逐级稀释总倍数 = 每级稀释倍数^级数
+    const totalDilutionFactor = Math.pow(dilutionPerStep, steps);
+    const log10Dilution = steps * Math.log10(dilutionPerStep);
+    ensureFinite(totalDilutionFactor, log10Dilution);
+    return { totalDilutionFactor, log10Dilution };
+  },
+};
+
+export const OD_BIOMASS_SPEC: FormulaSpec = {
+  id: "od-biomass",
+  fields: [
+    { key: "od600", defaultValue: "2.5" },
+    { key: "factorGPerLPerOd", defaultValue: "0.35" },
+  ],
+  outputs: [
+    { key: "biomassGPerL", unit: "g/L" },
+    { key: "biomassMgPerL", unit: "mg/L" },
+  ],
+  compute: (raw) => {
+    const od600 = inputNumber(raw, "od600");
+    const factorGPerLPerOd = inputNumber(raw, "factorGPerLPerOd");
+    requireNonNegative(od600);
+    requirePositive(factorGPerLPerOd);
+    // OD600 换算细胞干重：DCW = OD600 × 换算系数（如大肠杆菌约 0.35 g/(L·OD)）
+    const biomassGPerL = od600 * factorGPerLPerOd;
+    const biomassMgPerL = biomassGPerL * 1000;
+    ensureFinite(biomassGPerL, biomassMgPerL);
+    return { biomassGPerL, biomassMgPerL };
+  },
+};
+
+export const SURVIVAL_FRACTION_SPEC: FormulaSpec = {
+  id: "survival-fraction",
+  fields: [
+    { key: "dValueMin", defaultValue: "4" },
+    { key: "timeMin", defaultValue: "8" },
+  ],
+  outputs: [
+    { key: "survivalFraction" },
+    { key: "survivalPercent", unit: "%" },
+    { key: "logReduction" },
+  ],
+  compute: (raw) => {
+    const dValueMin = inputNumber(raw, "dValueMin");
+    const timeMin = inputNumber(raw, "timeMin");
+    requirePositive(dValueMin);
+    requireNonNegative(timeMin);
+    // 热灭活动力学：S = N/N₀ = 10^(−t/D)，对数减少 = t/D
+    const logReduction = timeMin / dValueMin;
+    const survivalFraction = Math.pow(10, -logReduction);
+    const survivalPercent = survivalFraction * 100;
+    ensureFinite(survivalFraction, survivalPercent, logReduction);
+    return { survivalFraction, survivalPercent, logReduction };
+  },
+};
+
+export const DECIMAL_REDUCTION_TIME_SPEC: FormulaSpec = {
+  id: "decimal-reduction-time",
+  fields: [
+    { key: "timeMin", defaultValue: "4" },
+    { key: "initialCount", defaultValue: "1000000" },
+    { key: "finalCount", defaultValue: "10000" },
+  ],
+  outputs: [
+    { key: "dValueMin", unit: "min" },
+    { key: "logReduction" },
+  ],
+  compute: (raw) => {
+    const timeMin = inputNumber(raw, "timeMin");
+    const initialCount = inputNumber(raw, "initialCount");
+    const finalCount = inputNumber(raw, "finalCount");
+    requirePositive(timeMin, initialCount, finalCount);
+    if (initialCount <= finalCount) throw new Error("input");
+    // D 值 = 处理时间 / 对数下降值：D = t/(lg N₀ − lg N)
+    const logReduction = Math.log10(initialCount) - Math.log10(finalCount);
+    const dValueMin = timeMin / logReduction;
+    ensureFinite(dValueMin, logReduction);
+    return { dValueMin, logReduction };
+  },
+};
+
+export const THERMAL_Z_CORRECTION_SPEC: FormulaSpec = {
+  id: "thermal-z-correction",
+  fields: [
+    { key: "dRefMin", defaultValue: "1" },
+    { key: "tRefC", defaultValue: "121" },
+    { key: "tempC", defaultValue: "115" },
+    { key: "zC", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "dValueMin", unit: "min" },
+    { key: "factor" },
+  ],
+  compute: (raw) => {
+    const dRefMin = inputNumber(raw, "dRefMin");
+    const tRefC = inputNumber(raw, "tRefC");
+    const tempC = inputNumber(raw, "tempC");
+    const zC = inputNumber(raw, "zC");
+    requirePositive(dRefMin, zC);
+    const exponent = (tRefC - tempC) / zC;
+    if (exponent > 300 || exponent < -300) throw new Error("toolarge");
+    // z 值修正：D_T = D_ref·10^((T_ref − T)/z)
+    const factor = Math.pow(10, exponent);
+    const dValueMin = dRefMin * factor;
+    ensureFinite(dValueMin, factor);
+    return { dValueMin, factor };
+  },
+};
+
+export const MONOD_SUBSTRATE_SPEC: FormulaSpec = {
+  id: "monod-substrate",
+  fields: [
+    { key: "growthRatePerH", defaultValue: "0.3" },
+    { key: "muMaxPerH", defaultValue: "0.5" },
+    { key: "ksMgL", defaultValue: "20" },
+  ],
+  outputs: [{ key: "substrateMgL", unit: "mg/L" }],
+  compute: (raw) => {
+    const growthRatePerH = inputNumber(raw, "growthRatePerH");
+    const muMaxPerH = inputNumber(raw, "muMaxPerH");
+    const ksMgL = inputNumber(raw, "ksMgL");
+    requirePositive(muMaxPerH, ksMgL);
+    requireNonNegative(growthRatePerH);
+    if (growthRatePerH >= muMaxPerH) throw new Error("input");
+    // Monod 反解底物浓度：S = K_s·μ/(μ_max − μ)
+    const substrateMgL = (ksMgL * growthRatePerH) / (muMaxPerH - growthRatePerH);
+    ensureFinite(substrateMgL);
+    return { substrateMgL };
+  },
+};
+
+export const OXYGEN_UPTAKE_SPEC: FormulaSpec = {
+  id: "oxygen-uptake",
+  fields: [
+    { key: "specificOxygenUptake", defaultValue: "10" },
+    { key: "biomassGPerL", defaultValue: "2" },
+  ],
+  outputs: [
+    { key: "ourMmolLh", unit: "mmol/(L·h)" },
+    { key: "ourMgLh", unit: "mg/(L·h)" },
+  ],
+  compute: (raw) => {
+    const specificOxygenUptake = inputNumber(raw, "specificOxygenUptake");
+    const biomassGPerL = inputNumber(raw, "biomassGPerL");
+    requireNonNegative(specificOxygenUptake);
+    requirePositive(biomassGPerL);
+    // 体积耗氧速率 OUR = qO₂·X；O₂ 摩尔质量按 32 g/mol 换算为 mg/(L·h)
+    const ourMmolLh = specificOxygenUptake * biomassGPerL;
+    const ourMgLh = ourMmolLh * 32;
+    ensureFinite(ourMmolLh, ourMgLh);
+    return { ourMmolLh, ourMgLh };
+  },
+};
+
+export const CELL_PRODUCTIVITY_SPEC: FormulaSpec = {
+  id: "cell-productivity",
+  fields: [
+    { key: "initialBiomassGPerL", defaultValue: "0.5" },
+    { key: "finalBiomassGPerL", defaultValue: "12.5" },
+    { key: "timeH", defaultValue: "24" },
+  ],
+  outputs: [{ key: "productivityGPerLh", unit: "g/(L·h)" }],
+  compute: (raw) => {
+    const initialBiomassGPerL = inputNumber(raw, "initialBiomassGPerL");
+    const finalBiomassGPerL = inputNumber(raw, "finalBiomassGPerL");
+    const timeH = inputNumber(raw, "timeH");
+    requireNonNegative(initialBiomassGPerL);
+    requirePositive(timeH);
+    if (finalBiomassGPerL < initialBiomassGPerL) throw new Error("input");
+    // 体积生产率 P = (X_f − X₀)/t
+    const productivityGPerLh = (finalBiomassGPerL - initialBiomassGPerL) / timeH;
+    ensureFinite(productivityGPerLh);
+    return { productivityGPerLh };
+  },
+};
+
+export const BIOMASS_YIELD_SPEC: FormulaSpec = {
+  id: "biomass-yield",
+  fields: [
+    { key: "biomassGPerL", defaultValue: "6" },
+    { key: "substrateGPerL", defaultValue: "12" },
+  ],
+  outputs: [
+    { key: "yieldGG", unit: "g/g" },
+    { key: "yieldPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const biomassGPerL = inputNumber(raw, "biomassGPerL");
+    const substrateGPerL = inputNumber(raw, "substrateGPerL");
+    requireNonNegative(biomassGPerL);
+    requirePositive(substrateGPerL);
+    // 生物量产率系数 Y = ΔX/ΔS
+    const yieldGG = biomassGPerL / substrateGPerL;
+    const yieldPercent = yieldGG * 100;
+    ensureFinite(yieldGG, yieldPercent);
+    return { yieldGG: yieldGG, yieldPercent };
+  },
+};
