@@ -563,3 +563,91 @@ export const CODON_FRAME_COUNT_SPEC: FormulaSpec = {
     return { codonMatches, totalCodons };
   },
 };
+
+export const OLIGO_WALLACE_TM_SPEC: FormulaSpec = {
+  id: "oligo-wallace-tm",
+  fields: [{ key: "sequence", defaultValue: "ATCGATCGATCG", kind: "text" }],
+  outputs: [
+    { key: "tmC", unit: "°C" },
+    { key: "gcPercent", unit: "%" },
+    { key: "length", format: "integer" },
+  ],
+  compute: (raw) => {
+    const seq = dnaText(raw, "sequence");
+    if (seq.length > 200) throw new Error("input");
+    let at = 0;
+    let gc = 0;
+    for (const ch of seq) {
+      if (ch === "A" || ch === "T") at += 1;
+      else gc += 1;
+    }
+    // Wallace 规则（适用于约 14 nt 以下的短引物）：T_m ≈ 2·(A+T) + 4·(G+C) °C
+    const tmC = 2 * at + 4 * gc;
+    const gcPercent = (gc / seq.length) * 100;
+    ensureFinite(tmC, gcPercent);
+    return { tmC, gcPercent, length: seq.length };
+  },
+};
+
+export const PROTEIN_AROMATICITY_SPEC: FormulaSpec = {
+  id: "protein-aromaticity",
+  fields: [{ key: "sequence", defaultValue: "MKAWYFVLL", kind: "text" }],
+  outputs: [
+    { key: "aromaticPercent", unit: "%" },
+    { key: "aromaticCount", format: "integer" },
+    { key: "length", format: "integer" },
+  ],
+  compute: (raw) => {
+    const seq = inputText(raw, "sequence").replace(/\s+/g, "").toUpperCase();
+    if (!STANDARD_AA_RE.test(seq)) throw new Error("input");
+    let aromaticCount = 0;
+    for (const ch of seq) {
+      // 芳香族残基：苯丙氨酸 F、色氨酸 W、酪氨酸 Y
+      if (ch === "F" || ch === "W" || ch === "Y") aromaticCount += 1;
+    }
+    const aromaticPercent = (aromaticCount / seq.length) * 100;
+    ensureFinite(aromaticPercent);
+    return { aromaticPercent, aromaticCount, length: seq.length };
+  },
+};
+
+export const AMINO_ACID_GROUPS_SPEC: FormulaSpec = {
+  id: "amino-acid-groups",
+  fields: [{ key: "sequence", defaultValue: "MKVLWADRH", kind: "text" }],
+  outputs: [
+    { key: "acidicCount", format: "integer" },
+    { key: "basicCount", format: "integer" },
+    { key: "aromaticCount", format: "integer" },
+    { key: "hydrophobicCount", format: "integer" },
+    { key: "length", format: "integer" },
+    { key: "hydrophobicPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const seq = inputText(raw, "sequence").replace(/\s+/g, "").toUpperCase();
+    if (!STANDARD_AA_RE.test(seq)) throw new Error("input");
+    const ACIDIC = "DE";
+    const BASIC = "KRH";
+    const AROMATIC = "FWY";
+    const HYDROPHOBIC = "AVILMFWP";
+    let acidicCount = 0;
+    let basicCount = 0;
+    let aromaticCount = 0;
+    let hydrophobicCount = 0;
+    for (const ch of seq) {
+      if (ACIDIC.includes(ch)) acidicCount += 1;
+      if (BASIC.includes(ch)) basicCount += 1;
+      if (AROMATIC.includes(ch)) aromaticCount += 1;
+      if (HYDROPHOBIC.includes(ch)) hydrophobicCount += 1;
+    }
+    const hydrophobicPercent = (hydrophobicCount / seq.length) * 100;
+    ensureFinite(hydrophobicPercent);
+    return {
+      acidicCount,
+      basicCount,
+      aromaticCount,
+      hydrophobicCount,
+      length: seq.length,
+      hydrophobicPercent,
+    };
+  },
+};

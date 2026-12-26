@@ -289,3 +289,147 @@ export const CENTRIFUGAL_FORCE_SPEC: FormulaSpec = {
     return { forceN, omegaRadS };
   },
 };
+
+export const SHEAR_STRESS_SPEC: FormulaSpec = {
+  id: "shear-stress",
+  fields: [
+    { key: "forceKn", defaultValue: "50" },
+    { key: "areaMm2", defaultValue: "400" },
+  ],
+  outputs: [{ key: "shearStressMpa", unit: "MPa" }],
+  compute: (raw) => {
+    const forceKn = inputNumber(raw, "forceKn");
+    const areaMm2 = inputNumber(raw, "areaMm2");
+    requirePositive(forceKn, areaMm2);
+    // 平均剪应力 τ = F/A（1 kN/mm² = 1000 MPa）
+    const shearStressMpa = (forceKn * 1000) / areaMm2;
+    ensureFinite(shearStressMpa);
+    return { shearStressMpa };
+  },
+};
+
+export const BENDING_STRESS_SPEC: FormulaSpec = {
+  id: "bending-stress",
+  fields: [
+    { key: "momentNm", defaultValue: "5000" },
+    { key: "widthMm", defaultValue: "50" },
+    { key: "heightMm", defaultValue: "100" },
+  ],
+  outputs: [
+    { key: "bendingStressMpa", unit: "MPa" },
+    { key: "sectionModulusMm3", unit: "mm³" },
+    { key: "inertiaMm4", unit: "mm⁴" },
+  ],
+  compute: (raw) => {
+    const momentNm = inputNumber(raw, "momentNm");
+    const widthMm = inputNumber(raw, "widthMm");
+    const heightMm = inputNumber(raw, "heightMm");
+    requirePositive(widthMm, heightMm);
+    // 矩形截面：I = b·h³/12，抗弯截面模量 W = b·h²/6，σ = M/W（M 单位 N·m 换算为 N·mm）
+    const inertiaMm4 = (widthMm * Math.pow(heightMm, 3)) / 12;
+    const sectionModulusMm3 = (widthMm * heightMm * heightMm) / 6;
+    const bendingStressMpa = (momentNm * 1000) / sectionModulusMm3;
+    ensureFinite(inertiaMm4, sectionModulusMm3, bendingStressMpa);
+    return { bendingStressMpa, sectionModulusMm3, inertiaMm4 };
+  },
+};
+
+export const TORSIONAL_STRESS_SPEC: FormulaSpec = {
+  id: "torsional-stress",
+  fields: [
+    { key: "torqueNm", defaultValue: "500" },
+    { key: "diameterMm", defaultValue: "40" },
+  ],
+  outputs: [
+    { key: "torsionalStressMpa", unit: "MPa" },
+    { key: "polarInertiaMm4", unit: "mm⁴" },
+  ],
+  compute: (raw) => {
+    const torqueNm = inputNumber(raw, "torqueNm");
+    const diameterMm = inputNumber(raw, "diameterMm");
+    requirePositive(diameterMm);
+    // 实心圆轴：J = π·d⁴/32，表面扭转剪应力 τ = T·(d/2)/J = 16T/(π·d³)
+    const polarInertiaMm4 = (Math.PI * Math.pow(diameterMm, 4)) / 32;
+    const torsionalStressMpa = (16 * torqueNm * 1000) / (Math.PI * Math.pow(diameterMm, 3));
+    ensureFinite(polarInertiaMm4, torsionalStressMpa);
+    return { torsionalStressMpa, polarInertiaMm4 };
+  },
+};
+
+export const CANTILEVER_TIP_SPEC: FormulaSpec = {
+  id: "cantilever-tip",
+  fields: [
+    { key: "forceN", defaultValue: "1000" },
+    { key: "lengthMm", defaultValue: "2000" },
+    { key: "youngModulusGpa", defaultValue: "200" },
+    { key: "inertiaMm4", defaultValue: "4166667" },
+  ],
+  outputs: [
+    { key: "deflectionMm", unit: "mm" },
+    { key: "stiffnessNPerMm", unit: "N/mm" },
+  ],
+  compute: (raw) => {
+    const forceN = inputNumber(raw, "forceN");
+    const lengthMm = inputNumber(raw, "lengthMm");
+    const youngModulusGpa = inputNumber(raw, "youngModulusGpa");
+    const inertiaMm4 = inputNumber(raw, "inertiaMm4");
+    requirePositive(forceN, lengthMm, youngModulusGpa, inertiaMm4);
+    // 悬臂梁端部集中力挠度 δ = F·L³/(3·E·I)，E 由 GPa 换算为 N/mm²
+    const eMpa = youngModulusGpa * 1000;
+    const deflectionMm = (forceN * Math.pow(lengthMm, 3)) / (3 * eMpa * inertiaMm4);
+    const stiffnessNPerMm = forceN / deflectionMm;
+    ensureFinite(deflectionMm, stiffnessNPerMm);
+    return { deflectionMm, stiffnessNPerMm };
+  },
+};
+
+export const SIMPLY_SUPPORTED_POINT_SPEC: FormulaSpec = {
+  id: "simply-supported-point",
+  fields: [
+    { key: "forceN", defaultValue: "1000" },
+    { key: "lengthMm", defaultValue: "4000" },
+    { key: "youngModulusGpa", defaultValue: "200" },
+    { key: "inertiaMm4", defaultValue: "4166667" },
+  ],
+  outputs: [
+    { key: "deflectionMm", unit: "mm" },
+    { key: "stiffnessNPerMm", unit: "N/mm" },
+  ],
+  compute: (raw) => {
+    const forceN = inputNumber(raw, "forceN");
+    const lengthMm = inputNumber(raw, "lengthMm");
+    const youngModulusGpa = inputNumber(raw, "youngModulusGpa");
+    const inertiaMm4 = inputNumber(raw, "inertiaMm4");
+    requirePositive(forceN, lengthMm, youngModulusGpa, inertiaMm4);
+    // 简支梁跨中集中力挠度 δ = F·L³/(48·E·I)
+    const eMpa = youngModulusGpa * 1000;
+    const deflectionMm = (forceN * Math.pow(lengthMm, 3)) / (48 * eMpa * inertiaMm4);
+    const stiffnessNPerMm = forceN / deflectionMm;
+    ensureFinite(deflectionMm, stiffnessNPerMm);
+    return { deflectionMm, stiffnessNPerMm };
+  },
+};
+
+export const THERMAL_CONSTRAINT_SPEC: FormulaSpec = {
+  id: "thermal-constraint",
+  fields: [
+    { key: "youngModulusGpa", defaultValue: "200" },
+    { key: "alphaPerK", defaultValue: "0.000012" },
+    { key: "deltaTK", defaultValue: "50" },
+  ],
+  outputs: [
+    { key: "stressMpa", unit: "MPa" },
+    { key: "thermalStrain" },
+  ],
+  compute: (raw) => {
+    const youngModulusGpa = inputNumber(raw, "youngModulusGpa");
+    const alphaPerK = inputNumber(raw, "alphaPerK");
+    const deltaTK = inputNumber(raw, "deltaTK");
+    requirePositive(youngModulusGpa, alphaPerK);
+    // 完全约束热应力 σ = E·α·ΔT（正为拉应力；ΔT 取负表示降温）
+    const thermalStrain = alphaPerK * deltaTK;
+    const stressMpa = youngModulusGpa * 1000 * thermalStrain;
+    ensureFinite(thermalStrain, stressMpa);
+    return { stressMpa, thermalStrain };
+  },
+};

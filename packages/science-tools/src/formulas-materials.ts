@@ -337,3 +337,139 @@ export const RESOLVED_SHEAR_STRESS_SPEC: FormulaSpec = {
     return { schmidFactor, resolvedShearMpa };
   },
 };
+
+/** 玻尔兹曼常数（eV/K） */
+const KB_EV = 8.617333262e-5;
+/** 摩尔气体常数（J/(mol·K)） */
+const R_GAS_DIFF = 8.314462618;
+/** 标准重力加速度（m/s²），布氏硬度 kgf/mm² 转 MPa 用 */
+const G0_MAT = 9.80665;
+
+export const GIBBS_THOMSON_SPEC: FormulaSpec = {
+  id: "gibbs-thomson",
+  fields: [
+    { key: "surfaceEnergyJm2", defaultValue: "0.5" },
+    { key: "meltingTempK", defaultValue: "1000" },
+    { key: "densityKgM3", defaultValue: "7000" },
+    { key: "latentHeatJg", defaultValue: "300" },
+    { key: "particleRadiusNm", defaultValue: "10" },
+  ],
+  outputs: [
+    { key: "depressionK", unit: "K" },
+    { key: "meltingPointK", unit: "K" },
+  ],
+  compute: (raw) => {
+    const surfaceEnergyJm2 = inputNumber(raw, "surfaceEnergyJm2");
+    const meltingTempK = inputNumber(raw, "meltingTempK");
+    const densityKgM3 = inputNumber(raw, "densityKgM3");
+    const latentHeatJg = inputNumber(raw, "latentHeatJg");
+    const particleRadiusNm = inputNumber(raw, "particleRadiusNm");
+    requirePositive(surfaceEnergyJm2, meltingTempK, densityKgM3, latentHeatJg, particleRadiusNm);
+    // 吉布斯-汤姆孙：ΔT = 2·γ·T_m/(ρ·L·r)，L 由 J/g 换算为 J/kg，半径由 nm 换算为 m
+    const latentJkg = latentHeatJg * 1000;
+    const radiusM = particleRadiusNm * 1e-9;
+    const depressionK = (2 * surfaceEnergyJm2 * meltingTempK) / (densityKgM3 * latentJkg * radiusM);
+    // 尺寸极小时熔点降幅不能超过体相熔点
+    const meltingPointK = meltingTempK - depressionK;
+    if (meltingPointK <= 0) throw new Error("input");
+    ensureFinite(depressionK, meltingPointK);
+    return { depressionK, meltingPointK };
+  },
+};
+
+export const VACANCY_FRACTION_SPEC: FormulaSpec = {
+  id: "vacancy-fraction",
+  fields: [
+    { key: "formationEnergyEv", defaultValue: "1" },
+    { key: "tempK", defaultValue: "1000" },
+  ],
+  outputs: [
+    { key: "vacancyFraction" },
+    { key: "vacancyPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const formationEnergyEv = inputNumber(raw, "formationEnergyEv");
+    const tempK = inputNumber(raw, "tempK");
+    requirePositive(formationEnergyEv, tempK);
+    // 平衡空位分数（前因子取 1）：n_v/N = exp(−Q_v/(k_B·T))
+    const vacancyFraction = Math.exp(-formationEnergyEv / (KB_EV * tempK));
+    const vacancyPercent = vacancyFraction * 100;
+    ensureFinite(vacancyFraction, vacancyPercent);
+    return { vacancyFraction, vacancyPercent };
+  },
+};
+
+export const DIFFUSION_ARRHENIUS_SPEC: FormulaSpec = {
+  id: "diffusion-arrhenius",
+  fields: [
+    { key: "d0M2S", defaultValue: "0.00001" },
+    { key: "activationEnergyKjMol", defaultValue: "120" },
+    { key: "tempK", defaultValue: "1000" },
+  ],
+  outputs: [
+    { key: "diffusivityM2S", unit: "m²/s" },
+    { key: "diffusivityUm2S", unit: "µm²/s" },
+  ],
+  compute: (raw) => {
+    const d0M2S = inputNumber(raw, "d0M2S");
+    const activationEnergyKjMol = inputNumber(raw, "activationEnergyKjMol");
+    const tempK = inputNumber(raw, "tempK");
+    requirePositive(d0M2S, tempK);
+    requireNonNegative(activationEnergyKjMol);
+    // 扩散系数阿伦尼乌斯关系：D = D₀·exp(−Q/(R·T))
+    const diffusivityM2S = d0M2S * Math.exp(-(activationEnergyKjMol * 1000) / (R_GAS_DIFF * tempK));
+    const diffusivityUm2S = diffusivityM2S * 1e12;
+    if (!Number.isFinite(diffusivityM2S) || diffusivityM2S <= 0) throw new Error("toolarge");
+    ensureFinite(diffusivityM2S, diffusivityUm2S);
+    return { diffusivityM2S, diffusivityUm2S };
+  },
+};
+
+export const BRINELL_HARDNESS_SPEC: FormulaSpec = {
+  id: "brinell-hardness",
+  fields: [
+    { key: "forceKgf", defaultValue: "3000" },
+    { key: "ballDiameterMm", defaultValue: "10" },
+    { key: "indentationMm", defaultValue: "4" },
+  ],
+  outputs: [
+    { key: "brinellHb", unit: "kgf/mm²" },
+    { key: "hardnessMpa", unit: "MPa" },
+  ],
+  compute: (raw) => {
+    const forceKgf = inputNumber(raw, "forceKgf");
+    const ballDiameterMm = inputNumber(raw, "ballDiameterMm");
+    const indentationMm = inputNumber(raw, "indentationMm");
+    requirePositive(forceKgf, ballDiameterMm, indentationMm);
+    if (indentationMm >= ballDiameterMm) throw new Error("input");
+    // 布氏硬度 HB = 2F/(π·D·(D − √(D² − d²)))
+    const dentArea = Math.PI * ballDiameterMm * (ballDiameterMm - Math.sqrt(ballDiameterMm * ballDiameterMm - indentationMm * indentationMm));
+    const brinellHb = (2 * forceKgf) / dentArea;
+    const hardnessMpa = brinellHb * G0_MAT;
+    ensureFinite(brinellHb, hardnessMpa);
+    return { brinellHb, hardnessMpa };
+  },
+};
+
+export const THEORETICAL_POROSITY_SPEC: FormulaSpec = {
+  id: "theoretical-porosity",
+  fields: [
+    { key: "bulkDensity", defaultValue: "7.2" },
+    { key: "theoreticalDensity", defaultValue: "8" },
+  ],
+  outputs: [
+    { key: "porosityPercent", unit: "%" },
+    { key: "relativeDensityPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const bulkDensity = inputNumber(raw, "bulkDensity");
+    const theoreticalDensity = inputNumber(raw, "theoreticalDensity");
+    requirePositive(bulkDensity, theoreticalDensity);
+    if (bulkDensity > theoreticalDensity) throw new Error("input");
+    // 相对密度 ρ_rel = ρ_b/ρ_th，孔隙率 P = (1 − ρ_b/ρ_th)×100%
+    const relativeDensityPercent = (bulkDensity / theoreticalDensity) * 100;
+    const porosityPercent = (1 - bulkDensity / theoreticalDensity) * 100;
+    ensureFinite(porosityPercent, relativeDensityPercent);
+    return { porosityPercent, relativeDensityPercent };
+  },
+};

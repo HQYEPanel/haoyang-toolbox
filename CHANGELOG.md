@@ -2,6 +2,25 @@
 
 （暂无）
 
+## [0.25.0] - 2026-12-26
+
+### 新增：批次 32 · 第五批 40 个数据驱动公式计算器
+
+- 沿用 `FormulaSpec` 框架，在 9 个公式模块中追加 40 个 spec（地质 7、航空航天 6、机械 6、材料 5、生物 3、药代 4、量子 4、化工 3、生化 2）；`formula-specs.ts` 注册表由 152 个扩展到 **192 个**公式工具（科学计算 172 → 212）。
+- 新增 40 个工具：
+  - 地球与地质：法向入射反射与透射系数 `seismic-reflection`、探地雷达深度换算 `gpr-depth`、摩尔-库仑抗剪强度 `mohr-coulomb-strength`、朗肯主动土压力系数 `rankine-active`、朗肯被动土压力系数 `rankine-passive`、地热传导热流 `geothermal-flux`、稳定同位素 δ 值 `isotope-delta`。
+  - 航空航天：轨道比机械能与速度 `orbital-energy`、轨道比角动量 `orbital-angular-momentum`、自由空间链路预算 `link-budget`、机翼升力 `aerodynamic-lift`、平飞失速速度 `stall-speed`、火箭推进剂质量流率 `rocket-mass-flow`。
+  - 机械工程：平均剪应力 `shear-stress`、矩形梁弯曲正应力 `bending-stress`、实心圆轴扭转剪应力 `torsional-stress`、悬臂梁自由端挠度 `cantilever-tip`、简支梁跨中挠度 `simply-supported-point`、完全约束热应力 `thermal-constraint`。
+  - 材料：吉布斯-汤姆孙熔点降低 `gibbs-thomson`、平衡空位分数 `vacancy-fraction`、扩散系数阿伦尼乌斯关系 `diffusion-arrhenius`、布氏硬度 `brinell-hardness`、密度法理论孔隙率 `theoretical-porosity`。
+  - 生物：短引物 Wallace 熔点 `oligo-wallace-tm`、蛋白芳香族残基比例 `protein-aromaticity`、氨基酸类别组成 `amino-acid-groups`。
+  - 药代：药代动力学异速缩放 `allometric-pk`、游离血药浓度 `pk-unbound-concentration`、稳态谷峰比与蓄积因子 `pk-trough-ratio`、肝良搅拌模型清除率 `pk-well-stirred`。
+  - 量子：单比特旋转跃迁概率 `qubit-rotation`、单比特纯态保真度 `quantum-fidelity`、Bell–CHSH 关联量 `bell-chsh`、量子谐振子零点能 `oscillator-zero-point`。
+  - 化工：一级反应 CSTR 转化率 `cstr-first-order`、一级反应 PFR 转化率 `pfr-first-order`、相变潜热负荷 `latent-heat`。
+  - 生化：Cheng–Prusoff 抑制常数 `cheng-prusoff`、蛋白纯化倍数 `purification-fold`。
+- 三语词条：zh-CN 5913 → 6231 条文案（工具 507 → 547）；`pnpm check:i18n` 通过。
+- 测试：新增 `science-formulas32.test.ts`（9 组 13 个用例），`science-formulas.test.ts` 的注册数量断言 152 → 192；全仓 630 → 643 用例 / 85 → 86 个测试文件。
+- 验证：`pnpm verify` 全绿；无头 Chrome 端到端校验通过；CI / Deploy Web / Desktop Build 工作流通过。
+
 ## [0.24.0] - 2026-12-25
 
 ### 新增：批次 31 · 第四批 40 个数据驱动公式计算器

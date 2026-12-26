@@ -391,3 +391,111 @@ export const PK_RELATIVE_BIOAVAILABILITY_SPEC: FormulaSpec = {
     return { relativePercent };
   },
 };
+
+/** 清除率与分布容积的异速缩放指数（CL ∝ 体重^0.75，V ∝ 体重^1.0） */
+const ALLOMETRIC_CL_EXP = 0.75;
+const ALLOMETRIC_V_EXP = 1.0;
+
+export const ALLOMETRIC_PK_SPEC: FormulaSpec = {
+  id: "allometric-pk",
+  fields: [
+    { key: "clearanceMlMin", defaultValue: "100" },
+    { key: "volumeL", defaultValue: "50" },
+    { key: "weight1Kg", defaultValue: "70" },
+    { key: "weight2Kg", defaultValue: "20" },
+  ],
+  outputs: [
+    { key: "scaledClearanceMlMin", unit: "mL/min" },
+    { key: "scaledVolumeL", unit: "L" },
+    { key: "halfLifeRatio" },
+  ],
+  compute: (raw) => {
+    const clearanceMlMin = inputNumber(raw, "clearanceMlMin");
+    const volumeL = inputNumber(raw, "volumeL");
+    const weight1Kg = inputNumber(raw, "weight1Kg");
+    const weight2Kg = inputNumber(raw, "weight2Kg");
+    requirePositive(clearanceMlMin, volumeL, weight1Kg, weight2Kg);
+    // 异速缩放：CL₂ = CL₁·(W₂/W₁)^0.75，V₂ = V₁·(W₂/W₁)；半衰期比 = (W₂/W₁)^(1.0−0.75)
+    const ratio = weight2Kg / weight1Kg;
+    const scaledClearanceMlMin = clearanceMlMin * Math.pow(ratio, ALLOMETRIC_CL_EXP);
+    const scaledVolumeL = volumeL * Math.pow(ratio, ALLOMETRIC_V_EXP);
+    const halfLifeRatio = Math.pow(ratio, ALLOMETRIC_V_EXP - ALLOMETRIC_CL_EXP);
+    ensureFinite(scaledClearanceMlMin, scaledVolumeL, halfLifeRatio);
+    return { scaledClearanceMlMin, scaledVolumeL, halfLifeRatio };
+  },
+};
+
+export const PK_UNBOUND_CONCENTRATION_SPEC: FormulaSpec = {
+  id: "pk-unbound-concentration",
+  fields: [
+    { key: "totalConcentrationMgL", defaultValue: "10" },
+    { key: "proteinBindingPercent", defaultValue: "90" },
+  ],
+  outputs: [
+    { key: "unboundConcentrationMgL", unit: "mg/L" },
+    { key: "unboundFraction" },
+  ],
+  compute: (raw) => {
+    const totalConcentrationMgL = inputNumber(raw, "totalConcentrationMgL");
+    const proteinBindingPercent = inputNumber(raw, "proteinBindingPercent");
+    requirePositive(totalConcentrationMgL);
+    if (proteinBindingPercent < 0 || proteinBindingPercent >= 100) throw new Error("input");
+    // 游离分数 f_u = 1 − 蛋白结合率，游离浓度 C_u = C_total·f_u
+    const unboundFraction = 1 - proteinBindingPercent / 100;
+    const unboundConcentrationMgL = totalConcentrationMgL * unboundFraction;
+    ensureFinite(unboundFraction, unboundConcentrationMgL);
+    return { unboundConcentrationMgL, unboundFraction };
+  },
+};
+
+export const PK_TROUGH_RATIO_SPEC: FormulaSpec = {
+  id: "pk-trough-ratio",
+  fields: [
+    { key: "halfLifeH", defaultValue: "8" },
+    { key: "intervalH", defaultValue: "12" },
+  ],
+  outputs: [
+    { key: "troughRatio" },
+    { key: "accumulationFactor" },
+  ],
+  compute: (raw) => {
+    const halfLifeH = inputNumber(raw, "halfLifeH");
+    const intervalH = inputNumber(raw, "intervalH");
+    requirePositive(halfLifeH, intervalH);
+    // 一室线性动力学稳态谷峰比 R = exp(−k_e·τ)，k_e = ln2/t½；蓄积因子 R_acc = 1/(1 − R)
+    const troughRatio = Math.exp((-Math.LN2 * intervalH) / halfLifeH);
+    const accumulationFactor = 1 / (1 - troughRatio);
+    ensureFinite(troughRatio, accumulationFactor);
+    return { troughRatio, accumulationFactor };
+  },
+};
+
+export const PK_WELL_STIRRED_SPEC: FormulaSpec = {
+  id: "pk-well-stirred",
+  fields: [
+    { key: "liverBloodFlowMlMin", defaultValue: "1500" },
+    { key: "unboundFraction", defaultValue: "0.1" },
+    { key: "intrinsicClearanceMlMin", defaultValue: "1000" },
+  ],
+  outputs: [
+    { key: "hepaticClearanceMlMin", unit: "mL/min" },
+    { key: "extractionRatio" },
+    { key: "hepaticClearanceLh", unit: "L/h" },
+  ],
+  compute: (raw) => {
+    const liverBloodFlowMlMin = inputNumber(raw, "liverBloodFlowMlMin");
+    const unboundFraction = inputNumber(raw, "unboundFraction");
+    const intrinsicClearanceMlMin = inputNumber(raw, "intrinsicClearanceMlMin");
+    requirePositive(liverBloodFlowMlMin, unboundFraction);
+    requireNonNegative(intrinsicClearanceMlMin);
+    if (unboundFraction > 1) throw new Error("input");
+    // 肝良搅拌模型：CL_h = Q·f_u·CL_int/(Q + f_u·CL_int)，提取率 E = CL_h/Q
+    const hepaticClearanceMlMin =
+      (liverBloodFlowMlMin * unboundFraction * intrinsicClearanceMlMin) /
+      (liverBloodFlowMlMin + unboundFraction * intrinsicClearanceMlMin);
+    const extractionRatio = hepaticClearanceMlMin / liverBloodFlowMlMin;
+    const hepaticClearanceLh = (hepaticClearanceMlMin * 60) / 1000;
+    ensureFinite(hepaticClearanceMlMin, extractionRatio, hepaticClearanceLh);
+    return { hepaticClearanceMlMin, extractionRatio, hepaticClearanceLh };
+  },
+};

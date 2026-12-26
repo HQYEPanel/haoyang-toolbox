@@ -173,3 +173,46 @@ export const VANTHOFF_TEMPERATURE_SPEC: FormulaSpec = {
     return { ratio, k2 };
   },
 };
+
+export const CHENG_PRUSOFF_SPEC: FormulaSpec = {
+  id: "cheng-prusoff",
+  fields: [
+    { key: "ic50Um", defaultValue: "50" },
+    { key: "substrateUm", defaultValue: "100" },
+    { key: "kmUm", defaultValue: "200" },
+  ],
+  outputs: [
+    { key: "kiUm", unit: "µM" },
+    { key: "denominator" },
+  ],
+  compute: (raw) => {
+    const ic50Um = inputNumber(raw, "ic50Um");
+    const substrateUm = inputNumber(raw, "substrateUm");
+    const kmUm = inputNumber(raw, "kmUm");
+    requirePositive(ic50Um, kmUm);
+    requireNonNegative(substrateUm);
+    // Cheng–Prusoff：K_i = IC50/(1 + [S]/K_m)
+    const denominator = 1 + substrateUm / kmUm;
+    const kiUm = ic50Um / denominator;
+    ensureFinite(kiUm, denominator);
+    return { kiUm, denominator };
+  },
+};
+
+export const PURIFICATION_FOLD_SPEC: FormulaSpec = {
+  id: "purification-fold",
+  fields: [
+    { key: "specificActivityInitial", defaultValue: "2" },
+    { key: "specificActivityFinal", defaultValue: "40" },
+  ],
+  outputs: [{ key: "fold" }],
+  compute: (raw) => {
+    const specificActivityInitial = inputNumber(raw, "specificActivityInitial");
+    const specificActivityFinal = inputNumber(raw, "specificActivityFinal");
+    requirePositive(specificActivityInitial, specificActivityFinal);
+    // 纯化倍数 = 终比活力/初比活力（单位保持一致即可）
+    const fold = specificActivityFinal / specificActivityInitial;
+    ensureFinite(fold);
+    return { fold };
+  },
+};

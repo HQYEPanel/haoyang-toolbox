@@ -7636,5 +7636,563 @@
       "fermiEnergyEv": "费米能 E_F（eV）",
       "fermiTemperatureK": "费米温度 T_F（K）"
     }
+  },
+  "seismic-reflection": {
+    "name": "法向入射反射与透射系数",
+    "description": "由上下两层的纵波速度与密度计算波阻抗、法向入射振幅反射系数与透射系数。",
+    "hint": "波阻抗 Z = ρ·v（ρ 取 g/cm³、v 取 km/s 时单位为 MRayl）；法向入射振幅反射系数 R = (Z₂ − Z₁)/(Z₂ + Z₁)，透射系数 T = 2Z₂/(Z₁ + Z₂)。下层波阻抗高于上层时 R 为正。",
+    "fields": {
+      "vp1": "上层纵波速度 v_P1（m/s）",
+      "rho1": "上层密度 ρ₁（g/cm³）",
+      "vp2": "下层纵波速度 v_P2（m/s）",
+      "rho2": "下层密度 ρ₂（g/cm³）"
+    },
+    "outputs": {
+      "impedance1Mrayl": "上层波阻抗 Z₁（MRayl）",
+      "impedance2Mrayl": "下层波阻抗 Z₂（MRayl）",
+      "reflectionCoeff": "反射系数 R",
+      "transmissionCoeff": "透射系数 T"
+    }
+  },
+  "gpr-depth": {
+    "name": "探地雷达深度换算",
+    "description": "由双程走时与相对介电常数计算电磁波速度与反射体深度。",
+    "hint": "速度 v = c/√εr（c = 0.299792458 m/ns），深度 d = v·t/2；相对介电常数须不小于 1。",
+    "fields": {
+      "timeNs": "双程走时 t（ns）",
+      "relPermittivity": "相对介电常数 ε_r"
+    },
+    "outputs": {
+      "velocityMPerNs": "电磁波速度 v（m/ns）",
+      "depthM": "目标深度 d（m）"
+    }
+  },
+  "mohr-coulomb-strength": {
+    "name": "摩尔-库仑抗剪强度",
+    "description": "由黏聚力、法向应力与内摩擦角计算土体或岩体的抗剪强度。",
+    "hint": "摩尔-库仑准则 τ_f = c + σ_n·tanφ；黏聚力与法向应力不能为负，内摩擦角须在 0° 至 90° 之间（不含 90°）。",
+    "fields": {
+      "cohesionKpa": "黏聚力 c（kPa）",
+      "normalStressKpa": "法向有效应力 σ_n（kPa）",
+      "frictionAngleDeg": "内摩擦角 φ（°）"
+    },
+    "outputs": {
+      "shearStrengthKpa": "抗剪强度 τ_f（kPa）",
+      "frictionCoeff": "摩擦系数 tanφ"
+    }
+  },
+  "rankine-active": {
+    "name": "朗肯主动土压力系数",
+    "description": "由内摩擦角计算朗肯主动土压力系数及其平方根。",
+    "hint": "K_a = tan²(45° − φ/2)，平方根 √K_a 常用于换算主动土压力；内摩擦角须在 0° 至 90° 之间（不含 90°）。",
+    "fields": {
+      "frictionAngleDeg": "内摩擦角 φ（°）"
+    },
+    "outputs": {
+      "activeCoeff": "主动土压力系数 K_a",
+      "sqrtActiveCoeff": "√K_a"
+    }
+  },
+  "rankine-passive": {
+    "name": "朗肯被动土压力系数",
+    "description": "由内摩擦角计算朗肯被动土压力系数及其平方根。",
+    "hint": "K_p = tan²(45° + φ/2)，平方根 √K_p 常用于换算被动土压力；内摩擦角须在 0° 至 90° 之间（不含 90°）。",
+    "fields": {
+      "frictionAngleDeg": "内摩擦角 φ（°）"
+    },
+    "outputs": {
+      "passiveCoeff": "被动土压力系数 K_p",
+      "sqrtPassiveCoeff": "√K_p"
+    }
+  },
+  "geothermal-flux": {
+    "name": "地热传导热流",
+    "description": "由岩石热导率与地温梯度计算一维稳态传导热流。",
+    "hint": "傅里叶定律 q = k·(dT/dz)，地温梯度由 °C/km 换算为 K/m；结果同时给出 mW/m² 与 W/m²。",
+    "fields": {
+      "conductivityWmK": "热导率 k（W/(m·K)）",
+      "gradientCPerKm": "地温梯度（°C/km）"
+    },
+    "outputs": {
+      "heatFlowMwM2": "热流 q（mW/m²）",
+      "heatFlowWm2": "热流 q（W/m²）"
+    }
+  },
+  "isotope-delta": {
+    "name": "稳定同位素 δ 值",
+    "description": "由样品与标准的同位素比值计算 δ 值（‰）与分馏因子。",
+    "hint": "δ = (R_sample/R_standard − 1)×1000‰，分馏因子 α = R_sample/R_standard；两个比值须为正数，样品与标准应使用同一同位素对。",
+    "fields": {
+      "sampleRatio": "样品同位素比值 R_sample",
+      "standardRatio": "标准同位素比值 R_standard"
+    },
+    "outputs": {
+      "deltaPerMil": "δ 值（‰）",
+      "fractionationFactor": "分馏因子 α"
+    }
+  },
+  "orbital-energy": {
+    "name": "轨道比机械能与该处速度",
+    "description": "由引力参数、半长轴与轨道半径计算比机械能与该半径处的轨道速度。",
+    "hint": "比机械能 ε = −μ/(2a)，速度由活力公式 v = √(μ·(2/r − 1/a)) 给出；半径大于 2a 时无实速度而报错。μ 默认地球 398600.4418 km³/s²。",
+    "fields": {
+      "mu": "引力参数 μ（km³/s²）",
+      "semiMajorAxisKm": "半长轴 a（km）",
+      "radiusKm": "轨道半径 r（km）"
+    },
+    "outputs": {
+      "specificEnergyKm2S2": "比机械能 ε（km²/s²）",
+      "speedKmS": "轨道速度 v（km/s）"
+    }
+  },
+  "orbital-angular-momentum": {
+    "name": "轨道比角动量与速度分量",
+    "description": "由半径、速度与航迹角计算比角动量以及径向、横向速度分量。",
+    "hint": "比角动量 h = r·v·cosγ，径向速度 v_r = v·sinγ，横向速度 v_t = v·cosγ；航迹角 0° 表示圆轨道（纯横向），须在 −90° 至 90° 之间。",
+    "fields": {
+      "radiusKm": "半径 r（km）",
+      "speedKmS": "速度 v（km/s）",
+      "flightPathAngleDeg": "航迹角 γ（°）"
+    },
+    "outputs": {
+      "specificAngularMomentumKm2S": "比角动量 h（km²/s）",
+      "radialSpeedKmS": "径向速度 v_r（km/s）",
+      "transverseSpeedKmS": "横向速度 v_t（km/s）"
+    }
+  },
+  "link-budget": {
+    "name": "自由空间链路预算",
+    "description": "由发射功率、收发天线增益、距离与频率计算自由空间路径损耗与接收功率。",
+    "hint": "路径损耗 FSPL = 20·lg(4π·d·f/c)，c = 299792458 m/s；接收功率 P_r = P_t + G_t + G_r − FSPL（功率与增益取 dBm 或 dBi）。",
+    "fields": {
+      "txPowerDbm": "发射功率 P_t（dBm）",
+      "txGainDbi": "发射天线增益 G_t（dBi）",
+      "rxGainDbi": "接收天线增益 G_r（dBi）",
+      "distanceKm": "传播距离 d（km）",
+      "frequencyGhz": "频率 f（GHz）"
+    },
+    "outputs": {
+      "pathLossDb": "自由空间路径损耗（dB）",
+      "receivedPowerDbm": "接收功率 P_r（dBm）"
+    }
+  },
+  "aerodynamic-lift": {
+    "name": "机翼升力",
+    "description": "由空气密度、飞行速度、机翼面积与升力系数计算升力。",
+    "hint": "升力 L = ½·ρ·v²·S·C_L；升力系数可为负表示向下（如负迎角），密度与机翼面积须为正。",
+    "fields": {
+      "densityKgM3": "空气密度 ρ（kg/m³）",
+      "speedMs": "飞行速度 v（m/s）",
+      "wingAreaM2": "机翼面积 S（m²）",
+      "liftCoeff": "升力系数 C_L"
+    },
+    "outputs": {
+      "liftN": "升力 L（N）",
+      "liftKn": "升力 L（kN）"
+    }
+  },
+  "stall-speed": {
+    "name": "平飞失速速度",
+    "description": "由质量、空气密度、机翼面积与最大升力系数计算平飞失速速度。",
+    "hint": "v = √(2·m·g₀/(ρ·S·C_Lmax))，g₀ = 9.80665 m/s²；最大升力系数须为正，结果换算为 km/h 时乘 3.6。",
+    "fields": {
+      "massKg": "质量 m（kg）",
+      "densityKgM3": "空气密度 ρ（kg/m³）",
+      "wingAreaM2": "机翼面积 S（m²）",
+      "maxLiftCoeff": "最大升力系数 C_Lmax"
+    },
+    "outputs": {
+      "stallSpeedMs": "失速速度（m/s）",
+      "stallSpeedKmh": "失速速度（km/h）"
+    }
+  },
+  "rocket-mass-flow": {
+    "name": "火箭推进剂质量流率",
+    "description": "由推力与比冲计算推进剂质量流率。",
+    "hint": "ṁ = F/(I_sp·g₀)，g₀ = 9.80665 m/s²；推力由 kN 换算为 N，比冲单位为秒。",
+    "fields": {
+      "thrustKn": "推力 F（kN）",
+      "ispS": "比冲 I_sp（s）"
+    },
+    "outputs": {
+      "massFlowKgS": "质量流率（kg/s）",
+      "massFlowKgPerMin": "质量流率（kg/min）"
+    }
+  },
+  "shear-stress": {
+    "name": "平均剪应力",
+    "description": "由剪力与受剪面积计算平均剪应力。",
+    "hint": "τ = F/A；剪力由 kN 换算为 N、面积由 mm² 换算为 m²，结果以 MPa 表示（1 kN/mm² = 1000 MPa）。",
+    "fields": {
+      "forceKn": "剪力 F（kN）",
+      "areaMm2": "受剪面积 A（mm²）"
+    },
+    "outputs": {
+      "shearStressMpa": "平均剪应力 τ（MPa）"
+    }
+  },
+  "bending-stress": {
+    "name": "矩形梁弯曲正应力",
+    "description": "由弯矩与矩形截面宽度、高度计算最大弯曲正应力、抗弯截面模量与惯性矩。",
+    "hint": "矩形截面 I = b·h³/12，抗弯截面模量 W = b·h²/6，最大正应力 σ = M/W；弯矩由 N·m 换算为 N·mm，默认截面 50×100 mm。",
+    "fields": {
+      "momentNm": "弯矩 M（N·m）",
+      "widthMm": "截面宽度 b（mm）",
+      "heightMm": "截面高度 h（mm）"
+    },
+    "outputs": {
+      "bendingStressMpa": "最大弯曲正应力 σ（MPa）",
+      "sectionModulusMm3": "抗弯截面模量 W（mm³）",
+      "inertiaMm4": "惯性矩 I（mm⁴）"
+    }
+  },
+  "torsional-stress": {
+    "name": "实心圆轴扭转剪应力",
+    "description": "由扭矩与轴径计算圆轴表面最大扭转剪应力与极惯性矩。",
+    "hint": "实心圆轴 J = π·d⁴/32，表面最大剪应力 τ = 16T/(π·d³)；扭矩由 N·m 换算为 N·mm 后以 MPa 表示。",
+    "fields": {
+      "torqueNm": "扭矩 T（N·m）",
+      "diameterMm": "轴径 d（mm）"
+    },
+    "outputs": {
+      "torsionalStressMpa": "最大扭转剪应力 τ（MPa）",
+      "polarInertiaMm4": "极惯性矩 J（mm⁴）"
+    }
+  },
+  "cantilever-tip": {
+    "name": "悬臂梁自由端挠度",
+    "description": "由端部集中力、梁长、弹性模量与惯性矩计算自由端挠度与等效刚度。",
+    "hint": "δ = F·L³/(3·E·I)，等效刚度 k = F/δ；E 由 GPa 换算为 N/mm²，惯性矩以 mm⁴ 输入，梁长以 mm 输入。",
+    "fields": {
+      "forceN": "端部集中力 F（N）",
+      "lengthMm": "梁长 L（mm）",
+      "youngModulusGpa": "弹性模量 E（GPa）",
+      "inertiaMm4": "截面惯性矩 I（mm⁴）"
+    },
+    "outputs": {
+      "deflectionMm": "自由端挠度 δ（mm）",
+      "stiffnessNPerMm": "等效刚度 k（N/mm）"
+    }
+  },
+  "simply-supported-point": {
+    "name": "简支梁跨中集中力挠度",
+    "description": "由跨中集中力、梁长、弹性模量与惯性矩计算简支梁跨中挠度与等效刚度。",
+    "hint": "δ = F·L³/(48·E·I)，等效刚度 k = F/δ；E 由 GPa 换算为 N/mm²，惯性矩与梁长分别以 mm⁴、mm 输入。",
+    "fields": {
+      "forceN": "跨中集中力 F（N）",
+      "lengthMm": "梁长 L（mm）",
+      "youngModulusGpa": "弹性模量 E（GPa）",
+      "inertiaMm4": "截面惯性矩 I（mm⁴）"
+    },
+    "outputs": {
+      "deflectionMm": "跨中挠度 δ（mm）",
+      "stiffnessNPerMm": "等效刚度 k（N/mm）"
+    }
+  },
+  "thermal-constraint": {
+    "name": "完全约束热应力",
+    "description": "由弹性模量、线膨胀系数与温差计算完全约束下的热应力与热应变。",
+    "hint": "σ = E·α·ΔT，热应变 ε = α·ΔT；正温差得到拉应力，负温差得到压应力（负值）；E 由 GPa 换算为 N/mm²。",
+    "fields": {
+      "youngModulusGpa": "弹性模量 E（GPa）",
+      "alphaPerK": "线膨胀系数 α（1/K）",
+      "deltaTK": "温差 ΔT（K）"
+    },
+    "outputs": {
+      "stressMpa": "热应力 σ（MPa）",
+      "thermalStrain": "热应变 ε"
+    }
+  },
+  "gibbs-thomson": {
+    "name": "吉布斯-汤姆孙熔点降低",
+    "description": "由表面能、体相熔点、密度、熔化潜热与颗粒半径计算纳米颗粒的熔点降幅与熔点。",
+    "hint": "ΔT = 2·γ·T_m/(ρ·L·r)，L 由 J/g 换算为 J/kg，r 由 nm 换算为 m；熔点降幅不得达到或超过体相熔点，否则报错。",
+    "fields": {
+      "surfaceEnergyJm2": "表面能 γ（J/m²）",
+      "meltingTempK": "体相熔点 T_m（K）",
+      "densityKgM3": "密度 ρ（kg/m³）",
+      "latentHeatJg": "熔化潜热 L（J/g）",
+      "particleRadiusNm": "颗粒半径 r（nm）"
+    },
+    "outputs": {
+      "depressionK": "熔点降幅 ΔT（K）",
+      "meltingPointK": "纳米颗粒熔点（K）"
+    }
+  },
+  "vacancy-fraction": {
+    "name": "平衡空位分数",
+    "description": "由空位形成能与温度计算晶体的平衡空位分数。",
+    "hint": "n_v/N = exp(−Q_v/(k_B·T))，k_B = 8.617333262×10⁻⁵ eV/K，前因子取 1；形成能与温度须为正。",
+    "fields": {
+      "formationEnergyEv": "空位形成能 Q_v（eV）",
+      "tempK": "温度 T（K）"
+    },
+    "outputs": {
+      "vacancyFraction": "空位分数 n_v/N",
+      "vacancyPercent": "空位百分比（%）"
+    }
+  },
+  "diffusion-arrhenius": {
+    "name": "扩散系数阿伦尼乌斯关系",
+    "description": "由前置因子、激活能与温度计算扩散系数。",
+    "hint": "D = D₀·exp(−Q/(R·T))，R = 8.314462618 J/(mol·K)；激活能以 kJ/mol 输入，结果同时给出 m²/s 与 µm²/s。",
+    "fields": {
+      "d0M2S": "前置因子 D₀（m²/s）",
+      "activationEnergyKjMol": "激活能 Q（kJ/mol）",
+      "tempK": "温度 T（K）"
+    },
+    "outputs": {
+      "diffusivityM2S": "扩散系数 D（m²/s）",
+      "diffusivityUm2S": "扩散系数 D（µm²/s）"
+    }
+  },
+  "brinell-hardness": {
+    "name": "布氏硬度",
+    "description": "由试验力、压头直径与压痕直径计算布氏硬度 HB 及对应的 MPa 近似值。",
+    "hint": "HB = 2F/(π·D·(D − √(D² − d²)))，压痕直径须小于压头直径；1 kgf/mm² 约合 9.80665 MPa。",
+    "fields": {
+      "forceKgf": "试验力 F（kgf）",
+      "ballDiameterMm": "压头直径 D（mm）",
+      "indentationMm": "压痕直径 d（mm）"
+    },
+    "outputs": {
+      "brinellHb": "布氏硬度 HB（kgf/mm²）",
+      "hardnessMpa": "硬度（MPa）"
+    }
+  },
+  "theoretical-porosity": {
+    "name": "密度法理论孔隙率",
+    "description": "由体密度与理论密度计算相对密度与孔隙率。",
+    "hint": "相对密度 ρ_rel = ρ_b/ρ_th，孔隙率 P = (1 − ρ_b/ρ_th)×100%；体密度不能大于理论密度。",
+    "fields": {
+      "bulkDensity": "体密度 ρ_b（g/cm³）",
+      "theoreticalDensity": "理论密度 ρ_th（g/cm³）"
+    },
+    "outputs": {
+      "porosityPercent": "孔隙率 P（%）",
+      "relativeDensityPercent": "相对密度（%）"
+    }
+  },
+  "oligo-wallace-tm": {
+    "name": "短引物 Wallace 熔点",
+    "description": "由短寡核苷酸序列按 Wallace 规则估算熔点并给出长度与 GC 含量。",
+    "hint": "T_m ≈ 2·(A+T) + 4·(G+C) °C，适用于约 14 nt 以下的短引物；序列只接受 A、C、G、T（U 视为 T）且不超过 200 nt。",
+    "fields": {
+      "sequence": "DNA 序列"
+    },
+    "outputs": {
+      "tmC": "估算熔点 T_m（°C）",
+      "gcPercent": "GC 含量（%）",
+      "length": "碱基数"
+    }
+  },
+  "protein-aromaticity": {
+    "name": "蛋白芳香族残基比例",
+    "description": "统计蛋白序列中芳香族残基（F、W、Y）的数量、比例与序列长度。",
+    "hint": "芳香族残基指苯丙氨酸 F、色氨酸 W 与酪氨酸 Y；序列仅接受 20 种标准氨基酸单字母，空白会被忽略。",
+    "fields": {
+      "sequence": "蛋白单字母序列"
+    },
+    "outputs": {
+      "aromaticPercent": "芳香族比例（%）",
+      "aromaticCount": "芳香族残基数",
+      "length": "残基总数"
+    }
+  },
+  "amino-acid-groups": {
+    "name": "氨基酸类别组成",
+    "description": "统计蛋白序列中酸性、碱性、芳香族与疏水残基的数量及疏水比例。",
+    "hint": "分类：酸性 D、E；碱性 K、R、H；芳香族 F、W、Y；疏水 A、V、I、L、M、F、W、P。序列仅接受 20 种标准氨基酸单字母。",
+    "fields": {
+      "sequence": "蛋白单字母序列"
+    },
+    "outputs": {
+      "acidicCount": "酸性残基数",
+      "basicCount": "碱性残基数",
+      "aromaticCount": "芳香族残基数",
+      "hydrophobicCount": "疏水残基数",
+      "length": "残基总数",
+      "hydrophobicPercent": "疏水残基比例（%）"
+    }
+  },
+  "allometric-pk": {
+    "name": "药代动力学异速缩放",
+    "description": "由已知体重下的清除率与分布容积，按异速指数缩放到另一体重。",
+    "hint": "CL₂ = CL₁·(W₂/W₁)^0.75，V₂ = V₁·(W₂/W₁)，半衰期比 = (W₂/W₁)^0.25（因 t½ 与 V/CL 成正比）。",
+    "fields": {
+      "clearanceMlMin": "清除率 CL₁（mL/min）",
+      "volumeL": "分布容积 V₁（L）",
+      "weight1Kg": "体重 W₁（kg）",
+      "weight2Kg": "目标体重 W₂（kg）"
+    },
+    "outputs": {
+      "scaledClearanceMlMin": "缩放后清除率 CL₂（mL/min）",
+      "scaledVolumeL": "缩放后分布容积 V₂（L）",
+      "halfLifeRatio": "半衰期比 t½₂/t½₁"
+    }
+  },
+  "pk-unbound-concentration": {
+    "name": "游离血药浓度",
+    "description": "由总血药浓度与蛋白结合率计算游离分数与游离浓度。",
+    "hint": "f_u = 1 − 结合率/100，C_u = C_total·f_u；蛋白结合率须在 0% 至 100% 之间（不含 100%）。",
+    "fields": {
+      "totalConcentrationMgL": "总血药浓度 C_total（mg/L）",
+      "proteinBindingPercent": "蛋白结合率（%）"
+    },
+    "outputs": {
+      "unboundConcentrationMgL": "游离浓度 C_u（mg/L）",
+      "unboundFraction": "游离分数 f_u"
+    }
+  },
+  "pk-trough-ratio": {
+    "name": "稳态谷峰比与蓄积因子",
+    "description": "由半衰期与给药间隔计算一室模型稳态谷峰比与蓄积因子。",
+    "hint": "谷峰比 R = exp(−k_e·τ)，k_e = ln2/t½；蓄积因子 R_acc = 1/(1 − R)。间隔远长于半衰期时 R 趋近 0，间隔极短时蓄积因子很大。",
+    "fields": {
+      "halfLifeH": "消除半衰期 t½（h）",
+      "intervalH": "给药间隔 τ（h）"
+    },
+    "outputs": {
+      "troughRatio": "稳态谷峰比 R",
+      "accumulationFactor": "蓄积因子 R_acc"
+    }
+  },
+  "pk-well-stirred": {
+    "name": "肝良搅拌模型清除率",
+    "description": "由肝血流量、血液游离分数与内在清除率计算肝清除率、提取率与 L/h 结果。",
+    "hint": "CL_h = Q·f_u·CL_int/(Q + f_u·CL_int)，提取率 E = CL_h/Q；游离分数须在 (0, 1] 之间，内在清除率可为 0。",
+    "fields": {
+      "liverBloodFlowMlMin": "肝血流量 Q（mL/min）",
+      "unboundFraction": "血液游离分数 f_u",
+      "intrinsicClearanceMlMin": "内在清除率 CL_int（mL/min）"
+    },
+    "outputs": {
+      "hepaticClearanceMlMin": "肝清除率 CL_h（mL/min）",
+      "extractionRatio": "提取率 E",
+      "hepaticClearanceLh": "肝清除率（L/h）"
+    }
+  },
+  "qubit-rotation": {
+    "name": "单比特旋转跃迁概率",
+    "description": "由旋转角计算从基态出发处于激发态与基态的概率。",
+    "hint": "绕 X 或 Y 轴旋转 θ：P₁ = sin²(θ/2)，P₀ = cos²(θ/2)；θ 以度输入，同时给出弧度值。",
+    "fields": {
+      "thetaDeg": "旋转角 θ（°）"
+    },
+    "outputs": {
+      "excitedProbability": "激发态概率 P₁",
+      "groundProbability": "基态概率 P₀",
+      "thetaRad": "旋转角（rad）"
+    }
+  },
+  "quantum-fidelity": {
+    "name": "单比特纯态保真度",
+    "description": "由两个纯态的极角计算保真度与极角差。",
+    "hint": "F = cos²(Δθ/2)（两纯态内积模平方），Δθ 为两态在 Bloch 球上的极角差；极角须在 0° 至 180° 之间。",
+    "fields": {
+      "polarAngleDeg": "态极角 θ₁（°）",
+      "targetPolarAngleDeg": "目标态极角 θ₂（°）"
+    },
+    "outputs": {
+      "fidelity": "保真度 F",
+      "angleDifferenceDeg": "极角差 Δθ（°）"
+    }
+  },
+  "bell-chsh": {
+    "name": "Bell–CHSH 关联量",
+    "description": "由四个测量方向角计算单态关联值与 CHSH 组合量。",
+    "hint": "单态关联 E(α,β) = −cos(α − β)；S = E(a,b) − E(a,b') + E(a',b) + E(a',b')。量子力学允许 S 的绝对值最大为 2√2 约 2.828，超过 2 违反经典贝尔不等式。",
+    "fields": {
+      "aDeg": "Alice 方向 a（°）",
+      "aPrimeDeg": "Alice 方向 a'（°）",
+      "bDeg": "Bob 方向 b（°）",
+      "bPrimeDeg": "Bob 方向 b'（°）"
+    },
+    "outputs": {
+      "eAB": "关联 E(a,b)",
+      "eABPrime": "关联 E(a,b')",
+      "eAPrimeB": "关联 E(a',b)",
+      "eAPrimeBPrime": "关联 E(a',b')",
+      "sValue": "CHSH 值 S",
+      "sMagnitude": "S 绝对值"
+    }
+  },
+  "oscillator-zero-point": {
+    "name": "量子谐振子零点能",
+    "description": "由频率计算谐振子零点能与单量子能量。",
+    "hint": "E₀ = ½·h·f，单量子能量 E = h·f，h = 6.62607015×10⁻³⁴ J·s；频率以 THz 输入。",
+    "fields": {
+      "frequencyThz": "频率 f（THz）"
+    },
+    "outputs": {
+      "zeroPointEv": "零点能 E₀（eV）",
+      "zeroPointJ": "零点能 E₀（J）",
+      "photonEnergyEv": "单量子能量 h·f（eV）"
+    }
+  },
+  "cstr-first-order": {
+    "name": "一级反应 CSTR 转化率",
+    "description": "由速率常数与停留时间计算达姆科勒数与全混流反应器稳态转化率。",
+    "hint": "Da = k·τ，转化率 X = Da/(1 + Da)；假定等温、恒容、一级不可逆反应。",
+    "fields": {
+      "rateConstantPerS": "速率常数 k（1/s）",
+      "residenceTimeS": "停留时间 τ（s）"
+    },
+    "outputs": {
+      "damkohler": "达姆科勒数 Da",
+      "conversionPercent": "转化率 X（%）"
+    }
+  },
+  "pfr-first-order": {
+    "name": "一级反应 PFR 转化率",
+    "description": "由速率常数与停留时间计算达姆科勒数与平推流反应器转化率。",
+    "hint": "Da = k·τ，转化率 X = 1 − exp(−Da)；假定等温、恒容、一级不可逆反应。",
+    "fields": {
+      "rateConstantPerS": "速率常数 k（1/s）",
+      "residenceTimeS": "停留时间 τ（s）"
+    },
+    "outputs": {
+      "damkohler": "达姆科勒数 Da",
+      "conversionPercent": "转化率 X（%）"
+    }
+  },
+  "latent-heat": {
+    "name": "相变潜热负荷",
+    "description": "由质量流量与潜热计算相变所需热负荷。",
+    "hint": "Q = ṁ·L，结果同时以 kW 与 kJ/h 表示；默认 2257 kJ/kg 为 100°C 水的汽化潜热。",
+    "fields": {
+      "massFlowKgH": "质量流量 ṁ（kg/h）",
+      "latentHeatKjKg": "潜热 L（kJ/kg）"
+    },
+    "outputs": {
+      "dutyKw": "热负荷 Q（kW）",
+      "dutyKjPerH": "热负荷 Q（kJ/h）"
+    }
+  },
+  "cheng-prusoff": {
+    "name": "Cheng–Prusoff 抑制常数",
+    "description": "由 IC50、底物浓度与米氏常数计算竞争性抑制的抑制常数 Ki。",
+    "hint": "K_i = IC50/(1 + [S]/K_m)，分母 1 + [S]/K_m 一并给出；IC50 与 K_m 须为正，底物浓度可为 0。",
+    "fields": {
+      "ic50Um": "IC50（µM）",
+      "substrateUm": "底物浓度 [S]（µM）",
+      "kmUm": "米氏常数 K_m（µM）"
+    },
+    "outputs": {
+      "kiUm": "抑制常数 K_i（µM）",
+      "denominator": "分母 1 + [S]/K_m"
+    }
+  },
+  "purification-fold": {
+    "name": "蛋白纯化倍数",
+    "description": "由纯化前后的比活力计算纯化倍数。",
+    "hint": "纯化倍数 = 终比活力/初比活力，输入单位保持一致（如 U/mg）；两个比活力须为正。",
+    "fields": {
+      "specificActivityInitial": "初始比活力",
+      "specificActivityFinal": "最终比活力"
+    },
+    "outputs": {
+      "fold": "纯化倍数"
+    }
   }
 }

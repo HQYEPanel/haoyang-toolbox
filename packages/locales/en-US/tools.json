@@ -7636,5 +7636,563 @@
       "fermiEnergyEv": "Fermi energy EF (eV)",
       "fermiTemperatureK": "Fermi temperature TF (K)"
     }
+  },
+  "seismic-reflection": {
+    "name": "Normal-Incidence Reflection and Transmission",
+    "description": "Compute acoustic impedance, normal-incidence amplitude reflection coefficient and transmission coefficient from P-wave velocities and densities of two layers.",
+    "hint": "Acoustic impedance Z = ρv (MRayl when ρ is in g/cm³ and v in km/s); amplitude reflection R = (Z2 − Z1)/(Z2 + Z1) and transmission T = 2Z2/(Z1 + Z2). R is positive when the lower layer has higher impedance.",
+    "fields": {
+      "vp1": "Upper P-wave velocity vP1 (m/s)",
+      "rho1": "Upper density ρ1 (g/cm³)",
+      "vp2": "Lower P-wave velocity vP2 (m/s)",
+      "rho2": "Lower density ρ2 (g/cm³)"
+    },
+    "outputs": {
+      "impedance1Mrayl": "Upper impedance Z1 (MRayl)",
+      "impedance2Mrayl": "Lower impedance Z2 (MRayl)",
+      "reflectionCoeff": "Reflection coefficient R",
+      "transmissionCoeff": "Transmission coefficient T"
+    }
+  },
+  "gpr-depth": {
+    "name": "GPR Depth from Travel Time",
+    "description": "Compute electromagnetic wave velocity and reflector depth from two-way travel time and relative permittivity.",
+    "hint": "Velocity v = c/√εr (c = 0.299792458 m/ns) and depth d = v·t/2; relative permittivity must be at least 1.",
+    "fields": {
+      "timeNs": "Two-way travel time t (ns)",
+      "relPermittivity": "Relative permittivity εr"
+    },
+    "outputs": {
+      "velocityMPerNs": "Wave velocity v (m/ns)",
+      "depthM": "Target depth d (m)"
+    }
+  },
+  "mohr-coulomb-strength": {
+    "name": "Mohr-Coulomb Shear Strength",
+    "description": "Compute shear strength of soil or rock from cohesion, normal stress and friction angle.",
+    "hint": "Mohr-Coulomb: τf = c + σn·tanφ; cohesion and normal stress must be non-negative and the friction angle must lie in 0°–90° (90° excluded).",
+    "fields": {
+      "cohesionKpa": "Cohesion c (kPa)",
+      "normalStressKpa": "Normal effective stress σn (kPa)",
+      "frictionAngleDeg": "Friction angle φ (°)"
+    },
+    "outputs": {
+      "shearStrengthKpa": "Shear strength τf (kPa)",
+      "frictionCoeff": "Friction coefficient tanφ"
+    }
+  },
+  "rankine-active": {
+    "name": "Rankine Active Earth Pressure Coefficient",
+    "description": "Compute the Rankine active earth pressure coefficient and its square root from the friction angle.",
+    "hint": "Ka = tan²(45° − φ/2); the square root √Ka is commonly used for active pressure conversion. Friction angle must lie in 0°–90° (90° excluded).",
+    "fields": {
+      "frictionAngleDeg": "Friction angle φ (°)"
+    },
+    "outputs": {
+      "activeCoeff": "Active coefficient Ka",
+      "sqrtActiveCoeff": "√Ka"
+    }
+  },
+  "rankine-passive": {
+    "name": "Rankine Passive Earth Pressure Coefficient",
+    "description": "Compute the Rankine passive earth pressure coefficient and its square root from the friction angle.",
+    "hint": "Kp = tan²(45° + φ/2); the square root √Kp is commonly used for passive pressure conversion. Friction angle must lie in 0°–90° (90° excluded).",
+    "fields": {
+      "frictionAngleDeg": "Friction angle φ (°)"
+    },
+    "outputs": {
+      "passiveCoeff": "Passive coefficient Kp",
+      "sqrtPassiveCoeff": "√Kp"
+    }
+  },
+  "geothermal-flux": {
+    "name": "Geothermal Heat Flow",
+    "description": "Compute one-dimensional steady-state conductive heat flow from thermal conductivity and geothermal gradient.",
+    "hint": "Fourier's law q = k·(dT/dz) with the gradient converted from °C/km to K/m; results are given in mW/m² and W/m².",
+    "fields": {
+      "conductivityWmK": "Thermal conductivity k (W/(m·K))",
+      "gradientCPerKm": "Geothermal gradient (°C/km)"
+    },
+    "outputs": {
+      "heatFlowMwM2": "Heat flow q (mW/m²)",
+      "heatFlowWm2": "Heat flow q (W/m²)"
+    }
+  },
+  "isotope-delta": {
+    "name": "Stable Isotope Delta Value",
+    "description": "Compute the delta value in permil and the fractionation factor from sample and standard isotope ratios.",
+    "hint": "δ = (Rsample/Rstandard − 1)×1000‰ and fractionation factor α = Rsample/Rstandard; both ratios must be positive and must refer to the same isotope pair.",
+    "fields": {
+      "sampleRatio": "Sample isotope ratio Rsample",
+      "standardRatio": "Standard isotope ratio Rstandard"
+    },
+    "outputs": {
+      "deltaPerMil": "Delta value (‰)",
+      "fractionationFactor": "Fractionation factor α"
+    }
+  },
+  "orbital-energy": {
+    "name": "Specific Orbital Energy and Speed",
+    "description": "Compute specific orbital mechanical energy and orbital speed at a given radius from gravitational parameter, semi-major axis and radius.",
+    "hint": "Specific energy ε = −μ/(2a) and speed from the vis-viva equation v = √(μ·(2/r − 1/a)); radii beyond 2a give no real speed and raise an error. Earth μ defaults to 398600.4418 km³/s².",
+    "fields": {
+      "mu": "Gravitational parameter μ (km³/s²)",
+      "semiMajorAxisKm": "Semi-major axis a (km)",
+      "radiusKm": "Orbital radius r (km)"
+    },
+    "outputs": {
+      "specificEnergyKm2S2": "Specific energy ε (km²/s²)",
+      "speedKmS": "Orbital speed v (km/s)"
+    }
+  },
+  "orbital-angular-momentum": {
+    "name": "Specific Angular Momentum and Velocity Components",
+    "description": "Compute specific angular momentum and radial and transverse velocity components from radius, speed and flight path angle.",
+    "hint": "h = r·v·cosγ, radial speed vr = v·sinγ and transverse speed vt = v·cosγ; a flight path angle of 0° means a circular orbit (purely transverse) and must lie in −90° to 90°.",
+    "fields": {
+      "radiusKm": "Radius r (km)",
+      "speedKmS": "Speed v (km/s)",
+      "flightPathAngleDeg": "Flight path angle γ (°)"
+    },
+    "outputs": {
+      "specificAngularMomentumKm2S": "Specific angular momentum h (km²/s)",
+      "radialSpeedKmS": "Radial speed vr (km/s)",
+      "transverseSpeedKmS": "Transverse speed vt (km/s)"
+    }
+  },
+  "link-budget": {
+    "name": "Free-Space Link Budget",
+    "description": "Compute free-space path loss and received power from transmit power, antenna gains, distance and frequency.",
+    "hint": "FSPL = 20·lg(4π·d·f/c) with c = 299792458 m/s; received power Pr = Pt + Gt + Gr − FSPL (power in dBm, gains in dBi).",
+    "fields": {
+      "txPowerDbm": "Transmit power Pt (dBm)",
+      "txGainDbi": "Transmit antenna gain Gt (dBi)",
+      "rxGainDbi": "Receive antenna gain Gr (dBi)",
+      "distanceKm": "Distance d (km)",
+      "frequencyGhz": "Frequency f (GHz)"
+    },
+    "outputs": {
+      "pathLossDb": "Free-space path loss (dB)",
+      "receivedPowerDbm": "Received power Pr (dBm)"
+    }
+  },
+  "aerodynamic-lift": {
+    "name": "Aerodynamic Lift",
+    "description": "Compute aerodynamic lift from air density, speed, wing area and lift coefficient.",
+    "hint": "Lift L = ½·ρ·v²·S·CL; a negative lift coefficient gives downward lift (for example at negative angle of attack); density and area must be positive.",
+    "fields": {
+      "densityKgM3": "Air density ρ (kg/m³)",
+      "speedMs": "Speed v (m/s)",
+      "wingAreaM2": "Wing area S (m²)",
+      "liftCoeff": "Lift coefficient CL"
+    },
+    "outputs": {
+      "liftN": "Lift L (N)",
+      "liftKn": "Lift L (kN)"
+    }
+  },
+  "stall-speed": {
+    "name": "Level-Flight Stall Speed",
+    "description": "Compute level-flight stall speed from mass, air density, wing area and maximum lift coefficient.",
+    "hint": "v = √(2·m·g0/(ρ·S·CLmax)) with g0 = 9.80665 m/s²; maximum lift coefficient must be positive and km/h equals m/s times 3.6.",
+    "fields": {
+      "massKg": "Mass m (kg)",
+      "densityKgM3": "Air density ρ (kg/m³)",
+      "wingAreaM2": "Wing area S (m²)",
+      "maxLiftCoeff": "Maximum lift coefficient CLmax"
+    },
+    "outputs": {
+      "stallSpeedMs": "Stall speed (m/s)",
+      "stallSpeedKmh": "Stall speed (km/h)"
+    }
+  },
+  "rocket-mass-flow": {
+    "name": "Rocket Propellant Mass Flow",
+    "description": "Compute propellant mass flow rate from thrust and specific impulse.",
+    "hint": "mdot = F/(Isp·g0) with g0 = 9.80665 m/s²; thrust is converted from kN to N and specific impulse is in seconds.",
+    "fields": {
+      "thrustKn": "Thrust F (kN)",
+      "ispS": "Specific impulse Isp (s)"
+    },
+    "outputs": {
+      "massFlowKgS": "Mass flow rate (kg/s)",
+      "massFlowKgPerMin": "Mass flow rate (kg/min)"
+    }
+  },
+  "shear-stress": {
+    "name": "Average Shear Stress",
+    "description": "Compute average shear stress from shear force and shear area.",
+    "hint": "τ = F/A with force converted from kN to N and area from mm² to m²; the result is reported in MPa (1 kN/mm² = 1000 MPa).",
+    "fields": {
+      "forceKn": "Shear force F (kN)",
+      "areaMm2": "Shear area A (mm²)"
+    },
+    "outputs": {
+      "shearStressMpa": "Average shear stress τ (MPa)"
+    }
+  },
+  "bending-stress": {
+    "name": "Rectangular Beam Bending Stress",
+    "description": "Compute maximum bending stress, section modulus and second moment of area from bending moment and rectangular section width and height.",
+    "hint": "For a rectangle I = b·h³/12, section modulus W = b·h²/6 and maximum stress σ = M/W; moment is converted from N·m to N·mm; the default section is 50×100 mm.",
+    "fields": {
+      "momentNm": "Bending moment M (N·m)",
+      "widthMm": "Section width b (mm)",
+      "heightMm": "Section height h (mm)"
+    },
+    "outputs": {
+      "bendingStressMpa": "Maximum bending stress σ (MPa)",
+      "sectionModulusMm3": "Section modulus W (mm³)",
+      "inertiaMm4": "Moment of inertia I (mm⁴)"
+    }
+  },
+  "torsional-stress": {
+    "name": "Solid Shaft Torsional Stress",
+    "description": "Compute maximum surface torsional shear stress and polar moment of inertia from torque and shaft diameter.",
+    "hint": "For a solid shaft J = π·d⁴/32 and maximum surface stress τ = 16T/(π·d³); torque is converted from N·m to N·mm and reported in MPa.",
+    "fields": {
+      "torqueNm": "Torque T (N·m)",
+      "diameterMm": "Shaft diameter d (mm)"
+    },
+    "outputs": {
+      "torsionalStressMpa": "Maximum torsional stress τ (MPa)",
+      "polarInertiaMm4": "Polar moment J (mm⁴)"
+    }
+  },
+  "cantilever-tip": {
+    "name": "Cantilever Tip Deflection",
+    "description": "Compute free-end deflection and equivalent stiffness of a cantilever beam under a tip point load from force, length, elastic modulus and inertia.",
+    "hint": "δ = F·L³/(3·E·I) and equivalent stiffness k = F/δ; E is converted from GPa to N/mm², inertia is entered in mm⁴ and length in mm.",
+    "fields": {
+      "forceN": "Tip point load F (N)",
+      "lengthMm": "Beam length L (mm)",
+      "youngModulusGpa": "Elastic modulus E (GPa)",
+      "inertiaMm4": "Second moment I (mm⁴)"
+    },
+    "outputs": {
+      "deflectionMm": "Tip deflection δ (mm)",
+      "stiffnessNPerMm": "Equivalent stiffness k (N/mm)"
+    }
+  },
+  "simply-supported-point": {
+    "name": "Simply Supported Beam Midspan Deflection",
+    "description": "Compute midspan deflection and equivalent stiffness of a simply supported beam under a central point load from force, length, elastic modulus and inertia.",
+    "hint": "δ = F·L³/(48·E·I) and equivalent stiffness k = F/δ; E is converted from GPa to N/mm², inertia is entered in mm⁴ and length in mm.",
+    "fields": {
+      "forceN": "Central point load F (N)",
+      "lengthMm": "Beam length L (mm)",
+      "youngModulusGpa": "Elastic modulus E (GPa)",
+      "inertiaMm4": "Second moment I (mm⁴)"
+    },
+    "outputs": {
+      "deflectionMm": "Midspan deflection δ (mm)",
+      "stiffnessNPerMm": "Equivalent stiffness k (N/mm)"
+    }
+  },
+  "thermal-constraint": {
+    "name": "Fully Constrained Thermal Stress",
+    "description": "Compute thermal stress and thermal strain under full constraint from elastic modulus, coefficient of thermal expansion and temperature change.",
+    "hint": "σ = E·α·ΔT and thermal strain ε = α·ΔT; a positive temperature change gives tensile stress and a negative change gives compressive (negative) stress; E is converted from GPa to N/mm².",
+    "fields": {
+      "youngModulusGpa": "Elastic modulus E (GPa)",
+      "alphaPerK": "Linear expansion coefficient α (1/K)",
+      "deltaTK": "Temperature change ΔT (K)"
+    },
+    "outputs": {
+      "stressMpa": "Thermal stress σ (MPa)",
+      "thermalStrain": "Thermal strain ε"
+    }
+  },
+  "gibbs-thomson": {
+    "name": "Gibbs-Thomson Melting Point Depression",
+    "description": "Compute melting point depression and nanoparticle melting point from surface energy, bulk melting point, density, latent heat and particle radius.",
+    "hint": "ΔT = 2·γ·Tm/(ρ·L·r) with L converted from J/g to J/kg and radius from nm to m; a depression that reaches or exceeds the bulk melting point raises an error.",
+    "fields": {
+      "surfaceEnergyJm2": "Surface energy γ (J/m²)",
+      "meltingTempK": "Bulk melting point Tm (K)",
+      "densityKgM3": "Density ρ (kg/m³)",
+      "latentHeatJg": "Latent heat L (J/g)",
+      "particleRadiusNm": "Particle radius r (nm)"
+    },
+    "outputs": {
+      "depressionK": "Melting point depression ΔT (K)",
+      "meltingPointK": "Nanoparticle melting point (K)"
+    }
+  },
+  "vacancy-fraction": {
+    "name": "Equilibrium Vacancy Fraction",
+    "description": "Compute the equilibrium vacancy fraction of a crystal from vacancy formation energy and temperature.",
+    "hint": "nv/N = exp(−Qv/(kB·T)) with kB = 8.617333262×10⁻⁵ eV/K and a pre-factor of 1; formation energy and temperature must be positive.",
+    "fields": {
+      "formationEnergyEv": "Vacancy formation energy Qv (eV)",
+      "tempK": "Temperature T (K)"
+    },
+    "outputs": {
+      "vacancyFraction": "Vacancy fraction nv/N",
+      "vacancyPercent": "Vacancy percentage (%)"
+    }
+  },
+  "diffusion-arrhenius": {
+    "name": "Arrhenius Diffusion Coefficient",
+    "description": "Compute the diffusion coefficient from pre-exponential factor, activation energy and temperature.",
+    "hint": "D = D0·exp(−Q/(R·T)) with R = 8.314462618 J/(mol·K); activation energy is entered in kJ/mol and results are given in both m²/s and µm²/s.",
+    "fields": {
+      "d0M2S": "Pre-exponential factor D0 (m²/s)",
+      "activationEnergyKjMol": "Activation energy Q (kJ/mol)",
+      "tempK": "Temperature T (K)"
+    },
+    "outputs": {
+      "diffusivityM2S": "Diffusion coefficient D (m²/s)",
+      "diffusivityUm2S": "Diffusion coefficient D (µm²/s)"
+    }
+  },
+  "brinell-hardness": {
+    "name": "Brinell Hardness",
+    "description": "Compute Brinell hardness HB and its approximate MPa value from test force, indenter diameter and indentation diameter.",
+    "hint": "HB = 2F/(π·D·(D − √(D² − d²))) with indentation smaller than the ball diameter; 1 kgf/mm² is about 9.80665 MPa.",
+    "fields": {
+      "forceKgf": "Test force F (kgf)",
+      "ballDiameterMm": "Ball diameter D (mm)",
+      "indentationMm": "Indentation diameter d (mm)"
+    },
+    "outputs": {
+      "brinellHb": "Brinell hardness HB (kgf/mm²)",
+      "hardnessMpa": "Hardness (MPa)"
+    }
+  },
+  "theoretical-porosity": {
+    "name": "Theoretical Porosity from Density",
+    "description": "Compute relative density and porosity from bulk density and theoretical density.",
+    "hint": "Relative density ρrel = ρb/ρth and porosity P = (1 − ρb/ρth)×100%; bulk density cannot exceed theoretical density.",
+    "fields": {
+      "bulkDensity": "Bulk density ρb (g/cm³)",
+      "theoreticalDensity": "Theoretical density ρth (g/cm³)"
+    },
+    "outputs": {
+      "porosityPercent": "Porosity P (%)",
+      "relativeDensityPercent": "Relative density (%)"
+    }
+  },
+  "oligo-wallace-tm": {
+    "name": "Wallace Oligo Melting Temperature",
+    "description": "Estimate melting temperature of a short oligonucleotide with the Wallace rule and report its length and GC content.",
+    "hint": "Tm ≈ 2·(A+T) + 4·(G+C) °C, suitable for short primers of roughly 14 nt or less; only A, C, G and T are accepted (U is treated as T) with at most 200 nt.",
+    "fields": {
+      "sequence": "DNA sequence"
+    },
+    "outputs": {
+      "tmC": "Estimated melting temperature Tm (°C)",
+      "gcPercent": "GC content (%)",
+      "length": "Number of bases"
+    }
+  },
+  "protein-aromaticity": {
+    "name": "Protein Aromatic Residue Fraction",
+    "description": "Count aromatic residues (F, W, Y) in a protein sequence and report their fraction and sequence length.",
+    "hint": "Aromatic residues are phenylalanine F, tryptophan W and tyrosine Y; only the 20 standard amino-acid single-letter codes are accepted and whitespace is ignored.",
+    "fields": {
+      "sequence": "Protein single-letter sequence"
+    },
+    "outputs": {
+      "aromaticPercent": "Aromatic fraction (%)",
+      "aromaticCount": "Aromatic residue count",
+      "length": "Total residues"
+    }
+  },
+  "amino-acid-groups": {
+    "name": "Amino Acid Group Composition",
+    "description": "Count acidic, basic, aromatic and hydrophobic residues in a protein sequence and report the hydrophobic fraction.",
+    "hint": "Groups: acidic D and E; basic K, R and H; aromatic F, W and Y; hydrophobic A, V, I, L, M, F, W and P. Only the 20 standard amino-acid single-letter codes are accepted.",
+    "fields": {
+      "sequence": "Protein single-letter sequence"
+    },
+    "outputs": {
+      "acidicCount": "Acidic residue count",
+      "basicCount": "Basic residue count",
+      "aromaticCount": "Aromatic residue count",
+      "hydrophobicCount": "Hydrophobic residue count",
+      "length": "Total residues",
+      "hydrophobicPercent": "Hydrophobic residue fraction (%)"
+    }
+  },
+  "allometric-pk": {
+    "name": "Pharmacokinetic Allometric Scaling",
+    "description": "Scale clearance and volume of distribution from one body weight to another using allometric exponents.",
+    "hint": "CL2 = CL1·(W2/W1)^0.75, V2 = V1·(W2/W1) and half-life ratio = (W2/W1)^0.25 because t½ is proportional to V/CL.",
+    "fields": {
+      "clearanceMlMin": "Clearance CL1 (mL/min)",
+      "volumeL": "Volume of distribution V1 (L)",
+      "weight1Kg": "Body weight W1 (kg)",
+      "weight2Kg": "Target weight W2 (kg)"
+    },
+    "outputs": {
+      "scaledClearanceMlMin": "Scaled clearance CL2 (mL/min)",
+      "scaledVolumeL": "Scaled volume V2 (L)",
+      "halfLifeRatio": "Half-life ratio t½2/t½1"
+    }
+  },
+  "pk-unbound-concentration": {
+    "name": "Unbound Drug Concentration",
+    "description": "Compute unbound fraction and unbound concentration from total plasma concentration and protein binding percentage.",
+    "hint": "fu = 1 − binding/100 and Cu = Ctotal·fu; protein binding must lie between 0% and 100% (100% excluded).",
+    "fields": {
+      "totalConcentrationMgL": "Total concentration Ctotal (mg/L)",
+      "proteinBindingPercent": "Protein binding (%)"
+    },
+    "outputs": {
+      "unboundConcentrationMgL": "Unbound concentration Cu (mg/L)",
+      "unboundFraction": "Unbound fraction fu"
+    }
+  },
+  "pk-trough-ratio": {
+    "name": "Steady-State Trough-to-Peak Ratio and Accumulation",
+    "description": "Compute one-compartment steady-state trough-to-peak ratio and accumulation factor from half-life and dosing interval.",
+    "hint": "Trough ratio R = exp(−ke·τ) with ke = ln2/t½; accumulation factor Racc = 1/(1 − R). Very long intervals drive R toward 0 and very short intervals make the accumulation factor large.",
+    "fields": {
+      "halfLifeH": "Elimination half-life t½ (h)",
+      "intervalH": "Dosing interval τ (h)"
+    },
+    "outputs": {
+      "troughRatio": "Steady-state trough ratio R",
+      "accumulationFactor": "Accumulation factor Racc"
+    }
+  },
+  "pk-well-stirred": {
+    "name": "Well-Stirred Hepatic Clearance",
+    "description": "Compute hepatic clearance, extraction ratio and L/h clearance from liver blood flow, blood unbound fraction and intrinsic clearance.",
+    "hint": "CLh = Q·fu·CLint/(Q + fu·CLint) and extraction ratio E = CLh/Q; the unbound fraction must be within (0, 1] and intrinsic clearance may be zero.",
+    "fields": {
+      "liverBloodFlowMlMin": "Liver blood flow Q (mL/min)",
+      "unboundFraction": "Blood unbound fraction fu",
+      "intrinsicClearanceMlMin": "Intrinsic clearance CLint (mL/min)"
+    },
+    "outputs": {
+      "hepaticClearanceMlMin": "Hepatic clearance CLh (mL/min)",
+      "extractionRatio": "Extraction ratio E",
+      "hepaticClearanceLh": "Hepatic clearance (L/h)"
+    }
+  },
+  "qubit-rotation": {
+    "name": "Single-Qubit Rotation Probability",
+    "description": "Compute excited and ground state probabilities after a single-qubit rotation starting from the ground state.",
+    "hint": "Rotation by θ about the X or Y axis gives P1 = sin²(θ/2) and P0 = cos²(θ/2); θ is entered in degrees and its radian value is also reported.",
+    "fields": {
+      "thetaDeg": "Rotation angle θ (°)"
+    },
+    "outputs": {
+      "excitedProbability": "Excited probability P1",
+      "groundProbability": "Ground probability P0",
+      "thetaRad": "Rotation angle (rad)"
+    }
+  },
+  "quantum-fidelity": {
+    "name": "Single-Qubit Pure State Fidelity",
+    "description": "Compute fidelity and polar angle difference between two pure states from their polar angles.",
+    "hint": "F = cos²(Δθ/2) (squared overlap of the two pure states), where Δθ is the polar angle difference on the Bloch sphere; polar angles must lie between 0° and 180°.",
+    "fields": {
+      "polarAngleDeg": "State polar angle θ1 (°)",
+      "targetPolarAngleDeg": "Target polar angle θ2 (°)"
+    },
+    "outputs": {
+      "fidelity": "Fidelity F",
+      "angleDifferenceDeg": "Polar angle difference Δθ (°)"
+    }
+  },
+  "bell-chsh": {
+    "name": "Bell-CHSH Correlators",
+    "description": "Compute singlet correlators and the CHSH combination from four measurement angles.",
+    "hint": "Singlet correlator E(α,β) = −cos(α − β) and S = E(a,b) − E(a,b') + E(a',b) + E(a',b'). Quantum mechanics allows the absolute value of S up to 2√2 ≈ 2.828; magnitudes above 2 violate the classical Bell inequality.",
+    "fields": {
+      "aDeg": "Alice angle a (°)",
+      "aPrimeDeg": "Alice angle a' (°)",
+      "bDeg": "Bob angle b (°)",
+      "bPrimeDeg": "Bob angle b' (°)"
+    },
+    "outputs": {
+      "eAB": "Correlator E(a,b)",
+      "eABPrime": "Correlator E(a,b')",
+      "eAPrimeB": "Correlator E(a',b)",
+      "eAPrimeBPrime": "Correlator E(a',b')",
+      "sValue": "CHSH value S",
+      "sMagnitude": "Absolute value of S"
+    }
+  },
+  "oscillator-zero-point": {
+    "name": "Harmonic Oscillator Zero-Point Energy",
+    "description": "Compute the zero-point energy and single-quantum energy of a harmonic oscillator from its frequency.",
+    "hint": "E0 = ½·h·f and single-quantum energy E = h·f with h = 6.62607015×10⁻³⁴ J·s; frequency is entered in THz.",
+    "fields": {
+      "frequencyThz": "Frequency f (THz)"
+    },
+    "outputs": {
+      "zeroPointEv": "Zero-point energy E0 (eV)",
+      "zeroPointJ": "Zero-point energy E0 (J)",
+      "photonEnergyEv": "Single-quantum energy h·f (eV)"
+    }
+  },
+  "cstr-first-order": {
+    "name": "First-Order CSTR Conversion",
+    "description": "Compute Damkohler number and steady-state conversion of a CSTR from rate constant and residence time.",
+    "hint": "Da = k·τ and conversion X = Da/(1 + Da); assumes an isothermal, constant-volume, irreversible first-order reaction.",
+    "fields": {
+      "rateConstantPerS": "Rate constant k (1/s)",
+      "residenceTimeS": "Residence time τ (s)"
+    },
+    "outputs": {
+      "damkohler": "Damkohler number Da",
+      "conversionPercent": "Conversion X (%)"
+    }
+  },
+  "pfr-first-order": {
+    "name": "First-Order PFR Conversion",
+    "description": "Compute Damkohler number and plug-flow reactor conversion from rate constant and residence time.",
+    "hint": "Da = k·τ and conversion X = 1 − exp(−Da); assumes an isothermal, constant-volume, irreversible first-order reaction.",
+    "fields": {
+      "rateConstantPerS": "Rate constant k (1/s)",
+      "residenceTimeS": "Residence time τ (s)"
+    },
+    "outputs": {
+      "damkohler": "Damkohler number Da",
+      "conversionPercent": "Conversion X (%)"
+    }
+  },
+  "latent-heat": {
+    "name": "Latent Heat Duty",
+    "description": "Compute the heat duty required for a phase change from mass flow rate and latent heat.",
+    "hint": "Q = mdot·L reported in both kW and kJ/h; the default 2257 kJ/kg is the latent heat of vaporization of water at 100°C.",
+    "fields": {
+      "massFlowKgH": "Mass flow rate mdot (kg/h)",
+      "latentHeatKjKg": "Latent heat L (kJ/kg)"
+    },
+    "outputs": {
+      "dutyKw": "Heat duty Q (kW)",
+      "dutyKjPerH": "Heat duty Q (kJ/h)"
+    }
+  },
+  "cheng-prusoff": {
+    "name": "Cheng-Prusoff Inhibition Constant",
+    "description": "Compute the competitive inhibition constant Ki from IC50, substrate concentration and Michaelis constant.",
+    "hint": "Ki = IC50/(1 + [S]/Km); the denominator 1 + [S]/Km is also reported. IC50 and Km must be positive while substrate concentration may be zero.",
+    "fields": {
+      "ic50Um": "IC50 (µM)",
+      "substrateUm": "Substrate concentration [S] (µM)",
+      "kmUm": "Michaelis constant Km (µM)"
+    },
+    "outputs": {
+      "kiUm": "Inhibition constant Ki (µM)",
+      "denominator": "Denominator 1 + [S]/Km"
+    }
+  },
+  "purification-fold": {
+    "name": "Protein Purification Fold",
+    "description": "Compute purification fold from specific activities before and after purification.",
+    "hint": "Purification fold = final specific activity / initial specific activity; use consistent units (for example U/mg) and both values must be positive.",
+    "fields": {
+      "specificActivityInitial": "Initial specific activity",
+      "specificActivityFinal": "Final specific activity"
+    },
+    "outputs": {
+      "fold": "Purification fold"
+    }
   }
 }

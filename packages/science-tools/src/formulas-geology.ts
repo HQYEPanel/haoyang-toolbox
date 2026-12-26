@@ -487,3 +487,163 @@ export const SEISMIC_MOMENT_SPEC: FormulaSpec = {
     return { seismicMomentNm, momentMagnitude };
   },
 };
+
+export const SEISMIC_REFLECTION_SPEC: FormulaSpec = {
+  id: "seismic-reflection",
+  fields: [
+    { key: "vp1", defaultValue: "2500" },
+    { key: "rho1", defaultValue: "2.2" },
+    { key: "vp2", defaultValue: "3500" },
+    { key: "rho2", defaultValue: "2.5" },
+  ],
+  outputs: [
+    { key: "impedance1Mrayl", unit: "MRayl" },
+    { key: "impedance2Mrayl", unit: "MRayl" },
+    { key: "reflectionCoeff" },
+    { key: "transmissionCoeff" },
+  ],
+  compute: (raw) => {
+    const vp1 = inputNumber(raw, "vp1");
+    const rho1 = inputNumber(raw, "rho1");
+    const vp2 = inputNumber(raw, "vp2");
+    const rho2 = inputNumber(raw, "rho2");
+    requirePositive(vp1, rho1, vp2, rho2);
+    // 波阻抗 Z = ρ·v；ρ 取 g/cm³、v 取 km/s（vp/1000）时单位为 MRayl（10⁶ kg/(m²·s)）
+    const impedance1Mrayl = rho1 * (vp1 / 1000);
+    const impedance2Mrayl = rho2 * (vp2 / 1000);
+    // 法向入射振幅反射系数 R = (Z₂ − Z₁)/(Z₂ + Z₁)，振幅透射系数 T = 2Z₂/(Z₁ + Z₂)
+    const reflectionCoeff = (impedance2Mrayl - impedance1Mrayl) / (impedance2Mrayl + impedance1Mrayl);
+    const transmissionCoeff = (2 * impedance2Mrayl) / (impedance1Mrayl + impedance2Mrayl);
+    ensureFinite(impedance1Mrayl, impedance2Mrayl, reflectionCoeff, transmissionCoeff);
+    return { impedance1Mrayl, impedance2Mrayl, reflectionCoeff, transmissionCoeff };
+  },
+};
+
+export const GPR_DEPTH_SPEC: FormulaSpec = {
+  id: "gpr-depth",
+  fields: [
+    { key: "timeNs", defaultValue: "20" },
+    { key: "relPermittivity", defaultValue: "9" },
+  ],
+  outputs: [
+    { key: "velocityMPerNs", unit: "m/ns" },
+    { key: "depthM", unit: "m" },
+  ],
+  compute: (raw) => {
+    const timeNs = inputNumber(raw, "timeNs");
+    const relPermittivity = inputNumber(raw, "relPermittivity");
+    requirePositive(timeNs, relPermittivity);
+    if (relPermittivity < 1) throw new Error("input");
+    // 电磁波在介质中的速度 v = c/√εr，双程走时 t 对应深度 d = v·t/2
+    const velocityMPerNs = 0.299792458 / Math.sqrt(relPermittivity);
+    const depthM = (velocityMPerNs * timeNs) / 2;
+    ensureFinite(velocityMPerNs, depthM);
+    return { velocityMPerNs, depthM };
+  },
+};
+
+export const MOHR_COULOMB_STRENGTH_SPEC: FormulaSpec = {
+  id: "mohr-coulomb-strength",
+  fields: [
+    { key: "cohesionKpa", defaultValue: "20" },
+    { key: "normalStressKpa", defaultValue: "100" },
+    { key: "frictionAngleDeg", defaultValue: "30" },
+  ],
+  outputs: [
+    { key: "shearStrengthKpa", unit: "kPa" },
+    { key: "frictionCoeff" },
+  ],
+  compute: (raw) => {
+    const cohesionKpa = inputNumber(raw, "cohesionKpa");
+    const normalStressKpa = inputNumber(raw, "normalStressKpa");
+    const frictionAngleDeg = inputNumber(raw, "frictionAngleDeg");
+    requireNonNegative(cohesionKpa, normalStressKpa);
+    if (frictionAngleDeg < 0 || frictionAngleDeg >= 90) throw new Error("input");
+    // 摩尔-库仑准则：τ_f = c + σ_n·tanφ
+    const frictionCoeff = Math.tan((frictionAngleDeg * Math.PI) / 180);
+    const shearStrengthKpa = cohesionKpa + normalStressKpa * frictionCoeff;
+    ensureFinite(frictionCoeff, shearStrengthKpa);
+    return { shearStrengthKpa, frictionCoeff };
+  },
+};
+
+export const RANKINE_ACTIVE_SPEC: FormulaSpec = {
+  id: "rankine-active",
+  fields: [{ key: "frictionAngleDeg", defaultValue: "30" }],
+  outputs: [
+    { key: "activeCoeff" },
+    { key: "sqrtActiveCoeff" },
+  ],
+  compute: (raw) => {
+    const frictionAngleDeg = inputNumber(raw, "frictionAngleDeg");
+    if (frictionAngleDeg < 0 || frictionAngleDeg >= 90) throw new Error("input");
+    // 朗肯主动土压力系数：K_a = tan²(45° − φ/2)
+    const sqrtActiveCoeff = Math.tan(Math.PI / 4 - ((frictionAngleDeg * Math.PI) / 180) / 2);
+    const activeCoeff = sqrtActiveCoeff * sqrtActiveCoeff;
+    ensureFinite(activeCoeff, sqrtActiveCoeff);
+    return { activeCoeff, sqrtActiveCoeff };
+  },
+};
+
+export const RANKINE_PASSIVE_SPEC: FormulaSpec = {
+  id: "rankine-passive",
+  fields: [{ key: "frictionAngleDeg", defaultValue: "30" }],
+  outputs: [
+    { key: "passiveCoeff" },
+    { key: "sqrtPassiveCoeff" },
+  ],
+  compute: (raw) => {
+    const frictionAngleDeg = inputNumber(raw, "frictionAngleDeg");
+    if (frictionAngleDeg < 0 || frictionAngleDeg >= 90) throw new Error("input");
+    // 朗肯被动土压力系数：K_p = tan²(45° + φ/2)
+    const sqrtPassiveCoeff = Math.tan(Math.PI / 4 + ((frictionAngleDeg * Math.PI) / 180) / 2);
+    const passiveCoeff = sqrtPassiveCoeff * sqrtPassiveCoeff;
+    ensureFinite(passiveCoeff, sqrtPassiveCoeff);
+    return { passiveCoeff, sqrtPassiveCoeff };
+  },
+};
+
+export const GEOTHERMAL_FLUX_SPEC: FormulaSpec = {
+  id: "geothermal-flux",
+  fields: [
+    { key: "conductivityWmK", defaultValue: "2.5" },
+    { key: "gradientCPerKm", defaultValue: "25" },
+  ],
+  outputs: [
+    { key: "heatFlowMwM2", unit: "mW/m²" },
+    { key: "heatFlowWm2", unit: "W/m²" },
+  ],
+  compute: (raw) => {
+    const conductivityWmK = inputNumber(raw, "conductivityWmK");
+    const gradientCPerKm = inputNumber(raw, "gradientCPerKm");
+    requirePositive(conductivityWmK);
+    requireNonNegative(gradientCPerKm);
+    // 一维稳态热传导：q = k·(dT/dz)，地温梯度单位换算为 K/m
+    const heatFlowWm2 = (conductivityWmK * gradientCPerKm) / 1000;
+    const heatFlowMwM2 = heatFlowWm2 * 1000;
+    ensureFinite(heatFlowWm2, heatFlowMwM2);
+    return { heatFlowMwM2, heatFlowWm2 };
+  },
+};
+
+export const ISOTOPE_DELTA_SPEC: FormulaSpec = {
+  id: "isotope-delta",
+  fields: [
+    { key: "sampleRatio", defaultValue: "0.0112" },
+    { key: "standardRatio", defaultValue: "0.0112372" },
+  ],
+  outputs: [
+    { key: "deltaPerMil", unit: "‰" },
+    { key: "fractionationFactor" },
+  ],
+  compute: (raw) => {
+    const sampleRatio = inputNumber(raw, "sampleRatio");
+    const standardRatio = inputNumber(raw, "standardRatio");
+    requirePositive(sampleRatio, standardRatio);
+    // δ = (R_sample/R_standard − 1)×1000‰；分馏因子 α = R_sample/R_standard
+    const fractionationFactor = sampleRatio / standardRatio;
+    const deltaPerMil = (fractionationFactor - 1) * 1000;
+    ensureFinite(deltaPerMil, fractionationFactor);
+    return { deltaPerMil, fractionationFactor };
+  },
+};

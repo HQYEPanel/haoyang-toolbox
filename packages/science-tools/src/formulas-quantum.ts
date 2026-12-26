@@ -364,3 +364,102 @@ export const FERMI_ENERGY_SPEC: FormulaSpec = {
     return { fermiEnergyEv, fermiTemperatureK };
   },
 };
+
+export const QUBIT_ROTATION_SPEC: FormulaSpec = {
+  id: "qubit-rotation",
+  fields: [{ key: "thetaDeg", defaultValue: "90" }],
+  outputs: [
+    { key: "excitedProbability" },
+    { key: "groundProbability" },
+    { key: "thetaRad", unit: "rad" },
+  ],
+  compute: (raw) => {
+    const thetaDeg = inputNumber(raw, "thetaDeg");
+    const thetaRad = (thetaDeg * Math.PI) / 180;
+    // 单比特绕 X/Y 轴旋转 θ：从基态出发 P₁ = sin²(θ/2)，P₀ = cos²(θ/2)
+    const excitedProbability = Math.pow(Math.sin(thetaRad / 2), 2);
+    const groundProbability = Math.pow(Math.cos(thetaRad / 2), 2);
+    ensureFinite(excitedProbability, groundProbability, thetaRad);
+    return { excitedProbability, groundProbability, thetaRad };
+  },
+};
+
+export const QUANTUM_FIDELITY_SPEC: FormulaSpec = {
+  id: "quantum-fidelity",
+  fields: [
+    { key: "polarAngleDeg", defaultValue: "30" },
+    { key: "targetPolarAngleDeg", defaultValue: "60" },
+  ],
+  outputs: [
+    { key: "fidelity" },
+    { key: "angleDifferenceDeg", unit: "°" },
+  ],
+  compute: (raw) => {
+    const polarAngleDeg = inputNumber(raw, "polarAngleDeg");
+    const targetPolarAngleDeg = inputNumber(raw, "targetPolarAngleDeg");
+    if (polarAngleDeg < 0 || polarAngleDeg > 180 || targetPolarAngleDeg < 0 || targetPolarAngleDeg > 180) {
+      throw new Error("input");
+    }
+    // 纯态保真度（Bloch 球极角差 Δθ）：F = |⟨ψ|φ⟩|² = cos²(Δθ/2)
+    const angleDifferenceDeg = Math.abs(polarAngleDeg - targetPolarAngleDeg);
+    const fidelity = Math.pow(Math.cos(((angleDifferenceDeg * Math.PI) / 180) / 2), 2);
+    ensureFinite(fidelity, angleDifferenceDeg);
+    return { fidelity, angleDifferenceDeg };
+  },
+};
+
+export const BELL_CHSH_SPEC: FormulaSpec = {
+  id: "bell-chsh",
+  fields: [
+    { key: "aDeg", defaultValue: "0" },
+    { key: "aPrimeDeg", defaultValue: "90" },
+    { key: "bDeg", defaultValue: "45" },
+    { key: "bPrimeDeg", defaultValue: "135" },
+  ],
+  outputs: [
+    { key: "eAB" },
+    { key: "eABPrime" },
+    { key: "eAPrimeB" },
+    { key: "eAPrimeBPrime" },
+    { key: "sValue" },
+    { key: "sMagnitude" },
+  ],
+  compute: (raw) => {
+    const aDeg = inputNumber(raw, "aDeg");
+    const aPrimeDeg = inputNumber(raw, "aPrimeDeg");
+    const bDeg = inputNumber(raw, "bDeg");
+    const bPrimeDeg = inputNumber(raw, "bPrimeDeg");
+    // 单态关联 E(α,β) = −cos(α − β)；CHSH：S = E(a,b) − E(a,b') + E(a',b) + E(a',b')
+    const corr = (x: number, y: number) => -Math.cos(((x - y) * Math.PI) / 180);
+    const eAB = corr(aDeg, bDeg);
+    const eABPrime = corr(aDeg, bPrimeDeg);
+    const eAPrimeB = corr(aPrimeDeg, bDeg);
+    const eAPrimeBPrime = corr(aPrimeDeg, bPrimeDeg);
+    const sValue = eAB - eABPrime + eAPrimeB + eAPrimeBPrime;
+    const sMagnitude = Math.abs(sValue);
+    ensureFinite(eAB, eABPrime, eAPrimeB, eAPrimeBPrime, sValue, sMagnitude);
+    return { eAB, eABPrime, eAPrimeB, eAPrimeBPrime, sValue, sMagnitude };
+  },
+};
+
+export const OSCILLATOR_ZERO_POINT_SPEC: FormulaSpec = {
+  id: "oscillator-zero-point",
+  fields: [{ key: "frequencyThz", defaultValue: "10" }],
+  outputs: [
+    { key: "zeroPointEv", unit: "eV" },
+    { key: "zeroPointJ", unit: "J" },
+    { key: "photonEnergyEv", unit: "eV" },
+  ],
+  compute: (raw) => {
+    const frequencyThz = inputNumber(raw, "frequencyThz");
+    requirePositive(frequencyThz);
+    // 谐振子零点能 E₀ = ½ħω = ½h·f；单量子能量 h·f
+    const frequencyHz = frequencyThz * 1e12;
+    const photonEnergyJ = PLANCK * frequencyHz;
+    const zeroPointJ = photonEnergyJ / 2;
+    const zeroPointEv = zeroPointJ / ELECTRON_CHARGE;
+    const photonEnergyEv = photonEnergyJ / ELECTRON_CHARGE;
+    ensureFinite(zeroPointEv, zeroPointJ, photonEnergyEv);
+    return { zeroPointEv, zeroPointJ, photonEnergyEv };
+  },
+};

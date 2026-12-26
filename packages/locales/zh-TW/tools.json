@@ -7636,5 +7636,563 @@
       "fermiEnergyEv": "費米能 E_F（eV）",
       "fermiTemperatureK": "費米溫度 T_F（K）"
     }
+  },
+  "seismic-reflection": {
+    "name": "法向入射反射與透射系數",
+    "description": "由上下兩層的縱波速度與密度計算波阻抗、法向入射振幅反射系數與透射系數。",
+    "hint": "波阻抗 Z = ρ·v（ρ 取 g/cm³、v 取 km/s 時單位爲 MRayl）；法向入射振幅反射系數 R = (Z₂ − Z₁)/(Z₂ + Z₁)，透射系數 T = 2Z₂/(Z₁ + Z₂)。下層波阻抗高於上層時 R 爲正。",
+    "fields": {
+      "vp1": "上層縱波速度 v_P1（m/s）",
+      "rho1": "上層密度 ρ₁（g/cm³）",
+      "vp2": "下層縱波速度 v_P2（m/s）",
+      "rho2": "下層密度 ρ₂（g/cm³）"
+    },
+    "outputs": {
+      "impedance1Mrayl": "上層波阻抗 Z₁（MRayl）",
+      "impedance2Mrayl": "下層波阻抗 Z₂（MRayl）",
+      "reflectionCoeff": "反射系數 R",
+      "transmissionCoeff": "透射系數 T"
+    }
+  },
+  "gpr-depth": {
+    "name": "探地雷達深度換算",
+    "description": "由雙程走時與相對介電常數計算電磁波速度與反射體深度。",
+    "hint": "速度 v = c/√εr（c = 0.299792458 m/ns），深度 d = v·t/2；相對介電常數須不小於 1。",
+    "fields": {
+      "timeNs": "雙程走時 t（ns）",
+      "relPermittivity": "相對介電常數 ε_r"
+    },
+    "outputs": {
+      "velocityMPerNs": "電磁波速度 v（m/ns）",
+      "depthM": "目標深度 d（m）"
+    }
+  },
+  "mohr-coulomb-strength": {
+    "name": "莫耳-庫侖抗剪強度",
+    "description": "由黏聚力、法向應力與內摩擦角計算土體或巖體的抗剪強度。",
+    "hint": "莫耳-庫侖準則 τ_f = c + σ_n·tanφ；黏聚力與法向應力不能爲負，內摩擦角須在 0° 至 90° 之間（不含 90°）。",
+    "fields": {
+      "cohesionKpa": "黏聚力 c（kPa）",
+      "normalStressKpa": "法向有效應力 σ_n（kPa）",
+      "frictionAngleDeg": "內摩擦角 φ（°）"
+    },
+    "outputs": {
+      "shearStrengthKpa": "抗剪強度 τ_f（kPa）",
+      "frictionCoeff": "摩擦系數 tanφ"
+    }
+  },
+  "rankine-active": {
+    "name": "朗肯主動土壓力系數",
+    "description": "由內摩擦角計算朗肯主動土壓力系數及其平方根。",
+    "hint": "K_a = tan²(45° − φ/2)，平方根 √K_a 常用於換算主動土壓力；內摩擦角須在 0° 至 90° 之間（不含 90°）。",
+    "fields": {
+      "frictionAngleDeg": "內摩擦角 φ（°）"
+    },
+    "outputs": {
+      "activeCoeff": "主動土壓力系數 K_a",
+      "sqrtActiveCoeff": "√K_a"
+    }
+  },
+  "rankine-passive": {
+    "name": "朗肯被動土壓力系數",
+    "description": "由內摩擦角計算朗肯被動土壓力系數及其平方根。",
+    "hint": "K_p = tan²(45° + φ/2)，平方根 √K_p 常用於換算被動土壓力；內摩擦角須在 0° 至 90° 之間（不含 90°）。",
+    "fields": {
+      "frictionAngleDeg": "內摩擦角 φ（°）"
+    },
+    "outputs": {
+      "passiveCoeff": "被動土壓力系數 K_p",
+      "sqrtPassiveCoeff": "√K_p"
+    }
+  },
+  "geothermal-flux": {
+    "name": "地熱傳導熱流",
+    "description": "由巖石熱導率與地溫梯度計算一維穩態傳導熱流。",
+    "hint": "傅裏葉定律 q = k·(dT/dz)，地溫梯度由 °C/km 換算爲 K/m；結果同時給出 mW/m² 與 W/m²。",
+    "fields": {
+      "conductivityWmK": "熱導率 k（W/(m·K)）",
+      "gradientCPerKm": "地溫梯度（°C/km）"
+    },
+    "outputs": {
+      "heatFlowMwM2": "熱流 q（mW/m²）",
+      "heatFlowWm2": "熱流 q（W/m²）"
+    }
+  },
+  "isotope-delta": {
+    "name": "穩定同位素 δ 值",
+    "description": "由樣品與標準的同位素比值計算 δ 值（‰）與分餾因子。",
+    "hint": "δ = (R_sample/R_standard − 1)×1000‰，分餾因子 α = R_sample/R_standard；兩個比值須爲正數，樣品與標準應使用同一同位素對。",
+    "fields": {
+      "sampleRatio": "樣品同位素比值 R_sample",
+      "standardRatio": "標準同位素比值 R_standard"
+    },
+    "outputs": {
+      "deltaPerMil": "δ 值（‰）",
+      "fractionationFactor": "分餾因子 α"
+    }
+  },
+  "orbital-energy": {
+    "name": "軌道比機械能與該處速度",
+    "description": "由引力參數、半長軸與軌道半徑計算比機械能與該半徑處的軌道速度。",
+    "hint": "比機械能 ε = −μ/(2a)，速度由活力公式 v = √(μ·(2/r − 1/a)) 給出；半徑大於 2a 時無實速度而報錯。μ 預設地球 398600.4418 km³/s²。",
+    "fields": {
+      "mu": "引力參數 μ（km³/s²）",
+      "semiMajorAxisKm": "半長軸 a（km）",
+      "radiusKm": "軌道半徑 r（km）"
+    },
+    "outputs": {
+      "specificEnergyKm2S2": "比機械能 ε（km²/s²）",
+      "speedKmS": "軌道速度 v（km/s）"
+    }
+  },
+  "orbital-angular-momentum": {
+    "name": "軌道比角動量與速度分量",
+    "description": "由半徑、速度與航跡角計算比角動量以及徑向、橫向速度分量。",
+    "hint": "比角動量 h = r·v·cosγ，徑向速度 v_r = v·sinγ，橫向速度 v_t = v·cosγ；航跡角 0° 表示圓軌道（純橫向），須在 −90° 至 90° 之間。",
+    "fields": {
+      "radiusKm": "半徑 r（km）",
+      "speedKmS": "速度 v（km/s）",
+      "flightPathAngleDeg": "航跡角 γ（°）"
+    },
+    "outputs": {
+      "specificAngularMomentumKm2S": "比角動量 h（km²/s）",
+      "radialSpeedKmS": "徑向速度 v_r（km/s）",
+      "transverseSpeedKmS": "橫向速度 v_t（km/s）"
+    }
+  },
+  "link-budget": {
+    "name": "自由空間鏈路預算",
+    "description": "由發射功率、收發天線增益、距離與頻率計算自由空間路徑損耗與接收功率。",
+    "hint": "路徑損耗 FSPL = 20·lg(4π·d·f/c)，c = 299792458 m/s；接收功率 P_r = P_t + G_t + G_r − FSPL（功率與增益取 dBm 或 dBi）。",
+    "fields": {
+      "txPowerDbm": "發射功率 P_t（dBm）",
+      "txGainDbi": "發射天線增益 G_t（dBi）",
+      "rxGainDbi": "接收天線增益 G_r（dBi）",
+      "distanceKm": "傳播距離 d（km）",
+      "frequencyGhz": "頻率 f（GHz）"
+    },
+    "outputs": {
+      "pathLossDb": "自由空間路徑損耗（dB）",
+      "receivedPowerDbm": "接收功率 P_r（dBm）"
+    }
+  },
+  "aerodynamic-lift": {
+    "name": "機翼升力",
+    "description": "由空氣密度、飛行速度、機翼面積與升力系數計算升力。",
+    "hint": "升力 L = ½·ρ·v²·S·C_L；升力系數可爲負表示向下（如負迎角），密度與機翼面積須爲正。",
+    "fields": {
+      "densityKgM3": "空氣密度 ρ（kg/m³）",
+      "speedMs": "飛行速度 v（m/s）",
+      "wingAreaM2": "機翼面積 S（m²）",
+      "liftCoeff": "升力系數 C_L"
+    },
+    "outputs": {
+      "liftN": "升力 L（N）",
+      "liftKn": "升力 L（kN）"
+    }
+  },
+  "stall-speed": {
+    "name": "平飛失速速度",
+    "description": "由質量、空氣密度、機翼面積與最大升力系數計算平飛失速速度。",
+    "hint": "v = √(2·m·g₀/(ρ·S·C_Lmax))，g₀ = 9.80665 m/s²；最大升力系數須爲正，結果換算爲 km/h 時乘 3.6。",
+    "fields": {
+      "massKg": "質量 m（kg）",
+      "densityKgM3": "空氣密度 ρ（kg/m³）",
+      "wingAreaM2": "機翼面積 S（m²）",
+      "maxLiftCoeff": "最大升力系數 C_Lmax"
+    },
+    "outputs": {
+      "stallSpeedMs": "失速速度（m/s）",
+      "stallSpeedKmh": "失速速度（km/h）"
+    }
+  },
+  "rocket-mass-flow": {
+    "name": "火箭推進劑質量流率",
+    "description": "由推力與比衝計算推進劑質量流率。",
+    "hint": "ṁ = F/(I_sp·g₀)，g₀ = 9.80665 m/s²；推力由 kN 換算爲 N，比衝單位爲秒。",
+    "fields": {
+      "thrustKn": "推力 F（kN）",
+      "ispS": "比衝 I_sp（s）"
+    },
+    "outputs": {
+      "massFlowKgS": "質量流率（kg/s）",
+      "massFlowKgPerMin": "質量流率（kg/min）"
+    }
+  },
+  "shear-stress": {
+    "name": "平均剪應力",
+    "description": "由剪力與受剪面積計算平均剪應力。",
+    "hint": "τ = F/A；剪力由 kN 換算爲 N、面積由 mm² 換算爲 m²，結果以 MPa 表示（1 kN/mm² = 1000 MPa）。",
+    "fields": {
+      "forceKn": "剪力 F（kN）",
+      "areaMm2": "受剪面積 A（mm²）"
+    },
+    "outputs": {
+      "shearStressMpa": "平均剪應力 τ（MPa）"
+    }
+  },
+  "bending-stress": {
+    "name": "矩形梁彎曲正應力",
+    "description": "由彎矩與矩形截面寬度、高度計算最大彎曲正應力、抗彎截面模量與慣性矩。",
+    "hint": "矩形截面 I = b·h³/12，抗彎截面模量 W = b·h²/6，最大正應力 σ = M/W；彎矩由 N·m 換算爲 N·mm，預設截面 50×100 mm。",
+    "fields": {
+      "momentNm": "彎矩 M（N·m）",
+      "widthMm": "截面寬度 b（mm）",
+      "heightMm": "截面高度 h（mm）"
+    },
+    "outputs": {
+      "bendingStressMpa": "最大彎曲正應力 σ（MPa）",
+      "sectionModulusMm3": "抗彎截面模量 W（mm³）",
+      "inertiaMm4": "慣性矩 I（mm⁴）"
+    }
+  },
+  "torsional-stress": {
+    "name": "實心圓軸扭轉剪應力",
+    "description": "由扭矩與軸徑計算圓軸表面最大扭轉剪應力與極慣性矩。",
+    "hint": "實心圓軸 J = π·d⁴/32，表面最大剪應力 τ = 16T/(π·d³)；扭矩由 N·m 換算爲 N·mm 後以 MPa 表示。",
+    "fields": {
+      "torqueNm": "扭矩 T（N·m）",
+      "diameterMm": "軸徑 d（mm）"
+    },
+    "outputs": {
+      "torsionalStressMpa": "最大扭轉剪應力 τ（MPa）",
+      "polarInertiaMm4": "極慣性矩 J（mm⁴）"
+    }
+  },
+  "cantilever-tip": {
+    "name": "懸臂梁自由端撓度",
+    "description": "由端部集中力、梁長、彈性模量與慣性矩計算自由端撓度與等效剛度。",
+    "hint": "δ = F·L³/(3·E·I)，等效剛度 k = F/δ；E 由 GPa 換算爲 N/mm²，慣性矩以 mm⁴ 輸入，梁長以 mm 輸入。",
+    "fields": {
+      "forceN": "端部集中力 F（N）",
+      "lengthMm": "梁長 L（mm）",
+      "youngModulusGpa": "彈性模量 E（GPa）",
+      "inertiaMm4": "截面慣性矩 I（mm⁴）"
+    },
+    "outputs": {
+      "deflectionMm": "自由端撓度 δ（mm）",
+      "stiffnessNPerMm": "等效剛度 k（N/mm）"
+    }
+  },
+  "simply-supported-point": {
+    "name": "簡支梁跨中集中力撓度",
+    "description": "由跨中集中力、梁長、彈性模量與慣性矩計算簡支梁跨中撓度與等效剛度。",
+    "hint": "δ = F·L³/(48·E·I)，等效剛度 k = F/δ；E 由 GPa 換算爲 N/mm²，慣性矩與梁長分別以 mm⁴、mm 輸入。",
+    "fields": {
+      "forceN": "跨中集中力 F（N）",
+      "lengthMm": "梁長 L（mm）",
+      "youngModulusGpa": "彈性模量 E（GPa）",
+      "inertiaMm4": "截面慣性矩 I（mm⁴）"
+    },
+    "outputs": {
+      "deflectionMm": "跨中撓度 δ（mm）",
+      "stiffnessNPerMm": "等效剛度 k（N/mm）"
+    }
+  },
+  "thermal-constraint": {
+    "name": "完全約束熱應力",
+    "description": "由彈性模量、線膨脹系數與溫差計算完全約束下的熱應力與熱應變。",
+    "hint": "σ = E·α·ΔT，熱應變 ε = α·ΔT；正溫差得到拉應力，負溫差得到壓應力（負值）；E 由 GPa 換算爲 N/mm²。",
+    "fields": {
+      "youngModulusGpa": "彈性模量 E（GPa）",
+      "alphaPerK": "線膨脹系數 α（1/K）",
+      "deltaTK": "溫差 ΔT（K）"
+    },
+    "outputs": {
+      "stressMpa": "熱應力 σ（MPa）",
+      "thermalStrain": "熱應變 ε"
+    }
+  },
+  "gibbs-thomson": {
+    "name": "吉布斯-湯姆孫熔點降低",
+    "description": "由表面能、體相熔點、密度、熔化潛熱與顆粒半徑計算奈米顆粒的熔點降幅與熔點。",
+    "hint": "ΔT = 2·γ·T_m/(ρ·L·r)，L 由 J/g 換算爲 J/kg，r 由 nm 換算爲 m；熔點降幅不得達到或超過體相熔點，否則報錯。",
+    "fields": {
+      "surfaceEnergyJm2": "表面能 γ（J/m²）",
+      "meltingTempK": "體相熔點 T_m（K）",
+      "densityKgM3": "密度 ρ（kg/m³）",
+      "latentHeatJg": "熔化潛熱 L（J/g）",
+      "particleRadiusNm": "顆粒半徑 r（nm）"
+    },
+    "outputs": {
+      "depressionK": "熔點降幅 ΔT（K）",
+      "meltingPointK": "奈米顆粒熔點（K）"
+    }
+  },
+  "vacancy-fraction": {
+    "name": "平衡空位分數",
+    "description": "由空位形成能與溫度計算晶體的平衡空位分數。",
+    "hint": "n_v/N = exp(−Q_v/(k_B·T))，k_B = 8.617333262×10⁻⁵ eV/K，前因子取 1；形成能與溫度須爲正。",
+    "fields": {
+      "formationEnergyEv": "空位形成能 Q_v（eV）",
+      "tempK": "溫度 T（K）"
+    },
+    "outputs": {
+      "vacancyFraction": "空位分數 n_v/N",
+      "vacancyPercent": "空位百分比（%）"
+    }
+  },
+  "diffusion-arrhenius": {
+    "name": "擴散系數阿倫尼烏斯關系",
+    "description": "由前置因子、激活能與溫度計算擴散系數。",
+    "hint": "D = D₀·exp(−Q/(R·T))，R = 8.314462618 J/(mol·K)；激活能以 kJ/mol 輸入，結果同時給出 m²/s 與 µm²/s。",
+    "fields": {
+      "d0M2S": "前置因子 D₀（m²/s）",
+      "activationEnergyKjMol": "激活能 Q（kJ/mol）",
+      "tempK": "溫度 T（K）"
+    },
+    "outputs": {
+      "diffusivityM2S": "擴散系數 D（m²/s）",
+      "diffusivityUm2S": "擴散系數 D（µm²/s）"
+    }
+  },
+  "brinell-hardness": {
+    "name": "布氏硬度",
+    "description": "由試驗力、壓頭直徑與壓痕直徑計算布氏硬度 HB 及對應的 MPa 近似值。",
+    "hint": "HB = 2F/(π·D·(D − √(D² − d²)))，壓痕直徑須小於壓頭直徑；1 kgf/mm² 約合 9.80665 MPa。",
+    "fields": {
+      "forceKgf": "試驗力 F（kgf）",
+      "ballDiameterMm": "壓頭直徑 D（mm）",
+      "indentationMm": "壓痕直徑 d（mm）"
+    },
+    "outputs": {
+      "brinellHb": "布氏硬度 HB（kgf/mm²）",
+      "hardnessMpa": "硬度（MPa）"
+    }
+  },
+  "theoretical-porosity": {
+    "name": "密度法理論孔隙率",
+    "description": "由體密度與理論密度計算相對密度與孔隙率。",
+    "hint": "相對密度 ρ_rel = ρ_b/ρ_th，孔隙率 P = (1 − ρ_b/ρ_th)×100%；體密度不能大於理論密度。",
+    "fields": {
+      "bulkDensity": "體密度 ρ_b（g/cm³）",
+      "theoreticalDensity": "理論密度 ρ_th（g/cm³）"
+    },
+    "outputs": {
+      "porosityPercent": "孔隙率 P（%）",
+      "relativeDensityPercent": "相對密度（%）"
+    }
+  },
+  "oligo-wallace-tm": {
+    "name": "短引物 Wallace 熔點",
+    "description": "由短寡核苷酸序列按 Wallace 規則估算熔點並給出長度與 GC 含量。",
+    "hint": "T_m ≈ 2·(A+T) + 4·(G+C) °C，適用於約 14 nt 以下的短引物；序列只接受 A、C、G、T（U 視爲 T）且不超過 200 nt。",
+    "fields": {
+      "sequence": "DNA 序列"
+    },
+    "outputs": {
+      "tmC": "估算熔點 T_m（°C）",
+      "gcPercent": "GC 含量（%）",
+      "length": "鹼基數"
+    }
+  },
+  "protein-aromaticity": {
+    "name": "蛋白芳香族殘基比例",
+    "description": "統計蛋白序列中芳香族殘基（F、W、Y）的數量、比例與序列長度。",
+    "hint": "芳香族殘基指苯丙氨酸 F、色氨酸 W 與酪氨酸 Y；序列僅接受 20 種標準氨基酸單字母，空白會被忽略。",
+    "fields": {
+      "sequence": "蛋白單字母序列"
+    },
+    "outputs": {
+      "aromaticPercent": "芳香族比例（%）",
+      "aromaticCount": "芳香族殘基數",
+      "length": "殘基總數"
+    }
+  },
+  "amino-acid-groups": {
+    "name": "氨基酸類別組成",
+    "description": "統計蛋白序列中酸性、鹼性、芳香族與疏水殘基的數量及疏水比例。",
+    "hint": "分類：酸性 D、E；鹼性 K、R、H；芳香族 F、W、Y；疏水 A、V、I、L、M、F、W、P。序列僅接受 20 種標準氨基酸單字母。",
+    "fields": {
+      "sequence": "蛋白單字母序列"
+    },
+    "outputs": {
+      "acidicCount": "酸性殘基數",
+      "basicCount": "鹼性殘基數",
+      "aromaticCount": "芳香族殘基數",
+      "hydrophobicCount": "疏水殘基數",
+      "length": "殘基總數",
+      "hydrophobicPercent": "疏水殘基比例（%）"
+    }
+  },
+  "allometric-pk": {
+    "name": "藥代動力學異速縮放",
+    "description": "由已知體重下的清除率與分布容積，按異速指數縮放到另一體重。",
+    "hint": "CL₂ = CL₁·(W₂/W₁)^0.75，V₂ = V₁·(W₂/W₁)，半衰期比 = (W₂/W₁)^0.25（因 t½ 與 V/CL 成正比）。",
+    "fields": {
+      "clearanceMlMin": "清除率 CL₁（mL/min）",
+      "volumeL": "分布容積 V₁（L）",
+      "weight1Kg": "體重 W₁（kg）",
+      "weight2Kg": "目標體重 W₂（kg）"
+    },
+    "outputs": {
+      "scaledClearanceMlMin": "縮放後清除率 CL₂（mL/min）",
+      "scaledVolumeL": "縮放後分布容積 V₂（L）",
+      "halfLifeRatio": "半衰期比 t½₂/t½₁"
+    }
+  },
+  "pk-unbound-concentration": {
+    "name": "遊離血藥濃度",
+    "description": "由總血藥濃度與蛋白結合率計算遊離分數與遊離濃度。",
+    "hint": "f_u = 1 − 結合率/100，C_u = C_total·f_u；蛋白結合率須在 0% 至 100% 之間（不含 100%）。",
+    "fields": {
+      "totalConcentrationMgL": "總血藥濃度 C_total（mg/L）",
+      "proteinBindingPercent": "蛋白結合率（%）"
+    },
+    "outputs": {
+      "unboundConcentrationMgL": "遊離濃度 C_u（mg/L）",
+      "unboundFraction": "遊離分數 f_u"
+    }
+  },
+  "pk-trough-ratio": {
+    "name": "穩態谷峯比與蓄積因子",
+    "description": "由半衰期與給藥間隔計算一室模型穩態谷峯比與蓄積因子。",
+    "hint": "谷峯比 R = exp(−k_e·τ)，k_e = ln2/t½；蓄積因子 R_acc = 1/(1 − R)。間隔遠長於半衰期時 R 趨近 0，間隔極短時蓄積因子很大。",
+    "fields": {
+      "halfLifeH": "消除半衰期 t½（h）",
+      "intervalH": "給藥間隔 τ（h）"
+    },
+    "outputs": {
+      "troughRatio": "穩態谷峯比 R",
+      "accumulationFactor": "蓄積因子 R_acc"
+    }
+  },
+  "pk-well-stirred": {
+    "name": "肝良攪拌模型清除率",
+    "description": "由肝血流量、血液遊離分數與內在清除率計算肝清除率、提取率與 L/h 結果。",
+    "hint": "CL_h = Q·f_u·CL_int/(Q + f_u·CL_int)，提取率 E = CL_h/Q；遊離分數須在 (0, 1] 之間，內在清除率可爲 0。",
+    "fields": {
+      "liverBloodFlowMlMin": "肝血流量 Q（mL/min）",
+      "unboundFraction": "血液遊離分數 f_u",
+      "intrinsicClearanceMlMin": "內在清除率 CL_int（mL/min）"
+    },
+    "outputs": {
+      "hepaticClearanceMlMin": "肝清除率 CL_h（mL/min）",
+      "extractionRatio": "提取率 E",
+      "hepaticClearanceLh": "肝清除率（L/h）"
+    }
+  },
+  "qubit-rotation": {
+    "name": "單比特旋轉躍遷機率",
+    "description": "由旋轉角計算從基態出發處於激發態與基態的機率。",
+    "hint": "繞 X 或 Y 軸旋轉 θ：P₁ = sin²(θ/2)，P₀ = cos²(θ/2)；θ 以度輸入，同時給出弧度值。",
+    "fields": {
+      "thetaDeg": "旋轉角 θ（°）"
+    },
+    "outputs": {
+      "excitedProbability": "激發態機率 P₁",
+      "groundProbability": "基態機率 P₀",
+      "thetaRad": "旋轉角（rad）"
+    }
+  },
+  "quantum-fidelity": {
+    "name": "單比特純態保真度",
+    "description": "由兩個純態的極角計算保真度與極角差。",
+    "hint": "F = cos²(Δθ/2)（兩純態內積模平方），Δθ 爲兩態在 Bloch 球上的極角差；極角須在 0° 至 180° 之間。",
+    "fields": {
+      "polarAngleDeg": "態極角 θ₁（°）",
+      "targetPolarAngleDeg": "目標態極角 θ₂（°）"
+    },
+    "outputs": {
+      "fidelity": "保真度 F",
+      "angleDifferenceDeg": "極角差 Δθ（°）"
+    }
+  },
+  "bell-chsh": {
+    "name": "Bell–CHSH 關聯量",
+    "description": "由四個測量方向角計算單態關聯值與 CHSH 組合量。",
+    "hint": "單態關聯 E(α,β) = −cos(α − β)；S = E(a,b) − E(a,b') + E(a',b) + E(a',b')。量子力學允許 S 的絕對值最大爲 2√2 約 2.828，超過 2 違反經典貝爾不等式。",
+    "fields": {
+      "aDeg": "Alice 方向 a（°）",
+      "aPrimeDeg": "Alice 方向 a'（°）",
+      "bDeg": "Bob 方向 b（°）",
+      "bPrimeDeg": "Bob 方向 b'（°）"
+    },
+    "outputs": {
+      "eAB": "關聯 E(a,b)",
+      "eABPrime": "關聯 E(a,b')",
+      "eAPrimeB": "關聯 E(a',b)",
+      "eAPrimeBPrime": "關聯 E(a',b')",
+      "sValue": "CHSH 值 S",
+      "sMagnitude": "S 絕對值"
+    }
+  },
+  "oscillator-zero-point": {
+    "name": "量子諧振子零點能",
+    "description": "由頻率計算諧振子零點能與單量子能量。",
+    "hint": "E₀ = ½·h·f，單量子能量 E = h·f，h = 6.62607015×10⁻³⁴ J·s；頻率以 THz 輸入。",
+    "fields": {
+      "frequencyThz": "頻率 f（THz）"
+    },
+    "outputs": {
+      "zeroPointEv": "零點能 E₀（eV）",
+      "zeroPointJ": "零點能 E₀（J）",
+      "photonEnergyEv": "單量子能量 h·f（eV）"
+    }
+  },
+  "cstr-first-order": {
+    "name": "一級反應 CSTR 轉化率",
+    "description": "由速率常數與停留時間計算達姆科勒數與全混流反應器穩態轉化率。",
+    "hint": "Da = k·τ，轉化率 X = Da/(1 + Da)；假定等溫、恆容、一級不可逆反應。",
+    "fields": {
+      "rateConstantPerS": "速率常數 k（1/s）",
+      "residenceTimeS": "停留時間 τ（s）"
+    },
+    "outputs": {
+      "damkohler": "達姆科勒數 Da",
+      "conversionPercent": "轉化率 X（%）"
+    }
+  },
+  "pfr-first-order": {
+    "name": "一級反應 PFR 轉化率",
+    "description": "由速率常數與停留時間計算達姆科勒數與平推流反應器轉化率。",
+    "hint": "Da = k·τ，轉化率 X = 1 − exp(−Da)；假定等溫、恆容、一級不可逆反應。",
+    "fields": {
+      "rateConstantPerS": "速率常數 k（1/s）",
+      "residenceTimeS": "停留時間 τ（s）"
+    },
+    "outputs": {
+      "damkohler": "達姆科勒數 Da",
+      "conversionPercent": "轉化率 X（%）"
+    }
+  },
+  "latent-heat": {
+    "name": "相變潛熱負荷",
+    "description": "由質量流量與潛熱計算相變所需熱負荷。",
+    "hint": "Q = ṁ·L，結果同時以 kW 與 kJ/h 表示；預設 2257 kJ/kg 爲 100°C 水的汽化潛熱。",
+    "fields": {
+      "massFlowKgH": "質量流量 ṁ（kg/h）",
+      "latentHeatKjKg": "潛熱 L（kJ/kg）"
+    },
+    "outputs": {
+      "dutyKw": "熱負荷 Q（kW）",
+      "dutyKjPerH": "熱負荷 Q（kJ/h）"
+    }
+  },
+  "cheng-prusoff": {
+    "name": "Cheng–Prusoff 抑制常數",
+    "description": "由 IC50、底物濃度與米氏常數計算競爭性抑制的抑制常數 Ki。",
+    "hint": "K_i = IC50/(1 + [S]/K_m)，分母 1 + [S]/K_m 一並給出；IC50 與 K_m 須爲正，底物濃度可爲 0。",
+    "fields": {
+      "ic50Um": "IC50（µM）",
+      "substrateUm": "底物濃度 [S]（µM）",
+      "kmUm": "米氏常數 K_m（µM）"
+    },
+    "outputs": {
+      "kiUm": "抑制常數 K_i（µM）",
+      "denominator": "分母 1 + [S]/K_m"
+    }
+  },
+  "purification-fold": {
+    "name": "蛋白純化倍數",
+    "description": "由純化前後的比活力計算純化倍數。",
+    "hint": "純化倍數 = 終比活力/初比活力，輸入單位保持一致（如 U/mg）；兩個比活力須爲正。",
+    "fields": {
+      "specificActivityInitial": "初始比活力",
+      "specificActivityFinal": "最終比活力"
+    },
+    "outputs": {
+      "fold": "純化倍數"
+    }
   }
 }

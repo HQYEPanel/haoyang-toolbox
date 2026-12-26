@@ -251,3 +251,166 @@ export const STAGNATION_TEMPERATURE_SPEC: FormulaSpec = {
     return { stagnationK, stagnationC };
   },
 };
+
+/** 真空光速（m/s），链路预算用 */
+const C_LIGHT_FS = 299792458;
+
+export const ORBITAL_ENERGY_SPEC: FormulaSpec = {
+  id: "orbital-energy",
+  fields: [
+    { key: "mu", defaultValue: EARTH_MU },
+    { key: "semiMajorAxisKm", defaultValue: "7000" },
+    { key: "radiusKm", defaultValue: "7000" },
+  ],
+  outputs: [
+    { key: "specificEnergyKm2S2", unit: "km²/s²" },
+    { key: "speedKmS", unit: "km/s" },
+  ],
+  compute: (raw) => {
+    const mu = inputNumber(raw, "mu");
+    const semiMajorAxisKm = inputNumber(raw, "semiMajorAxisKm");
+    const radiusKm = inputNumber(raw, "radiusKm");
+    requirePositive(mu, semiMajorAxisKm, radiusKm);
+    // 轨道比机械能 ε = −μ/(2a)；活力公式 v = √(μ·(2/r − 1/a))
+    const specificEnergyKm2S2 = -mu / (2 * semiMajorAxisKm);
+    const term = 2 / radiusKm - 1 / semiMajorAxisKm;
+    if (term < 0) throw new Error("input");
+    const speedKmS = Math.sqrt(mu * term);
+    ensureFinite(specificEnergyKm2S2, speedKmS);
+    return { specificEnergyKm2S2, speedKmS };
+  },
+};
+
+export const ORBITAL_ANGULAR_MOMENTUM_SPEC: FormulaSpec = {
+  id: "orbital-angular-momentum",
+  fields: [
+    { key: "radiusKm", defaultValue: "7000" },
+    { key: "speedKmS", defaultValue: "7.5" },
+    { key: "flightPathAngleDeg", defaultValue: "0" },
+  ],
+  outputs: [
+    { key: "specificAngularMomentumKm2S", unit: "km²/s" },
+    { key: "radialSpeedKmS", unit: "km/s" },
+    { key: "transverseSpeedKmS", unit: "km/s" },
+  ],
+  compute: (raw) => {
+    const radiusKm = inputNumber(raw, "radiusKm");
+    const speedKmS = inputNumber(raw, "speedKmS");
+    const flightPathAngleDeg = inputNumber(raw, "flightPathAngleDeg");
+    requirePositive(radiusKm, speedKmS);
+    if (flightPathAngleDeg < -90 || flightPathAngleDeg > 90) throw new Error("input");
+    // 比角动量 h = r·v·cosγ，径向/横向速度分量 v_r = v·sinγ、v_t = v·cosγ
+    const gamma = (flightPathAngleDeg * Math.PI) / 180;
+    const transverseSpeedKmS = speedKmS * Math.cos(gamma);
+    const radialSpeedKmS = speedKmS * Math.sin(gamma);
+    const specificAngularMomentumKm2S = radiusKm * transverseSpeedKmS;
+    ensureFinite(radialSpeedKmS, transverseSpeedKmS, specificAngularMomentumKm2S);
+    return { specificAngularMomentumKm2S, radialSpeedKmS, transverseSpeedKmS };
+  },
+};
+
+export const LINK_BUDGET_SPEC: FormulaSpec = {
+  id: "link-budget",
+  fields: [
+    { key: "txPowerDbm", defaultValue: "10" },
+    { key: "txGainDbi", defaultValue: "30" },
+    { key: "rxGainDbi", defaultValue: "25" },
+    { key: "distanceKm", defaultValue: "500" },
+    { key: "frequencyGhz", defaultValue: "12" },
+  ],
+  outputs: [
+    { key: "pathLossDb", unit: "dB" },
+    { key: "receivedPowerDbm", unit: "dBm" },
+  ],
+  compute: (raw) => {
+    const txPowerDbm = inputNumber(raw, "txPowerDbm");
+    const txGainDbi = inputNumber(raw, "txGainDbi");
+    const rxGainDbi = inputNumber(raw, "rxGainDbi");
+    const distanceKm = inputNumber(raw, "distanceKm");
+    const frequencyGhz = inputNumber(raw, "frequencyGhz");
+    requirePositive(distanceKm, frequencyGhz);
+    // 自由空间路径损耗 FSPL = 20·lg(4π·d·f/c)，c = 299792458 m/s
+    const dM = distanceKm * 1000;
+    const fHz = frequencyGhz * 1e9;
+    const pathLossDb = 20 * Math.log10((4 * Math.PI * dM * fHz) / C_LIGHT_FS);
+    const receivedPowerDbm = txPowerDbm + txGainDbi + rxGainDbi - pathLossDb;
+    ensureFinite(pathLossDb, receivedPowerDbm);
+    return { pathLossDb, receivedPowerDbm };
+  },
+};
+
+export const AERODYNAMIC_LIFT_SPEC: FormulaSpec = {
+  id: "aerodynamic-lift",
+  fields: [
+    { key: "densityKgM3", defaultValue: "1.225" },
+    { key: "speedMs", defaultValue: "60" },
+    { key: "wingAreaM2", defaultValue: "20" },
+    { key: "liftCoeff", defaultValue: "0.8" },
+  ],
+  outputs: [
+    { key: "liftN", unit: "N" },
+    { key: "liftKn", unit: "kN" },
+  ],
+  compute: (raw) => {
+    const densityKgM3 = inputNumber(raw, "densityKgM3");
+    const speedMs = inputNumber(raw, "speedMs");
+    const wingAreaM2 = inputNumber(raw, "wingAreaM2");
+    const liftCoeff = inputNumber(raw, "liftCoeff");
+    requirePositive(densityKgM3, wingAreaM2);
+    requireNonNegative(speedMs);
+    // 升力 L = ½·ρ·v²·S·C_L（C_L 可为负表示向下）
+    const liftN = 0.5 * densityKgM3 * speedMs * speedMs * wingAreaM2 * liftCoeff;
+    const liftKn = liftN / 1000;
+    ensureFinite(liftN, liftKn);
+    return { liftN, liftKn };
+  },
+};
+
+export const STALL_SPEED_SPEC: FormulaSpec = {
+  id: "stall-speed",
+  fields: [
+    { key: "massKg", defaultValue: "1200" },
+    { key: "densityKgM3", defaultValue: "1.225" },
+    { key: "wingAreaM2", defaultValue: "16" },
+    { key: "maxLiftCoeff", defaultValue: "1.5" },
+  ],
+  outputs: [
+    { key: "stallSpeedMs", unit: "m/s" },
+    { key: "stallSpeedKmh", unit: "km/h" },
+  ],
+  compute: (raw) => {
+    const massKg = inputNumber(raw, "massKg");
+    const densityKgM3 = inputNumber(raw, "densityKgM3");
+    const wingAreaM2 = inputNumber(raw, "wingAreaM2");
+    const maxLiftCoeff = inputNumber(raw, "maxLiftCoeff");
+    requirePositive(massKg, densityKgM3, wingAreaM2, maxLiftCoeff);
+    // 失速速度（平飞）：v = √(2·W/(ρ·S·C_Lmax))，W = m·g₀
+    const weight = massKg * G0;
+    const stallSpeedMs = Math.sqrt((2 * weight) / (densityKgM3 * wingAreaM2 * maxLiftCoeff));
+    const stallSpeedKmh = stallSpeedMs * 3.6;
+    ensureFinite(stallSpeedMs, stallSpeedKmh);
+    return { stallSpeedMs, stallSpeedKmh };
+  },
+};
+
+export const ROCKET_MASS_FLOW_SPEC: FormulaSpec = {
+  id: "rocket-mass-flow",
+  fields: [
+    { key: "thrustKn", defaultValue: "100" },
+    { key: "ispS", defaultValue: "300" },
+  ],
+  outputs: [
+    { key: "massFlowKgS", unit: "kg/s" },
+    { key: "massFlowKgPerMin", unit: "kg/min" },
+  ],
+  compute: (raw) => {
+    const thrustKn = inputNumber(raw, "thrustKn");
+    const ispS = inputNumber(raw, "ispS");
+    requirePositive(thrustKn, ispS);
+    // 火箭推进剂质量流率：ṁ = F/(I_sp·g₀)
+    const massFlowKgS = (thrustKn * 1000) / (ispS * G0);
+    const massFlowKgPerMin = massFlowKgS * 60;
+    ensureFinite(massFlowKgS, massFlowKgPerMin);
+    return { massFlowKgS, massFlowKgPerMin };
+  },
+};

@@ -417,3 +417,70 @@ export const SENSIBLE_HEAT_SPEC: FormulaSpec = {
     return { dutyKw, dutyKjPerH };
   },
 };
+
+export const CSTR_FIRST_ORDER_SPEC: FormulaSpec = {
+  id: "cstr-first-order",
+  fields: [
+    { key: "rateConstantPerS", defaultValue: "0.1" },
+    { key: "residenceTimeS", defaultValue: "30" },
+  ],
+  outputs: [
+    { key: "damkohler" },
+    { key: "conversionPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const rateConstantPerS = inputNumber(raw, "rateConstantPerS");
+    const residenceTimeS = inputNumber(raw, "residenceTimeS");
+    requirePositive(rateConstantPerS, residenceTimeS);
+    // 一级反应 CSTR：Da = k·τ，转化率 X = Da/(1 + Da)
+    const damkohler = rateConstantPerS * residenceTimeS;
+    const conversionPercent = (damkohler / (1 + damkohler)) * 100;
+    ensureFinite(damkohler, conversionPercent);
+    return { damkohler, conversionPercent };
+  },
+};
+
+export const PFR_FIRST_ORDER_SPEC: FormulaSpec = {
+  id: "pfr-first-order",
+  fields: [
+    { key: "rateConstantPerS", defaultValue: "0.1" },
+    { key: "residenceTimeS", defaultValue: "30" },
+  ],
+  outputs: [
+    { key: "damkohler" },
+    { key: "conversionPercent", unit: "%" },
+  ],
+  compute: (raw) => {
+    const rateConstantPerS = inputNumber(raw, "rateConstantPerS");
+    const residenceTimeS = inputNumber(raw, "residenceTimeS");
+    requirePositive(rateConstantPerS, residenceTimeS);
+    // 一级反应 PFR：Da = k·τ，转化率 X = 1 − exp(−Da)
+    const damkohler = rateConstantPerS * residenceTimeS;
+    const conversionPercent = (1 - Math.exp(-damkohler)) * 100;
+    ensureFinite(damkohler, conversionPercent);
+    return { damkohler, conversionPercent };
+  },
+};
+
+export const LATENT_HEAT_SPEC: FormulaSpec = {
+  id: "latent-heat",
+  fields: [
+    { key: "massFlowKgH", defaultValue: "1000" },
+    { key: "latentHeatKjKg", defaultValue: "2257" },
+  ],
+  outputs: [
+    { key: "dutyKw", unit: "kW" },
+    { key: "dutyKjPerH", unit: "kJ/h" },
+  ],
+  compute: (raw) => {
+    const massFlowKgH = inputNumber(raw, "massFlowKgH");
+    const latentHeatKjKg = inputNumber(raw, "latentHeatKjKg");
+    requireNonNegative(massFlowKgH);
+    requirePositive(latentHeatKjKg);
+    // 相变潜热负荷：Q = ṁ·L；默认 2257 kJ/kg 为 100°C 水汽化潜热
+    const dutyKjPerH = massFlowKgH * latentHeatKjKg;
+    const dutyKw = dutyKjPerH / 3600;
+    ensureFinite(dutyKjPerH, dutyKw);
+    return { dutyKw, dutyKjPerH };
+  },
+};
