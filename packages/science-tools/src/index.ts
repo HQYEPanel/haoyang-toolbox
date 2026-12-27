@@ -690,3 +690,57 @@ export {
   type EpidemicPoint,
   type EpidemicResult,
 } from "./epidemic-lab";
+export {
+  RESPONSE_PERIOD_MAX,
+  RESPONSE_PERIOD_MIN,
+  RESPONSE_POINTS_MAX,
+  RESPONSE_POINTS_MIN,
+  solveResponse,
+  type ResponseHistoryPoint,
+  type ResponseInput,
+  type ResponseResult,
+  type ResponseSpectrumPoint,
+} from "./response-lab";
+export {
+  DIGITAL_MOD_MODES,
+  digitalModTheory,
+  solveDigitalMod,
+  type DigitalModInput,
+  type DigitalModMode,
+  type DigitalModResult,
+  type ModSymbol,
+  type ReceivedPoint,
+} from "./digitalmod-lab";
+export {
+  parsePinchStreams,
+  solvePinch,
+  type PinchCurvePoint,
+  type PinchInput,
+  type PinchInterval,
+  type PinchResult,
+  type PinchStreamInput,
+} from "./pinch-lab";
+export {
+  ASSIGNMENT_SENSES,
+  ASSIGNMENT_SIZE_MAX,
+  ASSIGNMENT_SIZE_MIN,
+  solveAssignment,
+  type AssignmentInput,
+  type AssignmentResult,
+  type AssignmentSense,
+} from "./hungarian-lab";
+export {
+  FRACTURE_GEOMETRIES,
+  geometryFactor,
+  solveFracture,
+  type FractureCurvePoint,
+  type FractureGeometry,
+  type FractureInput,
+  type FractureResult,
+} from "./fracture-lab";
+export {
+  solveLotka,
+  type LotkaInput,
+  type LotkaPoint,
+  type LotkaResult,
+} from "./lotka-lab";

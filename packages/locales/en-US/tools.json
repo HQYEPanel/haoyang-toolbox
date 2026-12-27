@@ -12078,5 +12078,297 @@
       "readout": "Initial R_eff = R0·S₀/N; vaccination lowers S₀, cutting R_eff and peak infections and possibly avoiding overload. The herd-immunity threshold depends only on R0 (1 − 1/R0). Total infected is N − S(end) − vaccinated and the final attack rate is its share of the population."
     },
     "invalid": "Enter valid values: integer population 100–1e9, non-negative initial infections and vaccinated counts with I0 ≥ 1 and I0 + vaccinated < N, R0 0.1–20, infectious period 0.2–60 days, integer simulation days 5–1000 and capacity 0–N (0 disables the threshold)."
+  },
+  "response-lab": {
+    "name": "Seismic Response Spectrum & SDOF Time-History Lab",
+    "description": "Enter peak ground acceleration, damping ratio, site period, duration and structural period to compute the acceleration response spectrum, structural displacement history and peak response using a synthetic ground motion and the Newmark average-acceleration method.",
+    "hint": "The synthetic ground motion uses the site period as its dominant frequency, adds higher harmonics, applies an envelope and is normalized to the target PGA. The SDOF oscillator m·ü + c·u̇ + k·u = −m·üg is integrated with the Newmark average-acceleration method (γ = 1/2, β = 1/4, unconditionally stable). The spectrum samples 81 periods logarithmically between 0.05 and 4 s; Sa = ω²·Sd and Sv = ω·Sd are pseudo-spectral values while the absolute acceleration peak is also reported. Peak ground velocity and displacement come from trapezoidal integration.",
+    "presets": {
+      "design": "Design earthquake (medium soil)",
+      "hard": "Stiff soil near fault",
+      "soft": "Soft site",
+      "damped": "Highly damped structure"
+    },
+    "fields": {
+      "pgaG": "Peak ground acceleration PGA (g)",
+      "dampingRatio": "Damping ratio ζ",
+      "sitePeriodS": "Site period (s)",
+      "durationS": "Duration (s)",
+      "structurePeriodS": "Structural period T (s)"
+    },
+    "labels": {
+      "chartSpectrum": "Acceleration response spectrum",
+      "chartHistory": "Structural relative displacement history",
+      "saCurve": "Sa spectrum",
+      "structurePoint": "Structure period point",
+      "spectrumPeak": "Spectrum peak",
+      "ground": "Ground motion",
+      "structure": "Structure response",
+      "pgv": "Peak ground velocity PGV",
+      "pgd": "Peak ground displacement PGD",
+      "peakPeriod": "Peak period",
+      "peakSa": "Peak Sa",
+      "peakSv": "Peak Sv",
+      "peakSd": "Peak Sd",
+      "structSa": "Structure Sa",
+      "structAbs": "Peak absolute acceleration",
+      "structSd": "Spectral displacement Sd",
+      "histPeak": "Max displacement in history",
+      "axisPeriod": "Period T (s, log scale)",
+      "axisSa": "Pseudo-acceleration Sa (g)",
+      "axisTime": "Time t (s)",
+      "axisU": "Relative displacement u (mm)",
+      "displacementCurve": "Relative displacement u"
+    },
+    "notes": {
+      "spectrum": "The blue curve is the pseudo-acceleration response spectrum, the red dot marks the value at the structural period and the orange dot the spectral peak; the horizontal axis is logarithmic in period. Spectral values are amplified near the site period.",
+      "history": "This curve is the structural relative displacement history in millimetres; the peak absolute acceleration slightly exceeds the pseudo-spectral acceleration.",
+      "readout": "PGV and PGD come from integrating the synthetic ground acceleration. Increasing damping lowers the spectral peak and attenuates high frequencies faster. The spectral peak usually does not coincide with the structural period."
+    },
+    "invalid": "Enter valid values: PGA 0.02–2 g, damping ratio 0.005–0.5, site period 0.1–2 s, duration 5–60 s and structural period 0.05–4 s."
+  },
+  "digitalmod-lab": {
+    "name": "Digital Modulation Constellation & Eye Diagram Lab",
+    "description": "Compare BPSK, QPSK, 8PSK and 16QAM in terms of constellation, bit error rate, EVM and raised-cosine eye diagrams, with adjustable Eb/N0 and random seed plus a 2000-symbol Monte Carlo simulation.",
+    "hint": "Symbols are normalized to unit average energy and labelled with Gray mapping: 1 bit per symbol for BPSK, 2 for QPSK, 3 for 8PSK and 4 for 16QAM. Theoretical BER uses the complementary error function: Q(√(2Eb/N0)) for BPSK and QPSK, erfc(√(3Eb/N0)·sin(π/8))/3 for 8PSK and (3/4)·Q(√(0.8Eb/N0)) for 16QAM. The corresponding SER values are the BPSK value, 1−(1−BER)², erfc(√(3Eb/N0)·sin(π/8)) and (3/2)·erfc(√(0.4Eb/N0)). Simulation adds Gaussian noise with variance N0/2 per I/Q branch and performs nearest-neighbour detection; EVM is the RMS error vector magnitude. Eye diagrams overlay 64 segments of a 2T window using raised-cosine pulses (roll-off 0.35, 16 samples per symbol).",
+    "presets": {
+      "bpsk4": "BPSK · 4 dB",
+      "qpsk6": "QPSK · 6 dB",
+      "8psk8": "8PSK · 8 dB",
+      "16qam10": "16QAM · 10 dB"
+    },
+    "modes": {
+      "bpsk": "BPSK binary phase shift keying",
+      "qpsk": "QPSK quadrature phase shift keying",
+      "8psk": "8PSK 8-ary phase shift keying",
+      "16qam": "16QAM 16-ary quadrature amplitude modulation"
+    },
+    "fields": {
+      "ebN0Db": "Energy per bit to noise Eb/N0 (dB)",
+      "seed": "Random seed"
+    },
+    "labels": {
+      "mode": "Modulation",
+      "chartConstellation": "Constellation",
+      "chartEyeI": "I-branch eye diagram",
+      "chartEyeQ": "Q-branch eye diagram",
+      "ideal": "Ideal constellation points",
+      "received": "Received points",
+      "error": "Decision errors",
+      "eyeI": "I-branch shaped waveform",
+      "eyeQ": "Q-branch shaped waveform",
+      "constAxes": "Axis range ±{max}",
+      "axisEye": "Time window normalized to symbol period T",
+      "theory": "Theoretical metrics",
+      "style": "Current modulation",
+      "esn0": "Es/N0",
+      "berTheory": "Theoretical BER",
+      "serTheory": "Theoretical SER",
+      "eff": "Spectral efficiency",
+      "monteCarlo": "Monte Carlo simulation",
+      "bitErrors": "Bit errors",
+      "symbolErrors": "Symbol errors",
+      "berMeasured": "Simulated BER",
+      "serMeasured": "Simulated SER",
+      "evmGroup": "Error vector magnitude",
+      "evmRms": "Simulated EVM (RMS)",
+      "evmTheory": "Theoretical EVM",
+      "rolloff": "Raised-cosine roll-off"
+    },
+    "notes": {
+      "constellation": "Blue dots are 2000 noisy received symbols, black circles are ideal constellation points and red marks decision errors. A noisier cloud spreads wider; 16QAM is most sensitive to amplitude noise.",
+      "eye": "These charts overlay the raised-cosine shaped eye diagrams of the I and Q branches using ideal noiseless symbols with roll-off 0.35; the horizontal axis spans two symbol periods from −1T to +1T. A wider eye opening gives better noise and timing tolerance.",
+      "readout": "Theoretical BER uses the Gray-mapping approximation. The Monte Carlo simulation uses a fixed seed so the same error counts are reproducible. Measurements fluctuate more at low SNR; 16QAM trades Eb/N0 for higher spectral efficiency."
+    },
+    "invalid": "Enter valid values: Eb/N0 between −2 and 24 dB and a positive integer seed (1–2147483647); choose BPSK, QPSK, 8PSK or 16QAM."
+  },
+  "pinch-lab": {
+    "name": "Heat Exchanger Network Pinch Analysis Lab",
+    "description": "Enter hot and cold stream temperatures, heat capacity flow rates and minimum approach temperature to compute minimum heating and cooling utilities, maximum heat recovery and pinch temperatures with the problem table algorithm, and view composite and grand composite curves.",
+    "hint": "Hot streams release heat while cooling and cold streams absorb heat while heating; CP is in kW/K. Shift hot streams down and cold streams up by ΔTmin/2 to obtain shifted temperatures. In each interval between adjacent shifted temperatures, accumulate the downward heat flow using the net heat capacity flow rate (ΣCP_hot − ΣCP_cold); the negative of the minimum cumulative value is the minimum heating utility QH,min, and the final value after lifting all flows by that amount is the minimum cooling utility QC,min. The pinch sits at an interior zero-flow boundary: hot pinch temperature = shifted temperature + ΔTmin/2 and cold pinch = shifted temperature − ΔTmin/2. Stream line format: name inlet outlet CP (space or comma separated, up to 4 streams).",
+    "presets": {
+      "classic": "Classic 2H2C interior pinch",
+      "compact": "3H3C compact network",
+      "balanced": "2H2C wide approach",
+      "heavy": "3H3C high duty"
+    },
+    "fields": {
+      "hot": "Hot streams (name inlet outlet CP)",
+      "cold": "Cold streams (name inlet outlet CP)",
+      "minApproachK": "Minimum approach ΔTmin (K)"
+    },
+    "labels": {
+      "chartComposite": "Composite curves (T–H diagram)",
+      "chartGgc": "Grand composite curve (GCC)",
+      "hotCurve": "Hot composite",
+      "coldCurve": "Cold composite",
+      "pinchLine": "Pinch temperature lines",
+      "ggcCurve": "Grand composite curve",
+      "utilities": "Utilities and heat recovery",
+      "minHeating": "Minimum heating utility",
+      "minCooling": "Minimum cooling utility",
+      "recovery": "Maximum heat recovery",
+      "hotDuty": "Total hot stream duty",
+      "coldDuty": "Total cold stream duty",
+      "pinchGroup": "Pinch",
+      "pinchHot": "Hot pinch temperature",
+      "pinchCold": "Cold pinch temperature",
+      "intervalCount": "Temperature intervals",
+      "axisHeat": "Heat / heat flow (kW)",
+      "axisTemp": "Actual temperature (°C)",
+      "axisShiftTemp": "Shifted temperature (°C)"
+    },
+    "notes": {
+      "composite": "Red is the hot composite and blue the cold composite shifted right by QH,min. Their vertical separation is smallest near the pinch and equals ΔTmin; the position of minimum separation sets maximum heat recovery. Light red and light blue dashed lines mark the hot and cold pinch temperatures.",
+      "ggc": "The grand composite plots shifted temperature vertically against cumulative downward heat flow horizontally. Zero heat flow on the vertical axis corresponds to the pinch temperature; the left end is heating utility QH,min and the right end cooling utility QC,min.",
+      "multiple": "Several zero-flow boundaries were detected, so multiple pinch candidates exist; the readouts use the topmost pinch.",
+      "readout": "Energy balance holds: total hot duty + QH,min = total cold duty + QC,min, and maximum recovery = total hot duty − QC,min. The kink in the grand composite curve marks the pinch."
+    },
+    "invalid": "Enter valid values: 1–4 hot and 1–4 cold streams, each line with 4 fields (name inlet outlet CP); hot streams cool from inlet to outlet, cold streams heat from inlet to outlet, temperatures −100–1000 °C, CP 0.005–100 kW/K and ΔTmin 1–100 K."
+  },
+  "hungarian-lab": {
+    "name": "Assignment Problem Hungarian Algorithm Lab",
+    "description": "Edit a 3×3 to 6×6 cost or profit matrix and solve the one-to-one assignment minimizing total cost or maximizing total profit with the Hungarian algorithm; selected cells are highlighted and the assignment and objective value are listed.",
+    "hint": "Build an n×n matrix for every worker–task pair; a one-to-one assignment selects exactly one element in each row and column. For minimization the Hungarian algorithm with dual potentials runs directly on the cost matrix in O(n³): each augmentation updates row and column potentials by the minimum slack until a perfect matching is found. For maximization the matrix is negated, solved, and the original profits are summed. Dual potentials satisfy u_i + v_j ≤ c_ij with zero reduced cost on selected elements (complementary slackness). Matrix entries range from −1000000 to 1000000, integers or decimals; blank or non-numeric entries raise an error.",
+    "presets": {
+      "small": "3×3 minimum cost",
+      "standard": "4×4 classic cost",
+      "profit": "4×4 maximum profit",
+      "large": "5×5 larger example"
+    },
+    "labels": {
+      "size": "Matrix size",
+      "sense": "Optimization sense",
+      "objective": "Objective",
+      "result": "Solution",
+      "total": "Optimal objective",
+      "assignment": "Assignment",
+      "row": "Row (worker)",
+      "col": "Column (task)",
+      "cellValue": "Selected value"
+    },
+    "senses": {
+      "min": "Minimize total cost",
+      "max": "Maximize total profit"
+    },
+    "notes": {
+      "matrix": "Edit matrix cells directly; blue borders mark the elements selected by the optimal assignment, exactly one per row and column. Any edit or change of sense re-solves immediately.",
+      "result": "Total cost or profit is the sum of selected matrix entries and the assignment is listed as row→column. If multiple optima exist the algorithm returns one of them, all with the same optimal objective."
+    },
+    "invalid": "Enter valid values: a 3–6 order square matrix whose entries are finite numbers from −1000000 to 1000000; blank cells are not allowed."
+  },
+  "fracture-lab": {
+    "name": "Fracture Mechanics & Paris Crack Growth Lab",
+    "description": "Enter crack geometry, plate width, applied stress, fracture toughness and fatigue stress range to compute the finite-width corrected stress intensity factor, critical crack size, critical stress and fatigue crack growth life via Paris' law.",
+    "hint": "A center through-crack (a is the half crack length) uses Y = √sec(πa/W) with 2a < W; a single edge crack (a is the crack length) uses Y = 1.12 − 0.231(a/W) + 10.55(a/W)² − 21.72(a/W)³ + 30.39(a/W)⁴ for a/W ≤ 0.6. The stress intensity factor is K_I = Y·σ·√(πa) with a in metres, and K_I ≥ K_IC means failure. The critical crack size is found by bisection on K(a) = K_IC and is shown blank when it lies outside the validity range. Fatigue growth uses da/dN = C·(ΔK)^m (mm/cycle, ΔK in MPa·√m) integrated along crack length with 1200-point trapezoidal rule to produce the N–a curve, where ΔK uses the same geometry factor with stress range Δσ.",
+    "presets": {
+      "edge": "Single edge crack steel (default)",
+      "center": "Center crack wide plate",
+      "brittle": "High-strength low-toughness steel",
+      "long": "Small center crack long life"
+    },
+    "geometries": {
+      "center": "Center through-crack (a is half length)",
+      "edge": "Single edge crack (a is crack length)"
+    },
+    "fields": {
+      "geometry": "Crack geometry",
+      "crackMm": "Crack size a (mm)",
+      "widthMm": "Plate width W (mm)",
+      "stressMpa": "Applied stress σ (MPa)",
+      "toughness": "Fracture toughness K_IC (MPa·√m)",
+      "stressRangeMpa": "Fatigue stress range Δσ (MPa)",
+      "parisC": "Paris coefficient C (mm/cycle/(MPa·√m)^m)",
+      "parisM": "Paris exponent m"
+    },
+    "labels": {
+      "staticGroup": "Static fracture assessment",
+      "fatigueGroup": "Fatigue crack growth",
+      "chartK": "Stress intensity factor vs crack length",
+      "chartGrowth": "Crack growth a–N curve",
+      "kCurve": "K_I(a) curve",
+      "kicLine": "Fracture toughness K_IC",
+      "currentCrack": "Current crack",
+      "growthCurve": "Crack growth curve",
+      "geometryFactor": "Geometry factor Y",
+      "kI": "Stress intensity factor K_I",
+      "safetyFactor": "Safety factor K_IC/K_I",
+      "criticalCrack": "Critical crack size a_c",
+      "criticalStress": "Critical stress σ_c",
+      "deltaK": "Stress intensity range ΔK",
+      "dadn": "Growth rate da/dN",
+      "cycles": "Fatigue life",
+      "axisCrack": "Crack size a (mm)",
+      "axisK": "Stress intensity factor K (MPa·√m)",
+      "axisCycles": "Cycles N (cycles)"
+    },
+    "status": {
+      "safe": "Safe (K_I < K_IC)",
+      "unsafe": "Unsafe (K_I ≥ K_IC)"
+    },
+    "notes": {
+      "chartK": "The blue curve shows K_I versus crack length under the applied stress and the red dashed line is the fracture toughness K_IC. Their intersection gives the critical crack size; the blue dot marks the current crack and the red dot the critical point.",
+      "chartGrowth": "This curve shows crack size versus cycles from integrating Paris' law between the initial and critical crack size. As the crack grows, ΔK rises and growth accelerates, so the curve steepens.",
+      "noGrowth": "The current crack already reaches or exceeds the critical size, or the critical size lies outside the validity range, so no growth-life curve is available.",
+      "outOfRange": "Under the current stress and plate width, K_I stays below K_IC throughout the validity range of the edge-crack polynomial (a/W ≤ 0.6), so the critical crack size is out of range. Increase the applied stress or switch to center crack geometry.",
+      "readout": "Critical stress σ_c = K_IC / (Y·√(πa)) keeps the current crack size fixed. Fatigue life uses the stress range Δσ independently of the static applied stress with the same finite-width correction. At the critical crack, ΔK equals K_IC·Δσ/σ."
+    },
+    "invalid": "Enter valid values: crack size 0.1–200 mm, plate width 5–5000 mm, stress 1–3000 MPa, toughness 5–500 MPa·√m, stress range 1–3000 MPa, Paris coefficient 1e-15 to 1e-3 and exponent 1.5–6; center cracks need 2a < W and edge cracks need a/W ≤ 0.6."
+  },
+  "lotka-lab": {
+    "name": "Predator–Prey Dynamics Lab",
+    "description": "Solve the Lotka–Volterra and logistic prey–predator systems: fourth-order Runge–Kutta integration produces time series and phase trajectories, reporting equilibria, population extrema, invariant drift and predator extinction.",
+    "hint": "Without a carrying capacity the equations are dx/dt = αx − βxy and dy/dt = δxy − γy with nonzero equilibrium (γ/δ, α/β) and invariant H = δx − γlnx + βy − αlny. With carrying capacity K > 0 prey grow logistically: dx/dt = αx(1 − x/K) − βxy; if K > γ/δ the coexistence equilibrium is (γ/δ, (α/β)(1 − γ/(δK))), otherwise predators go extinct. Fixed-step RK4 (step 0.005) keeps populations nonnegative and outputs 401 sample points.",
+    "presets": {
+      "classic": "Classic neutral cycles",
+      "logistic": "Logistic prey (damped)",
+      "collapse": "Low capacity (predator extinction)",
+      "spike": "Large-amplitude peak"
+    },
+    "fields": {
+      "alpha": "Prey growth rate α",
+      "beta": "Predation rate β",
+      "gamma": "Predator mortality γ",
+      "delta": "Conversion efficiency δ",
+      "prey0": "Initial prey x0",
+      "predator0": "Initial predator y0",
+      "duration": "Duration",
+      "carryingCapacity": "Carrying capacity K (0 = unlimited)"
+    },
+    "labels": {
+      "chartTime": "Population time series",
+      "chartPhase": "Phase-plane trajectory (x–y)",
+      "preyCurve": "Prey x(t)",
+      "predatorCurve": "Predator y(t)",
+      "orbit": "Phase trajectory",
+      "equilibrium": "Coexistence equilibrium",
+      "equilibriumGroup": "Equilibrium",
+      "eqPrey": "Equilibrium prey x*",
+      "eqPredator": "Equilibrium predator y*",
+      "extrema": "Extrema",
+      "maxPrey": "Max prey",
+      "minPrey": "Min prey",
+      "maxPredator": "Max predator",
+      "minPredator": "Min predator",
+      "finalGroup": "Final state",
+      "finalPrey": "Final prey",
+      "finalPredator": "Final predator",
+      "drift": "Relative invariant drift",
+      "axisTime": "Time t",
+      "axisPopulation": "Population",
+      "axisPrey": "Prey x",
+      "axisPredator": "Predator y"
+    },
+    "status": {
+      "coexist": "Coexistence and cycles",
+      "collapsed": "Predator trending to extinction"
+    },
+    "notes": {
+      "time": "Green is prey x(t) and orange is predator y(t). For K = 0 orbits are closed neutral cycles whose amplitude depends on initial conditions; for K > γ/δ the logistic term damps oscillations toward coexistence; for K ≤ γ/δ predators decay monotonically to extinction.",
+      "phase": "The horizontal axis is prey and the vertical axis predator; the blue curve is the phase trajectory, the green dot the initial state, the grey dot the final state and the red dot the coexistence equilibrium when it exists. Closed loops in the classic case reflect energy conservation, while the logistic case spirals into equilibrium.",
+      "noEquilibrium": "K ≤ γ/δ: carrying capacity is too low to sustain the predator population, so no nonzero coexistence equilibrium exists.",
+      "readout": "Relative invariant drift is the absolute change in H divided by max(1, absolute initial H), times 100%, reported only in the classic K = 0 mode to check RK4 accuracy; it is very close to 0.00%."
+    },
+    "invalid": "Enter valid values: α, β, γ and δ between 0.005 and 10, initial populations 0.01–1000, duration 5–500 and K either 0 or 0.1–5000."
   }
 }

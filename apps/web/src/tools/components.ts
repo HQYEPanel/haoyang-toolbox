@@ -727,4 +727,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "networkflow-lab": defineAsyncComponent(() => import("./NetworkFlowLabTool.vue")),
   "transient-lab": defineAsyncComponent(() => import("./TransientLabTool.vue")),
   "epidemic-lab": defineAsyncComponent(() => import("./EpidemicLabTool.vue")),
+  "response-lab": defineAsyncComponent(() => import("./ResponseLabTool.vue")),
+  "digitalmod-lab": defineAsyncComponent(() => import("./DigitalModLabTool.vue")),
+  "pinch-lab": defineAsyncComponent(() => import("./PinchLabTool.vue")),
+  "hungarian-lab": defineAsyncComponent(() => import("./HungarianLabTool.vue")),
+  "fracture-lab": defineAsyncComponent(() => import("./FractureLabTool.vue")),
+  "lotka-lab": defineAsyncComponent(() => import("./LotkaLabTool.vue")),
 };
