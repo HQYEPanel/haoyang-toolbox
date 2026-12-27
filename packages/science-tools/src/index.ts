@@ -842,3 +842,48 @@ export {
   type MdofPoint,
   type MdofResult,
 } from "./mdof-lab";
+export {
+  MOSFET_REGIONS,
+  solveMosfet,
+  type MosfetInput,
+  type MosfetPoint,
+  type MosfetRegion,
+  type MosfetResult,
+} from "./mosfet-lab";
+export {
+  designSpectrumAlpha,
+  solveSpectra,
+  type SpectraInput,
+  type SpectraModeResult,
+  type SpectraPoint,
+  type SpectraResult,
+} from "./spectra-lab";
+export {
+  EXTRACTION_MODES,
+  solveExtraction,
+  type ExtractionInput,
+  type ExtractionMccabePoint,
+  type ExtractionMode,
+  type ExtractionResult,
+  type ExtractionStagePoint,
+} from "./extraction-lab";
+export {
+  solveTransport,
+  type TransportAllocation,
+  type TransportInput,
+  type TransportResult,
+} from "./transport-lab";
+export {
+  solveKalman,
+  type KalmanInput,
+  type KalmanPoint,
+  type KalmanResult,
+} from "./kalman-lab";
+export {
+  RC_STATUSES,
+  solveRcSection,
+  type RcInput,
+  type RcMuPoint,
+  type RcResult,
+  type RcStatus,
+} from "./rc-lab";

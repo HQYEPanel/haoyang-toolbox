@@ -13089,5 +13089,357 @@
       "readout": "The first mode usually dominates, and the larger its effective modal mass fraction, the closer the frame behaves to a single-DOF system under horizontal ground motion. Maximum interstorey drift and maximum base shear highlight deformation concentration and foundation demand respectively."
     },
     "invalid": "Enter valid values: floor masses 1–10000 t; storey stiffness 100–100000000 kN/m; modal damping ratio 0–0.5; initial displacements between −500 and 500 mm."
+  },
+  "mosfet-lab": {
+    "name": "MOSFET Common-Source Amplifier Lab",
+    "description": "Enter supply voltage, threshold voltage, process transconductance, aspect ratio, divider bias resistors, drain and source resistors, bypass option, channel-length modulation and source/load resistances to solve the NMOS common-source DC operating point and region, then report gm, ro, voltage gain, input/output resistance, source gain, maximum unclipped swing, DC/AC load lines and the square-law transfer curve.",
+    "hint": "Divider bias gives V_G = VDD·R2/(R1 + R2) with zero gate current. Drain current is found by bisection on the device and circuit equations: in saturation I_D = 0.5·kn'·(W/L)·(V_GS − Vth)²·(1 + λV_DS), in triode I_D = kn'·(W/L)·[(V_GS − Vth)V_DS − 0.5V_DS²]·(1 + λV_DS), with V_GS = V_G − I_D·R_S and V_DS = VDD − I_D·(R_D + R_S). V_GS ≤ Vth is cutoff; V_DS < V_GS − Vth is triode; otherwise saturation. Saturation small signal: gm = 2K·(V_GS − Vth)·(1 + λV_DS) with K = 0.5·kn'·(W/L), ro = 1/(λ·I_D), AC load R_ac = R_D∥R_L in parallel with ro; Av = −gm·R_ac when bypassed or −R_ac/(1/gm + R_S) without bypass; input resistance R1∥R2; output resistance R_D∥ro; maximum unclipped peak swing = min(I_D·R_ac, V_DS − V_GS + Vth). Small-signal metrics are omitted in triode or cutoff.",
+    "presets": {
+      "standard": "Standard common-source stage",
+      "degenerated": "Source degeneration (no bypass)",
+      "triode": "Over-biased (triode)",
+      "lambda0": "Ideal device (λ = 0)"
+    },
+    "regions": {
+      "saturation": "Saturation",
+      "triode": "Triode",
+      "cutoff": "Cutoff"
+    },
+    "fields": {
+      "vdd": "Supply VDD (V)",
+      "vth": "Threshold Vth (V)",
+      "knUaV2": "Process transconductance kn' (µA/V²)",
+      "wl": "Aspect ratio W/L",
+      "r1": "Upper bias R1 (Ω)",
+      "r2": "Lower bias R2 (Ω)",
+      "rd": "Drain resistor RD (Ω)",
+      "rs": "Source resistor RS (Ω)",
+      "bypassed": "Source bypass capacitor",
+      "lambda": "Channel-length modulation λ (V⁻¹)",
+      "rsig": "Source resistance Rsig (Ω)",
+      "rl": "Load resistance RL (Ω)"
+    },
+    "labels": {
+      "bypassedYes": "With bypass capacitor",
+      "bypassedNo": "Without bypass capacitor",
+      "chartOut": "Output plane and load lines",
+      "dcLine": "DC load line",
+      "acLine": "AC load line",
+      "qPoint": "Quiescent point Q",
+      "axisVds": "Drain-source voltage V_DS (V)",
+      "axisId": "Drain current I_D (mA)",
+      "chartXfer": "Square-law transfer characteristic",
+      "xferCurve": "Transfer curve",
+      "axisVgs": "Gate-source voltage V_GS (V)",
+      "qGroup": "Quiescent point",
+      "vg": "Gate voltage V_G",
+      "vs": "Source voltage V_S",
+      "vd": "Drain voltage V_D",
+      "vgs": "Gate-source voltage V_GS",
+      "vds": "Drain-source voltage V_DS",
+      "vov": "Overdrive voltage V_ov",
+      "id": "Drain current I_D",
+      "smallGroup": "Small-signal metrics",
+      "gm": "Transconductance gm",
+      "ro": "Output resistance ro",
+      "av": "Voltage gain Av",
+      "rin": "Input resistance Ri",
+      "rout": "Output resistance Ro",
+      "avs": "Source voltage gain Avs",
+      "swing": "Maximum unclipped peak",
+      "acLoad": "AC load resistance RD∥RL"
+    },
+    "notes": {
+      "out": "The blue solid line is the DC load line, the orange dashed line the AC load line (active saturation only), and the red dot is Q (orange in triode, grey in cutoff). When Q sits close to the left edge with small V_DS the device enters triode and gain drops sharply.",
+      "xfer": "The purple curve is the ideal square law I_D = K(V_GS − Vth)² with the actual operating point marked. λ and the source resistor drop cause a small offset from the ideal curve.",
+      "readout": "Negative Av reflects phase inversion of the common-source stage. With λ = 0, ro shows a dash and gain assumes infinite output resistance. Without bypass, R_S adds series current feedback that lowers gain but improves linearity.",
+      "triode": "The operating point lies in the triode (ohmic) region where V_DS is below the overdrive voltage, so the device no longer behaves as a controlled current source and small-signal gain and output resistance do not apply. Decrease R2 to lower the gate voltage, increase RD or decrease RS to return to saturation.",
+      "cutoff": "The gate-source voltage is below threshold, so the device is off, drain current is zero and the drain is pulled to VDD through R_D. Increase R2 or decrease R1 to raise the gate voltage."
+    },
+    "invalid": "Enter valid values: VDD 3–30 V; Vth 0.2–3 V; kn' 50–800 µA/V²; W/L 1–200; R1 and R2 1000–10000000 Ω; RD 100–1000000 Ω; RS 0–10000 Ω; λ 0–0.2 V⁻¹; Rsig 0–1000000 Ω; RL 100–1000000 Ω."
+  },
+  "spectra-lab": {
+    "name": "Three-Storey Shear Frame Response Spectrum Lab",
+    "description": "Enter floor masses, storey stiffnesses, storey height, damping ratio and seismic coefficient parameters (αmax, characteristic period Tg) to obtain natural periods and mode shapes, compute modal seismic forces, displacements and base shear from the design spectrum α(T), and combine floor forces, storey shears, displacements, drift angle and base overturning moment by square-root-of-sum-of-squares (SRSS).",
+    "hint": "The stiffness matrix is tridiagonal K = [[k1 + k2, −k2, 0], [−k2, k2 + k3, −k3], [0, −k3, k3]] with mass matrix M = diag(m1, m2, m3). A Jacobi eigendecomposition of M^(−1/2)·K·M^(−1/2) gives periods T = 2π/ω and mode shapes φ normalised to a unit roof component. The design spectrum is: rising branch for 0–0.1 s, α = [0.45 + 10(η2 − 0.45)T]·αmax; plateau for 0.1 s–Tg, η2·αmax; curved descending branch for Tg–5Tg, η2·αmax·(Tg/T)^γ; linear descending branch for 5Tg–6 s, [η2·0.2^γ − η1(T − 5Tg)]·αmax, where γ = 0.9 + (0.05 − ζ)/(0.3 + 6ζ), η2 = 1 + (0.05 − ζ)/(0.08 + 1.6ζ) clamped to 0.55–1.3, and η1 = max(0, 0.02 + (0.05 − ζ)/(4 + 32ζ)). Modal force Fji = αj·γj·φji·Gi with Gi = mi·g, γj = φjᵀM·1/(φjᵀMφj), and modal displacement uji = γj·φji·αj·g/ωj². SRSS combines floor forces and displacements, then sums give storey shears and base shear.",
+    "presets": {
+      "standard": "Standard three-storey frame",
+      "soft": "Weak bottom storey",
+      "heavy": "Heavy frame (intensity 9 parameters)",
+      "flexible": "Flexible long-period frame (Tg = 0.65 s)"
+    },
+    "fields": {
+      "m1T": "First floor mass m1 (t)",
+      "m2T": "Second floor mass m2 (t)",
+      "m3T": "Third floor mass m3 (t)",
+      "k1KnM": "First storey stiffness k1 (kN/m)",
+      "k2KnM": "Second storey stiffness k2 (kN/m)",
+      "k3KnM": "Third storey stiffness k3 (kN/m)",
+      "storyHeightM": "Storey height h (m)",
+      "dampingRatio": "Structural damping ratio ζ",
+      "alphaMax": "Maximum seismic coefficient αmax",
+      "tgS": "Characteristic period Tg (s)"
+    },
+    "labels": {
+      "chartSpectrum": "Design spectrum α(T)",
+      "spectrumCurve": "Spectrum α(T)",
+      "modePoints": "Mode period points",
+      "axisPeriod": "Natural period T (s)",
+      "axisAlpha": "Seismic coefficient α",
+      "chartFrame": "Frame forces and displacement",
+      "lateralForce": "Floor lateral force F",
+      "dispCurve": "SRSS floor displacement",
+      "floorForce": "Floor {n} lateral force F",
+      "floorDisp": "Floor {n} displacement U",
+      "modeGroup": "Mode {n}",
+      "period": "Natural period T",
+      "alpha": "Seismic coefficient α",
+      "participation": "Modal participation γ",
+      "effMass": "Effective modal mass fraction",
+      "shape": "Mode shape (roof = 1)",
+      "combinedGroup": "SRSS combination",
+      "baseShear": "Base shear V",
+      "mode1Shear": "First-mode base shear",
+      "modalSrss": "SRSS of modal base shears",
+      "drift": "Maximum interstorey drift",
+      "driftAngle": "Maximum drift angle",
+      "moment": "Base overturning moment",
+      "totalWeight": "Total representative gravity load",
+      "effSum": "Total effective modal mass"
+    },
+    "notes": {
+      "spectrum": "The blue curve is the 0–6 s design spectrum with red dots marking α at the first three periods and grey dashed drop lines at each period. Periods inside the plateau take the plateau value, while periods on the descending branch decay as a power law.",
+      "frame": "On the left is the three-storey shear frame with SRSS floor forces (red arrows and values); on the right the blue polyline is the SRSS floor displacement from zero at the base to the roof, with numbers in mm and scaled to the largest displacement. Numbers beside floors are storey indices.",
+      "readout": "Effective modal mass fractions of the three modes sum to 100%, and a larger first-mode share means the response is closer to a single mode. Base shear is the sum of SRSS floor forces and may differ slightly from directly combining modal base shears by SRSS. Drift angle is the maximum interstorey drift divided by the storey height."
+    },
+    "invalid": "Enter valid values: floor masses 10–10000 t; storey stiffness 1000–10000000 kN/m; storey height 2–6 m; damping ratio 0.02–0.15; αmax 0.04–1.0; characteristic period Tg 0.2–1.5 s."
+  },
+  "extraction-lab": {
+    "name": "Multi-Stage Liquid-Liquid Extraction Lab",
+    "description": "For dilute linear equilibrium y = K·x, enter feed and solvent compositions, distribution coefficient, solvent ratio, feed flow and number of theoretical stages to compute stage raffinate and extract compositions, combined extract composition, recovery and removal by the countercurrent Kremser equation or stage-by-stage crosscurrent recursion, and plot the McCabe–Thiele staircase or crosscurrent concentration profile.",
+    "hint": "Total extraction factor E = K·S/F. For N countercurrent stages, relative to the fresh-solvent equilibrium concentration x* = yS/K, the final raffinate satisfies (xN − x*)/(xF − x*) = (E − 1)/(E^(N+1) − 1), or 1/(N+1) when E = 1; the operating line passes through (xN, yS) and (xF, y1) with y1 = yS + (F/S)(xF − xN). For N crosscurrent stages each stage receives fresh solvent S/N, so the per-stage factor is E_s = K·S/(F·N) and x_i − x* = (previous stage x − x*)/(1 + E_s), with extract leaving each stage y_i = K·x_i. Solute extracted is F·(xF − xN); recovery uses (xF − xN)/(xF − x*) and removal uses (xF − xN)/xF.",
+    "presets": {
+      "standard": "3-stage countercurrent",
+      "low-solvent": "Low solvent ratio (E = 1)",
+      "high-stages": "5-stage countercurrent",
+      "crosscurrent": "3-stage crosscurrent"
+    },
+    "modes": {
+      "countercurrent": "Countercurrent stages",
+      "crosscurrent": "Crosscurrent stages"
+    },
+    "fields": {
+      "mode": "Extraction mode",
+      "feedConc": "Feed composition xF",
+      "solventConc": "Fresh solvent composition yS",
+      "distributionK": "Distribution coefficient K",
+      "solventRatio": "Solvent ratio S/F",
+      "feedFlowKmolH": "Feed flow F (kmol/h)",
+      "stages": "Theoretical stages N (1–8)"
+    },
+    "labels": {
+      "chartMt": "McCabe–Thiele staircase",
+      "eqLine": "Equilibrium line y = K·x",
+      "opLine": "Operating line",
+      "staircase": "Theoretical stages",
+      "axisX": "Raffinate concentration x",
+      "axisY": "Extract concentration y",
+      "chartCascade": "Crosscurrent stage concentrations",
+      "xCurve": "Raffinate x_i",
+      "yCurve": "Stage extract y_i",
+      "axisStage": "Theoretical stage index",
+      "stageTable": "Stage outlet concentrations",
+      "stageCol": "Stage",
+      "xCol": "Raffinate x",
+      "yCol": "Extract y",
+      "groupBalance": "Material balance",
+      "xOut": "Final raffinate xN",
+      "yOut": "Combined extract composition",
+      "xStar": "Equilibrium limit x*",
+      "totalFactor": "Total extraction factor K·S/F",
+      "stageFactor": "Per-stage extraction factor",
+      "recovery": "Recovery relative to equilibrium limit",
+      "removal": "Feed solute removal",
+      "extracted": "Solute extracted",
+      "solventFlow": "Solvent flow S"
+    },
+    "notes": {
+      "mt": "The orange line is equilibrium y = K·x, the blue line is the operating line through (xN, yS) and (xF, y1), and the green staircase is the graphical stage construction: each stage moves horizontally from the operating line to equilibrium to give x_i, then vertically back to the operating line for the next extract outlet; red dots mark stage outlets (x_i, y_i). Tighter steps mean smaller per-stage driving force.",
+      "cascade": "The orange curve shows raffinate concentration x_i with i = 0 as the feed and the blue curve the extract leaving each stage y_i, against stage index. Raffinate falls as 1/(1 + E_s)^N while extract from later stages becomes leaner.",
+      "readout": "In countercurrent operation the total factor equals the per-stage factor; at E = 1 recovery is only N/(N+1). Crosscurrent stages have a smaller per-stage factor but each receives fresh solvent. Recovery is defined relative to the fresh-solvent equilibrium limit, while removal is based on feed solute; they coincide when yS = 0."
+    },
+    "invalid": "Enter valid values: feed composition 0.001–0.5; fresh solvent composition 0–0.2; distribution coefficient 0.1–20; solvent ratio 0.1–10; feed flow 1–1000000 kmol/h; stages an integer from 1 to 8; feed composition must exceed 1.05 times the equilibrium concentration yS/K."
+  },
+  "transport-lab": {
+    "name": "Transportation Problem: Vogel & MODI Lab",
+    "description": "Enter supplies, demands and the unit cost matrix to handle unbalanced cases automatically by adding a zero-cost dummy source or sink, obtain an initial basic feasible solution by Vogel's approximation with zero basic cells filled up to m + n − 1, then iterate with MODI potentials and stepping-stone loops to optimality; outputs the optimal shipping plan, total cost, initial cost, potentials and reduced costs.",
+    "hint": "For unbalanced problems a zero-cost dummy sink or source is added so total supply equals total demand. Vogel's approximation repeatedly computes each active row and column penalty (difference between its two cheapest active costs) and allocates as much as possible in the cheapest cell of the largest-penalty row or column; if fewer than m + n − 1 basic cells result, zero-allocation independent cells are added to form a spanning tree. MODI potentials satisfy u_i + v_j = c_ij on basic cells with u_1 = 0; nonbasic reduced costs are σ_ij = c_ij − u_i − v_j. If all σ_ij ≥ 0 the plan is optimal; otherwise the most negative cell enters and a closed loop of basic cells is shifted by θ equal to the smallest allocation on minus-sign cells until every reduced cost is non-negative.",
+    "presets": {
+      "standard": "Standard 3×4 balanced problem",
+      "unbalanced": "Excess supply (dummy sink)",
+      "degenerate": "Degenerate problem",
+      "factory": "Factory cost matrix"
+    },
+    "fields": {
+      "supply": "Supplies (comma or space separated)",
+      "demand": "Demands (comma or space separated)",
+      "cost": "Unit cost matrix (one source per line, values separated by spaces or commas)"
+    },
+    "labels": {
+      "chartFlow": "Shipping flow from sources to sinks",
+      "flowLine": "Shipment (width shows flow)",
+      "dummyFlow": "Dummy shipment (dashed)",
+      "chartTable": "Transportation tableau (amount / cost)",
+      "sourceHeader": "Source / Sink",
+      "demandHeader": "Demand",
+      "supplyHeader": "Supply",
+      "sourceLabel": "Source {n}",
+      "sinkLabel": "Sink {n}",
+      "dummySource": "Dummy source",
+      "dummySink": "Dummy sink",
+      "dummyShort": "D",
+      "sourceShort": "S{n}",
+      "sinkShort": "D{n}",
+      "statusOptimal": "Optimal solution",
+      "statusUnoptimal": "Not optimal",
+      "balancedNote": "Balanced supply and demand",
+      "dummyColNote": "Excess supply: dummy sink added",
+      "dummyRowNote": "Excess demand: dummy source added",
+      "resultGroup": "Results",
+      "totalCost": "Optimal total cost",
+      "vogelCost": "Vogel initial cost",
+      "iterations": "MODI iterations",
+      "basicCount": "Basic cells",
+      "supplyTotal": "Total supply",
+      "demandTotal": "Total demand",
+      "dualGroup": "Potentials",
+      "dualU": "Row potential u_i",
+      "dualV": "Column potential v_j"
+    },
+    "notes": {
+      "flow": "Left circles are sources (including the dummy source) and right circles sinks (including the dummy sink). Line width is proportional to shipment and dashed lines are dummy shipments; numbers below nodes are supplies or demands, and labels at midpoints are shipment amounts.",
+      "table": "Each cell shows the shipment on the left and unit cost on the right; light blue marks basic cells and grey marks the dummy row or column. The demand footer row and source supplies must match the row and column totals.",
+      "method": "The gap between Vogel initial cost and optimal cost shows the improvement. At optimum every nonbasic reduced cost σ_ij = c_ij − u_i − v_j is non-negative, and potentials u_i, v_j support fast checking and sensitivity analysis. Dummy shipments carry zero cost and add nothing to the optimal total."
+    },
+    "invalid": "Enter valid values: 2–6 sources and 2–6 sinks with positive finite supplies and demands; one cost row per source with one value per sink, costs finite between 0 and 1000000000; values may be separated by commas, spaces or new lines."
+  },
+  "kalman-lab": {
+    "name": "1-D Kalman Filter Tracking Lab",
+    "description": "Enter initial position, velocity, acceleration, sampling step, number of steps, process acceleration noise, measurement noise and random seed to run recursive predict-update filtering of a constant-velocity state (position, velocity), reporting position and velocity estimates, Kalman gain, position standard deviation, normalised innovation, before/after RMSE, steady-state gain and improvement percentage with position and velocity comparison charts.",
+    "hint": "State x = [p, v]ᵀ, transition F = [[1, dt], [0, 1]], input matrix B = [0.5dt², dt]ᵀ with control u = a, observation H = [1, 0]. Process noise uses the continuous white-noise acceleration model Q = q²·[[dt⁴/4, dt³/2], [dt³/2, dt²]] and measurement variance R = r². The initial estimate is the first measurement position with zero velocity guess and P0 = diag(r², 10²). Each step updates K = P⁻Hᵀ/(HP⁻Hᵀ + R), x = x⁻ + K(z − Hx⁻), P = (I − KH)P⁻, then predicts x⁻ = Fx + Bu and P⁻ = FPFᵀ + Q. The normalised innovation squared is NIS = (z − Hx⁻)²/(HP⁻Hᵀ + R), averaging near 1 for a consistent filter. Steady-state gain comes from 500 covariance-only iterations and is independent of measurements.",
+    "presets": {
+      "standard": "Constant-velocity target",
+      "maneuver": "Accelerating manoeuvre",
+      "noisy": "Heavy measurement noise",
+      "lowq": "Low process noise (0.5 s sampling)"
+    },
+    "fields": {
+      "p0M": "Initial position p0 (m)",
+      "v0Ms": "Initial velocity v0 (m/s)",
+      "accelMs2": "Acceleration a (m/s²)",
+      "dtS": "Sampling step dt (s)",
+      "steps": "Number of steps N",
+      "processStdM": "Process acceleration noise q (m/s²)",
+      "measStdM": "Measurement noise r (m)",
+      "seed": "Random seed"
+    },
+    "labels": {
+      "chartPos": "Position tracking",
+      "truth": "True position",
+      "measurement": "Measured position",
+      "estimate": "Filtered position",
+      "axisTime": "Time t (s)",
+      "axisPos": "Position (m)",
+      "chartVel": "Velocity estimation",
+      "velTruth": "True velocity",
+      "velEst": "Estimated velocity",
+      "axisVel": "Velocity (m/s)",
+      "errGroup": "Errors and consistency",
+      "rmseMeas": "Measurement RMSE",
+      "rmseEst": "Filtered RMSE",
+      "rmseVel": "Velocity RMSE",
+      "improvement": "RMSE reduction",
+      "avgNis": "Mean NIS",
+      "gainGroup": "Gain and standard deviation",
+      "finalGain": "Final position gain K",
+      "steadyGain": "Steady-state gain",
+      "stdPos": "Final position std √P00",
+      "steadyStd": "Steady-state std",
+      "stateGroup": "Final state",
+      "finalPos": "Final position estimate",
+      "finalVel": "Final velocity estimate",
+      "samples": "Samples"
+    },
+    "notes": {
+      "pos": "The grey line is true position, small orange dots are noisy measurements and the blue line is the Kalman estimate. Filtering is smoother than the measurements and stays close to truth; larger measurement noise or smaller process noise increases smoothing at the cost of slower response.",
+      "vel": "The grey line is true velocity and the purple line the velocity estimated from noisy position measurements alone. Starting from a zero-velocity guess, the estimate converges toward true velocity within a few steps as the gain settles to its steady value.",
+      "readout": "Measurement and filtered RMSE are both computed against true position, with improvement = (measurement RMSE − filtered RMSE)/measurement RMSE. Mean NIS near 1 indicates that filter covariance matches actual errors; clear deviation suggests rebalancing process and measurement noise. Steady-state gain depends only on model and noise parameters, not on the initial state or seed."
+    },
+    "invalid": "Enter valid values: initial position −1000 to 1000 m; initial velocity −100 to 100 m/s; acceleration −20 to 20 m/s²; sampling step 0.1–5 s; steps an integer from 10 to 300; process acceleration noise 0.01–20 m/s²; measurement noise 0.05–50 m; seed an integer from 1 to 1000000."
+  },
+  "rc-lab": {
+    "name": "Reinforced Concrete Singly-Reinforced Beam Lab",
+    "description": "Enter concrete design compressive strength, steel design tensile strength, section width and height, distance to tension steel centroid and design moment to compute the balanced relative compression zone depth and minimum/maximum reinforcement ratios, solve for required steel area, compression zone depth, lever arm and flexural capacity, classify as under/minimum/over-reinforced, and plot the stress block sketch and M–ρ curve.",
+    "hint": "Effective depth h0 = h − as; balanced relative depth ξb = β1/(1 + fy/(Es·εcu)) with α1 = 1.0, β1 = 0.8, εcu = 0.0033 and Es = 2×10⁵ N/mm². Maximum ratio ρmax = ξb·α1·fc/fy; minimum ratio ρmin = max(0.002, 0.45·ft/fy) with ft approximated as 0.1fc. The moment coefficient is αs = M/(α1·fc·b·h0²). If αs ≥ 0.5 the section is over-reinforced with no under-reinforced solution; otherwise ξ = 1 − √(1 − 2αs), x = ξh0, As = α1·fc·b·x/fy, z = h0 − x/2 and Mu = fy·As·z. ξ > ξb flags over-reinforcement; if the computed As is below As,min = ρmin·b·h, minimum reinforcement governs and Mu is recomputed with As,min; otherwise the section is under-reinforced. The balanced capacity Mu,max corresponds to ξ = ξb.",
+    "presets": {
+      "standard": "Standard under-reinforced beam",
+      "min": "Small moment (minimum steel)",
+      "over": "Large moment (over-reinforced)",
+      "highstrength": "High-strength section"
+    },
+    "statuses": {
+      "ok": "Under-reinforced",
+      "min": "Below minimum steel",
+      "over": "Over-reinforced"
+    },
+    "fields": {
+      "fcNmm2": "Concrete fc (N/mm²)",
+      "fyNmm2": "Steel fy (N/mm²)",
+      "widthMm": "Section width b (mm)",
+      "heightMm": "Section height h (mm)",
+      "coverMm": "Distance to steel centroid as (mm)",
+      "momentKnM": "Design moment M (kN·m)"
+    },
+    "labels": {
+      "chartSection": "Flexural stress block and reinforcement",
+      "compBlock": "Equivalent stress block α1·fc",
+      "steel": "Tension steel fy·As",
+      "compShort": "α1·fc",
+      "steelShort": "fy·As",
+      "xShort": "x",
+      "zShort": "z",
+      "widthNote": "Section b = {b} mm, h = {h} mm",
+      "chartMu": "M–ρ curve",
+      "muCurve": "Flexural capacity curve",
+      "designLine": "Design moment M",
+      "marker": "Design reinforcement point",
+      "axisRho": "Reinforcement ratio ρ (%)",
+      "axisMu": "Flexural capacity M (kN·m)",
+      "resultGroup": "Reinforcement and capacity",
+      "sectionGroup": "Section parameters",
+      "h0": "Effective depth h0",
+      "xiB": "Balanced relative depth ξb",
+      "rhoMin": "Minimum reinforcement ratio",
+      "rhoMax": "Maximum reinforcement ratio",
+      "asMin": "Minimum steel area",
+      "asMax": "Maximum steel area",
+      "alphaS": "Moment coefficient αs",
+      "xi": "Relative compression depth ξ",
+      "x": "Compression zone depth x",
+      "z": "Lever arm z",
+      "as": "Required steel area As",
+      "rho": "Reinforcement ratio ρ",
+      "mu": "Flexural capacity Mu",
+      "muMax": "Balanced capacity Mu,max",
+      "util": "Capacity utilisation"
+    },
+    "notes": {
+      "section": "The orange region at the top is the equivalent rectangular stress block (depth x, stress α1·fc) and blue circles at the bottom are tension steel with resultant fy·As; the green dimension marks x and the purple dimension marks the lever arm z between the compression resultant and steel centroid. When αs ≥ 0.5 the block depth is drawn schematically.",
+      "mu": "The blue curve is Mu versus reinforcement ratio ρ in the under-reinforced range, rising nearly linearly and gradually flattening. The orange dashed line is design moment M, the green dashed vertical the minimum ratio, the red dashed vertical the balanced ratio ρmax and the red dot the design point.",
+      "readout": "As is the tension steel required by equilibrium and ρ = As/(b·h). Below minimum steel the provided area is raised to As,min, giving Mu above M and utilisation below 100%. In the over-reinforced case Mu may exceed Mu,max, but failure is brittle, so enlarge the section, raise concrete grade or use compression steel.",
+      "over": "The required depth exceeds ξb (or αs ≥ 0.5), so the section is over-reinforced: concrete crushes before steel yields, which is not allowed in design. Increase section depth or width, raise concrete grade, reduce the moment or use doubly reinforced construction.",
+      "min": "The area required by the under-reinforced formula is below As,min from the minimum ratio, so minimum reinforcement governs; capacity Mu then exceeds design moment M and utilisation is below 100%."
+    },
+    "invalid": "Enter valid values: fc 6–35 N/mm²; fy 200–500 N/mm²; width b 100–2000 mm; height h 200–2500 mm; distance as 20–150 mm and no more than 0.4 times section height; design moment 0.1–1000000 kN·m."
   }
 }

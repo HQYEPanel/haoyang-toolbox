@@ -745,4 +745,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "spc-lab": defineAsyncComponent(() => import("./SpcLabTool.vue")),
   "bjt-lab": defineAsyncComponent(() => import("./BjtLabTool.vue")),
   "mdof-lab": defineAsyncComponent(() => import("./MdofLabTool.vue")),
+  "mosfet-lab": defineAsyncComponent(() => import("./MosfetLabTool.vue")),
+  "spectra-lab": defineAsyncComponent(() => import("./SpectraLabTool.vue")),
+  "extraction-lab": defineAsyncComponent(() => import("./ExtractionLabTool.vue")),
+  "transport-lab": defineAsyncComponent(() => import("./TransportLabTool.vue")),
+  "kalman-lab": defineAsyncComponent(() => import("./KalmanLabTool.vue")),
+  "rc-lab": defineAsyncComponent(() => import("./RcLabTool.vue")),
 };
