@@ -12370,5 +12370,357 @@
       "readout": "守恒量相对漂移为终了与初始 H 之差的绝对值除以 max(1, 初始 H 的绝对值) 再乘 100%，仅在经典 K = 0 模式输出，用于检查 RK4 积分精度；极小值接近 0.00%。"
     },
     "invalid": "请输入有效参数：α、β、γ、δ 在 0.005–10 之间，初始种群 0.01–1000，时长 5–500，K 为 0 或 0.1–5000。"
+  },
+  "reliability-lab": {
+    "name": "系统可靠度与冗余设计实验室",
+    "description": "输入系统结构（串联、并联或 n 中取 k 表决）、部件数量、Weibull 形状参数、特征寿命与任务时间，计算部件与系统任务可靠度、失效概率、可靠度曲线及数值积分 MTTF。",
+    "hint": "部件寿命服从 Weibull 分布，任务时间 t 的可靠度为 r = exp[−(t/η)^β]（β<1 早期失效、β=1 指数分布、β>1 老化）。串联系统 R_s = r^n；并联系统 R_s = 1 − (1 − r)^n；k-out-of-n 表决系统 R_s = Σ（i 从 k 到 n）C(n,i) r^i (1 − r)^(n−i)。系统 MTTF 由 R_s(t) 在 0–40η 上作 4000 段 Simpson 数值积分得到；单部件 MTTF 同法积分 Weibull 可靠度。可靠度曲线取 0 至 2.6 倍任务时间共 101 点。",
+    "presets": {
+      "series": "串联 5 部件（指数寿命）",
+      "parallel": "2 重并联冗余",
+      "koo": "3 取 2 表决系统",
+      "wear": "磨损老化串联（β=3）"
+    },
+    "models": {
+      "series": "串联（全部正常才工作）",
+      "parallel": "并联（任一正常即工作）",
+      "koutofn": "k-out-of-n 表决系统"
+    },
+    "fields": {
+      "components": "部件数量 n（2–8）",
+      "k": "所需最少正常数 k（仅表决系统）",
+      "weibullShape": "Weibull 形状参数 β",
+      "weibullScaleH": "Weibull 特征寿命 η（h）",
+      "missionTimeH": "任务时间 t（h）"
+    },
+    "labels": {
+      "model": "系统结构",
+      "chartCurve": "可靠度随时间变化",
+      "chartBars": "任务可靠度对比",
+      "componentCurve": "单部件可靠度 R(t)",
+      "systemCurve": "系统可靠度 R_s(t)",
+      "missionLine": "任务时间",
+      "componentShort": "单部件",
+      "systemShort": "系统",
+      "missionGroup": "任务时间可靠度",
+      "componentR": "单部件可靠度",
+      "systemR": "系统可靠度",
+      "failPct": "系统失效概率",
+      "ratio": "系统/单部件可靠度比",
+      "mttfGroup": "平均无故障时间",
+      "mttfSystem": "系统 MTTF",
+      "mttfComponent": "单部件 MTTF",
+      "weibullParams": "Weibull 参数",
+      "axisTime": "时间 t（h）",
+      "axisReliability": "可靠度 R"
+    },
+    "notes": {
+      "curve": "蓝色实线为系统可靠度随时间变化，灰色虚线为单部件可靠度，红色竖虚线标出任务时间；圆点为任务时刻对应可靠度。串联曲线比单部件衰减更快，并联与表决曲线在任务时间附近显著抬高。",
+      "readout": "系统失效概率 = 1 − R_s；系统/单部件可靠度比大于 1 表示冗余带来了任务可靠度增益（串联则小于 1）。MTTF 由 Weibull 可靠度函数数值积分得到，并非 η 的简单倍数，随 β 与冗余方式变化。"
+    },
+    "invalid": "请输入有效参数：部件数 2–8 的整数；表决系统 k 为 1–部件数的整数；Weibull 形状参数 0.8–6；特征寿命 10–200000 h；任务时间 0.1–200000 h。"
+  },
+  "fir-lab": {
+    "name": "FIR 数字滤波器与窗函数实验室",
+    "description": "用窗函数法设计低通、高通、带通 FIR 数字滤波器，可选矩形、Hann、Hamming、Blackman 窗；显示幅频响应、单位冲激响应，并给出过渡带宽度、理论/实测阻带衰减、−3 dB 边界、通带纹波与群时延。",
+    "hint": "截断的理想低通冲激响应 h_d[n] = 2f_c·sinc[2f_c(n−α)]（n=0…M−1，α=(M−1)/2，频率均以采样频率归一化，0–0.5 cycles/sample）；高通为 δ[n−α] − h_d[n]；带通为 2f_2·sinc[2f_2(n−α)] − 2f_1·sinc[2f_1(n−α)]。乘窗后得到 h[n]：矩形 1，Hann 0.5−0.5cos(2πn/(M−1))，Hamming 0.54−0.46cos(2πn/(M−1))，Blackman 0.42−0.5cos(2πn/(M−1))+0.08cos(4πn/(M−1))。过渡带估计 Δf = k/M（k 分别 0.9、3.1、3.3、5.5），理论阻带衰减 21、44、53、74 dB；幅频响应在 401 个频点按 H(f)=Σh[n]exp(−j2πfn) 计算，对称冲激响应保证线性相位，群时延为 α 个采样。",
+    "presets": {
+      "lp-hamming": "Hamming 低通（33 抽头）",
+      "lp-blackman": "Blackman 低通（51 抽头）",
+      "hp-hann": "Hann 高通（41 抽头）",
+      "bp-hamming": "Hamming 带通（65 抽头）"
+    },
+    "windows": {
+      "rect": "矩形窗",
+      "hann": "Hann 窗",
+      "hamming": "Hamming 窗",
+      "blackman": "Blackman 窗"
+    },
+    "types": {
+      "lowpass": "低通",
+      "highpass": "高通",
+      "bandpass": "带通"
+    },
+    "fields": {
+      "window": "窗函数",
+      "filterType": "滤波器类型",
+      "taps": "抽头数 M（奇数）",
+      "cutoff": "截止 / 下限频率 f_c（cyc/sample）",
+      "cutoff2": "带通上限频率 f_2（cyc/sample）"
+    },
+    "labels": {
+      "chartMag": "幅频响应（dB）",
+      "chartImpulse": "单位冲激响应 h[n]",
+      "magCurve": "幅频响应",
+      "cutLine": "截止频率",
+      "impStem": "冲激响应抽头",
+      "designGroup": "设计指标",
+      "tapsOut": "抽头数",
+      "transitionWidth": "理论过渡带 Δf",
+      "stopbandAttenTheory": "理论阻带衰减",
+      "stopbandAttenMeasured": "实测阻带衰减",
+      "groupDelay": "群时延",
+      "responseGroup": "响应指标",
+      "cutoff3DbLow": "−3 dB 下限频率",
+      "cutoff3DbHigh": "−3 dB 上限频率",
+      "passbandGain": "通带增益",
+      "passbandRipple": "通带纹波",
+      "axisFreq": "归一化频率 f（cycles/sample）",
+      "axisDb": "幅度（dB）",
+      "axisTaps": "抽头序号 n",
+      "axisImpulse": "h[n]"
+    },
+    "notes": {
+      "mag": "蓝色曲线为幅频响应，橙色虚线为设计截止频率（带通有两条）。过渡带以截止频率为中心，窗函数越复杂（Blackman）阻带越深但过渡带越宽。纵轴下限截断于 −100 dB。",
+      "impulse": "绿色为正值、橙色为负值抽头；冲激响应关于中心 α 对称，因此滤波器具有严格线性相位，群时延恒为 α 个采样。",
+      "readout": "理论阻带衰减与过渡带为窗函数渐近指标；实测阻带衰减在截止频率外侧半个过渡带以外取最大幅度换算，受频率采样间隔（0.00125 cycles/sample）限制。通带纹波为通带内增益偏离 0 dB 的最大幅度。"
+    },
+    "invalid": "请输入有效参数：抽头数 9–129 的奇数；低通/高通截止频率 0.02–0.47；带通下限不超过 0.43，且上限大于下限加 0.02 并不超过 0.48。"
+  },
+  "oligopoly-lab": {
+    "name": "寡头市场结构实验室（古诺 / 斯塔克伯格 / 卡特尔）",
+    "description": "在线性需求 P = a − bQ 与常数边际成本 c 下，计算古诺同时决策、斯塔克伯格（1 领导者 + n−1 追随者）与卡特尔合谋的价格、产量、利润、消费者剩余、无谓损失与 HHI，并对比三种模式。",
+    "hint": "令需求缺口 Δ = a − c。古诺 n 家企业：每家产量 q = Δ/[b(n+1)]，总产量 Q = nq，价格 P = a − bQ；斯塔克伯格：领导者 q_L = Δ/(2b)，每位追随者 q_F = Δ/[2b·n]，共 n−1 位；卡特尔：按垄断产量 Q = Δ/(2b)，P = (a+c)/2，并平均分配给 n 家。消费者剩余 CS = (a − P)Q/2，总福利 = CS + 总利润；完全竞争基准 P = c、Q_c = Δ/b、CS_c = (a−c)Q_c/2；无谓损失 DWL = CS_c − 总福利；HHI = 10000·Σ(q_i/Q)²；勒纳指数 = (P − c)/P。",
+    "presets": {
+      "triopoly": "古诺三寡头（默认）",
+      "duopoly": "古诺双寡头",
+      "stackelberg": "斯塔克伯格（1 领导 + 2 追随）",
+      "cartel": "卡特尔合谋（2 家）"
+    },
+    "modes": {
+      "cournot": "古诺（同时决策）",
+      "stackelberg": "斯塔克伯格（领导者先行）",
+      "cartel": "卡特尔（合谋）"
+    },
+    "fields": {
+      "firms": "企业数量 n（2–12）",
+      "demandIntercept": "需求截距 a",
+      "demandSlope": "需求斜率 b",
+      "marginalCost": "边际成本 c"
+    },
+    "labels": {
+      "mode": "市场模式",
+      "chartDemand": "市场需求与均衡",
+      "chartFirms": "各企业产量",
+      "demandCurve": "反需求曲线",
+      "equilibriumPoint": "市场均衡点",
+      "competitivePoint": "完全竞争点",
+      "firmBar": "企业产量",
+      "leaderBar": "领导者产量",
+      "marketGroup": "市场结果",
+      "price": "市场价格",
+      "totalQuantity": "市场总产量",
+      "totalProfit": "行业总利润",
+      "consumerSurplus": "消费者剩余",
+      "welfare": "社会福利",
+      "dwl": "无谓损失 DWL",
+      "hhi": "赫芬达尔指数 HHI",
+      "lerner": "勒纳指数",
+      "outputShare": "产量占竞争产量",
+      "firmsGroup": "企业产量与利润",
+      "firmCol": "企业",
+      "outputCol": "产量",
+      "profitCol": "利润",
+      "compareGroup": "三种模式对比",
+      "modeCol": "模式",
+      "priceCol": "价格",
+      "leader": "领导者",
+      "leaderShort": "L",
+      "follower": "追随者 {n}",
+      "firm": "企业 {n}",
+      "axisQuantity": "市场总产量 Q",
+      "axisPrice": "价格 P",
+      "axisOutput": "产量 q_i",
+      "axisFirm": "企业"
+    },
+    "notes": {
+      "demand": "蓝色直线为反需求曲线 P = a − bQ，红点为当前模式均衡点，绿色空心圆为完全竞争点（P = c）。均衡点越靠右下，产量越高、价格越低；卡特尔靠近左上。",
+      "firms": "柱形为各企业产量；斯塔克伯格模式下红色柱为先行领导者，其产量高于追随者。企业数增加时古诺产量逐步逼近完全竞争。",
+      "readout": "模式对比表固定使用当前 a、b、c 与 n：卡特尔价格最高、总利润最大；斯塔克伯格产量高于同企业数古诺；企业数趋于无穷时古诺价格趋近边际成本。"
+    },
+    "invalid": "请输入有效参数：企业数 2–12 的整数；需求截距 10–100000；需求斜率 0.01–100；边际成本大于等于 0 且严格小于截距。"
+  },
+  "pump-lab": {
+    "name": "泵与管路系统工况点实验室",
+    "description": "输入泵关死扬程、额定点、静扬程、设计流量与损失、最高效率、转速比与密度，求解泵特性曲线与管路特性曲线交点，输出流量、扬程、效率、水力功率与轴功率，并识别无流量与超流量状态。",
+    "hint": "泵特性按过（0, H0）与（Qr, Hr）的二次曲线 H_p(Q) = H0·s² − aQ²，a = (H0 − Hr)/Qr²（相似定律调速只把关死扬程乘以 s²）；管路特性 H_sys(Q) = H_st + RQ²，R = h_L,d/Qd²。工况点由 H0·s² − aQ² = H_st + RQ² 得 Q = √[(H0·s² − H_st)/(a + R)]。效率曲线 η(Q) = η_max·(2x − x²)，x = Q/Qr；水力功率 P_h = ρgQH/3.6e6 kW（Q 用 m³/h），轴功率 P_s = P_h/η。若 H0·s² ≤ H_st 则无流量；若 Q ≥ 2Qr 则超出效率模型有效范围。",
+    "presets": {
+      "standard": "标准工况",
+      "highstatic": "高静扬程",
+      "vfd": "变频调速（s=0.85）",
+      "largepipe": "低阻大流量"
+    },
+    "fields": {
+      "shutoffHeadM": "关死扬程 H0（m）",
+      "ratedFlowM3h": "额定流量 Qr（m³/h）",
+      "ratedHeadM": "额定扬程 Hr（m）",
+      "staticHeadM": "静扬程 H_st（m）",
+      "designFlowM3h": "设计流量 Qd（m³/h）",
+      "designLossM": "设计流量损失 h_L,d（m）",
+      "maxEfficiency": "最高效率 η_max",
+      "speedRatio": "转速比 s",
+      "densityKgM3": "流体密度（kg/m³）"
+    },
+    "labels": {
+      "chartHq": "泵与管路特性曲线",
+      "chartEta": "泵效率曲线",
+      "pumpCurve": "泵特性 H_p(Q)",
+      "systemCurve": "管路特性 H_sys(Q)",
+      "operatingPoint": "工况点",
+      "etaCurve": "效率 η(Q)",
+      "operatingGroup": "工况点",
+      "flow": "工作流量 Q",
+      "head": "工作扬程 H",
+      "pipeLoss": "管路损失",
+      "flowRatio": "流量/额定流量",
+      "powerGroup": "功率与效率",
+      "efficiency": "效率 η",
+      "hydraulicPower": "水力功率",
+      "shaftPower": "轴功率",
+      "effectiveShutoff": "调速后关死扬程",
+      "axisFlow": "流量 Q（m³/h）",
+      "axisHead": "扬程 H（m）",
+      "axisEfficiency": "效率（%）"
+    },
+    "status": {
+      "ok": "工况正常",
+      "noflow": "无流量（静扬程过高）",
+      "overload": "超流量（Q ≥ 2Qr）"
+    },
+    "notes": {
+      "hq": "蓝色为泵特性曲线，橙色为管路特性曲线，红点为两线交点（工况点）。变频降低转速使泵曲线下移，工况流量与扬程同时下降；静扬程升高使管路曲线上移。",
+      "eta": "绿色为效率随流量变化的二次曲线，在 Qr 处达到最高效率，红点为工况点效率（超流量或无效状态下不标出）。",
+      "noflow": "当前转速下关死扬程不高于静扬程，泵无法输出流量，需提高转速或降低静扬程。",
+      "overload": "工况流量已达到或超过 2 倍额定流量，效率二次模型不再有效，轴功率无法给出；请增大管路阻力或降低转速。",
+      "readout": "水力功率按 ρgQH 计算，轴功率为水力功率除以效率；流量比大于 1 表示工况在大流量区。调速遵循相似定律，仅缩放扬程不改变曲线曲率；改变管路阻力通过设计流量与损失折算。"
+    },
+    "invalid": "请输入有效参数：关死扬程 1–500 m，额定流量 1–100000 m³/h，额定扬程 0.1 至关死扬程之间（不含），静扬程 0–500 m，设计流量 1–100000 m³/h，设计损失 0–500 m，最高效率 0.1–0.95，转速比 0.3–1.5，密度 500–2000 kg/m³。"
+  },
+  "cycle-lab": {
+    "name": "热力学空气标准循环实验室（Brayton / Otto / Diesel）",
+    "description": "输入入口温度与压力、压缩比/压比/截止比、最高温度、比热比与定压比热，按空气标准循环计算四状态点、吸放热、净功、背功比与热效率，并绘制 p–v 与 T–s 图。",
+    "hint": "工质为理想气体，R = cp − cv = cp(1 − 1/γ)。Brayton：压比 rp，T2 = T1·rp^((γ−1)/γ)，T3 = T_max，T4 = T3/rp^((γ−1)/γ)，q_in = cp(T3 − T2)，q_out = cp(T4 − T1)。Otto：压缩比 r，T2 = T1·r^(γ−1)，T3 = T_max，T4 = T3/r^(γ−1)，q_in = cv(T3 − T2)，q_out = cv(T4 − T1)。Diesel：压缩比 r、截止比 rc，T2 = T1·r^(γ−1)，T3 = rc·T2，T4 = T1·rc^γ，q_in = cp(T3 − T2)，q_out = cv(T4 − T1)。净功 w_net = q_in − q_out，热效率 η = w_net/q_in；压缩功 w_comp、膨胀功 w_expand、背功比 = w_comp/w_expand。熵以状态 1 为零点：s = cp·ln(T/T1) − R·ln(P/P1)。",
+    "presets": {
+      "brayton": "Brayton（rp=10，T3=1400 K）",
+      "otto": "Otto（r=9，T3=1800 K）",
+      "diesel": "Diesel（r=18，rc=2）",
+      "lowcomp": "Otto 低压缩比（r=6）"
+    },
+    "cycles": {
+      "brayton": "Brayton 燃气轮机循环",
+      "otto": "Otto 点燃式循环",
+      "diesel": "Diesel 压燃式循环"
+    },
+    "fields": {
+      "compressionRatio": "压缩比 r（Otto/Diesel）",
+      "pressureRatio": "压比 rp（Brayton）",
+      "cutoffRatio": "截止比 rc（Diesel）",
+      "maxTempK": "最高温度 T3（K）",
+      "t1K": "入口温度 T1（K）",
+      "p1K": "入口压力 P1（kPa）",
+      "gamma": "比热比 γ",
+      "cp": "定压比热 cp（kJ/(kg·K)）"
+    },
+    "labels": {
+      "cycle": "循环类型",
+      "chartPv": "p–v 图",
+      "chartTs": "T–s 图",
+      "pvCurve": "循环路径",
+      "tsCurve": "循环路径",
+      "statePoint": "状态点",
+      "performanceGroup": "性能指标",
+      "eta": "热效率 η",
+      "wNet": "净功 w_net",
+      "qIn": "吸热量 q_in",
+      "qOut": "放热量 q_out",
+      "wComp": "压缩功 w_comp",
+      "wExpand": "膨胀功 w_expand",
+      "bwr": "背功比",
+      "ratio": "循环参数",
+      "statesGroup": "状态点",
+      "stateCol": "状态",
+      "tempCol": "T（K）",
+      "pressCol": "P（kPa）",
+      "volCol": "v（m³/kg）",
+      "entrCol": "s（kJ/(kg·K)）",
+      "axisV": "比容 v（m³/kg）",
+      "axisP": "压力 P（kPa）",
+      "axisS": "比熵 s（kJ/(kg·K)）",
+      "axisT": "温度 T（K）"
+    },
+    "notes": {
+      "pv": "蓝色闭合曲线为循环 p–v 路径，红点及编号为四个状态点。Otto 为两个等容过程与两个等熵过程；Diesel 的 2→3 为等压过程；Brayton 的 2→3 与 4→1 为等压过程，压缩与膨胀段按 pv^γ = 常数采样。",
+      "ts": "紫色闭合曲线为 T–s 路径：1→2 压缩与 3→4 膨胀为等熵竖直线段，吸热与放热段按对应比热容积分采样；红点为四个状态点。",
+      "readout": "热效率由净功除以吸热量得到；背功比为压缩功与膨胀功之比，Otto/Diesel 的压缩与膨胀为等熵过程取 cvΔT，Brayton 取 cpΔT。"
+    },
+    "invalid": "请输入有效参数：T1 250–350 K，P1 50–150 kPa，γ 1.2–1.45，cp 0.9–1.2，最高温度 800–3000 K；Otto 压缩比 4–16；Diesel 压缩比 4–24 且截止比 1.2–4（T3 不超过 3500 K）；Brayton 压比 2–40；并保证 T3 高于压缩终温。"
+  },
+  "gvf-lab": {
+    "name": "明渠渐变流水面线实验室",
+    "description": "输入矩形或梯形断面尺寸、Manning 糙率、底坡、流量、控制断面水深、积分方向与长度，计算正常水深、临界水深与底坡类型，并用 RK4 积分水面线，绘制纵断面与比能曲线。",
+    "hint": "断面面积 A = y(b + zy)，水面宽 T = b + 2zy，湿周 P = b + 2y√(1+z²)，水力半径 R = A/P。Manning 流量 Q = (1/n)A·R^(2/3)·√S0；正常水深由 K(y) = A·R^(2/3)/n = Q/√S0 二分求得；临界水深满足 Q²T/(gA³) = 1，临界比能 E_c = y_c + A_c/(2T_c)。水面线方程 dy/dx = (S0 − S_f)/(1 − Fr²)，S_f = n²Q²/(A²R^(4/3))，Fr² = Q²T/(gA³)。以控制断面 x = 0 为起点，按所选方向取 2000 步 RK4 积分（向下游 x 为正，向上游 x 为负），底高程 z_b = −S0·x；接近临界流（1 − Fr² 的绝对值小于 0.015）时停止并提示。按缓坡（M）、陡坡（S）与相对正常/临界水深划分 M1、M2、M3、S1、S2、S3 型。",
+    "presets": {
+      "m1": "缓坡 M1 壅水（向上游）",
+      "m2": "缓坡 M2 降水（向上游）",
+      "s2": "陡坡 S2 降水（向下游）",
+      "trap": "梯形断面 M1"
+    },
+    "shapes": {
+      "rect": "矩形断面",
+      "trap": "梯形断面"
+    },
+    "directions": {
+      "upstream": "向上游积分",
+      "downstream": "向下游积分"
+    },
+    "slopes": {
+      "mild": "缓坡 mild",
+      "steep": "陡坡 steep",
+      "critical": "临界坡 critical"
+    },
+    "fields": {
+      "shape": "断面形式",
+      "bottomWidthM": "底宽 b（m）",
+      "sideSlope": "边坡系数 z（H:V）",
+      "manningN": "Manning 糙率 n",
+      "bedSlope": "底坡 S0",
+      "discharge": "流量 Q（m³/s）",
+      "controlDepthM": "控制断面水深 y0（m）",
+      "direction": "积分方向",
+      "lengthM": "积分长度 L（m）"
+    },
+    "labels": {
+      "chartProfile": "纵断面水面线",
+      "chartEnergy": "比能曲线 E(y)",
+      "bedLine": "渠底线",
+      "wseCurve": "水面线",
+      "normalLine": "正常水深线",
+      "criticalLine": "临界水深线",
+      "energyCurve": "比能曲线",
+      "criticalPoint": "临界点",
+      "controlPoint": "控制断面",
+      "depthGroup": "特征水深",
+      "normalDepth": "正常水深 y_n",
+      "criticalDepth": "临界水深 y_c",
+      "criticalEnergy": "临界比能 E_c",
+      "controlFr": "控制断面 Fr",
+      "controlGroup": "控制断面",
+      "controlVelocity": "控制流速",
+      "controlEnergy": "控制断面比能",
+      "actualLength": "实际积分长度",
+      "depthRange": "水深范围",
+      "axisX": "位置 x（m，向下游为正）",
+      "axisElevation": "高程（m）",
+      "axisEnergy": "比能 E（m）",
+      "axisDepth": "水深 y（m）"
+    },
+    "notes": {
+      "profile": "深灰线为渠底，蓝色为水面线，橙色虚线为正常水深线（平行于渠底），红色虚线为临界水深线；绿点为控制断面。向上游时 x 为负、渠底更高，图中仍按从左到右递增显示。",
+      "energy": "绿色曲线为比能 E = y + Q²/(2gA²) 随水深变化，红点为临界点（最小比能），绿点为控制断面状态。控制点位于临界点左侧时为缓流（Fr<1），右侧为急流（Fr>1）。",
+      "approachedCritical": "水面线接近临界水深（1 − Fr² 的绝对值小于 0.015），积分提前终止；这是缓坡 M2 或陡坡 S2 型趋向临界流的正常现象。",
+      "stopped": "数值积分因水深过低或导数异常提前停止，请检查控制水深与积分方向是否与控制断面边界条件匹配。",
+      "readout": "正常水深与临界水深仅取决于流量、断面与底坡（或流量与断面），与积分方向无关；实际积分长度小于设定长度表示水面线在到达临界流前提前终止。"
+    },
+    "invalid": "请输入有效参数：底宽 0.1–200 m，边坡系数 0–5（梯形需大于 0），糙率 0.008–0.15，底坡 0.00005–0.1，流量 0.05–5000 m³/s，控制水深 0.02–50 m，积分长度 5–20000 m。"
   }
 }

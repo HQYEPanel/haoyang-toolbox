@@ -733,4 +733,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "hungarian-lab": defineAsyncComponent(() => import("./HungarianLabTool.vue")),
   "fracture-lab": defineAsyncComponent(() => import("./FractureLabTool.vue")),
   "lotka-lab": defineAsyncComponent(() => import("./LotkaLabTool.vue")),
+  "reliability-lab": defineAsyncComponent(() => import("./ReliabilityLabTool.vue")),
+  "fir-lab": defineAsyncComponent(() => import("./FirLabTool.vue")),
+  "oligopoly-lab": defineAsyncComponent(() => import("./OligopolyLabTool.vue")),
+  "pump-lab": defineAsyncComponent(() => import("./PumpLabTool.vue")),
+  "cycle-lab": defineAsyncComponent(() => import("./CycleLabTool.vue")),
+  "gvf-lab": defineAsyncComponent(() => import("./GvfLabTool.vue")),
 };

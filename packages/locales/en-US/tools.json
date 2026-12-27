@@ -12370,5 +12370,357 @@
       "readout": "Relative invariant drift is the absolute change in H divided by max(1, absolute initial H), times 100%, reported only in the classic K = 0 mode to check RK4 accuracy; it is very close to 0.00%."
     },
     "invalid": "Enter valid values: α, β, γ and δ between 0.005 and 10, initial populations 0.01–1000, duration 5–500 and K either 0 or 0.1–5000."
+  },
+  "reliability-lab": {
+    "name": "System Reliability & Redundancy Design Lab",
+    "description": "Enter system structure (series, parallel or k-out-of-n voting), component count, Weibull shape, characteristic life and mission time to compute component and system reliability, failure probability, reliability curves and numerically integrated MTTF.",
+    "hint": "Component life follows a Weibull distribution, so reliability at mission time t is r = exp[−(t/η)^β] (β < 1 infant mortality, β = 1 exponential, β > 1 wear-out). Series: R_s = r^n; parallel: R_s = 1 − (1 − r)^n; k-out-of-n: R_s = Σ from i = k to n of C(n,i) r^i (1 − r)^(n−i). System MTTF integrates R_s(t) over 0–40η with 4000-panel Simpson's rule; single-component MTTF integrates the Weibull reliability the same way. The reliability curve uses 101 points from zero to 2.6 times mission time.",
+    "presets": {
+      "series": "Series of 5 (exponential life)",
+      "parallel": "2-way parallel redundancy",
+      "koo": "2-out-of-3 voting system",
+      "wear": "Wear-out series (β = 3)"
+    },
+    "models": {
+      "series": "Series (all must work)",
+      "parallel": "Parallel (any one works)",
+      "koutofn": "k-out-of-n voting system"
+    },
+    "fields": {
+      "components": "Components n (2–8)",
+      "k": "Minimum working k (voting only)",
+      "weibullShape": "Weibull shape β",
+      "weibullScaleH": "Weibull scale η (h)",
+      "missionTimeH": "Mission time t (h)"
+    },
+    "labels": {
+      "model": "System structure",
+      "chartCurve": "Reliability vs time",
+      "chartBars": "Mission reliability comparison",
+      "componentCurve": "Component reliability R(t)",
+      "systemCurve": "System reliability R_s(t)",
+      "missionLine": "Mission time",
+      "componentShort": "Component",
+      "systemShort": "System",
+      "missionGroup": "Reliability at mission time",
+      "componentR": "Component reliability",
+      "systemR": "System reliability",
+      "failPct": "System failure probability",
+      "ratio": "System / component reliability ratio",
+      "mttfGroup": "Mean time to failure",
+      "mttfSystem": "System MTTF",
+      "mttfComponent": "Component MTTF",
+      "weibullParams": "Weibull parameters",
+      "axisTime": "Time t (h)",
+      "axisReliability": "Reliability R"
+    },
+    "notes": {
+      "curve": "The solid blue curve is system reliability over time, the dashed grey curve is single-component reliability and the red vertical dashed line marks mission time; the dot gives the reliability at mission time. Series decays faster than a single component while parallel and voting systems are lifted substantially near mission time.",
+      "readout": "Failure probability is 1 − R_s. A system/component reliability ratio above 1 means redundancy improves mission reliability (below 1 for series). MTTF comes from numerical integration of the Weibull reliability and is not a simple multiple of η; it varies with β and redundancy."
+    },
+    "invalid": "Enter valid values: integer component count 2–8; k an integer from 1 to the component count for voting systems; Weibull shape 0.8–6; characteristic life 10–200000 h; mission time 0.1–200000 h."
+  },
+  "fir-lab": {
+    "name": "FIR Digital Filter & Window Design Lab",
+    "description": "Design low-pass, high-pass and band-pass FIR filters by the window method using rectangular, Hann, Hamming or Blackman windows; view magnitude response and unit impulse response with transition width, theoretical and measured stopband attenuation, −3 dB edges, passband ripple and group delay.",
+    "hint": "The truncated ideal low-pass impulse response is h_d[n] = 2f_c·sinc[2f_c(n−α)] for n = 0…M−1 with α = (M−1)/2 and all frequencies normalized to the sampling rate (0–0.5 cycles/sample). High-pass is δ[n−α] − h_d[n]; band-pass is 2f_2·sinc[2f_2(n−α)] − 2f_1·sinc[2f_1(n−α)]. Windowed taps h[n] use rectangular 1, Hann 0.5−0.5cos(2πn/(M−1)), Hamming 0.54−0.46cos(2πn/(M−1)) or Blackman 0.42−0.5cos(2πn/(M−1))+0.08cos(4πn/(M−1)). Estimated transition width Δf = k/M with k = 0.9, 3.1, 3.3, 5.5 and theoretical stopband attenuation 21, 44, 53, 74 dB. The magnitude response uses H(f) = Σh[n]exp(−j2πfn) at 401 frequencies; a symmetric impulse response gives exact linear phase with group delay α samples.",
+    "presets": {
+      "lp-hamming": "Hamming low-pass (33 taps)",
+      "lp-blackman": "Blackman low-pass (51 taps)",
+      "hp-hann": "Hann high-pass (41 taps)",
+      "bp-hamming": "Hamming band-pass (65 taps)"
+    },
+    "windows": {
+      "rect": "Rectangular window",
+      "hann": "Hann window",
+      "hamming": "Hamming window",
+      "blackman": "Blackman window"
+    },
+    "types": {
+      "lowpass": "Low-pass",
+      "highpass": "High-pass",
+      "bandpass": "Band-pass"
+    },
+    "fields": {
+      "window": "Window",
+      "filterType": "Filter type",
+      "taps": "Taps M (odd)",
+      "cutoff": "Cutoff / lower edge f_c (cyc/sample)",
+      "cutoff2": "Band-pass upper edge f_2 (cyc/sample)"
+    },
+    "labels": {
+      "chartMag": "Magnitude response (dB)",
+      "chartImpulse": "Unit impulse response h[n]",
+      "magCurve": "Magnitude response",
+      "cutLine": "Cutoff frequency",
+      "impStem": "Impulse response taps",
+      "designGroup": "Design metrics",
+      "tapsOut": "Taps",
+      "transitionWidth": "Theoretical transition width Δf",
+      "stopbandAttenTheory": "Theoretical stopband attenuation",
+      "stopbandAttenMeasured": "Measured stopband attenuation",
+      "groupDelay": "Group delay",
+      "responseGroup": "Response metrics",
+      "cutoff3DbLow": "−3 dB lower edge",
+      "cutoff3DbHigh": "−3 dB upper edge",
+      "passbandGain": "Passband gain",
+      "passbandRipple": "Passband ripple",
+      "axisFreq": "Normalized frequency f (cycles/sample)",
+      "axisDb": "Magnitude (dB)",
+      "axisTaps": "Tap index n",
+      "axisImpulse": "h[n]"
+    },
+    "notes": {
+      "mag": "The blue curve is the magnitude response and orange dashed lines mark the design cutoff edges (two for band-pass). The transition is centered on the cutoff; heavier windows such as Blackman give deeper stopbands but wider transitions. The vertical axis is clipped at −100 dB.",
+      "impulse": "Green stems are positive taps and orange stems negative taps; the impulse response is symmetric about α, so the filter has strictly linear phase with constant group delay of α samples.",
+      "readout": "Theoretical stopband attenuation and transition width are asymptotic window figures. Measured attenuation uses the largest magnitude beyond half a transition width outside the cutoff, limited by the 0.00125 cycles/sample frequency grid. Passband ripple is the largest deviation from 0 dB inside the passband."
+    },
+    "invalid": "Enter valid values: odd tap count 9–129; low-pass/high-pass cutoff 0.02–0.47; band-pass lower edge at most 0.43 and upper edge greater than the lower edge plus 0.02 and at most 0.48."
+  },
+  "oligopoly-lab": {
+    "name": "Oligopoly Market Structure Lab (Cournot / Stackelberg / Cartel)",
+    "description": "Under linear demand P = a − bQ and constant marginal cost c, compute price, quantities, profits, consumer surplus, deadweight loss and HHI for Cournot simultaneous choice, Stackelberg leadership (one leader plus n−1 followers) and cartel collusion, and compare all three modes.",
+    "hint": "Let the demand gap be Δ = a − c. Cournot with n firms: each produces q = Δ/[b(n+1)], total Q = nq and price P = a − bQ. Stackelberg: leader q_L = Δ/(2b) and each of the n−1 followers q_F = Δ/[2b·n]. Cartel: monopoly output Q = Δ/(2b) and P = (a+c)/2 split equally among n firms. Consumer surplus CS = (a − P)Q/2 and total welfare = CS + total profit. The competitive benchmark has P = c, Q_c = Δ/b, CS_c = (a−c)Q_c/2, so deadweight loss DWL = CS_c − welfare. HHI = 10000·Σ(q_i/Q)² and the Lerner index is (P − c)/P.",
+    "presets": {
+      "triopoly": "Cournot triopoly (default)",
+      "duopoly": "Cournot duopoly",
+      "stackelberg": "Stackelberg (1 leader + 2 followers)",
+      "cartel": "Cartel collusion (2 firms)"
+    },
+    "modes": {
+      "cournot": "Cournot (simultaneous)",
+      "stackelberg": "Stackelberg (leader moves first)",
+      "cartel": "Cartel (collusion)"
+    },
+    "fields": {
+      "firms": "Number of firms n (2–12)",
+      "demandIntercept": "Demand intercept a",
+      "demandSlope": "Demand slope b",
+      "marginalCost": "Marginal cost c"
+    },
+    "labels": {
+      "mode": "Market mode",
+      "chartDemand": "Market demand and equilibrium",
+      "chartFirms": "Firm outputs",
+      "demandCurve": "Inverse demand curve",
+      "equilibriumPoint": "Market equilibrium",
+      "competitivePoint": "Perfect competition point",
+      "firmBar": "Firm output",
+      "leaderBar": "Leader output",
+      "marketGroup": "Market outcome",
+      "price": "Market price",
+      "totalQuantity": "Total output",
+      "totalProfit": "Industry profit",
+      "consumerSurplus": "Consumer surplus",
+      "welfare": "Total welfare",
+      "dwl": "Deadweight loss DWL",
+      "hhi": "Herfindahl index HHI",
+      "lerner": "Lerner index",
+      "outputShare": "Output share of competitive output",
+      "firmsGroup": "Firm outputs and profits",
+      "firmCol": "Firm",
+      "outputCol": "Output",
+      "profitCol": "Profit",
+      "compareGroup": "Three-mode comparison",
+      "modeCol": "Mode",
+      "priceCol": "Price",
+      "leader": "Leader",
+      "leaderShort": "L",
+      "follower": "Follower {n}",
+      "firm": "Firm {n}",
+      "axisQuantity": "Total market output Q",
+      "axisPrice": "Price P",
+      "axisOutput": "Output q_i",
+      "axisFirm": "Firm"
+    },
+    "notes": {
+      "demand": "The blue line is inverse demand P = a − bQ, the red dot is the equilibrium of the current mode and the green hollow circle is perfect competition (P = c). An equilibrium further down and right means higher output and lower price; the cartel sits toward the upper left.",
+      "firms": "Bars show each firm's output; in Stackelberg mode the red bar is the first-moving leader, which produces more than followers. As the number of firms grows, Cournot output approaches perfect competition.",
+      "readout": "The comparison table holds the current a, b, c and n fixed: the cartel has the highest price and total profit, Stackelberg produces more than Cournot with the same firm count, and Cournot price approaches marginal cost as n grows large."
+    },
+    "invalid": "Enter valid values: integer firm count 2–12; demand intercept 10–100000; demand slope 0.01–100; marginal cost at least 0 and strictly below the intercept."
+  },
+  "pump-lab": {
+    "name": "Pump & Piping System Operating Point Lab",
+    "description": "Enter shutoff head, rated point, static head, design flow and loss, maximum efficiency, speed ratio and density to intersect the pump and system curves, reporting flow, head, efficiency, hydraulic and shaft power while flagging no-flow and overload states.",
+    "hint": "The pump curve is the parabola H_p(Q) = H0·s² − aQ² through (0, H0) and (Qr, Hr), with a = (H0 − Hr)/Qr² (affinity scaling multiplies shutoff head by s²). The system curve is H_sys(Q) = H_st + RQ² with R = h_L,d/Qd². Equating the two gives Q = √[(H0·s² − H_st)/(a + R)]. Efficiency follows η(Q) = η_max·(2x − x²) with x = Q/Qr; hydraulic power is ρgQH/3.6e6 kW with Q in m³/h and shaft power is hydraulic power divided by η. If H0·s² ≤ H_st there is no flow; if Q ≥ 2Qr the efficiency model is outside its valid range.",
+    "presets": {
+      "standard": "Standard operating point",
+      "highstatic": "High static head",
+      "vfd": "VFD speed reduction (s = 0.85)",
+      "largepipe": "Low resistance, high flow"
+    },
+    "fields": {
+      "shutoffHeadM": "Shutoff head H0 (m)",
+      "ratedFlowM3h": "Rated flow Qr (m³/h)",
+      "ratedHeadM": "Rated head Hr (m)",
+      "staticHeadM": "Static head H_st (m)",
+      "designFlowM3h": "Design flow Qd (m³/h)",
+      "designLossM": "Design flow loss h_L,d (m)",
+      "maxEfficiency": "Peak efficiency η_max",
+      "speedRatio": "Speed ratio s",
+      "densityKgM3": "Fluid density (kg/m³)"
+    },
+    "labels": {
+      "chartHq": "Pump and system curves",
+      "chartEta": "Pump efficiency curve",
+      "pumpCurve": "Pump curve H_p(Q)",
+      "systemCurve": "System curve H_sys(Q)",
+      "operatingPoint": "Operating point",
+      "etaCurve": "Efficiency η(Q)",
+      "operatingGroup": "Operating point",
+      "flow": "Operating flow Q",
+      "head": "Operating head H",
+      "pipeLoss": "Pipe loss",
+      "flowRatio": "Flow / rated flow",
+      "powerGroup": "Power and efficiency",
+      "efficiency": "Efficiency η",
+      "hydraulicPower": "Hydraulic power",
+      "shaftPower": "Shaft power",
+      "effectiveShutoff": "Shutoff head at current speed",
+      "axisFlow": "Flow Q (m³/h)",
+      "axisHead": "Head H (m)",
+      "axisEfficiency": "Efficiency (%)"
+    },
+    "status": {
+      "ok": "Normal operating point",
+      "noflow": "No flow (static head too high)",
+      "overload": "Overload (Q ≥ 2Qr)"
+    },
+    "notes": {
+      "hq": "Blue is the pump curve, orange the system curve and the red dot their intersection (operating point). Lowering speed shifts the pump curve down and reduces both flow and head; raising static head shifts the system curve up.",
+      "eta": "The green parabola is efficiency versus flow, peaking at Qr; the red dot marks efficiency at the operating point (omitted when overloaded or invalid).",
+      "noflow": "At this speed the shutoff head does not exceed static head, so the pump delivers no flow; raise speed or lower static head.",
+      "overload": "Operating flow reaches or exceeds twice the rated flow, beyond the quadratic efficiency model, so shaft power cannot be reported; increase pipe resistance or reduce speed.",
+      "readout": "Hydraulic power uses ρgQH and shaft power divides it by efficiency; a flow ratio above 1 means operation in the high-flow region. Speed scaling follows affinity laws, scaling head without changing curvature; pipe resistance is set from the design flow and loss."
+    },
+    "invalid": "Enter valid values: shutoff head 1–500 m, rated flow 1–100000 m³/h, rated head between 0.1 and the shutoff head (exclusive), static head 0–500 m, design flow 1–100000 m³/h, design loss 0–500 m, peak efficiency 0.1–0.95, speed ratio 0.3–1.5 and density 500–2000 kg/m³."
+  },
+  "cycle-lab": {
+    "name": "Air-Standard Thermodynamic Cycles Lab (Brayton / Otto / Diesel)",
+    "description": "Enter inlet temperature and pressure, compression/pressure/cutoff ratio, peak temperature, specific heat ratio and cp to compute four state points, heat added and rejected, net work, back-work ratio and thermal efficiency under the air-standard assumption, with p–v and T–s diagrams.",
+    "hint": "The working fluid is an ideal gas with R = cp − cv = cp(1 − 1/γ). Brayton: pressure ratio rp, T2 = T1·rp^((γ−1)/γ), T3 = T_max, T4 = T3/rp^((γ−1)/γ), q_in = cp(T3 − T2), q_out = cp(T4 − T1). Otto: compression ratio r, T2 = T1·r^(γ−1), T3 = T_max, T4 = T3/r^(γ−1), q_in = cv(T3 − T2), q_out = cv(T4 − T1). Diesel: compression ratio r and cutoff ratio rc, T2 = T1·r^(γ−1), T3 = rc·T2, T4 = T1·rc^γ, q_in = cp(T3 − T2), q_out = cv(T4 − T1). Net work w_net = q_in − q_out and thermal efficiency η = w_net/q_in; compression work w_comp, expansion work w_expand and back-work ratio = w_comp/w_expand. Entropy uses state 1 as zero: s = cp·ln(T/T1) − R·ln(P/P1).",
+    "presets": {
+      "brayton": "Brayton (rp = 10, T3 = 1400 K)",
+      "otto": "Otto (r = 9, T3 = 1800 K)",
+      "diesel": "Diesel (r = 18, rc = 2)",
+      "lowcomp": "Low-compression Otto (r = 6)"
+    },
+    "cycles": {
+      "brayton": "Brayton gas-turbine cycle",
+      "otto": "Otto spark-ignition cycle",
+      "diesel": "Diesel compression-ignition cycle"
+    },
+    "fields": {
+      "compressionRatio": "Compression ratio r (Otto/Diesel)",
+      "pressureRatio": "Pressure ratio rp (Brayton)",
+      "cutoffRatio": "Cutoff ratio rc (Diesel)",
+      "maxTempK": "Peak temperature T3 (K)",
+      "t1K": "Inlet temperature T1 (K)",
+      "p1K": "Inlet pressure P1 (kPa)",
+      "gamma": "Specific heat ratio γ",
+      "cp": "Specific heat cp (kJ/(kg·K))"
+    },
+    "labels": {
+      "cycle": "Cycle type",
+      "chartPv": "p–v diagram",
+      "chartTs": "T–s diagram",
+      "pvCurve": "Cycle path",
+      "tsCurve": "Cycle path",
+      "statePoint": "State point",
+      "performanceGroup": "Performance metrics",
+      "eta": "Thermal efficiency η",
+      "wNet": "Net work w_net",
+      "qIn": "Heat added q_in",
+      "qOut": "Heat rejected q_out",
+      "wComp": "Compression work w_comp",
+      "wExpand": "Expansion work w_expand",
+      "bwr": "Back-work ratio",
+      "ratio": "Cycle parameters",
+      "statesGroup": "State points",
+      "stateCol": "State",
+      "tempCol": "T (K)",
+      "pressCol": "P (kPa)",
+      "volCol": "v (m³/kg)",
+      "entrCol": "s (kJ/(kg·K))",
+      "axisV": "Specific volume v (m³/kg)",
+      "axisP": "Pressure P (kPa)",
+      "axisS": "Specific entropy s (kJ/(kg·K))",
+      "axisT": "Temperature T (K)"
+    },
+    "notes": {
+      "pv": "The closed blue curve is the cycle p–v path and numbered red dots are the four states. Otto has two constant-volume and two isentropic processes; Diesel has constant pressure for 2→3; Brayton has constant pressure for both 2→3 and 4→1. Compression and expansion are sampled with pv^γ constant.",
+      "ts": "The closed purple curve is the T–s path: compression 1→2 and expansion 3→4 are vertical isentropic segments, while heat addition and rejection are sampled by integrating the appropriate specific heat. Red dots mark the four states.",
+      "readout": "Thermal efficiency is net work divided by heat added. Back-work ratio is compression work over expansion work: Otto and Diesel use cvΔT for isentropic legs while Brayton uses cpΔT."
+    },
+    "invalid": "Enter valid values: T1 250–350 K, P1 50–150 kPa, γ 1.2–1.45, cp 0.9–1.2, peak temperature 800–3000 K; Otto compression ratio 4–16; Diesel compression ratio 4–24 with cutoff 1.2–4 (T3 at most 3500 K); Brayton pressure ratio 2–40; and T3 must exceed the compression-end temperature."
+  },
+  "gvf-lab": {
+    "name": "Open-Channel Gradually Varied Flow Lab",
+    "description": "Enter rectangular or trapezoidal section dimensions, Manning roughness, bed slope, discharge, control depth, integration direction and length to compute normal and critical depths plus slope class, integrate the water surface profile with RK4 and plot the longitudinal profile and specific energy curve.",
+    "hint": "Section area A = y(b + zy), top width T = b + 2zy, wetted perimeter P = b + 2y√(1+z²) and hydraulic radius R = A/P. Manning discharge is Q = (1/n)A·R^(2/3)·√S0, so normal depth solves K(y) = A·R^(2/3)/n = Q/√S0 by bisection; critical depth solves Q²T/(gA³) = 1 and critical specific energy is E_c = y_c + A_c/(2T_c). The profile equation is dy/dx = (S0 − S_f)/(1 − Fr²) with S_f = n²Q²/(A²R^(4/3)) and Fr² = Q²T/(gA³). Starting from the control section at x = 0, 2000 RK4 steps are taken in the chosen direction (x positive downstream, negative upstream) with bed elevation z_b = −S0·x; integration stops and warns when approaching critical flow (absolute value of 1 − Fr² below 0.015). Profiles are classified as M1–M3 for mild slopes and S1–S3 for steep slopes by position relative to normal and critical depth.",
+    "presets": {
+      "m1": "Mild-slope M1 backwater (upstream)",
+      "m2": "Mild-slope M2 drawdown (upstream)",
+      "s2": "Steep-slope S2 drawdown (downstream)",
+      "trap": "Trapezoidal section M1"
+    },
+    "shapes": {
+      "rect": "Rectangular section",
+      "trap": "Trapezoidal section"
+    },
+    "directions": {
+      "upstream": "Integrate upstream",
+      "downstream": "Integrate downstream"
+    },
+    "slopes": {
+      "mild": "Mild slope",
+      "steep": "Steep slope",
+      "critical": "Critical slope"
+    },
+    "fields": {
+      "shape": "Section shape",
+      "bottomWidthM": "Bottom width b (m)",
+      "sideSlope": "Side slope z (H:V)",
+      "manningN": "Manning roughness n",
+      "bedSlope": "Bed slope S0",
+      "discharge": "Discharge Q (m³/s)",
+      "controlDepthM": "Control depth y0 (m)",
+      "direction": "Integration direction",
+      "lengthM": "Integration length L (m)"
+    },
+    "labels": {
+      "chartProfile": "Longitudinal water surface profile",
+      "chartEnergy": "Specific energy curve E(y)",
+      "bedLine": "Channel bed",
+      "wseCurve": "Water surface",
+      "normalLine": "Normal depth line",
+      "criticalLine": "Critical depth line",
+      "energyCurve": "Specific energy curve",
+      "criticalPoint": "Critical point",
+      "controlPoint": "Control section",
+      "depthGroup": "Characteristic depths",
+      "normalDepth": "Normal depth y_n",
+      "criticalDepth": "Critical depth y_c",
+      "criticalEnergy": "Critical specific energy E_c",
+      "controlFr": "Control Froude number Fr",
+      "controlGroup": "Control section",
+      "controlVelocity": "Control velocity",
+      "controlEnergy": "Control specific energy",
+      "actualLength": "Actual integrated length",
+      "depthRange": "Depth range",
+      "axisX": "Position x (m, positive downstream)",
+      "axisElevation": "Elevation (m)",
+      "axisEnergy": "Specific energy E (m)",
+      "axisDepth": "Depth y (m)"
+    },
+    "notes": {
+      "profile": "The dark grey line is the channel bed, blue the water surface, the orange dashed line the normal depth line (parallel to the bed) and the red dashed line the critical depth line; the green dot marks the control section. Upstream x is negative and bed elevation higher, still drawn left to right in increasing x.",
+      "energy": "The green curve is specific energy E = y + Q²/(2gA²) versus depth, the red dot is the critical point (minimum energy) and the green dot is the control state. A control point left of the critical point is subcritical (Fr < 1); to the right it is supercritical (Fr > 1).",
+      "approachedCritical": "The profile approaches critical depth (absolute value of 1 − Fr² below 0.015) and integration stops early, which is normal for mild M2 or steep S2 profiles heading toward critical flow.",
+      "stopped": "Numerical integration stopped early because depth became too small or derivatives were abnormal; check whether control depth and integration direction match the control-section boundary condition.",
+      "readout": "Normal and critical depths depend only on discharge, section and bed slope (or discharge and section), not on integration direction. An actual length shorter than requested means the profile terminated near critical flow before completing the reach."
+    },
+    "invalid": "Enter valid values: bottom width 0.1–200 m, side slope 0–5 (greater than 0 for trapezoidal), roughness 0.008–0.15, bed slope 0.00005–0.1, discharge 0.05–5000 m³/s, control depth 0.02–50 m and integration length 5–20000 m."
   }
 }

@@ -744,3 +744,53 @@ export {
   type LotkaPoint,
   type LotkaResult,
 } from "./lotka-lab";
+export {
+  RELIABILITY_MODELS,
+  solveReliability,
+  type ReliabilityInput,
+  type ReliabilityModel,
+  type ReliabilityPoint,
+  type ReliabilityResult,
+} from "./reliability-lab";
+export {
+  FIR_FILTER_TYPES,
+  FIR_WINDOWS,
+  solveFir,
+  type FirFilterType,
+  type FirInput,
+  type FirPoint,
+  type FirResult,
+  type FirWindow,
+} from "./fir-lab";
+export {
+  OLIGOPOLY_MODES,
+  solveOligopoly,
+  type OligopolyInput,
+  type OligopolyMode,
+  type OligopolyResult,
+} from "./oligopoly-lab";
+export {
+  solvePump,
+  type PumpCurvePoint,
+  type PumpInput,
+  type PumpResult,
+} from "./pump-lab";
+export {
+  THERMO_CYCLES,
+  solveCycle,
+  type CycleCurvePoint,
+  type CycleInput,
+  type CycleResult,
+  type CycleState,
+  type ThermoCycle,
+} from "./cycle-lab";
+export {
+  GVF_DIRECTIONS,
+  GVF_SHAPES,
+  solveGvf,
+  type GvfDirection,
+  type GvfInput,
+  type GvfPoint,
+  type GvfResult,
+  type GvfShape,
+} from "./gvf-lab";

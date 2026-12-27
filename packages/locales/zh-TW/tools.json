@@ -5526,7 +5526,7 @@
     "errSample": "至少需要 2 個有效資料點（每行 x,y 或 x y）。",
     "errDegenerate": "x 值不能全部相同，無法擬合直線。",
     "errInput": "資料異常，無法完成擬合。",
-    "note": "最小二乘擬合 y = a + b·x；r 為皮爾遜相關系數，R² = r²，SSE = Σ(y − ŷ)²。回歸僅描述線性相關，不代表因果關系；離羣點會顯著影響結果。"
+    "note": "最小二乘擬合 y = a + b·x；r 為皮爾遜相關系數，R² = r²，SSE = Σ(y − ŷ)²。回歸僅描述線性相關，不代表因果關系；離群點會顯著影響結果。"
   },
   "binomial-poisson": {
     "name": "二項與泊松分布",
@@ -8516,7 +8516,7 @@
   },
   "growth-logistic": {
     "name": "邏輯斯諦生長曲線",
-    "description": "由初始數量、環境容量、比增長速率與時間計算邏輯斯諦增長後的種羣數量及容量佔比。",
+    "description": "由初始數量、環境容量、比增長速率與時間計算邏輯斯諦增長後的種群數量及容量佔比。",
     "hint": "N(t) = K/[1 + ((K − N₀)/N₀)·e^(−r·t)]；初始數量、容量與比增長速率須為正，容量須大於初始數量，時間為 0 時結果等於初始數量。",
     "fields": {
       "initialPopulation": "初始數量 N₀",
@@ -8525,7 +8525,7 @@
       "timeH": "時間 t（h）"
     },
     "outputs": {
-      "population": "種羣數量 N(t)",
+      "population": "種群數量 N(t)",
       "fractionOfCapacity": "佔環境容量比例 K 佔比"
     }
   },
@@ -10099,12 +10099,12 @@
   "proof-lattice": {
     "name": "零知識與格基演示",
     "description": "驗證 Schnorr 交互證明等式 g^s ≡ t·y^c (mod p)，或用 Lagrange–Gauss 演算法逐步觀察二維格基約簡。",
-    "hint": "Schnorr 使用小型固定羣 p=23、q=11、g=2：輸入私鑰 x、隨機數 k 與挑戰 c（0..q−1），計算公鑰 y、承諾 t、響應 s=(k+c·x) mod q 並比較等式兩邊；勾選篡改響應可看到驗證失敗。格基約簡輸入兩個非零且線性無關的整數向量（坐標絕對值不超過 1000000），輸出約簡基、行列式絕對值、最短向量平方長度與逐步記錄。僅用於教學，不具備生產安全性。",
+    "hint": "Schnorr 使用小型固定群 p=23、q=11、g=2：輸入私鑰 x、隨機數 k 與挑戰 c（0..q−1），計算公鑰 y、承諾 t、響應 s=(k+c·x) mod q 並比較等式兩邊；勾選篡改響應可看到驗證失敗。格基約簡輸入兩個非零且線性無關的整數向量（坐標絕對值不超過 1000000），輸出約簡基、行列式絕對值、最短向量平方長度與逐步記錄。僅用於教學，不具備生產安全性。",
     "tabs": {
       "schnorr": "Schnorr 證明",
       "lattice": "二維格約簡"
     },
-    "groupLine": "固定羣：p = {p}，q = {q}，g = {g}",
+    "groupLine": "固定群：p = {p}，q = {q}，g = {g}",
     "fields": {
       "x": "私鑰 x",
       "k": "隨機數 k",
@@ -10642,7 +10642,7 @@
       "damping": "阻尼系數 c（N·s/m）",
       "fd": "有阻尼固有頻率（Hz）",
       "q": "品質因數 Q",
-      "bandwidth": "半功率帶寬（Hz）",
+      "bandwidth": "半功率頻寬（Hz）",
       "peakRatio": "共振峯頻率比",
       "peakMag": "共振峯放大系數",
       "omega": "激勵圓頻率（rad/s）",
@@ -11075,8 +11075,8 @@
   },
   "filter-lab": {
     "name": "模擬濾波器設計實驗室",
-    "description": "選擇 Butterworth、Chebyshev I 型或 Bessel 原型與 1–4 階，查看低通/高通的幅頻、相頻、零極點圖與 −3 dB 截止、止帶衰減和羣時延。",
-    "hint": "特徵頻率 fc 為頻率正規化基準：Butterworth 的 fc 即 −3 dB 截止頻率，Chebyshev 的 fc 為通帶等波紋邊緣，Bessel 的 fc 為羣時延正規化頻率。頻率軸覆蓋 fc 的百分之一到一百倍，縱軸下限在 −100 dB 處截斷顯示。",
+    "description": "選擇 Butterworth、Chebyshev I 型或 Bessel 原型與 1–4 階，查看低通/高通的幅頻、相頻、零極點圖與 −3 dB 截止、止帶衰減和群時延。",
+    "hint": "特徵頻率 fc 為頻率正規化基準：Butterworth 的 fc 即 −3 dB 截止頻率，Chebyshev 的 fc 為通帶等波紋邊緣，Bessel 的 fc 為群時延正規化頻率。頻率軸覆蓋 fc 的百分之一到一百倍，縱軸下限在 −100 dB 處截斷顯示。",
     "presets": {
       "butterworth4": "Butterworth 4 階",
       "chebyshev1": "Chebyshev 4 階 1 dB",
@@ -11092,7 +11092,7 @@
     "types": {
       "butterworth": "Butterworth（最平坦幅頻）",
       "chebyshev1": "Chebyshev I 型（等波紋）",
-      "bessel": "Bessel（最平坦羣時延）"
+      "bessel": "Bessel（最平坦群時延）"
     },
     "modes": {
       "lowpass": "低通",
@@ -11113,14 +11113,14 @@
       "cutoff3db": "−3 dB 截止頻率",
       "stopbandAtten": "止帶衰減",
       "phaseAtCutoff": "截止頻率處相位",
-      "groupDelayAtCutoff": "截止頻率處羣時延",
-      "groupDelayLow": "低頻端羣時延",
+      "groupDelayAtCutoff": "截止頻率處群時延",
+      "groupDelayLow": "低頻端群時延",
       "ripple": "通帶波紋",
       "poles": "極點個數",
       "zeros": "零點個數"
     },
     "notes": {
-      "proto": "三種原型極點均位於左半平面。Chebyshev I 型偶數階的直流通帶增益為 1/√(1+ε²)，通帶出現等波紋；Bessel 採用羣時延正規化，其 −3 dB 截止頻率高於特徵頻率 fc，但通帶羣時延最平坦。",
+      "proto": "三種原型極點均位於左半平面。Chebyshev I 型偶數階的直流通帶增益為 1/√(1+ε²)，通帶出現等波紋；Bessel 採用群時延正規化，其 −3 dB 截止頻率高於特徵頻率 fc，但通帶群時延最平坦。",
       "pz": "極點以紅色叉號表示，零點以藍色圓圈表示，藍色虛線為虛軸。低通原型沒有有限零點，高通經 s → ωc²/s 變換後產生 n 個位於原點的零點，極點位置變為原極點的倒數。座標以特徵頻率正規化。"
     },
     "invalid": "請輸入有效參數：階數為 1 到 4 的整數，特徵頻率在 0.001 到 1e9 Hz 之間，Chebyshev 波紋在 0.1 到 2 dB 之間。"
@@ -11407,9 +11407,9 @@
     "invalid": "請輸入有效參數：訊號頻率 0.1 到 50000 Hz，取樣率 1 到 200000 Hz，量化位數 2 到 16 的整數，取樣點數為 32、64 或 128。"
   },
   "genetics-lab": {
-    "name": "羣體遺傳學：選擇、漂變與 Hardy–Weinberg",
-    "description": "設定初始等位基因頻率、三種基因型相對適應度、有效羣體大小與代數，模擬選擇與二項抽樣遺傳漂變，查看等位基因頻率軌跡與基因型頻率。",
-    "hint": "每個世代先按 Hardy–Weinberg 平衡形成合子（AA = p²，Aa = 2pq，aa = q²），再按相對適應度進行生存力選擇：p' = (p²·wAA + p·q·wAa) / 平均適應度。有效羣體大小 Ne > 0 時，每代在 2Ne 個等位基因中按二項分布隨機抽樣模擬遺傳漂變；Ne = 0 表示無限大羣體，僅進行確定性選擇。隨機數種子保證結果可復現。",
+    "name": "群體遺傳學：選擇、漂變與 Hardy–Weinberg",
+    "description": "設定初始等位基因頻率、三種基因型相對適應度、有效群體大小與代數，模擬選擇與二項抽樣遺傳漂變，查看等位基因頻率軌跡與基因型頻率。",
+    "hint": "每個世代先按 Hardy–Weinberg 平衡形成合子（AA = p²，Aa = 2pq，aa = q²），再按相對適應度進行生存力選擇：p' = (p²·wAA + p·q·wAa) / 平均適應度。有效群體大小 Ne > 0 時，每代在 2Ne 個等位基因中按二項分布隨機抽樣模擬遺傳漂變；Ne = 0 表示無限大群體，僅進行確定性選擇。隨機數種子保證結果可復現。",
     "presets": {
       "overdominance": "超顯性平衡（p 趨向 2/3）",
       "neutral-drift": "中性漂變（Ne = 50）",
@@ -11422,7 +11422,7 @@
       "fitnessAa": "Aa 相對適應度 wAa",
       "fitnessaa": "aa 相對適應度 waa",
       "generations": "模擬代數",
-      "populationSize": "有效羣體大小 Ne（0 表示無漂變）",
+      "populationSize": "有效群體大小 Ne（0 表示無漂變）",
       "seed": "隨機數種子"
     },
     "labels": {
@@ -11448,7 +11448,7 @@
     },
     "notes": {
       "chart": "藍色實線為實際等位基因頻率軌跡，橙色虛線為相同起點下僅考慮選擇的確定性期望軌跡；當 Ne = 0 時兩條曲線完全重合。頻率到達 0 或 1 表示等位基因丟失或固定。",
-      "drift": "遺傳漂變源於有限羣體中配子抽樣的隨機性：Ne 越小，頻率隨機波動越劇烈，越容易在較少的世代內發生丟失或固定；超顯性（雜合子適應度最高）會把頻率穩定在內部平衡點，隱性致死選擇則使有害等位基因緩慢趨近於 0。"
+      "drift": "遺傳漂變源於有限群體中配子抽樣的隨機性：Ne 越小，頻率隨機波動越劇烈，越容易在較少的世代內發生丟失或固定；超顯性（雜合子適應度最高）會把頻率穩定在內部平衡點，隱性致死選擇則使有害等位基因緩慢趨近於 0。"
     },
     "invalid": "請輸入有效參數：初始頻率在 0 到 1 之間，代數為 1 到 500 的整數，相對適應度在 0 到 10 之間且不能全為 0，Ne 為 0 或 2 到 2000 的整數，種子為非負整數。"
   },
@@ -12032,8 +12032,8 @@
   },
   "epidemic-lab": {
     "name": "傳染病 SIR 動力學實驗室",
-    "description": "輸入總人口、初始感染人數、基本再生數、平均傳染期、疫苗接種人數與醫療容量，用四階龍格–庫塔法積分 SIR 模型，繪製易感/感染/康復曲線與有效再生數 Rt 曲線，輸出峯值、峯值日、累計感染與羣體免疫閾值。",
-    "hint": "SIR 方程：dS/dt = −βSI/N，dI/dt = βSI/N − γI，dR/dt = γI，其中 γ = 1/平均傳染期，β = R0·γ。接種者在初始時刻直接計入免疫人羣、不參與傳播，故 S₀ = N − I₀ − 接種數。有效再生數 R_eff = R0·S₀/N，羣體免疫閾值 = 1 − 1/R0（R0 ≤ 1 時為 0）。數值積分採用 RK4、步長 0.05 天，按天輸出。",
+    "description": "輸入總人口、初始感染人數、基本再生數、平均傳染期、疫苗接種人數與醫療容量，用四階龍格–庫塔法積分 SIR 模型，繪製易感/感染/康復曲線與有效再生數 Rt 曲線，輸出峯值、峯值日、累計感染與群體免疫閾值。",
+    "hint": "SIR 方程：dS/dt = −βSI/N，dI/dt = βSI/N − γI，dR/dt = γI，其中 γ = 1/平均傳染期，β = R0·γ。接種者在初始時刻直接計入免疫人群、不參與傳播，故 S₀ = N − I₀ − 接種數。有效再生數 R_eff = R0·S₀/N，群體免疫閾值 = 1 − 1/R0（R0 ≤ 1 時為 0）。數值積分採用 RK4、步長 0.05 天，按天輸出。",
     "presets": {
       "standard": "標準暴發（R0 = 2.5）",
       "vaccination": "接種 40% 人口",
@@ -12050,7 +12050,7 @@
       "capacity": "醫療容量（感染人數閾值）"
     },
     "labels": {
-      "sirChart": "SIR 人羣演化",
+      "sirChart": "SIR 人群演化",
       "rtChart": "有效再生數 Rt",
       "susceptible": "易感 S",
       "infected": "感染 I",
@@ -12062,7 +12062,7 @@
       "capExceeded": "峯值超出醫療容量",
       "capOk": "峯值未超出醫療容量",
       "rEff": "初始有效再生數 R_eff",
-      "herd": "羣體免疫閾值",
+      "herd": "群體免疫閾值",
       "beta": "傳播率 β",
       "gamma": "康復率 γ",
       "peak": "感染峯值人數",
@@ -12074,8 +12074,8 @@
       "axisPersons": "人數"
     },
     "notes": {
-      "chart": "上圖為 S、I、R 三條曲線（藍、紅、綠），左側起始處 R 不含接種者；橙色水平虛線為醫療容量，紅色圓點標出感染峯值。下圖為有效再生數 Rt 與閾值 1 的對比，Rt 低於 1 時疫情開始回落。人羣總量守恆：S + I + R = N − 接種人數。",
-      "readout": "初始有效再生數 R_eff = R0·S₀/N；接種會降低 S₀ 從而降低 R_eff 與峯值，甚至避免峯值超負荷。羣體免疫閾值僅由 R0 決定（1 − 1/R0）；累計感染為 N − S(終) − 接種數，最終感染率即其佔總人口比例。"
+      "chart": "上圖為 S、I、R 三條曲線（藍、紅、綠），左側起始處 R 不含接種者；橙色水平虛線為醫療容量，紅色圓點標出感染峯值。下圖為有效再生數 Rt 與閾值 1 的對比，Rt 低於 1 時疫情開始回落。人群總量守恆：S + I + R = N − 接種人數。",
+      "readout": "初始有效再生數 R_eff = R0·S₀/N；接種會降低 S₀ 從而降低 R_eff 與峯值，甚至避免峯值超負荷。群體免疫閾值僅由 R0 決定（1 − 1/R0）；累計感染為 N − S(終) − 接種數，最終感染率即其佔總人口比例。"
     },
     "invalid": "請輸入有效參數：人口 100–1e9 的整數，初始感染者與接種人數非負且 I0 ≥ 1、I0 + 接種 < N，R0 0.1–20，傳染期 0.2–60 天，模擬天數 5–1000 的整數，醫療容量 0–N（0 表示不設閾值）。"
   },
@@ -12317,8 +12317,8 @@
   },
   "lotka-lab": {
     "name": "捕食者–獵物動力學實驗室",
-    "description": "求解 Lotka–Volterra 與邏輯斯諦獵物–捕食者系統：四階 Runge–Kutta 積分給出時間序列與相軌線，輸出平衡點、種羣極值、守恆量漂移並識別捕食者滅絕。",
-    "hint": "無環境限制時方程為 dx/dt = αx − βxy、dy/dt = δxy − γy，非零平衡點 (γ/δ, α/β)，並存在守恆量 H = δx − γlnx + βy − αlny。當環境容納量 K > 0 時獵物呈邏輯斯諦增長：dx/dt = αx(1 − x/K) − βxy；若 K > γ/δ 則共存平衡點為 (γ/δ, (α/β)(1 − γ/(δK)))，否則捕食者滅亡。採用固定步長 RK4（步長 0.005）積分並保證種羣非負，輸出 401 個取樣點。",
+    "description": "求解 Lotka–Volterra 與邏輯斯諦獵物–捕食者系統：四階 Runge–Kutta 積分給出時間序列與相軌線，輸出平衡點、種群極值、守恆量漂移並識別捕食者滅絕。",
+    "hint": "無環境限制時方程為 dx/dt = αx − βxy、dy/dt = δxy − γy，非零平衡點 (γ/δ, α/β)，並存在守恆量 H = δx − γlnx + βy − αlny。當環境容納量 K > 0 時獵物呈邏輯斯諦增長：dx/dt = αx(1 − x/K) − βxy；若 K > γ/δ 則共存平衡點為 (γ/δ, (α/β)(1 − γ/(δK)))，否則捕食者滅亡。採用固定步長 RK4（步長 0.005）積分並保證種群非負，輸出 401 個取樣點。",
     "presets": {
       "classic": "經典中性振盪",
       "logistic": "邏輯斯諦獵物（阻尼）",
@@ -12336,7 +12336,7 @@
       "carryingCapacity": "環境容納量 K（0 為不限制）"
     },
     "labels": {
-      "chartTime": "種羣時間序列",
+      "chartTime": "種群時間序列",
       "chartPhase": "相平面軌線（x–y）",
       "preyCurve": "獵物 x(t)",
       "predatorCurve": "捕食者 y(t)",
@@ -12355,7 +12355,7 @@
       "finalPredator": "終了捕食者",
       "drift": "守恆量相對漂移",
       "axisTime": "時間 t",
-      "axisPopulation": "種羣數量",
+      "axisPopulation": "種群數量",
       "axisPrey": "獵物 x",
       "axisPredator": "捕食者 y"
     },
@@ -12364,11 +12364,363 @@
       "collapsed": "捕食者趨於滅絕"
     },
     "notes": {
-      "time": "綠色為獵物種羣 x(t)，橙色為捕食者 y(t)。K = 0 時軌道為閉合中性周期，振幅由初始條件決定；K > γ/δ 時邏輯斯諦項使振盪逐漸衰減並趨於共存平衡點；K ≤ γ/δ 時捕食者單調衰減至滅絕。",
+      "time": "綠色為獵物種群 x(t)，橙色為捕食者 y(t)。K = 0 時軌道為閉合中性周期，振幅由初始條件決定；K > γ/δ 時邏輯斯諦項使振盪逐漸衰減並趨於共存平衡點；K ≤ γ/δ 時捕食者單調衰減至滅絕。",
       "phase": "橫軸為獵物數量、縱軸為捕食者數量，藍色曲線為相軌線，綠點為初始狀態，灰點為終了狀態，紅點為共存平衡點（若存在）。經典情形的閉合軌線表示能量守恆；邏輯斯諦情形軌線螺旋收斂到平衡點。",
-      "noEquilibrium": "K ≤ γ/δ：環境容納量不足以支撐捕食者種羣，系統不存在非零共存平衡點。",
+      "noEquilibrium": "K ≤ γ/δ：環境容納量不足以支撐捕食者種群，系統不存在非零共存平衡點。",
       "readout": "守恆量相對漂移為終了與初始 H 之差的絕對值除以 max(1, 初始 H 的絕對值) 再乘 100%，僅在經典 K = 0 模式輸出，用於檢查 RK4 積分精度；極小值接近 0.00%。"
     },
-    "invalid": "請輸入有效參數：α、β、γ、δ 在 0.005–10 之間，初始種羣 0.01–1000，時長 5–500，K 為 0 或 0.1–5000。"
+    "invalid": "請輸入有效參數：α、β、γ、δ 在 0.005–10 之間，初始種群 0.01–1000，時長 5–500，K 為 0 或 0.1–5000。"
+  },
+  "reliability-lab": {
+    "name": "系統可靠度與備援設計實驗室",
+    "description": "輸入系統結構（串聯、並聯或 n 中取 k 表決）、部件數量、Weibull 形狀參數、特徵壽命與任務時間，計算部件與系統任務可靠度、失效機率、可靠度曲線及數值積分 MTTF。",
+    "hint": "部件壽命服從 Weibull 分布，任務時間 t 的可靠度為 r = exp[−(t/η)^β]（β<1 早期失效、β=1 指數分布、β>1 老化）。串聯系統 R_s = r^n；並聯系統 R_s = 1 − (1 − r)^n；k-out-of-n 表決系統 R_s = Σ（i 從 k 到 n）C(n,i) r^i (1 − r)^(n−i)。系統 MTTF 由 R_s(t) 在 0–40η 上作 4000 段 Simpson 數值積分得到；單部件 MTTF 同法積分 Weibull 可靠度。可靠度曲線取 0 至 2.6 倍任務時間共 101 點。",
+    "presets": {
+      "series": "串聯 5 部件（指數壽命）",
+      "parallel": "2 重並聯備援",
+      "koo": "3 取 2 表決系統",
+      "wear": "磨損老化串聯（β=3）"
+    },
+    "models": {
+      "series": "串聯（全部正常才工作）",
+      "parallel": "並聯（任一正常即工作）",
+      "koutofn": "k-out-of-n 表決系統"
+    },
+    "fields": {
+      "components": "部件數量 n（2–8）",
+      "k": "所需最少正常數 k（僅表決系統）",
+      "weibullShape": "Weibull 形狀參數 β",
+      "weibullScaleH": "Weibull 特徵壽命 η（h）",
+      "missionTimeH": "任務時間 t（h）"
+    },
+    "labels": {
+      "model": "系統結構",
+      "chartCurve": "可靠度隨時間變化",
+      "chartBars": "任務可靠度對比",
+      "componentCurve": "單部件可靠度 R(t)",
+      "systemCurve": "系統可靠度 R_s(t)",
+      "missionLine": "任務時間",
+      "componentShort": "單部件",
+      "systemShort": "系統",
+      "missionGroup": "任務時間可靠度",
+      "componentR": "單部件可靠度",
+      "systemR": "系統可靠度",
+      "failPct": "系統失效機率",
+      "ratio": "系統/單部件可靠度比",
+      "mttfGroup": "平均無故障時間",
+      "mttfSystem": "系統 MTTF",
+      "mttfComponent": "單部件 MTTF",
+      "weibullParams": "Weibull 參數",
+      "axisTime": "時間 t（h）",
+      "axisReliability": "可靠度 R"
+    },
+    "notes": {
+      "curve": "藍色實線為系統可靠度隨時間變化，灰色虛線為單部件可靠度，紅色豎虛線標出任務時間；圓點為任務時刻對應可靠度。串聯曲線比單部件衰減更快，並聯與表決曲線在任務時間附近顯著抬高。",
+      "readout": "系統失效機率 = 1 − R_s；系統/單部件可靠度比大於 1 表示備援帶來了任務可靠度增益（串聯則小於 1）。MTTF 由 Weibull 可靠度函式數值積分得到，並非 η 的簡單倍數，隨 β 與備援方式變化。"
+    },
+    "invalid": "請輸入有效參數：部件數 2–8 的整數；表決系統 k 為 1–部件數的整數；Weibull 形狀參數 0.8–6；特徵壽命 10–200000 h；任務時間 0.1–200000 h。"
+  },
+  "fir-lab": {
+    "name": "FIR 數字濾波器與窗函式實驗室",
+    "description": "用窗函式法設計低通、高通、帶通 FIR 數字濾波器，可選矩形、Hann、Hamming、Blackman 窗；顯示幅頻響應、單位脈衝響應，並給出過渡頻寬度、理論/實測止帶衰減、−3 dB 邊界、通帶漣波與群時延。",
+    "hint": "截斷的理想低通脈衝響應 h_d[n] = 2f_c·sinc[2f_c(n−α)]（n=0…M−1，α=(M−1)/2，頻率均以取樣頻率正規化，0–0.5 cycles/sample）；高通為 δ[n−α] − h_d[n]；帶通為 2f_2·sinc[2f_2(n−α)] − 2f_1·sinc[2f_1(n−α)]。乘窗後得到 h[n]：矩形 1，Hann 0.5−0.5cos(2πn/(M−1))，Hamming 0.54−0.46cos(2πn/(M−1))，Blackman 0.42−0.5cos(2πn/(M−1))+0.08cos(4πn/(M−1))。過渡帶估計 Δf = k/M（k 分別 0.9、3.1、3.3、5.5），理論止帶衰減 21、44、53、74 dB；幅頻響應在 401 個頻點按 H(f)=Σh[n]exp(−j2πfn) 計算，對稱脈衝響應保證線性相位，群時延為 α 個取樣。",
+    "presets": {
+      "lp-hamming": "Hamming 低通（33 抽頭）",
+      "lp-blackman": "Blackman 低通（51 抽頭）",
+      "hp-hann": "Hann 高通（41 抽頭）",
+      "bp-hamming": "Hamming 帶通（65 抽頭）"
+    },
+    "windows": {
+      "rect": "矩形窗",
+      "hann": "Hann 窗",
+      "hamming": "Hamming 窗",
+      "blackman": "Blackman 窗"
+    },
+    "types": {
+      "lowpass": "低通",
+      "highpass": "高通",
+      "bandpass": "帶通"
+    },
+    "fields": {
+      "window": "窗函式",
+      "filterType": "濾波器類型",
+      "taps": "抽頭數 M（奇數）",
+      "cutoff": "截止 / 下限頻率 f_c（cyc/sample）",
+      "cutoff2": "帶通上限頻率 f_2（cyc/sample）"
+    },
+    "labels": {
+      "chartMag": "幅頻響應（dB）",
+      "chartImpulse": "單位脈衝響應 h[n]",
+      "magCurve": "幅頻響應",
+      "cutLine": "截止頻率",
+      "impStem": "脈衝響應抽頭",
+      "designGroup": "設計指標",
+      "tapsOut": "抽頭數",
+      "transitionWidth": "理論過渡帶 Δf",
+      "stopbandAttenTheory": "理論止帶衰減",
+      "stopbandAttenMeasured": "實測止帶衰減",
+      "groupDelay": "群時延",
+      "responseGroup": "響應指標",
+      "cutoff3DbLow": "−3 dB 下限頻率",
+      "cutoff3DbHigh": "−3 dB 上限頻率",
+      "passbandGain": "通帶增益",
+      "passbandRipple": "通帶漣波",
+      "axisFreq": "正規化頻率 f（cycles/sample）",
+      "axisDb": "幅度（dB）",
+      "axisTaps": "抽頭序號 n",
+      "axisImpulse": "h[n]"
+    },
+    "notes": {
+      "mag": "藍色曲線為幅頻響應，橙色虛線為設計截止頻率（帶通有兩條）。過渡帶以截止頻率為中心，窗函式越復雜（Blackman）止帶越深但過渡帶越寬。縱軸下限截斷於 −100 dB。",
+      "impulse": "綠色為正值、橙色為負值抽頭；脈衝響應關於中心 α 對稱，因此濾波器具有嚴格線性相位，群時延恆為 α 個取樣。",
+      "readout": "理論止帶衰減與過渡帶為窗函式漸近指標；實測止帶衰減在截止頻率外側半個過渡帶以外取最大幅度換算，受頻率取樣間隔（0.00125 cycles/sample）限制。通帶漣波為通帶內增益偏離 0 dB 的最大幅度。"
+    },
+    "invalid": "請輸入有效參數：抽頭數 9–129 的奇數；低通/高通截止頻率 0.02–0.47；帶通下限不超過 0.43，且上限大於下限加 0.02 並不超過 0.48。"
+  },
+  "oligopoly-lab": {
+    "name": "寡頭市場結構實驗室（古諾 / 斯塔克伯格 / 卡特爾）",
+    "description": "線上性需求 P = a − bQ 與常數邊際成本 c 下，計算古諾同時決策、斯塔克伯格（1 領導者 + n−1 追隨者）與卡特爾合謀的價格、產量、利潤、消費者剩餘、無謂損失與 HHI，並對比三種模式。",
+    "hint": "令需求缺口 Δ = a − c。古諾 n 家企業：每家產量 q = Δ/[b(n+1)]，總產量 Q = nq，價格 P = a − bQ；斯塔克伯格：領導者 q_L = Δ/(2b)，每位追隨者 q_F = Δ/[2b·n]，共 n−1 位；卡特爾：按壟斷產量 Q = Δ/(2b)，P = (a+c)/2，並平均分配給 n 家。消費者剩餘 CS = (a − P)Q/2，總福利 = CS + 總利潤；完全競爭基準 P = c、Q_c = Δ/b、CS_c = (a−c)Q_c/2；無謂損失 DWL = CS_c − 總福利；HHI = 10000·Σ(q_i/Q)²；勒納指數 = (P − c)/P。",
+    "presets": {
+      "triopoly": "古諾三寡頭（預設）",
+      "duopoly": "古諾雙寡頭",
+      "stackelberg": "斯塔克伯格（1 領導 + 2 追隨）",
+      "cartel": "卡特爾合謀（2 家）"
+    },
+    "modes": {
+      "cournot": "古諾（同時決策）",
+      "stackelberg": "斯塔克伯格（領導者先行）",
+      "cartel": "卡特爾（合謀）"
+    },
+    "fields": {
+      "firms": "企業數量 n（2–12）",
+      "demandIntercept": "需求截距 a",
+      "demandSlope": "需求斜率 b",
+      "marginalCost": "邊際成本 c"
+    },
+    "labels": {
+      "mode": "市場模式",
+      "chartDemand": "市場需求與均衡",
+      "chartFirms": "各企業產量",
+      "demandCurve": "反需求曲線",
+      "equilibriumPoint": "市場均衡點",
+      "competitivePoint": "完全競爭點",
+      "firmBar": "企業產量",
+      "leaderBar": "領導者產量",
+      "marketGroup": "市場結果",
+      "price": "市場價格",
+      "totalQuantity": "市場總產量",
+      "totalProfit": "行業總利潤",
+      "consumerSurplus": "消費者剩餘",
+      "welfare": "社會福利",
+      "dwl": "無謂損失 DWL",
+      "hhi": "赫芬達爾指數 HHI",
+      "lerner": "勒納指數",
+      "outputShare": "產量佔競爭產量",
+      "firmsGroup": "企業產量與利潤",
+      "firmCol": "企業",
+      "outputCol": "產量",
+      "profitCol": "利潤",
+      "compareGroup": "三種模式對比",
+      "modeCol": "模式",
+      "priceCol": "價格",
+      "leader": "領導者",
+      "leaderShort": "L",
+      "follower": "追隨者 {n}",
+      "firm": "企業 {n}",
+      "axisQuantity": "市場總產量 Q",
+      "axisPrice": "價格 P",
+      "axisOutput": "產量 q_i",
+      "axisFirm": "企業"
+    },
+    "notes": {
+      "demand": "藍色直線為反需求曲線 P = a − bQ，紅點為當前模式均衡點，綠色空心圓為完全競爭點（P = c）。均衡點越靠右下，產量越高、價格越低；卡特爾靠近左上。",
+      "firms": "柱形為各企業產量；斯塔克伯格模式下紅色柱為先行領導者，其產量高於追隨者。企業數增加時古諾產量逐步逼近完全競爭。",
+      "readout": "模式對比表固定使用當前 a、b、c 與 n：卡特爾價格最高、總利潤最大；斯塔克伯格產量高於同企業數古諾；企業數趨於無窮時古諾價格趨近邊際成本。"
+    },
+    "invalid": "請輸入有效參數：企業數 2–12 的整數；需求截距 10–100000；需求斜率 0.01–100；邊際成本大於等於 0 且嚴格小於截距。"
+  },
+  "pump-lab": {
+    "name": "泵與管路系統工況點實驗室",
+    "description": "輸入泵關死揚程、額定點、靜揚程、設計流量與損失、最高效率、轉速比與密度，求解泵特性曲線與管路特性曲線交點，輸出流量、揚程、效率、水力功率與軸功率，並識別無流量與超流量狀態。",
+    "hint": "泵特性按過（0, H0）與（Qr, Hr）的二次曲線 H_p(Q) = H0·s² − aQ²，a = (H0 − Hr)/Qr²（相似定律調速只把關死揚程乘以 s²）；管路特性 H_sys(Q) = H_st + RQ²，R = h_L,d/Qd²。工況點由 H0·s² − aQ² = H_st + RQ² 得 Q = √[(H0·s² − H_st)/(a + R)]。效率曲線 η(Q) = η_max·(2x − x²)，x = Q/Qr；水力功率 P_h = ρgQH/3.6e6 kW（Q 用 m³/h），軸功率 P_s = P_h/η。若 H0·s² ≤ H_st 則無流量；若 Q ≥ 2Qr 則超出效率模型有效範圍。",
+    "presets": {
+      "standard": "標準工況",
+      "highstatic": "高靜揚程",
+      "vfd": "變頻調速（s=0.85）",
+      "largepipe": "低阻大流量"
+    },
+    "fields": {
+      "shutoffHeadM": "關死揚程 H0（m）",
+      "ratedFlowM3h": "額定流量 Qr（m³/h）",
+      "ratedHeadM": "額定揚程 Hr（m）",
+      "staticHeadM": "靜揚程 H_st（m）",
+      "designFlowM3h": "設計流量 Qd（m³/h）",
+      "designLossM": "設計流量損失 h_L,d（m）",
+      "maxEfficiency": "最高效率 η_max",
+      "speedRatio": "轉速比 s",
+      "densityKgM3": "流體密度（kg/m³）"
+    },
+    "labels": {
+      "chartHq": "泵與管路特性曲線",
+      "chartEta": "泵效率曲線",
+      "pumpCurve": "泵特性 H_p(Q)",
+      "systemCurve": "管路特性 H_sys(Q)",
+      "operatingPoint": "工況點",
+      "etaCurve": "效率 η(Q)",
+      "operatingGroup": "工況點",
+      "flow": "工作流量 Q",
+      "head": "工作揚程 H",
+      "pipeLoss": "管路損失",
+      "flowRatio": "流量/額定流量",
+      "powerGroup": "功率與效率",
+      "efficiency": "效率 η",
+      "hydraulicPower": "水力功率",
+      "shaftPower": "軸功率",
+      "effectiveShutoff": "調速後關死揚程",
+      "axisFlow": "流量 Q（m³/h）",
+      "axisHead": "揚程 H（m）",
+      "axisEfficiency": "效率（%）"
+    },
+    "status": {
+      "ok": "工況正常",
+      "noflow": "無流量（靜揚程過高）",
+      "overload": "超流量（Q ≥ 2Qr）"
+    },
+    "notes": {
+      "hq": "藍色為泵特性曲線，橙色為管路特性曲線，紅點為兩線交點（工況點）。變頻降低轉速使泵曲線下移，工況流量與揚程同時下降；靜揚程升高使管路曲線上移。",
+      "eta": "綠色為效率隨流量變化的二次曲線，在 Qr 處達到最高效率，紅點為工況點效率（超流量或無效狀態下不標出）。",
+      "noflow": "當前轉速下關死揚程不高於靜揚程，泵無法輸出流量，需提高轉速或降低靜揚程。",
+      "overload": "工況流量已達到或超過 2 倍額定流量，效率二次模型不再有效，軸功率無法給出；請增大管路阻力或降低轉速。",
+      "readout": "水力功率按 ρgQH 計算，軸功率為水力功率除以效率；流量比大於 1 表示工況在大流量區。調速遵循相似定律，僅縮放揚程不改變曲線曲率；改變管路阻力通過設計流量與損失折算。"
+    },
+    "invalid": "請輸入有效參數：關死揚程 1–500 m，額定流量 1–100000 m³/h，額定揚程 0.1 至關死揚程之間（不含），靜揚程 0–500 m，設計流量 1–100000 m³/h，設計損失 0–500 m，最高效率 0.1–0.95，轉速比 0.3–1.5，密度 500–2000 kg/m³。"
+  },
+  "cycle-lab": {
+    "name": "熱力學空氣標準循環實驗室（Brayton / Otto / Diesel）",
+    "description": "輸入入口溫度與壓力、壓縮比/壓比/截止比、最高溫度、比熱比與定壓比熱，按空氣標準循環計算四狀態點、吸放熱、淨功、回功比與熱效率，並繪製 p–v 與 T–s 圖。",
+    "hint": "工質為理想氣體，R = cp − cv = cp(1 − 1/γ)。Brayton：壓比 rp，T2 = T1·rp^((γ−1)/γ)，T3 = T_max，T4 = T3/rp^((γ−1)/γ)，q_in = cp(T3 − T2)，q_out = cp(T4 − T1)。Otto：壓縮比 r，T2 = T1·r^(γ−1)，T3 = T_max，T4 = T3/r^(γ−1)，q_in = cv(T3 − T2)，q_out = cv(T4 − T1)。Diesel：壓縮比 r、截止比 rc，T2 = T1·r^(γ−1)，T3 = rc·T2，T4 = T1·rc^γ，q_in = cp(T3 − T2)，q_out = cv(T4 − T1)。淨功 w_net = q_in − q_out，熱效率 η = w_net/q_in；壓縮功 w_comp、膨脹功 w_expand、回功比 = w_comp/w_expand。熵以狀態 1 為零點：s = cp·ln(T/T1) − R·ln(P/P1)。",
+    "presets": {
+      "brayton": "Brayton（rp=10，T3=1400 K）",
+      "otto": "Otto（r=9，T3=1800 K）",
+      "diesel": "Diesel（r=18，rc=2）",
+      "lowcomp": "Otto 低壓縮比（r=6）"
+    },
+    "cycles": {
+      "brayton": "Brayton 燃氣輪機循環",
+      "otto": "Otto 點燃式循環",
+      "diesel": "Diesel 壓燃式循環"
+    },
+    "fields": {
+      "compressionRatio": "壓縮比 r（Otto/Diesel）",
+      "pressureRatio": "壓比 rp（Brayton）",
+      "cutoffRatio": "截止比 rc（Diesel）",
+      "maxTempK": "最高溫度 T3（K）",
+      "t1K": "入口溫度 T1（K）",
+      "p1K": "入口壓力 P1（kPa）",
+      "gamma": "比熱比 γ",
+      "cp": "定壓比熱 cp（kJ/(kg·K)）"
+    },
+    "labels": {
+      "cycle": "循環類型",
+      "chartPv": "p–v 圖",
+      "chartTs": "T–s 圖",
+      "pvCurve": "循環路徑",
+      "tsCurve": "循環路徑",
+      "statePoint": "狀態點",
+      "performanceGroup": "性能指標",
+      "eta": "熱效率 η",
+      "wNet": "淨功 w_net",
+      "qIn": "吸熱量 q_in",
+      "qOut": "放熱量 q_out",
+      "wComp": "壓縮功 w_comp",
+      "wExpand": "膨脹功 w_expand",
+      "bwr": "回功比",
+      "ratio": "循環參數",
+      "statesGroup": "狀態點",
+      "stateCol": "狀態",
+      "tempCol": "T（K）",
+      "pressCol": "P（kPa）",
+      "volCol": "v（m³/kg）",
+      "entrCol": "s（kJ/(kg·K)）",
+      "axisV": "比容 v（m³/kg）",
+      "axisP": "壓力 P（kPa）",
+      "axisS": "比熵 s（kJ/(kg·K)）",
+      "axisT": "溫度 T（K）"
+    },
+    "notes": {
+      "pv": "藍色閉合曲線為循環 p–v 路徑，紅點及編號為四個狀態點。Otto 為兩個等容過程與兩個等熵過程；Diesel 的 2→3 為等壓過程；Brayton 的 2→3 與 4→1 為等壓過程，壓縮與膨脹段按 pv^γ = 常數取樣。",
+      "ts": "紫色閉合曲線為 T–s 路徑：1→2 壓縮與 3→4 膨脹為等熵豎直線段，吸熱與放熱段按對應比熱容積分取樣；紅點為四個狀態點。",
+      "readout": "熱效率由淨功除以吸熱量得到；回功比為壓縮功與膨脹功之比，Otto/Diesel 的壓縮與膨脹為等熵過程取 cvΔT，Brayton 取 cpΔT。"
+    },
+    "invalid": "請輸入有效參數：T1 250–350 K，P1 50–150 kPa，γ 1.2–1.45，cp 0.9–1.2，最高溫度 800–3000 K；Otto 壓縮比 4–16；Diesel 壓縮比 4–24 且截止比 1.2–4（T3 不超過 3500 K）；Brayton 壓比 2–40；並保證 T3 高於壓縮終溫。"
+  },
+  "gvf-lab": {
+    "name": "明渠漸變流水面線實驗室",
+    "description": "輸入矩形或梯形斷面尺寸、Manning 糙率、底坡、流量、控制斷面水深、積分方向與長度，計算正常水深、臨界水深與底坡類型，並用 RK4 積分水面線，繪製縱斷面與比能曲線。",
+    "hint": "斷面面積 A = y(b + zy)，水面寬 T = b + 2zy，濕周 P = b + 2y√(1+z²)，水力半徑 R = A/P。Manning 流量 Q = (1/n)A·R^(2/3)·√S0；正常水深由 K(y) = A·R^(2/3)/n = Q/√S0 二分求得；臨界水深滿足 Q²T/(gA³) = 1，臨界比能 E_c = y_c + A_c/(2T_c)。水面線方程 dy/dx = (S0 − S_f)/(1 − Fr²)，S_f = n²Q²/(A²R^(4/3))，Fr² = Q²T/(gA³)。以控制斷面 x = 0 為起點，按所選方向取 2000 步 RK4 積分（向下遊 x 為正，向上遊 x 為負），底高程 z_b = −S0·x；接近臨界流（1 − Fr² 的絕對值小於 0.015）時停止並提示。按緩坡（M）、陡坡（S）與相對正常/臨界水深劃分 M1、M2、M3、S1、S2、S3 型。",
+    "presets": {
+      "m1": "緩坡 M1 壅水（向上遊）",
+      "m2": "緩坡 M2 降水（向上遊）",
+      "s2": "陡坡 S2 降水（向下遊）",
+      "trap": "梯形斷面 M1"
+    },
+    "shapes": {
+      "rect": "矩形斷面",
+      "trap": "梯形斷面"
+    },
+    "directions": {
+      "upstream": "向上遊積分",
+      "downstream": "向下遊積分"
+    },
+    "slopes": {
+      "mild": "緩坡 mild",
+      "steep": "陡坡 steep",
+      "critical": "臨界坡 critical"
+    },
+    "fields": {
+      "shape": "斷面形式",
+      "bottomWidthM": "底寬 b（m）",
+      "sideSlope": "邊坡系數 z（H:V）",
+      "manningN": "Manning 糙率 n",
+      "bedSlope": "底坡 S0",
+      "discharge": "流量 Q（m³/s）",
+      "controlDepthM": "控制斷面水深 y0（m）",
+      "direction": "積分方向",
+      "lengthM": "積分長度 L（m）"
+    },
+    "labels": {
+      "chartProfile": "縱斷面水面線",
+      "chartEnergy": "比能曲線 E(y)",
+      "bedLine": "渠底線",
+      "wseCurve": "水面線",
+      "normalLine": "正常水深線",
+      "criticalLine": "臨界水深線",
+      "energyCurve": "比能曲線",
+      "criticalPoint": "臨界點",
+      "controlPoint": "控制斷面",
+      "depthGroup": "特徵水深",
+      "normalDepth": "正常水深 y_n",
+      "criticalDepth": "臨界水深 y_c",
+      "criticalEnergy": "臨界比能 E_c",
+      "controlFr": "控制斷面 Fr",
+      "controlGroup": "控制斷面",
+      "controlVelocity": "控制流速",
+      "controlEnergy": "控制斷面比能",
+      "actualLength": "實際積分長度",
+      "depthRange": "水深範圍",
+      "axisX": "位置 x（m，向下遊為正）",
+      "axisElevation": "高程（m）",
+      "axisEnergy": "比能 E（m）",
+      "axisDepth": "水深 y（m）"
+    },
+    "notes": {
+      "profile": "深灰線為渠底，藍色為水面線，橙色虛線為正常水深線（平行於渠底），紅色虛線為臨界水深線；綠點為控制斷面。向上遊時 x 為負、渠底更高，圖中仍按從左到右遞增顯示。",
+      "energy": "綠色曲線為比能 E = y + Q²/(2gA²) 隨水深變化，紅點為臨界點（最小比能），綠點為控制斷面狀態。控制點位於臨界點左側時為緩流（Fr<1），右側為急流（Fr>1）。",
+      "approachedCritical": "水面線接近臨界水深（1 − Fr² 的絕對值小於 0.015），積分提前終止；這是緩坡 M2 或陡坡 S2 型趨向臨界流的正常現象。",
+      "stopped": "數值積分因水深過低或導數異常提前停止，請檢查控制水深與積分方向是否與控制斷面邊界條件匹配。",
+      "readout": "正常水深與臨界水深僅取決於流量、斷面與底坡（或流量與斷面），與積分方向無關；實際積分長度小於設定長度表示水面線在到達臨界流前提前終止。"
+    },
+    "invalid": "請輸入有效參數：底寬 0.1–200 m，邊坡系數 0–5（梯形需大於 0），糙率 0.008–0.15，底坡 0.00005–0.1，流量 0.05–5000 m³/s，控制水深 0.02–50 m，積分長度 5–20000 m。"
   }
 }
