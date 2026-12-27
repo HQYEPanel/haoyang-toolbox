@@ -1004,3 +1004,55 @@ export {
   type DewateringInput,
   type DewateringResult,
 } from "./dewatering-lab";
+export {
+  closedLoopStep,
+  cubicRoots,
+  polyRoots,
+  solveRootLocus,
+  type ComplexPoint,
+  type LoopMargins,
+  type LocusSample,
+  type RootLocusInput,
+  type RootLocusResult,
+  type StepSample,
+} from "./rootlocus-lab";
+export {
+  STEELCONN_MODES,
+  solveSteelConn,
+  type BoltLayoutPoint,
+  type SteelConnInput,
+  type SteelConnMode,
+  type SteelConnResult,
+} from "./steelconn-lab";
+export {
+  solveTwoWay,
+  type TwoWayInput,
+  type TwoWayResult,
+  type TwoWaySource,
+} from "./twoway-lab";
+export {
+  solveThinFilm,
+  type ThinFilmInput,
+  type ThinFilmPoint,
+  type ThinFilmResult,
+} from "./thinfilm-lab";
+export {
+  expInt1,
+  solvePumping,
+  theisWellFunction,
+  type PumpingFit,
+  type PumpingInput,
+  type PumpingResult,
+} from "./pumping-lab";
+export {
+  SPECTRAL_NSAMPLES,
+  SPECTRAL_WINDOW_SPECS,
+  SPECTRAL_WINDOWS,
+  SPECTRAL_ZEROPADS,
+  solveSpectral,
+  type SpectralBin,
+  type SpectralInput,
+  type SpectralResult,
+  type SpectralWindow,
+  type SpectralWindowSpec,
+} from "./spectral-lab";

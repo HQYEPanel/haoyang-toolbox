@@ -763,4 +763,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "anova-lab": defineAsyncComponent(() => import("./AnovaLabTool.vue")),
   "polar-lab": defineAsyncComponent(() => import("./PolarLabTool.vue")),
   "dewatering-lab": defineAsyncComponent(() => import("./DewateringLabTool.vue")),
+  "rootlocus-lab": defineAsyncComponent(() => import("./RootlocusLabTool.vue")),
+  "steelconn-lab": defineAsyncComponent(() => import("./SteelconnLabTool.vue")),
+  "twoway-lab": defineAsyncComponent(() => import("./TwowayLabTool.vue")),
+  "thinfilm-lab": defineAsyncComponent(() => import("./ThinfilmLabTool.vue")),
+  "pumping-lab": defineAsyncComponent(() => import("./PumpingLabTool.vue")),
+  "spectral-lab": defineAsyncComponent(() => import("./SpectralLabTool.vue")),
 };
