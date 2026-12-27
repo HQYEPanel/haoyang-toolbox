@@ -641,3 +641,52 @@ export {
   type MarkovPoint,
   type MarkovResult,
 } from "./markov-lab";
+export {
+  solveThermal,
+  type ThermalBoundary,
+  type ThermalInput,
+  type ThermalProfilePoint,
+  type ThermalResult,
+  type ThermalSnapshot,
+} from "./thermal-lab";
+export {
+  fatigueLife,
+  solveFatigue,
+  type FatigueBlock,
+  type FatigueBlockResult,
+  type FatigueInput,
+  type FatiguePoint,
+  type FatigueResult,
+} from "./fatigue-lab";
+export {
+  solveSolar,
+  type SolarInput,
+  type SolarPoint,
+  type SolarResult,
+} from "./solar-lab";
+export {
+  FLOW_MAX_EDGES,
+  FLOW_MAX_NODES,
+  parseFlowEdges,
+  solveMaxFlow,
+  type FlowCutEdge,
+  type FlowEdgeInput,
+  type FlowEdgeResult,
+  type FlowInput,
+  type FlowResult,
+} from "./networkflow-lab";
+export {
+  TRANSIENT_KINDS,
+  solveTransient,
+  type TransientInput,
+  type TransientKind,
+  type TransientPoint,
+  type TransientRegime,
+  type TransientResult,
+} from "./transient-lab";
+export {
+  solveEpidemic,
+  type EpidemicInput,
+  type EpidemicPoint,
+  type EpidemicResult,
+} from "./epidemic-lab";

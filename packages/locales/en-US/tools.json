@@ -11796,5 +11796,287 @@
       "summary": "Probabilities converge to the unique stationary distribution when the chain is irreducible and aperiodic (or reducible with a single closed class). Mean return times, the reciprocal of stationary probabilities, are given only for irreducible chains and are omitted when the stationary distribution is not unique."
     },
     "invalid": "Invalid input: the transition matrix must be 2–5 square with non-negative rows summing to 1; the initial distribution must match in length, be non-negative and sum to 1; steps must be an integer from 1 to 500."
+  },
+  "thermal-lab": {
+    "name": "1D Transient Heat Conduction Lab",
+    "description": "Enter material properties, slab thickness, boundary temperatures and insulated sides to solve transient 1D conduction with an implicit finite-difference scheme, showing intermediate profiles, the final profile, the steady line, Fourier number, centre temperature and surface fluxes.",
+    "hint": "Thermal diffusivity α = k/(ρcp). A fully implicit backward-Euler scheme solves the tridiagonal system 24 time steps between snapshots, unconditionally stable and monotone. Boundaries are either Dirichlet fixed temperature or adiabatic (zero flux). Fourier number Fo = αt/L² and grid Fourier number FoΔ = αΔt/Δx²; final boundary fluxes use one-sided ∂T/∂x differences, positive into the slab at the left and out of the slab at the right.",
+    "presets": {
+      "copper": "Copper quench (both sides fixed)",
+      "insulated": "Steel slab one-sided heating (right insulated)",
+      "glass": "Glass slab short heating",
+      "cooling": "Steel one-sided cooling (initial 200 °C)"
+    },
+    "fields": {
+      "conductivity": "Conductivity k (W/(m·K))",
+      "density": "Density ρ (kg/m³)",
+      "specificHeat": "Specific heat cp (J/(kg·K))",
+      "thickness": "Thickness L (m)",
+      "initialTemp": "Initial temperature Ti (°C)",
+      "leftTemp": "Left surface temperature TL (°C)",
+      "leftBoundary": "Left boundary",
+      "rightTemp": "Right surface temperature TR (°C)",
+      "rightBoundary": "Right boundary",
+      "duration": "Duration t (s)",
+      "nodes": "Spatial nodes"
+    },
+    "boundaries": {
+      "dirichlet": "Fixed temperature (Dirichlet)",
+      "adiabatic": "Adiabatic (zero flux)"
+    },
+    "labels": {
+      "chart": "Temperature profile evolution",
+      "midTimes": "Intermediate times",
+      "finalCurve": "Final time",
+      "steady": "Steady profile",
+      "readouts": "Results",
+      "alpha": "Thermal diffusivity α",
+      "fourier": "Fourier number Fo",
+      "gridFourier": "Grid Fourier number",
+      "steps": "Implicit time steps",
+      "dx": "Grid spacing Δx",
+      "centerTemp": "Final centre temperature",
+      "minTemp": "Final minimum",
+      "maxTemp": "Final maximum",
+      "fluxLeft": "Left surface flux (in)",
+      "fluxRight": "Right surface flux (out)",
+      "axisX": "Position x (m)",
+      "axisTemp": "Temperature (°C)"
+    },
+    "notes": {
+      "chart": "Blue curves are profiles at successive intermediate times, the red curve is the final profile and the grey dashed line is the steady solution (linear between fixed temperatures or uniform when one side is insulated). As Fo grows, boundary layers relax toward steady state.",
+      "readout": "Fluxes come from one-sided differences of the final profile: positive entering the slab on the left and positive leaving on the right. With both sides insulated the uniform initial temperature is preserved and both fluxes are 0."
+    },
+    "invalid": "Enter valid values: conductivity 0.01–500, density 100–25000, specific heat 100–5000, thickness 0.001–10 m, temperatures −200–3000 °C, duration 0–2e9 s and an integer node count from 11 to 81."
+  },
+  "fatigue-lab": {
+    "name": "Fatigue Lab: S–N Curve & Miner Damage",
+    "description": "Set reference fatigue strength, slope and endurance limit under the Basquin relation, edit a variable-amplitude load spectrum (stress amplitude and cycles), plot the log–log S–N curve with spectrum points, and evaluate total Miner damage, remaining life and margin.",
+    "hint": "Basquin S–N relation: σa = σ_ref·(N/10⁶)^b with logarithmic slope b between −0.5 and −0.02; life at a given stress is N = 10⁶·(σa/σ_ref)^(1/b). When an endurance limit σ_e is set and σa ≤ σ_e the life is infinite and damage is 0. Miner rule: D = Σ n_i/N_i; D ≥ 1 predicts failure, the remaining-life fraction is 1 − D (not below 0) and the number of spectrum blocks to failure is 1/D. One to six load blocks are allowed.",
+    "presets": {
+      "steel": "Structural steel (with endurance limit)",
+      "overload": "Overload spectrum (predicted failure)",
+      "aluminum": "Aluminium alloy (no endurance limit)",
+      "welded": "Welded joint (near failure)"
+    },
+    "fields": {
+      "sRef": "Fatigue strength at 10⁶ cycles σ_ref (MPa)",
+      "slope": "S–N slope b",
+      "endurance": "Endurance limit σ_e (MPa, 0 = none)"
+    },
+    "labels": {
+      "blocks": "Variable-amplitude spectrum",
+      "addBlock": "Add load block",
+      "removeBlock": "Remove",
+      "stressAmp": "Stress amplitude σa (MPa)",
+      "count": "Cycles n",
+      "life": "Life N",
+      "damage": "Damage D_i",
+      "chart": "S–N curve and spectrum points",
+      "snCurve": "S–N curve",
+      "enduranceLine": "Endurance limit",
+      "blockPoint": "Spectrum point",
+      "readouts": "Cumulative damage",
+      "failed": "Predicted failure (D ≥ 1)",
+      "safe": "Safe (D < 1)",
+      "totalDamage": "Total damage D",
+      "remaining": "Remaining-life fraction",
+      "times": "Spectrum blocks to failure",
+      "axisN": "Cycles to failure N (log scale)",
+      "axisStress": "Stress amplitude σa (MPa)"
+    },
+    "notes": {
+      "chart": "The horizontal axis is log life N from 10³ to 10⁹ and the vertical axis is linear stress amplitude. Blue is the S–N curve, the red dashed line is the endurance limit, and orange dots mark finite-life blocks at (N_i, σa_i). Blocks at or below the endurance limit add no damage and have no marker.",
+      "miner": "Total damage sums the damage of each block; remaining life is max(0, 1 − D) and blocks to failure is 1/D (shown as a dash when D = 0). Scaling up the spectrum or adding high-stress cycles raises damage sharply."
+    },
+    "invalid": "Enter valid values: positive σ_ref up to 2000 MPa, slope between −0.5 and −0.02, endurance non-negative and at most 1.5σ_ref, each block with stress amplitude 0–5000 MPa and cycles 0–1e9, and 1 to 6 blocks."
+  },
+  "solar-lab": {
+    "name": "PV Single-Diode Model Lab",
+    "description": "Enter irradiance, cell temperature, series cells, ideality factor and equivalent-circuit parameters to solve the implicit single-diode equation, plot I–V and P–V curves, and report short-circuit current, open-circuit voltage, maximum power point, fill factor and saturation current.",
+    "hint": "Single-diode model: I = Iph − I0·[exp((V + I·Rs)/Vt) − 1] − (V + I·Rs)/Rsh with module thermal voltage Vt = Ns·n·kT/q. Photocurrent Iph = Iph_ref·(G/1000)·[1 + α(T − 25 °C)] and saturation current follows I0 = I0_ref·(T/T_ref)³·exp((Eg·q/(n·k))·(1/T_ref − 1/T)) with silicon Eg = 1.121 eV. Current at each voltage is solved by bisection; the maximum power point comes from a scan plus ternary refinement.",
+    "presets": {
+      "stc": "Standard test conditions (1000 W/m² / 25 °C)",
+      "low-light": "Low light 300 W/m²",
+      "hot": "High temperature 60 °C",
+      "degraded": "Degraded series/shunt resistance"
+    },
+    "fields": {
+      "irradiance": "Irradiance G (W/m²)",
+      "temp": "Cell temperature (°C)",
+      "cells": "Series cells Ns",
+      "ideality": "Ideality factor n",
+      "iPhRef": "Photocurrent Iph_ref (A, STC)",
+      "i0Ref": "Saturation current I0_ref (A, 25 °C)",
+      "rs": "Series resistance Rs (Ω)",
+      "rsh": "Shunt resistance Rsh (Ω)"
+    },
+    "labels": {
+      "ivChart": "I–V characteristic",
+      "ivCurve": "Current I",
+      "pvChart": "P–V characteristic",
+      "pvCurve": "Power P",
+      "mpp": "Maximum power point",
+      "readouts": "Characteristic values",
+      "isc": "Short-circuit current Isc",
+      "voc": "Open-circuit voltage Voc",
+      "vmp": "Voltage at MPP Vmp",
+      "imp": "Current at MPP Imp",
+      "pmax": "Maximum power Pmax",
+      "ff": "Fill factor FF",
+      "iPh": "Photocurrent Iph",
+      "i0": "Saturation current I0",
+      "vt": "Module thermal voltage Vt",
+      "axisVoltage": "Voltage V (V)",
+      "axisCurrent": "Current I (A)",
+      "axisPower": "Power P (W)"
+    },
+    "notes": {
+      "chart": "The upper chart is the I–V curve and the lower chart the P–V curve (they stack on narrow screens). The red dot marks the maximum power point and the grey dashed vertical line marks Vmp. Series resistance tilts the high-current region while shunt resistance raises the low-voltage current and lowers the fill factor.",
+      "readout": "Isc stays close to Iph but differs because of Rs, Rsh and small diode current. Voc decreases with temperature while Isc rises slightly; FF = Pmax/(Voc·Isc), typically 0.72–0.78 for crystalline silicon."
+    },
+    "invalid": "Enter valid values: irradiance 50–1500 W/m², temperature −20–80 °C, integer cells 1–200, ideality 1–2, Iph_ref 0.5–20 A, I0_ref 1e−18–1e−4 A, Rs 1e−4–5 Ω and Rsh 10–1e5 Ω."
+  },
+  "networkflow-lab": {
+    "name": "Max-Flow & Min-Cut Lab",
+    "description": "Edit node count, source, sink and directed capacity edges to compute the maximum flow with an augmenting-path algorithm, highlight min-cut edges and draw the network with flow labels, reporting max flow, min-cut capacity, cut edges and source/sink sides.",
+    "hint": "Write one directed edge per line as start end capacity, separated by commas, semicolons or spaces. Endpoints are integers 0 to n−1 with 2–8 nodes and 1–15 edges; self-loops and duplicate same-direction edges are rejected while antiparallel edges are allowed. The solver uses Edmonds–Karp breadth-first augmenting paths. After max flow, nodes reachable from the source in the residual graph form the source side of the min cut; cut edges are original edges from the source side to the sink side and their capacities sum to the max flow.",
+    "presets": {
+      "textbook": "Textbook four-node network",
+      "transport": "Six-node transport network",
+      "bottleneck": "Bottleneck network",
+      "diamond": "Diamond network"
+    },
+    "fields": {
+      "nodeCount": "Node count n (2–8)",
+      "source": "Source node",
+      "sink": "Sink node",
+      "edges": "Directed edges (start end capacity)"
+    },
+    "labels": {
+      "chart": "Max-flow network",
+      "cutEdge": "Min-cut edge",
+      "flowEdge": "Edge with flow",
+      "idleEdge": "Idle edge",
+      "readouts": "Results",
+      "maxFlow": "Max flow",
+      "minCutCap": "Min-cut capacity",
+      "cutEdges": "Cut edges",
+      "sourceSide": "Source side",
+      "sinkSide": "Sink side",
+      "augmentations": "Augmentations",
+      "cutList": "Min-cut edge details",
+      "cap": "capacity {c}"
+    },
+    "notes": {
+      "chart": "Node 0 is placed in the source layer by default; s and t mark the source and sink. Edge labels read flow/capacity. Thick red arrows are min-cut edges, blue edges carry positive flow and grey edges carry none. Antiparallel edges are drawn as two arcs for clarity.",
+      "cut": "Equal max flow and min-cut capacity is the max-flow min-cut theorem in action. Restore a preset or lower a bottleneck capacity to watch the min cut switch; the source-side set shows the cut partition."
+    },
+    "invalid": "Enter valid input: integer node count 2–8, integer source and sink within 0 to n−1 and distinct, and edges as three tokens start end capacity with valid endpoints, positive capacity up to 1e6, no self-loops or duplicate same-direction edges, and 1 to 15 edges."
+  },
+  "transient-lab": {
+    "name": "First & Second-Order DC Step Transient Lab",
+    "description": "Switch between RC, RL and series RLC circuits, set resistance, inductance, capacitance and DC source voltage, solve the zero-initial-state step response analytically, plot element voltages and current waveforms, and report time constant, damping regime, overshoot and peak time.",
+    "hint": "Initial capacitor voltage and inductor current are 0 and a DC source V0 is connected at t = 0. RC: τ = RC, vC = V0(1 − e^(−t/τ)), i = (V0/R)e^(−t/τ); RL: τ = L/R, i = (V0/R)(1 − e^(−t/τ)), vL = V0·e^(−t/τ). Series RLC: α = R/(2L), ω0 = 1/√(LC), ζ = α/ω0. Underdamped (ζ < 1): ωd = ω0√(1 − ζ²), vC = V0[1 − e^(−αt)(cos ωd t + (α/ωd)sin ωd t)] with overshoot 100·e^(−πζ/√(1 − ζ²)); critical and overdamped use their closed forms. Simulation duration automatically covers 5τ or several decay/oscillation cycles.",
+    "presets": {
+      "rc": "RC charging (τ = 1 ms)",
+      "rl": "RL current rise (τ = 10 ms)",
+      "rlc-under": "RLC underdamped (ζ ≈ 0.316)",
+      "rlc-critical": "RLC critically damped (ζ ≈ 1)",
+      "rlc-over": "RLC overdamped (ζ ≈ 3.16)"
+    },
+    "fields": {
+      "kind": "Circuit kind",
+      "resistance": "Resistance R (Ω)",
+      "inductance": "Inductance L (H)",
+      "capacitance": "Capacitance C (F)",
+      "voltage": "DC voltage V0 (V)"
+    },
+    "kinds": {
+      "rc": "RC first-order",
+      "rl": "RL first-order",
+      "rlc": "Series RLC second-order"
+    },
+    "regimes": {
+      "underdamped": "Underdamped",
+      "critical": "Critically damped",
+      "overdamped": "Overdamped"
+    },
+    "labels": {
+      "voltChart": "Voltage response",
+      "currentChart": "Current response",
+      "vC": "Capacitor voltage vC",
+      "vR": "Resistor voltage vR",
+      "vL": "Inductor voltage vL",
+      "current": "Current i",
+      "readouts": "Transient metrics",
+      "tau": "Time constant τ",
+      "alpha": "Decay rate α",
+      "omega0": "Natural frequency ω0",
+      "zeta": "Damping ratio ζ",
+      "duration": "Simulation span",
+      "steadyCurrent": "Steady-state current",
+      "steadyVC": "Steady-state capacitor voltage",
+      "peakCurrent": "Peak current",
+      "overshoot": "Capacitor voltage overshoot",
+      "peakTime": "Peak time",
+      "axisTime": "Time (ms)",
+      "axisVolt": "Voltage (V)",
+      "axisCurrent": "Current (A)"
+    },
+    "notes": {
+      "chart": "The upper chart shows capacitor (solid blue), resistor (dashed green) and inductor (dotted orange) voltages, showing only the elements present in the selected circuit. The lower chart shows current (solid purple). RC and RL settle within about 5τ; underdamped RLC shows decaying oscillation and overshoot while critical and overdamped responses do not oscillate.",
+      "readout": "Peak current is the theoretical V0/R for RC/RL and the maximum curve magnitude for RLC; overshoot and peak time appear only for underdamped cases. Increasing R raises damping until overdamped while changing L or C shifts the oscillation period."
+    },
+    "invalid": "Enter valid values: resistance 0.01–1e6 Ω, voltage 0.1–1000 V, RC capacitance 1e−9–10 F, RL inductance 1e−6–1000 H, and both valid for RLC. RC needs capacitance and RL needs inductance; extreme second-order parameters whose simulation span leaves range are rejected as well."
+  },
+  "epidemic-lab": {
+    "name": "Epidemic SIR Dynamics Lab",
+    "description": "Enter population, initial infections, basic reproduction number, infectious period, vaccinated count and healthcare capacity to integrate the SIR model with RK4, plot susceptible/infected/recovered curves and the effective reproduction curve Rt, and report peak, peak day, total infected and herd-immunity threshold.",
+    "hint": "SIR equations: dS/dt = −βSI/N, dI/dt = βSI/N − γI, dR/dt = γI with γ = 1/infectious period and β = R0·γ. Vaccinated people start immune and do not transmit, so S₀ = N − I₀ − vaccinated. Effective reproduction R_eff = R0·S₀/N and herd-immunity threshold = 1 − 1/R0 (0 when R0 ≤ 1). Integration uses RK4 with 0.05-day steps and daily output.",
+    "presets": {
+      "standard": "Standard outbreak (R0 = 2.5)",
+      "vaccination": "40% vaccinated",
+      "low-r0": "Low transmission (R0 = 1.2, long run)",
+      "measles": "Measles (R0 = 12)"
+    },
+    "fields": {
+      "population": "Population N",
+      "initialInfected": "Initial infections I0",
+      "r0": "Basic reproduction number R0",
+      "infectiousDays": "Mean infectious period (days)",
+      "vaccinated": "Initially vaccinated",
+      "days": "Days to simulate",
+      "capacity": "Healthcare capacity (infected threshold)"
+    },
+    "labels": {
+      "sirChart": "SIR population dynamics",
+      "rtChart": "Effective reproduction Rt",
+      "susceptible": "Susceptible S",
+      "infected": "Infected I",
+      "recovered": "Recovered R",
+      "capacityLine": "Healthcare capacity",
+      "rtCurve": "Rt = R0·S/N",
+      "threshold": "Threshold Rt = 1",
+      "readouts": "Outbreak metrics",
+      "capExceeded": "Peak exceeds healthcare capacity",
+      "capOk": "Peak stays within capacity",
+      "rEff": "Initial effective reproduction R_eff",
+      "herd": "Herd-immunity threshold",
+      "beta": "Transmission rate β",
+      "gamma": "Recovery rate γ",
+      "peak": "Peak infections",
+      "peakDay": "Peak day (days)",
+      "totalInfected": "Total infected",
+      "attackRate": "Final attack rate",
+      "finalSusceptible": "Final susceptible",
+      "axisDay": "Time (days)",
+      "axisPersons": "People"
+    },
+    "notes": {
+      "chart": "The upper chart shows S, I and R (blue, red, green); R starts without the vaccinated count. The dashed orange line is healthcare capacity and the red dot marks peak infections. The lower chart compares Rt with the threshold of 1; the outbreak recedes once Rt drops below 1. Population is conserved as S + I + R = N − vaccinated.",
+      "readout": "Initial R_eff = R0·S₀/N; vaccination lowers S₀, cutting R_eff and peak infections and possibly avoiding overload. The herd-immunity threshold depends only on R0 (1 − 1/R0). Total infected is N − S(end) − vaccinated and the final attack rate is its share of the population."
+    },
+    "invalid": "Enter valid values: integer population 100–1e9, non-negative initial infections and vaccinated counts with I0 ≥ 1 and I0 + vaccinated < N, R0 0.1–20, infectious period 0.2–60 days, integer simulation days 5–1000 and capacity 0–N (0 disables the threshold)."
   }
 }

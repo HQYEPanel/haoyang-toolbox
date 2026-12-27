@@ -721,4 +721,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "lp-lab": defineAsyncComponent(() => import("./LpLabTool.vue")),
   "motor-lab": defineAsyncComponent(() => import("./MotorLabTool.vue")),
   "markov-lab": defineAsyncComponent(() => import("./MarkovLabTool.vue")),
+  "thermal-lab": defineAsyncComponent(() => import("./ThermalLabTool.vue")),
+  "fatigue-lab": defineAsyncComponent(() => import("./FatigueLabTool.vue")),
+  "solar-lab": defineAsyncComponent(() => import("./SolarLabTool.vue")),
+  "networkflow-lab": defineAsyncComponent(() => import("./NetworkFlowLabTool.vue")),
+  "transient-lab": defineAsyncComponent(() => import("./TransientLabTool.vue")),
+  "epidemic-lab": defineAsyncComponent(() => import("./EpidemicLabTool.vue")),
 };
