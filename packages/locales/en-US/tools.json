@@ -13441,5 +13441,374 @@
       "min": "The area required by the under-reinforced formula is below As,min from the minimum ratio, so minimum reinforcement governs; capacity Mu then exceeds design moment M and utilisation is below 100%."
     },
     "invalid": "Enter valid values: fc 6–35 N/mm²; fy 200–500 N/mm²; width b 100–2000 mm; height h 200–2500 mm; distance as 20–150 mm and no more than 0.4 times section height; design moment 0.1–1000000 kN·m."
+  },
+  "opamp-lab": {
+    "name": "Op-Amp Circuit Lab",
+    "description": "Pick an inverting, non-inverting, difference or instrumentation topology, enter resistances, open-loop gain, gain-bandwidth product, resistor tolerance, output swing limit, signal amplitude and frequency and common-mode voltage. The tool reports ideal and finite-A0 closed-loop gain, gain error, noise gain, closed-loop bandwidth, in-band attenuation, output amplitude with clipping check, tolerance gain range, worst-case CMRR and common-mode output error for differential topologies, and plots open-loop and closed-loop magnitude responses.",
+    "hint": "Inverting: Av = −R2/R1; non-inverting and difference noise gain is 1 + R2/R1 (difference signal gain is R2/R1); instrumentation Av = 1 + 2Rf/Rg. Finite open-loop gain A0 = 10^(Aol/20) scales the closed-loop gain by 1/(1 + noise gain/A0); closed-loop −3 dB bandwidth = GBW/noise gain and dominant pole = GBW/A0. Gain magnitude at the signal frequency = closed-loop gain/√(1 + (f/fc)²). Resistor tolerance ε scales the gain range by (1±ε)/(1∓ε); worst-case difference-amplifier CMRR is about (1 + R2/R1)/(4ε), while the instrumentation second-stage 1:1 difference amplifier has worst-case common-mode gain 2ε. Output amplitude = input amplitude times gain at signal frequency, clipped when it exceeds the swing limit.",
+    "presets": {
+      "inverting": "Standard inverting amplifier",
+      "noninverting": "Non-inverting amplifier",
+      "difference": "Difference amplifier",
+      "instrumentation": "Instrumentation amplifier"
+    },
+    "topologies": {
+      "inverting": "Inverting amplifier",
+      "noninverting": "Non-inverting amplifier",
+      "difference": "Difference amplifier",
+      "instrumentation": "Instrumentation amplifier"
+    },
+    "fields": {
+      "topology": "Amplifier topology",
+      "r1Ohm": "Input resistor R1 (Ω)",
+      "r2Ohm": "Feedback resistor R2 (Ω)",
+      "rgOhm": "Gain-setting resistor Rg (Ω)",
+      "rfOhm": "Instrumentation feedback Rf (Ω)",
+      "aolDb": "Open-loop DC gain A0 (dB)",
+      "gbwMhz": "Gain-bandwidth product GBW (MHz)",
+      "tolPct": "Resistor tolerance (%)",
+      "vsatV": "Output swing limit (V)",
+      "vinMv": "Input signal amplitude (mV)",
+      "freqHz": "Signal frequency (Hz)",
+      "vcmV": "Common-mode voltage (V)"
+    },
+    "labels": {
+      "chartBode": "Open-loop and closed-loop magnitude response",
+      "legendOpen": "Open-loop gain Aol",
+      "legendClosed": "Closed-loop gain magnitude",
+      "legendSignal": "Signal frequency point",
+      "markFc": "fc",
+      "axisFreq": "Frequency (Hz, log scale)",
+      "axisGain": "Gain (dB)",
+      "groupGain": "Gain and tolerance",
+      "idealGain": "Ideal closed-loop gain",
+      "actualGain": "Actual closed-loop gain",
+      "gainError": "Gain error from finite A0",
+      "noiseGain": "Noise gain",
+      "tolRange": "Tolerance gain range",
+      "groupFreq": "Frequency response",
+      "closedBw": "Closed-loop bandwidth fc",
+      "pole": "Dominant pole frequency",
+      "loopGain": "Loop gain A0/noise gain",
+      "gainAtFreq": "Gain at signal frequency",
+      "attenuation": "In-band attenuation",
+      "openLoopAtFreq": "Open-loop gain at signal frequency",
+      "groupOut": "Output",
+      "outputAmp": "Output amplitude (theoretical)",
+      "limit": "Swing limit",
+      "headroom": "Swing headroom",
+      "status": "Output status",
+      "statusClipped": "Clipped (saturated)",
+      "statusOk": "Linear output",
+      "groupCm": "Common-mode rejection (worst case)",
+      "cmrr": "CMRR",
+      "cmOut": "Common-mode output error"
+    },
+    "notes": {
+      "bode": "The solid blue curve is the ideal closed-loop response (corner at GBW/noise gain, then −20 dB/decade), and the dashed purple curve is the single-pole open-loop gain. The green vertical line marks fc, while the orange line and dot mark the signal frequency and its closed-loop gain; output amplitude drops noticeably as the signal approaches or exceeds fc.",
+      "cmrr": "Differential and instrumentation CMRR are estimated at worst-case resistor tolerance: about 48.8 dB for a difference amplifier at 1% tolerance, improving with first-stage gain in an instrumentation amplifier. Common-mode output error = common-mode voltage × gain/linear CMRR.",
+      "clipped": "The theoretical output amplitude exceeds the swing limit, so the waveform peaks would be flattened and distort; reduce the input amplitude or raise the supply swing.",
+      "readout": "Gain error is the relative deviation caused by finite open-loop gain A0 (usually negative). The tolerance range is the worst-case gain spread when every resistor varies within ±ε. A negative gain in the inverting topology means the output is inverted.",
+      "inverting": "Inverting amplifier: the input drives the inverting node through R1, R2 feeds back from the output, and the non-inverting input is grounded. Input resistance is about R1, gain is −R2/R1 and noise gain is 1 + R2/R1.",
+      "noninverting": "Non-inverting amplifier: the signal drives the non-inverting input directly, while the inverting node connects to ground through R1 and to the output through R2. Input impedance is very high, gain is 1 + R2/R1 and noise gain equals signal gain.",
+      "difference": "Difference amplifier: R1 and R3 are the two input resistors, R2 and R4 are feedback and divider resistors, and ideal gain is R2/R1. Resistor mismatch converts common-mode voltage into differential error, typically limiting CMRR to roughly 50 dB with 1% parts.",
+      "instrumentation": "Instrumentation amplifier (three-op-amp structure): first-stage gain is 1 + 2Rf/Rg, followed by a 1:1 difference amplifier. Common-mode error comes mainly from second-stage resistor mismatch (worst-case common-mode gain about 2ε), making it suitable for extracting small differential signals on large common-mode voltages."
+    },
+    "invalid": "Enter valid values: R1, R2, Rg, Rf 100–10000000 Ω; A0 40–140 dB; GBW 0.001–100 MHz; tolerance 0–5%; swing 1–30 V; input 0.01–10000 mV; frequency 0.1–100000000 Hz; common-mode voltage −20–20 V."
+  },
+  "consol-lab": {
+    "name": "Terzaghi 1-D Consolidation Lab",
+    "description": "Enter saturated clay thickness, single or double drainage, coefficient of consolidation, time, initial effective stress, stress increment, initial void ratio, compression index and target degree of consolidation. The tool solves Terzaghi series for average degree of consolidation, final and current settlement, time to reach the target and 90 percent consolidation, and plots the settlement-time curve plus excess pore pressure isochrones versus depth.",
+    "hint": "Maximum drainage path Hd is H/2 for double drainage and H for single drainage; time factor Tv = cv·t/Hd²; average degree of consolidation U(Tv) = 1 − Σ 2/M²·exp(−M²Tv) with M = (2m+1)π/2. Normally consolidated final settlement sf = H·Cc/(1+e0)·log10((σ0+Δσ)/σ0) and current settlement s = U·sf. Excess pore ratio u/u0 = Σ 4/((2m+1)π)·sin((2m+1)πz/(2Hd))·exp(−M²Tv), with z measured from the drained face; at Hd it is the symmetry centre for double drainage or the impermeable base for single drainage.",
+    "presets": {
+      "standard": "Standard double-drained clay",
+      "single": "Single-drained clay",
+      "thick": "Thick soft clay",
+      "early": "Early consolidation stage"
+    },
+    "drainageModes": {
+      "single": "Single drainage",
+      "double": "Double drainage"
+    },
+    "fields": {
+      "layerThicknessM": "Compressible layer thickness H (m)",
+      "drainage": "Drainage condition",
+      "cvM2Yr": "Consolidation coefficient cv (m²/yr)",
+      "timeYr": "Current time t (yr)",
+      "sigma0Kpa": "Initial effective stress σ0 (kPa)",
+      "dSigmaKpa": "Stress increment Δσ (kPa)",
+      "e0": "Initial void ratio e0",
+      "cc": "Compression index Cc",
+      "targetUPct": "Target degree of consolidation (%)"
+    },
+    "labels": {
+      "chartSettle": "Settlement-time curve",
+      "legendCurve": "Settlement curve",
+      "legendNow": "Current state",
+      "legendTarget": "Target settlement",
+      "axisTime": "Time (yr)",
+      "axisSettle": "Settlement (mm)",
+      "chartIso": "Excess pore pressure isochrones",
+      "isoQuarter": "At t/4",
+      "isoNow": "At t",
+      "isoFour": "At 4t",
+      "axisPore": "Excess pore ratio u/u0",
+      "axisDepth": "Relative depth z/Hd (0 drained face, 1 impermeable or centre)",
+      "groupNow": "Current state",
+      "hd": "Maximum drainage path Hd",
+      "tv": "Time factor Tv",
+      "avgU": "Average degree of consolidation U",
+      "finalSettle": "Final settlement sf",
+      "settleNow": "Current settlement s",
+      "groupTime": "Consolidation time",
+      "targetU": "Target Tv",
+      "timeTarget": "Time to target consolidation",
+      "time90": "Time to 90 percent consolidation"
+    },
+    "notes": {
+      "settle": "The curve shows settlement growing through U(Tv); the orange dot marks the current time and settlement, the dashed green line is the settlement at the target degree of consolidation, and the time axis extends to the later of the target time and four times the current time.",
+      "iso": "Each isochrone is the excess pore pressure profile at that time: at the top z/Hd = 0 the drained face keeps zero excess pressure; at z/Hd = 1, the clay centre for double drainage or the impermeable base for single drainage, dissipation is slowest. Later isochrones collapse toward the left.",
+      "readout": "Single drainage gives Hd = H and double drainage Hd = H/2, so single drainage takes about four times longer. Final settlement follows the normally consolidated e–log σ′ compression relation and is independent of time."
+    },
+    "invalid": "Enter valid values: layer thickness 0.5–60 m; cv 0.01–200 m²/yr; time 0.001–200 yr; σ0 1–2000 kPa; Δσ 0.1–2000 kPa; e0 0.1–5; Cc 0.005–2; target degree of consolidation 5–99%."
+  },
+  "chi2-lab": {
+    "name": "Chi-Square Test Lab",
+    "description": "Run goodness-of-fit and contingency-table independence tests: enter observed counts with expected proportion weights (or a 2–4 by 2–4 table) and a significance level. The tool computes expected counts, chi-square statistic, degrees of freedom, upper-tail p-value, critical value, Cramer's V, 2×2 continuity-corrected chi-square and a warning when expected counts fall below 5, and draws observed versus expected bars.",
+    "hint": "Goodness of fit: χ² = Σ(O−E)²/E with expected count E = total×weight/sum of weights (equal shares when weights are blank) and k−1 degrees of freedom. Independence: E(ij) = row total×column total/total, df = (r−1)(c−1), and Cramer's V = √(χ²/(N·min(r−1,c−1))). A 2×2 table also reports Yates continuity-corrected χ² = Σ(abs(O−E)−0.5)²/E with 1 degree of freedom. The p-value is the chi-square upper tail; reject the null when p is below α, and note any expected count under 5.",
+    "presets": {
+      "good": "Equal-share goodness of fit",
+      "weighted": "Weighted goodness of fit",
+      "table2": "2×2 contingency table",
+      "table3": "3×3 contingency table"
+    },
+    "modes": {
+      "goodness": "Goodness-of-fit test",
+      "independence": "Independence test"
+    },
+    "fields": {
+      "alpha": "Significance level α",
+      "observed": "Observed counts",
+      "weights": "Expected weights (optional)",
+      "table": "Contingency table (one row per line, comma or space separated)"
+    },
+    "placeholders": {
+      "observed": "e.g. 10, 20, 30, 40",
+      "weights": "Blank for equal shares; e.g. 1, 1, 4, 1",
+      "table": "One row per line, e.g. 20, 30 (newline) 30, 20"
+    },
+    "labels": {
+      "chartBars": "Observed versus expected counts",
+      "legendObs": "Observed O",
+      "legendExp": "Expected E",
+      "axisCell": "Cell (row,column)",
+      "axisFreq": "Count",
+      "cellsTitle": "Cell details",
+      "colCell": "Cell",
+      "colObs": "Observed O",
+      "colExp": "Expected E",
+      "colContr": "Contribution (O−E)²/E",
+      "groupStats": "Test statistics",
+      "chi2": "Chi-square statistic χ²",
+      "df": "Degrees of freedom",
+      "pValue": "p-value",
+      "critical": "Critical value χ²(1−α)",
+      "decision": "Decision",
+      "reject": "Reject H0 (significant difference)",
+      "retain": "Do not reject H0",
+      "groupMore": "More information",
+      "total": "Total sample size",
+      "minExpected": "Minimum expected count",
+      "cramersV": "Cramer's V",
+      "yatesChi2": "Yates-corrected χ²",
+      "yatesP": "Yates-corrected p-value"
+    },
+    "notes": {
+      "chart": "Each cell has two bars for observed and expected counts; the larger the gap and the smaller the expected count, the larger that cell's contribution (O−E)²/E, which is also listed in the table.",
+      "readout": "The goodness-of-fit null is that the observed distribution matches the given proportions; the independence null is that row and column variables are independent. Reject the null when the p-value is below the significance level α.",
+      "smallExpected": "Some expected counts are below 5, so the chi-square approximation may be biased; combine neighbouring categories or collect more data.",
+      "basic": "For 2×2 tables both uncorrected and Yates continuity-corrected results are shown; the uncorrected result is primary and the corrected one is a reference. Cramer's V ranges from 0 to 1 and measures association strength."
+    },
+    "invalid": "Enter valid data: at least 2 non-negative observed categories; positive weights of the same length; at least a 2×2 table with equal row lengths and positive row and column totals; α between 0.001 and 0.25."
+  },
+  "diffusion-lab": {
+    "name": "1-D Diffusion Lab",
+    "description": "Choose a semi-infinite medium or a finite slab: enter diffusivity, surface concentration, time, sampling position, slab thickness and penetration threshold. The tool reports concentration ratio at the sample point, profiles at several times, surface flux, cumulative penetrated amount per area, 50 percent and threshold penetration depths and time to reach the threshold at x (semi-infinite), or Fourier number, average uptake, adsorbed amount per area and time to 95 percent uptake (slab), with concentration profile and penetration or uptake curves.",
+    "hint": "Semi-infinite: C/C0 = erfc(x/(2√(Dt))), surface flux J = C0·√(D/(πt)), cumulative penetrated amount per area M = 2C0·√(Dt/π), 50 percent depth x50 = 0.9539√(Dt), threshold depth xθ = 2√(Dt)·erfc⁻¹(θ), and time to reach the threshold at x is tθ = (x/(2·erfc⁻¹(θ)))²/D. Finite slab: Fourier number Tv = Dt/L², C/C0 = 1 − (4/π)Σ sin(nπx/L)/n·exp(−n²π²Tv) over odd n, and average uptake Mt/M∞ = 1 − (8/π²)Σ exp(−n²π²Tv)/n².",
+    "presets": {
+      "semistd": "Semi-infinite standard case",
+      "semishort": "Short-time shallow diffusion",
+      "slabstd": "Slab at Fourier number 0.4",
+      "slabmid": "Slab at mid uptake"
+    },
+    "modes": {
+      "semi": "Semi-infinite medium",
+      "slab": "Finite slab"
+    },
+    "fields": {
+      "mode": "Diffusion model",
+      "diffusivityM2S": "Diffusivity D (m²/s)",
+      "surfaceConc": "Surface concentration C0 (mol/m³)",
+      "timeS": "Diffusion time t (s)",
+      "xMm": "Sampling position x (mm)",
+      "thicknessMm": "Slab thickness L (mm)",
+      "thresholdPct": "Penetration threshold (%, C/C0)"
+    },
+    "labels": {
+      "chartProfile": "Concentration profiles at several times",
+      "legendQuarter": "At t/4",
+      "legendHalf": "At t/2",
+      "legendFull": "At t",
+      "legendSample": "Sample point",
+      "axisX": "Position x (mm)",
+      "axisRatio": "Concentration ratio C/C0",
+      "chartDepth": "Threshold penetration depth versus time",
+      "chartUptake": "Average uptake versus time",
+      "legendNow": "Current time",
+      "axisTime": "Time (s)",
+      "axisDepth": "Threshold penetration depth (mm)",
+      "axisUptake": "Uptake (%)",
+      "groupPoint": "Sample point and totals",
+      "ratioAtX": "Concentration ratio at sample point",
+      "flux": "Surface flux J",
+      "penetrated": "Cumulative amount penetrated per area",
+      "fourier": "Fourier number Dt/L²",
+      "uptake": "Average uptake Mt/M∞",
+      "amount": "Adsorbed amount per area",
+      "groupDepth": "Penetration depths",
+      "x50": "50 percent penetration depth",
+      "xThreshold": "Threshold penetration depth",
+      "timeForX": "Time for sample point to reach threshold",
+      "groupTime": "Sorption time",
+      "time95": "Time to 95 percent uptake"
+    },
+    "notes": {
+      "profile": "The three curves are concentration profiles at t/4, t/2 and the current t: for the semi-infinite medium they are complementary error functions with surface held at C0 and far field tending to 0; for the slab both faces are fixed at C0 and the profile is symmetric about the centre. The orange line and dot mark the sampling position and its concentration ratio.",
+      "curve": "For the semi-infinite model the threshold penetration depth grows with √t; for the slab the average uptake rises toward 100 percent with Fourier number, and the orange dot marks the current time.",
+      "readout": "The semi-infinite model suits short-time cases where the diffusion layer is much thinner than the medium; the slab model suits membranes, coatings or one-dimensional uptake in a plate of thickness L with both faces held at C0."
+    },
+    "invalid": "Enter valid values: D 1e-16–1e-3 m²/s; C0 greater than 0 and at most 1000000; t 0.001–1000000000 s; x ≥ 0; L 0.001–100000 mm; threshold 0.5–49%; in slab mode x must not exceed L."
+  },
+  "lens-lab": {
+    "name": "Thin-Lens Optical System Lab",
+    "description": "Single or two coaxial thin lenses via ABCD ray matrices: enter focal lengths, spacing, object distance and height, aperture diameter and circle of confusion. The tool reports system focal length, back focal length, image distance, magnification, image height, real or virtual or infinite image, effective f-number, depth of field and object-side numerical aperture, and traces three characteristic rays (parallel to axis, through the centre, through the front focus) to draw the ray diagram.",
+    "hint": "Thin-lens matrix L(f) has rows 1, 0 and −1/f, 1; propagation matrix T(d) has rows 1, d and 0, 1; a two-lens system is M = L(f2)·T(d)·L(f1). System focal length f = −1/C and back focal distance = −A/C. From object plane to the last lens P = M·T(s); image distance s′ = −B0/D0 (from the last lens), magnification m = 1/D0 and image height h′ = m·h. When D0 approaches 0 the image is at infinity; negative s′ means a virtual image. F-number = absolute system focal length divided by aperture, depth of field = 2·F·c·(1 + absolute magnification)/m², and object NA = sin(arctan(aperture/(2s))).",
+    "presets": {
+      "real": "Single lens real image",
+      "virtual": "Single lens virtual image (magnifier)",
+      "double": "Two-lens system",
+      "telescope": "Afocal telescope"
+    },
+    "modes": {
+      "single": "Single lens",
+      "double": "Two lenses"
+    },
+    "fields": {
+      "mode": "Lens arrangement",
+      "f1Mm": "First focal length f1 (mm)",
+      "f2Mm": "Second focal length f2 (mm)",
+      "spacingMm": "Lens spacing d (mm)",
+      "objectDistMm": "Object distance s (mm)",
+      "objectHeightMm": "Object height h (mm)",
+      "apertureMm": "Aperture diameter (mm)",
+      "cocMm": "Circle of confusion (mm)"
+    },
+    "labels": {
+      "chartRays": "Ray tracing diagram",
+      "rayParallel": "Ray parallel to axis",
+      "rayCenter": "Ray through centre",
+      "rayFocal": "Ray through front focus",
+      "objectMark": "Object",
+      "imageMark": "Image",
+      "axisOptical": "Optical axis (horizontal, mm)",
+      "kinds": {
+        "real": "Real image",
+        "virtual": "Virtual image",
+        "infinity": "Image at infinity"
+      },
+      "groupImage": "Image parameters",
+      "kind": "Image type",
+      "imageDist": "Image distance s′ (from last lens)",
+      "magnification": "Magnification m",
+      "imageHeight": "Image height h′",
+      "groupSystem": "System parameters",
+      "systemFocal": "Effective focal length f",
+      "bfl": "Back focal length BFL",
+      "fNumber": "Effective f-number",
+      "dof": "Depth of field",
+      "na": "Object-side NA"
+    },
+    "notes": {
+      "chart": "The green arrow is the object and the red arrow the image (a dashed arrow on the same side as the object for a virtual image). The blue, green and purple rays are parallel to the axis, through the first lens centre and through the first front focus; after refraction by each lens they meet at the image point (or their backward extensions meet for a virtual image).",
+      "kindVirtual": "A negative image distance means the image is on the same side as the object and is virtual, so it cannot be focused on a screen; it is upright and may be magnified or reduced depending on object distance versus focal length.",
+      "kindInfinity": "The object lies in the front focal plane (or its conjugate), outgoing rays are parallel and the image is at infinity, so image distance and magnification have no finite value.",
+      "afocal": "The system matrix C element is zero, so parallel input rays stay parallel at the output; this is an afocal system such as a telescope, with no finite focal length or f-number.",
+      "readout": "Image distance is measured from the last lens; a negative magnification means an inverted image and absolute magnification above 1 means enlargement. Depth of field is estimated from the allowed circle of confusion, effective f-number and magnification under the paraxial approximation."
+    },
+    "invalid": "Enter valid values: absolute f1 and f2 1–2000 mm and non-zero; spacing 0–3000 mm; object distance 0.5–20000 mm; object height 0.1–500 mm; aperture 0.1–500 mm; circle of confusion 0.001–1 mm."
+  },
+  "ols-lab": {
+    "name": "Multiple Linear Regression Lab",
+    "description": "Enter two predictor samples and one response sample (comma, space or newline separated, at least 5 observations) plus a significance level. Normal equations solve y = b0 + b1·x1 + b2·x2 for coefficients, standard errors, t statistics and two-sided p-values, R², adjusted R², residual standard error, overall F test and variance inflation factors, and draw a residual-versus-fitted plot with ±2s bands plus an actual-versus-predicted plot.",
+    "hint": "Model y = b0 + b1·x1 + b2·x2 + e with β = (XᵀX)⁻¹Xᵀy, residuals e = y − prediction, and n−3 degrees of freedom. s² = SSE/(n−3); coefficient standard errors are s times the square root of the matching diagonal of the inverse of XᵀX; t = coefficient/standard error and p-values come from the two-sided Student t distribution. R² = 1 − SSE/SST, adjusted R² = 1 − (1−R²)(n−1)/(n−3), and overall F = (SSR/2)/(SSE/(n−3)). VIF = 1/(1−r12²) where r12 is the correlation between the two predictors; VIF above 10 signals collinearity.",
+    "presets": {
+      "service": "Store service data",
+      "budget": "R&D and marketing spend",
+      "noisy": "High-noise sample",
+      "collinear": "Strongly collinear sample"
+    },
+    "fields": {
+      "x1": "Predictor X1",
+      "x2": "Predictor X2",
+      "y": "Response Y",
+      "alpha": "Significance level α"
+    },
+    "placeholders": {
+      "list": "Values separated by commas, spaces or newlines"
+    },
+    "labels": {
+      "chartResid": "Residuals versus fitted values",
+      "legendResid": "Residual",
+      "legendBand": "±2s control band",
+      "axisFitted": "Fitted value ŷ",
+      "axisResid": "Residual e",
+      "chartFit": "Actual versus predicted",
+      "legendDiag": "y = ŷ reference line",
+      "legendSample": "Sample points",
+      "axisPred": "Predicted value ŷ",
+      "axisActual": "Actual value y",
+      "tableTitle": "Coefficient estimates and tests",
+      "colTerm": "Term",
+      "colEstimate": "Estimate",
+      "colSe": "Std. error",
+      "colT": "t value",
+      "colP": "p-value",
+      "colSig": "Significance",
+      "coef_intercept": "Intercept b0",
+      "coef_x1": "Slope b1 (X1)",
+      "coef_x2": "Slope b2 (X2)",
+      "sigYes": "Significant",
+      "sigNo": "Not significant",
+      "groupFit": "Goodness of fit",
+      "samples": "Sample size n",
+      "r2": "R-squared",
+      "adjR2": "Adjusted R²",
+      "sse": "Sum of squared residuals SSE",
+      "residualStd": "Residual standard error s",
+      "rmse": "Root mean squared error RMSE",
+      "groupTest": "Overall test and collinearity",
+      "fStat": "F statistic",
+      "fP": "F test p-value",
+      "vifX1": "VIF (X1)",
+      "vifX2": "VIF (X2)"
+    },
+    "notes": {
+      "resid": "The horizontal axis is the fitted value and the vertical axis the residual; the grey line is zero and dashed orange lines are ±2 residual standard errors. Ideally residuals scatter randomly around zero without funnel or curved patterns; points outside the band may be outliers.",
+      "fit": "The horizontal axis is the predicted value and the vertical axis the actual value; the dashed green line is y = predicted. Points close to the diagonal indicate a good fit, while systematic deviation suggests missing nonlinearity or heteroscedasticity.",
+      "table": "Each t value is the estimate divided by its standard error, and the p-value is two-sided from the Student t distribution with n−3 degrees of freedom; p below α is flagged significant. The overall F test null is that all slopes are zero.",
+      "vifWarn": "A variance inflation factor above 10 means the two predictors are highly correlated, making coefficients very sensitive to sample changes and inflating standard errors; consider dropping or merging a variable, or using principal component regression.",
+      "readout": "Least squares minimises the sum of squared residuals, so the residuals sum to zero and their weighted sums against each predictor are zero; adjusted R² penalises extra variables and is better for comparing models."
+    },
+    "invalid": "Enter valid data: three numeric lists of equal length between 5 and 200 observations; absolute predictors at most 1000000 and response at most 1000000000; predictors cannot be constant or perfectly collinear; α between 0.001 and 0.25."
   }
 }

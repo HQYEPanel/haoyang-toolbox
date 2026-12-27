@@ -751,4 +751,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "transport-lab": defineAsyncComponent(() => import("./TransportLabTool.vue")),
   "kalman-lab": defineAsyncComponent(() => import("./KalmanLabTool.vue")),
   "rc-lab": defineAsyncComponent(() => import("./RcLabTool.vue")),
+  "opamp-lab": defineAsyncComponent(() => import("./OpampLabTool.vue")),
+  "consol-lab": defineAsyncComponent(() => import("./ConsolLabTool.vue")),
+  "chi2-lab": defineAsyncComponent(() => import("./Chi2LabTool.vue")),
+  "diffusion-lab": defineAsyncComponent(() => import("./DiffusionLabTool.vue")),
+  "lens-lab": defineAsyncComponent(() => import("./LensLabTool.vue")),
+  "ols-lab": defineAsyncComponent(() => import("./OlsLabTool.vue")),
 };

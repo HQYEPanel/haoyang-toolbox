@@ -887,3 +887,70 @@ export {
   type RcResult,
   type RcStatus,
 } from "./rc-lab";
+export {
+  chiSquareCritical,
+  chiSquarePValue,
+  fTailP,
+  gammaP,
+  gammaQ,
+  incompleteBeta,
+  logGamma,
+  studentTCdf,
+  studentTTwoSidedP,
+} from "./inference";
+export {
+  OPAMP_TOPOLOGIES,
+  solveOpamp,
+  type OpampBode,
+  type OpampInput,
+  type OpampResult,
+  type OpampTopology,
+} from "./opamp-lab";
+export {
+  DRAINAGE_MODES,
+  consolidationAverage,
+  consolidationPoreRatio,
+  solveConsolidation,
+  type ConsolidationCurvePoint,
+  type ConsolidationInput,
+  type ConsolidationIsochrone,
+  type ConsolidationResult,
+  type DrainageMode,
+} from "./consol-lab";
+export {
+  CHI2_MODES,
+  solveChi2,
+  type Chi2Cell,
+  type Chi2GoodnessInput,
+  type Chi2IndependenceInput,
+  type Chi2Input,
+  type Chi2Mode,
+  type Chi2Result,
+} from "./chi2-lab";
+export {
+  DIFFUSION_MODES,
+  diffusionErfc,
+  diffusionErfcInv,
+  slabConcentration,
+  slabUptake,
+  solveDiffusion,
+  type DiffusionCurvePoint,
+  type DiffusionInput,
+  type DiffusionMode,
+  type DiffusionProfile,
+  type DiffusionResult,
+} from "./diffusion-lab";
+export {
+  LENS_MODES,
+  solveLens,
+  type LensInput,
+  type LensMode,
+  type LensPoint,
+  type LensResult,
+} from "./lens-lab";
+export {
+  solveOls,
+  type OlsCoefficient,
+  type OlsInput,
+  type OlsResult,
+} from "./ols-lab";
