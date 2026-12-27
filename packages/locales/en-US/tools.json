@@ -13810,5 +13810,362 @@
       "readout": "Least squares minimises the sum of squared residuals, so the residuals sum to zero and their weighted sums against each predictor are zero; adjusted R² penalises extra variables and is better for comparing models."
     },
     "invalid": "Enter valid data: three numeric lists of equal length between 5 and 200 observations; absolute predictors at most 1000000 and response at most 1000000000; predictors cannot be constant or perfectly collinear; α between 0.001 and 0.25."
+  },
+  "pidtune-lab": {
+    "name": "PID Tuning Lab",
+    "description": "Enter a first-order-plus-dead-time (FOPDT) plant with gain K, time constant τ, delay θ, IMC filter ratio λ/θ and step setpoint, pick a tuning method, and compute Kp, Ti and Td from Ziegler–Nichols open-loop reaction curve, Ziegler–Nichols ultimate gain, Cohen–Coon and IMC-PID rules. A discrete closed-loop simulation compares overshoot, rise time, settling time, IAE, ISE, peak control effort and stability, plotting all four step responses plus the control signal of the selected method.",
+    "hint": "Plant G(s) = K·e^(−θs)/(τs+1). ZN open-loop: Kp = 1.2τ/(Kθ), Ti = 2θ, Td = 0.5θ. Ultimate-gain ZN first solves the phase condition ωθ + atan(ωτ) = π for ωu, then Ku = √(1+(ωuτ)²)/K, Tu = 2π/ωu, Kp = 0.6Ku, Ti = 0.5Tu, Td = 0.125Tu. Cohen–Coon with r = θ/τ: Kp = (1/K)(1.35/r + 0.27), Ti = θ(32+6r)/(13+8r), Td = 4θ/(11+2r). IMC-PID with λ = ratio×θ: Kp = (τ+θ/2)/(K(λ+θ/2)), Ti = τ+θ/2, Td = τθ/(2τ+θ). The closed-loop simulation uses an exact zero-order-hold discretisation of the FOPDT plant and a derivative-on-measurement PID with first-order derivative filter to avoid setpoint kick.",
+    "presets": {
+      "standard": "Standard plant (IMC)",
+      "delay": "Delay-dominant plant (IMC)",
+      "lag": "Lag-dominant plant (ZN ultimate)",
+      "highgain": "High-gain plant (Cohen–Coon)"
+    },
+    "methods": {
+      "znOpen": "ZN open-loop reaction curve",
+      "znClosed": "ZN ultimate gain",
+      "cohenCoon": "Cohen–Coon",
+      "imc": "IMC-PID (internal model control)"
+    },
+    "fields": {
+      "method": "Selected tuning method",
+      "gainK": "Plant gain K",
+      "tauS": "Time constant τ (s)",
+      "delayS": "Dead time θ (s)",
+      "lambdaRatio": "IMC filter ratio λ/θ",
+      "setpoint": "Step setpoint"
+    },
+    "labels": {
+      "chartStep": "Closed-loop step responses of all four methods",
+      "chartControl": "Controller output of selected method",
+      "axisTime": "Time (s)",
+      "axisY": "Process output y",
+      "axisU": "Control signal u",
+      "tableTitle": "Tuning parameters and performance comparison",
+      "colMethod": "Method",
+      "colKp": "Kp",
+      "colTi": "Ti (s)",
+      "colTd": "Td (s)",
+      "colOs": "Overshoot (%)",
+      "colTs": "Settling time (s)",
+      "colIae": "IAE",
+      "groupGains": "PID parameters of selected method",
+      "kp": "Proportional gain Kp",
+      "ti": "Integral time Ti",
+      "td": "Derivative time Td",
+      "groupMetrics": "Closed-loop metrics",
+      "overshoot": "Overshoot",
+      "riseTime": "Rise time (10–90%)",
+      "settlingTime": "Settling time (±2%)",
+      "iae": "Integral absolute error IAE",
+      "ise": "Integral squared error ISE",
+      "peakU": "Peak control effort",
+      "status": "Stability",
+      "stable": "Stable",
+      "unstable": "Diverging",
+      "groupPlant": "Plant characteristics",
+      "thetaRatio": "Delay ratio θ/τ",
+      "ku": "Ultimate gain Ku",
+      "tu": "Ultimate period Tu"
+    },
+    "notes": {
+      "step": "The four curves show the same FOPDT plant under the four tuning rules, with the grey dashed line as the setpoint. Ziegler–Nichols and Cohen–Coon respond quickly with large overshoot, while IMC-PID trades speed against overshoot through the filter time constant λ.",
+      "control": "Controller output u(t) of the selected rule: a larger Kp gives a higher initial control peak, which in practice must be checked against actuator saturation and anti-windup.",
+      "readout": "Overshoot is the peak percentage above the setpoint; rise time is the 10 to 90 percent transition time; settling time is the last time the error leaves the ±2 percent band; IAE and ISE integrate absolute and squared error respectively.",
+      "znOpen": "Ziegler–Nichols open-loop reaction curve method: closed-form rules from the FOPDT parameters τ, θ and K; simple and fast, but closed-loop overshoot is usually large.",
+      "znClosed": "Ziegler–Nichols ultimate-gain method: uses the ultimate gain Ku and ultimate period Tu at the −180° phase crossover, suited to plants where an ultimate oscillation test is possible; oscillation is pronounced when θ/τ is large.",
+      "cohenCoon": "Cohen–Coon rule: refines the ZN open-loop rule by θ/τ, usually faster than ZN for large delay plants but with even larger overshoot, suited to loops needing speed and tolerating some overshoot.",
+      "imc": "IMC-PID (internal model control tuning): a single filter parameter λ given as λ/θ; larger λ gives a smoother response with less overshoot but longer rise time and better robustness."
+    },
+    "invalid": "Enter valid values: K 0.1–20; τ 0.2–200 s; θ 0.02–100 s and at most 3τ; λ/θ 0.2–5; setpoint 0.1–20."
+  },
+  "iir-lab": {
+    "name": "IIR Digital Filter Design Lab",
+    "description": "Choose Butterworth or Chebyshev type I, low-pass or high-pass, order 1–6, and enter sampling rate, cutoff frequency and passband ripple. A prewarped bilinear transform maps analog prototype poles into the z plane, producing second-order-section (SOS) coefficients, the digital magnitude response, z-plane pole-zero plot, gain at cutoff, stopband attenuation, passband-edge group delay and maximum pole radius.",
+    "hint": "Prewarp factor w = tan(π·fc/fs). Normalized analog prototype poles: Butterworth exp(j(π/2 + (2k+1)π/(2n))); Chebyshev type I uses ε = √(10^(Rp/10) − 1) and μ = asinh(1/ε)/n with poles −sinh(μ)sinφ + j·cosh(μ)cosφ and φ = (2k+1)π/(2n). Low-pass maps s = w·p and high-pass maps s = w/p, then the bilinear transform gives z = (1+s)/(1−s). Low-pass zeros all sit at z = −1 and high-pass zeros at z = +1; conjugate pole pairs form second-order sections and odd orders keep one first-order section. Normalize at z = 1 for low-pass or z = −1 for high-pass, and for even-order Chebyshev multiply by 1/√(1+ε²) so the passband peaks sit at 0 dB. Group delay τg = Re[Σ z_k e^(−jω)/(1 − z_k e^(−jω)) − Σ p_k e^(−jω)/(1 − p_k e^(−jω))].",
+    "presets": {
+      "butterLP": "4th-order Butterworth low-pass",
+      "chebLP": "4th-order Chebyshev I low-pass",
+      "butterHP": "4th-order Butterworth high-pass",
+      "chebHP": "3rd-order Chebyshev I high-pass"
+    },
+    "types": {
+      "butterworth": "Butterworth (maximally flat)",
+      "chebyshev1": "Chebyshev type I (equiripple passband)"
+    },
+    "modes": {
+      "lowpass": "Low-pass",
+      "highpass": "High-pass"
+    },
+    "fields": {
+      "filterType": "Filter type",
+      "mode": "Filter mode",
+      "order": "Order (1–6)",
+      "sampleRateHz": "Sampling rate fs (Hz)",
+      "cutoffHz": "Cutoff frequency fc (Hz)",
+      "rippleDb": "Passband ripple (dB, Chebyshev)"
+    },
+    "labels": {
+      "chartMag": "Digital magnitude response",
+      "legendMag": "Magnitude response",
+      "legendCutoff": "Cutoff frequency fc",
+      "legendStop": "Stopband reference frequency",
+      "axisFreq": "Frequency (Hz)",
+      "axisMag": "Magnitude (dB)",
+      "sosTitle": "Second-order section (SOS) coefficients",
+      "colSection": "Section",
+      "chartZ": "z-plane pole-zero plot",
+      "groupMetrics": "Digital filter metrics",
+      "sections": "Number of sections",
+      "gainCutoff": "Gain at cutoff",
+      "stopFreq": "Stopband reference frequency",
+      "stopAtten": "Stopband attenuation",
+      "groupDelay": "Passband-edge group delay (samples)",
+      "maxPole": "Maximum pole radius",
+      "prewarp": "Prewarp factor w"
+    },
+    "notes": {
+      "mag": "The magnitude curve uses a linear frequency axis; the dashed blue line marks the cutoff frequency fc, the dashed orange line marks the stopband reference (2fc for low-pass, fc/2 for high-pass), and the green dot is the gain at cutoff. The vertical axis is clipped at −100 dB.",
+      "zplane": "In the z plane, blue crosses are poles, red circles are zeros and the dashed circle is the unit circle. All poles lie inside the unit circle for stability; higher orders push poles closer to the unit circle and increase group delay near the passband edge.",
+      "readout": "A low-pass Butterworth filter has −3.01 dB gain at cutoff, with steeper stopband attenuation at higher orders; Chebyshev type I trades passband ripple for a sharper transition, and after peak normalization the gain at cutoff equals −ripple dB. SOS rows list b0, b1, b2, a1, a2, and the transfer function is the product of (b0 + b1 z⁻¹ + b2 z⁻²)/(1 + a1 z⁻¹ + a2 z⁻²) over all sections."
+    },
+    "invalid": "Enter valid values: integer order 1–6; sampling rate 100–1000000 Hz; cutoff above 0.001 and below 0.49 times the sampling rate; passband ripple 0.01–6 dB."
+  },
+  "column-lab": {
+    "name": "Steel Column Stability & Beam-Column Lab",
+    "description": "Enter column curve class, cross-section area, radius of gyration, effective length, yield strength and elastic modulus, plus axial force, end moment, section modulus and equivalent moment factor. Perry formula (EN 1993-1-1 form) gives relative slenderness, buckling reduction factor χ, axial buckling resistance, Euler critical load and in-plane beam-column interaction check, with plots of the a/b/c/d column curves and the N–M interaction envelope.",
+    "hint": "Slenderness λ = L0/i, relative slenderness λ̄ = (λ/π)·√(fy/E) and plastic limit λp = π√(E/fy). Perry factor φ = 0.5[1 + α(λ̄ − 0.2) + λ̄²] and buckling factor χ = 1/(φ + √(φ² − λ̄²)), capped at 1; imperfection factor α is 0.21, 0.34, 0.49, 0.76 for curves a, b, c, d. Axial resistance Nb = χ·A·fy; Euler load Ncr = π²EA/λ² and NEx′ = Ncr/1.1. In-plane beam-column check N/Nb + βm·M/[γx·W·fy·(1 − 0.8N/NEx′)] ≤ 1 with γx = 1.05.",
+    "presets": {
+      "std": "Class b axially loaded column",
+      "beam": "Class c beam-column (passes)",
+      "slender": "Class a slender column (fails)",
+      "stocky": "Class d stocky high-strength column"
+    },
+    "curves": {
+      "a": "Class a",
+      "b": "Class b",
+      "c": "Class c",
+      "d": "Class d"
+    },
+    "fields": {
+      "curve": "Column curve class",
+      "areaCm2": "Section area A (cm²)",
+      "gyrationMm": "Radius of gyration i (mm)",
+      "lengthM": "Effective length L0 (m)",
+      "fyMpa": "Yield strength fy (MPa)",
+      "eGpa": "Elastic modulus E (GPa)",
+      "axialKn": "Design axial force N (kN)",
+      "momentKnm": "Design end moment M (kN·m)",
+      "modulusCm3": "Section modulus W (cm³)",
+      "betaM": "Equivalent moment factor βm"
+    },
+    "labels": {
+      "chartCurves": "Column curves χ–λ̄",
+      "legendCurrent": "Current design point",
+      "axisLambda": "Relative slenderness λ̄",
+      "axisChi": "Buckling factor χ",
+      "chartInteract": "In-plane beam-column interaction curve",
+      "legendEnvelope": "Resistance envelope",
+      "axisMoment": "End moment M (kN·m)",
+      "axisAxial": "Axial force N (kN)",
+      "groupSection": "Section and stability parameters",
+      "slenderness": "Slenderness λ",
+      "lambdaBar": "Relative slenderness λ̄",
+      "chi": "Buckling factor χ",
+      "nb": "Axial buckling resistance Nb",
+      "ncr": "Euler critical load Ncr",
+      "nex": "Beam-column critical load NEx′",
+      "groupCheck": "Stability check",
+      "axialUtil": "Axial term N/Nb",
+      "momentUtil": "Moment term",
+      "totalUtil": "Total utilisation",
+      "status": "Verdict",
+      "pass": "Passes",
+      "fail": "Fails"
+    },
+    "notes": {
+      "curves": "The four curves show buckling factor χ versus relative slenderness λ̄ for classes a, b, c and d: class a (hot-rolled seamless tubes) has the smallest imperfections and the highest curve, while class d (thick welded plates) has the largest imperfections and the lowest curve. The black dot is the current section on its selected curve.",
+      "interact": "The interaction curve is the in-plane beam-column resistance envelope for the given section, steel grade and column curve: the horizontal axis is end moment M and the vertical axis is axial force N. A design point inside the envelope (green) passes; a point outside (red) fails.",
+      "readout": "The buckling factor χ decreases with slenderness: slender columns are governed by stability while stocky columns approach full-section yielding. The sum of N/Nb and the moment term is the stability utilisation, which must not exceed 1. The Perry form matches EN 1993-1-1 column curves and suits hand checks of axially loaded and uniaxially bent members.",
+      "fail": "The current design fails the in-plane beam-column stability check: increase section area or radius of gyration, reduce effective length, choose a higher column curve class, or lower the axial force and end moment."
+    },
+    "invalid": "Enter valid values: A 5–500 cm²; i 10–400 mm; L0 0.5–30 m; fy 200–700 MPa; E 150–250 GPa; N 0–20000 kN; M 0–5000 kN·m; W 10–50000 cm³; βm 0.4–1."
+  },
+  "anova-lab": {
+    "name": "ANOVA & Nonparametric Test Lab",
+    "description": "Enter multiple groups (one per line, comma or space separated) and a significance level. The tool runs a one-way ANOVA (between/within sums of squares, mean squares, F statistic, p-value, η²) and a Kruskal–Wallis test (rank means, tie-corrected H, chi-square p-value, ε²), reporting group summary statistics and a jittered strip plot with group means and grand mean.",
+    "hint": "Grand mean is the average of all observations. Between-group SSB = Σ ni(mean_i − grand mean)², within-group SSW = Σ Σ (xij − mean_i)², with k−1 and N−k degrees of freedom; F = (SSB/(k−1))/(SSW/(N−k)) with an upper-tail F p-value; η² = SSB/SST. Kruskal–Wallis ranks all observations together (average ranks for ties), H = 12/[N(N+1)]·Σ Ri²/ni − 3(N+1), tie correction C = 1 − Σ(t³−t)/(N³−N), Hc = H/C, k−1 degrees of freedom, chi-square upper-tail p-value and ε² = Hc/(N−1).",
+    "presets": {
+      "process": "Three processes (significant)",
+      "similar": "Three similar groups (not significant)",
+      "outlier": "Sample with an outlier",
+      "skewed": "Skewed larger sample with ties"
+    },
+    "fields": {
+      "groups": "Group samples (one per line)",
+      "alpha": "Significance level α"
+    },
+    "placeholders": {
+      "groups": "One group per line, values comma or space separated, e.g. 82, 85, 79, 84, 88 (newline) 75, 78, 72, 77, 74"
+    },
+    "labels": {
+      "chartStrip": "Grouped strip plot",
+      "legendPoints": "Observations",
+      "legendMean": "Group mean",
+      "legendGrand": "Grand mean",
+      "axisGroup": "Group",
+      "axisValue": "Observation",
+      "groupTable": "Group summary statistics",
+      "colGroup": "Group",
+      "colN": "n",
+      "colMean": "Mean",
+      "colSd": "Std. dev.",
+      "colMedian": "Median",
+      "colRank": "Mean rank",
+      "groupAnova": "One-way ANOVA",
+      "totalN": "Total sample size N",
+      "grandMean": "Grand mean",
+      "ssBetween": "Between-group SS",
+      "ssWithin": "Within-group SS",
+      "ssTotal": "Total SS",
+      "dfBetween": "Between df",
+      "dfWithin": "Within df",
+      "msBetween": "Between MS",
+      "msWithin": "Within MS",
+      "fStat": "F statistic",
+      "fP": "F test p-value",
+      "eta2": "Effect size η²",
+      "decision": "ANOVA decision",
+      "reject": "Reject H0",
+      "retain": "Do not reject H0",
+      "groupKw": "Kruskal–Wallis test",
+      "kwH": "H statistic",
+      "kwTie": "Tie correction C",
+      "kwHc": "Corrected Hc",
+      "kwDf": "Degrees of freedom",
+      "kwP": "Chi-square approximate p-value",
+      "epsilon2": "Effect size ε²",
+      "kwDecision": "Rank test decision"
+    },
+    "notes": {
+      "chart": "In the strip plot each dot is one observation (deterministically jittered by within-group index), grey vertical lines span each group's min to max, green horizontal bars mark group means and the dashed red line marks the grand mean; larger mean gaps and smaller within-group spread give a larger F statistic.",
+      "anova": "One-way ANOVA assumes independent groups, approximate normality and equal variances; reject the null of equal population means when the p-value is below α. η² is the fraction of total variation explained by group membership, from 0 to 1.",
+      "kw": "The Kruskal–Wallis test works on ranks, does not require normality and is more robust to outliers and skew; the tie correction C adjusts H when equal values occur. Its p-value relies on the large-sample chi-square approximation and should be read cautiously for small samples.",
+      "readout": "With outliers, within-group variance inflates and ANOVA power drops, whereas the rank test is less affected; agreement between both tests strengthens the inference. ε² is the rank-test effect size, with 0.01, 0.06 and 0.14 roughly small, medium and large."
+    },
+    "invalid": "Enter valid data: 2–8 groups with 2–60 values each and at most 240 observations in total; α between 0.001 and 0.25."
+  },
+  "polar-lab": {
+    "name": "Polarization & Jones Matrix Lab",
+    "description": "Enter the input polarization angle, first polarizer angle, waveplate type (none, λ/4 or λ/2) with fast-axis angle and analyzer angle. Jones matrices give the Stokes parameters after the waveplate, ellipse orientation, ellipticity angle, semi-axes and handedness, plus transmitted intensity, transmittance and extinction ratio after the analyzer, with plots of the polarization ellipse and analyzer transmission over 0–180°.",
+    "hint": "The first polarizer projects the linear input to amplitude cos(θin − θ1) and intensity cos²(θin − θ1). Waveplate matrix J = R(θ)·diag(1, e^(−jδ))·R(−θ), with fast axis along x′ and slow axis along y′; δ = 90° for λ/4 and 180° for λ/2. Output Stokes parameters S0 = abs(Ex)² + abs(Ey)², S1 = abs(Ex)² − abs(Ey)², S2 = 2Re(Ex·Ey*), S3 = 2Im(Ex·Ey*). After normalization the ellipse orientation is ψ = 0.5·atan2(S2, S1), ellipticity χ = 0.5·asin(S3/S0), and semi-axes A, B satisfy A² + B² = S0 and A² − B² = √(S1² + S2²). For analyzer axis θ3 the transmitted intensity is abs(Ex·cosθ3 + Ey·sinθ3)², with maximum and minimum (S0 ± √(S1² + S2²))/2.",
+    "presets": {
+      "malus": "Malus law (analyzer at 60°)",
+      "circular": "Circular polarization (λ/4 at 45°)",
+      "half": "λ/2 waveplate rotating linear polarization",
+      "elliptical": "Elliptical polarization (λ/4 at 30°)"
+    },
+    "waveplates": {
+      "none": "No waveplate (polarizers only)",
+      "quarter": "λ/4 waveplate",
+      "half": "λ/2 waveplate"
+    },
+    "fields": {
+      "inputAngleDeg": "Input polarization angle (°)",
+      "polarizerDeg": "First polarizer angle (°)",
+      "waveplate": "Waveplate type",
+      "waveplateDeg": "Waveplate fast-axis angle (°)",
+      "analyzerDeg": "Analyzer angle (°)"
+    },
+    "labels": {
+      "chartEllipse": "Polarization ellipse after the waveplate",
+      "chartAnalyzer": "Analyzer transmission curve",
+      "legendCurve": "Transmitted intensity",
+      "legendNow": "Current analyzer angle",
+      "axisAnalyzerDeg": "Analyzer angle (°)",
+      "axisIntensity": "Transmitted intensity",
+      "groupAfterP1": "After first polarizer",
+      "i1": "Transmitted intensity I1",
+      "retardance": "Waveplate retardance δ",
+      "groupState": "Polarization state after waveplate",
+      "s1": "Normalized S1",
+      "s2": "Normalized S2",
+      "s3": "Normalized S3",
+      "ori": "Orientation ψ",
+      "ell": "Ellipticity angle χ",
+      "ratio": "Minor to major axis ratio b/a",
+      "handedness": "Handedness",
+      "handednessValues": {
+        "none": "Linear (no rotation)",
+        "left": "Left-handed",
+        "right": "Right-handed"
+      },
+      "groupAnalyzer": "Analyzer output",
+      "iout": "Output intensity Iout",
+      "trans": "Total transmittance",
+      "er": "Extinction ratio"
+    },
+    "notes": {
+      "ellipse": "The blue curve is the polarization ellipse of the field after the waveplate; the dashed circle is the unit-amplitude reference and the axes are the Ex and Ey components. A rounder ellipse means stronger circular polarization, a flatter one means closer to linear polarization.",
+      "analyzer": "The curve is transmitted intensity as the analyzer turns through one full revolution: a cosine-squared curve for no waveplate or linear polarization, a horizontal line for circular polarization, and a range between maximum and minimum for elliptical polarization. The orange line and dot mark the current analyzer angle and its transmitted intensity.",
+      "convention": "The slow-axis component of the waveplate lags by δ. Positive Stokes S3 is labelled left-handed (Ex leads Ey by 90°), negative S3 right-handed; linear polarization has S3 = 0 and no handedness.",
+      "readout": "Transmittance is the analyzer output intensity divided by the incident intensity (normalized to 1); the extinction ratio is the maximum to minimum intensity ratio in dB. For linear polarization the minimum is zero, so the infinite extinction ratio is shown as a dash. Rotating a λ/2 waveplate turns linear polarization by twice the angle between its fast axis and the input polarization."
+    },
+    "invalid": "Enter valid values: every angle between −720° and 720°; waveplate type none, quarter or half."
+  },
+  "dewatering-lab": {
+    "name": "Foundation Pit Dewatering & Well Flow Lab",
+    "description": "Choose single-well or equivalent large-well pit mode and enter unconfined aquifer thickness, permeability, design drawdown, well radius, pit area, well count and observation distance. Steady Dupuit complete-well flow with the Kussakin influence radius gives total yield, single-well yield, drawdown cone profile, drawdown at the observation point and the yield–drawdown curve.",
+    "hint": "Single well: influence radius R = 2s√(kH) + rw, water level at the well hw = H − s, yield Q = πk(H² − hw²)/ln(R/rw), and head at radius r is h(r) = √(H² − Q/(πk)·ln(R/r)). Equivalent large well for a pit: equivalent radius r0 = √(A/π), influence radius R = 2s0√(kH) + r0, total yield Q = πk[H² − (H − s0)²]/ln(R/r0) and single-well yield Q/n; inside the pit and for r ≤ r0 the drawdown equals s0, outside the pit the head follows the same formula.",
+    "presets": {
+      "singleStd": "Standard single well",
+      "singleClay": "Low-permeability clay single well",
+      "pitStd": "Pit dewatering (400 m²)",
+      "pitDeep": "Deep pit dewatering (1600 m²)"
+    },
+    "modes": {
+      "single": "Single complete well",
+      "pit": "Equivalent large well for pit"
+    },
+    "fields": {
+      "mode": "Calculation mode",
+      "aquiferThicknessM": "Unconfined aquifer thickness H (m)",
+      "permeabilityMPerDay": "Permeability k (m/d)",
+      "drawdownM": "Design drawdown s (m)",
+      "wellRadiusM": "Well radius rw (m)",
+      "areaM2": "Pit area A (m²)",
+      "wellCount": "Number of wells n",
+      "obsDistanceM": "Observation distance r (m)"
+    },
+    "labels": {
+      "chartProfile": "Drawdown cone and water table profile",
+      "legendWater": "Initial water table H",
+      "legendLevel": "Well or pit water level",
+      "legendProfile": "Drawdown curve h(r)",
+      "legendObs": "Observation point",
+      "axisRadius": "Distance from well or pit centre r (m)",
+      "axisHead": "Head h (m)",
+      "chartQ": "Yield–drawdown curve",
+      "legendQ": "Yield curve",
+      "legendNow": "Current design point",
+      "axisDrawdown": "Design drawdown s (m)",
+      "axisQ": "Yield Q (m³/d)",
+      "groupParams": "Dewatering design parameters",
+      "radius": "Well radius rw or equivalent radius r0",
+      "influence": "Influence radius R",
+      "totalQ": "Total yield Q",
+      "singleQ": "Single-well yield Q/n",
+      "headRadius": "Well or pit water level hw",
+      "groupObs": "Observation point",
+      "drawdownObs": "Drawdown at observation point"
+    },
+    "notes": {
+      "profile": "The curve shows unconfined head h(r) versus distance r from the well axis or pit centre; the dashed cyan line is the initial water table H, the dashed green line is the well or pit water level hw, and the orange line and dot mark the observation point and its lowered head.",
+      "qcurve": "The curve shows yield versus design drawdown: larger drawdown increases both the influence radius and head drop, so yield rises with a gradually decreasing slope. The orange dot is the current design drawdown and total yield.",
+      "single": "Single-well mode uses steady complete-well flow, suitable for single-well pumping tests or estimating an outside dewatering well; drawdown is zero beyond the influence radius.",
+      "pit": "Pit mode replaces the array of pit wells with an equivalent large well of radius r0, computes total yield from it and splits it equally among wells; the drawdown inside the pit equals the design value and decays outside along the cone of depression.",
+      "readout": "Results follow the steady Dupuit assumptions for unconfined complete wells (water level at the well wall equals the well level, zero drawdown beyond the influence radius) and ignore well interference, partial penetration, recharge boundaries and time effects; actual designs should be checked against pumping tests and numerical models."
+    },
+    "invalid": "Enter valid values: H 3–100 m; k 0.001–500 m/d; drawdown 0.1 m to 0.92H; rw 0.02–3 m; A 4–1000000 m²; integer well count 1–100; observation distance 0.1–5000 m."
   }
 }

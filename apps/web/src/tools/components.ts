@@ -757,4 +757,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "diffusion-lab": defineAsyncComponent(() => import("./DiffusionLabTool.vue")),
   "lens-lab": defineAsyncComponent(() => import("./LensLabTool.vue")),
   "ols-lab": defineAsyncComponent(() => import("./OlsLabTool.vue")),
+  "pidtune-lab": defineAsyncComponent(() => import("./PidtuneLabTool.vue")),
+  "iir-lab": defineAsyncComponent(() => import("./IirLabTool.vue")),
+  "column-lab": defineAsyncComponent(() => import("./ColumnLabTool.vue")),
+  "anova-lab": defineAsyncComponent(() => import("./AnovaLabTool.vue")),
+  "polar-lab": defineAsyncComponent(() => import("./PolarLabTool.vue")),
+  "dewatering-lab": defineAsyncComponent(() => import("./DewateringLabTool.vue")),
 };

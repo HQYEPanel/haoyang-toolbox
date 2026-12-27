@@ -954,3 +954,53 @@ export {
   type OlsInput,
   type OlsResult,
 } from "./ols-lab";
+export {
+  PID_METHODS,
+  solvePidTune,
+  type PidMethod,
+  type PidMetrics,
+  type PidResponse,
+  type PidTuneInput,
+  type PidTuneResult,
+} from "./pidtune-lab";
+export {
+  IIR_MODES,
+  IIR_TYPES,
+  solveIir,
+  type IirInput,
+  type IirMode,
+  type IirPoleZero,
+  type IirResult,
+  type IirSos,
+  type IirType,
+} from "./iir-lab";
+export {
+  COLUMN_CURVES,
+  CURVE_ALPHA,
+  columnChi,
+  solveColumn,
+  type ColumnCurve,
+  type ColumnInput,
+  type ColumnResult,
+} from "./column-lab";
+export {
+  solveAnova,
+  type AnovaGroupStat,
+  type AnovaInput,
+  type AnovaResult,
+} from "./anova-lab";
+export {
+  WAVEPLATES,
+  solvePolar,
+  type Complex2,
+  type PolarInput,
+  type PolarResult,
+  type Waveplate,
+} from "./polar-lab";
+export {
+  DEWATER_MODES,
+  solveDewatering,
+  type DewaterMode,
+  type DewateringInput,
+  type DewateringResult,
+} from "./dewatering-lab";
