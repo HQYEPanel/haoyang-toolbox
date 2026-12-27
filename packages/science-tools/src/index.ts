@@ -794,3 +794,51 @@ export {
   type GvfResult,
   type GvfShape,
 } from "./gvf-lab";
+export {
+  SLOPE_MODES,
+  solveInfiniteSlope,
+  solveRetaining,
+  type ActivePressurePoint,
+  type InfiniteSlopeInput,
+  type InfiniteSlopeResult,
+  type RetainingInput,
+  type RetainingResult,
+  type SlopeDepthPoint,
+  type SlopeMode,
+} from "./slope-lab";
+export {
+  solveAbsorber,
+  type AbsorberInput,
+  type AbsorberProfilePoint,
+  type AbsorberResult,
+} from "./absorber-lab";
+export {
+  solveDetection,
+  type DetectionInput,
+  type DetectionResult,
+  type PdCurvePoint,
+  type RocPoint,
+} from "./detection-lab";
+export {
+  solveSpc,
+  type SpcDistributionPoint,
+  type SpcInput,
+  type SpcResult,
+  type SpcStatus,
+  type SpcSubgroup,
+} from "./spc-lab";
+export {
+  BJT_VT,
+  solveBjt,
+  type BjtBetaPoint,
+  type BjtInput,
+  type BjtRegion,
+  type BjtResult,
+} from "./bjt-lab";
+export {
+  solveMdof,
+  type MdofInput,
+  type MdofMode,
+  type MdofPoint,
+  type MdofResult,
+} from "./mdof-lab";

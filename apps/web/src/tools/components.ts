@@ -739,4 +739,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "pump-lab": defineAsyncComponent(() => import("./PumpLabTool.vue")),
   "cycle-lab": defineAsyncComponent(() => import("./CycleLabTool.vue")),
   "gvf-lab": defineAsyncComponent(() => import("./GvfLabTool.vue")),
+  "slope-lab": defineAsyncComponent(() => import("./SlopeLabTool.vue")),
+  "absorber-lab": defineAsyncComponent(() => import("./AbsorberLabTool.vue")),
+  "detection-lab": defineAsyncComponent(() => import("./DetectionLabTool.vue")),
+  "spc-lab": defineAsyncComponent(() => import("./SpcLabTool.vue")),
+  "bjt-lab": defineAsyncComponent(() => import("./BjtLabTool.vue")),
+  "mdof-lab": defineAsyncComponent(() => import("./MdofLabTool.vue")),
 };
