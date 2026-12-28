@@ -421,6 +421,14 @@ describe("phase-lab: binary miscibility gap and ternary stability", () => {
     expect(x1).toBeGreaterThan(0);
     expect(x1).toBeLessThan(1e-15);
     expect(Math.abs(Math.log(x1 / (1 - x1)) + 60 * (1 - 2 * x1))).toBeLessThan(1e-9);
+    // 高 χ：根约为 e^(−χ)，对数尺度求解仍满足公切线方程且不误报 toolarge
+    for (const big of [100, 300, 500]) {
+      const pair = binaryBinodal(big)!;
+      expect(pair[0]).toBeGreaterThan(0);
+      expect(pair[0]).toBeLessThan(Math.exp(-big) * 10);
+      expect(Math.abs(Math.log(pair[0] / (1 - pair[0])) + big * (1 - 2 * pair[0]))).toBeLessThan(1e-9);
+      expect(pair[1]).toBe(1 - pair[0]);
+    }
     expect(() => binaryBinodal(-1)).toThrow("input");
     expect(() => binaryBinodal(600)).toThrow("toolarge");
     expect(() => binaryRegularSolution(0, chi)).toThrow("input");

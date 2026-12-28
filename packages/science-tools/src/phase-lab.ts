@@ -48,21 +48,22 @@ export function binaryBinodal(chi: number): [number, number] | null {
   if (!Number.isFinite(chi) || chi < 0) throw new Error("input");
   if (chi > 500) throw new Error("toolarge");
   if (chi <= 2) return null;
-  const f = (x: number): number => Math.log(x / (1 - x)) + chi * (1 - 2 * x);
-  let lo = 1e-12;
-  let attempts = 0;
-  while (f(lo) > 0 && attempts < 80) {
-    lo /= 10;
-    attempts += 1;
-  }
-  let hi = 0.5 - 1e-6;
-  if (!(f(lo) < 0) || !(f(hi) > 0)) throw new Error("toolarge");
-  for (let i = 0; i < 120; i += 1) {
+  // f(x) = ln(x/(1−x)) + χ(1−2x) 在 (0, 0.5) 内有唯一非平凡根（x = 0.5 为平凡根）。
+  // 高 χ 时根约 e^(−χ)，在 x 上直接二分会因区间绝对精度不足而停在 ~1e-37，故令 x = e^(−t)
+  // 在对数尺度 t 上二分：t = ln2 处 f = 0（平凡根），t = χ + 50 处 x 极小且 f ≈ −50 < 0。
+  const fLog = (t: number): number => {
+    const x = Math.exp(-t);
+    return Math.log(x / (1 - x)) + chi * (1 - 2 * x);
+  };
+  let lo = Math.LN2;
+  let hi = chi + 50;
+  for (let i = 0; i < 160; i += 1) {
     const mid = (lo + hi) / 2;
-    if (f(mid) > 0) hi = mid;
-    else lo = mid;
+    if (mid === lo || mid === hi) break;
+    if (fLog(mid) > 0) lo = mid;
+    else hi = mid;
   }
-  const x = (lo + hi) / 2;
+  const x = Math.exp(-(lo + hi) / 2);
   return [x, 1 - x];
 }
 

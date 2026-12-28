@@ -105,7 +105,7 @@ export interface GrayScottParams {
 
 export const DEFAULT_GRAY_SCOTT: GrayScottParams = { Du: 0.16, Dv: 0.08, F: 0.035, k: 0.06, dt: 1 };
 
-/** 初始化 w×h 网格：a = 1、b = 0，并在中心与右上各放一个激活方块（确定性）。 */
+/** 初始化 w×h 网格：a = 1、b = 0，并在中心 (W/2, H/2) 与左下方 (W/3, 2H/3) 各放一个激活方块（确定性）。 */
 export function grayScottInit(width: number, height: number): { a: Float64Array; b: Float64Array } {
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < 3 || height < 3 || width > 200 || height > 200) {
     throw new Error("input");
