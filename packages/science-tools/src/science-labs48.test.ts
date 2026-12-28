@@ -365,6 +365,11 @@ describe("spc-lab: 控制图与过程能力", () => {
     expect(r.outRange).toBe(0);
     expect(r.distribution).toHaveLength(121);
     expect(r.sampling).toHaveLength(81);
+    // 子组均值抽样分布应居中于 CL 并覆盖控制限两侧
+    const sigmaX = 1 / Math.sqrt(5);
+    expect(r.sampling[0]!.x).toBeCloseTo(r.lclX - 0.6 * sigmaX, 9);
+    expect(r.sampling[40]!.x).toBeCloseTo(r.clX, 9);
+    expect(r.sampling[80]!.x).toBeCloseTo(r.uclX + 0.6 * sigmaX, 9);
     expect(r.distribution[60]!.pdf).toBeCloseTo(0.39894, 4);
   });
 

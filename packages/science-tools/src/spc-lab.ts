@@ -182,8 +182,9 @@ export function solveSpc(input: SpcInput): SpcResult {
     distribution.push({ x, pdf: normalPdf((x - mu) / sigma) / sigma });
   }
   const sampling: SpcDistributionPoint[] = [];
+  // 覆盖 LCL − 0.6σx 到 UCL + 0.6σx（跨度 7.2σx），使子组均值分布居中于 CL 并覆盖控制限两侧
   for (let i = 0; i <= 80; i += 1) {
-    const x = lclX - 0.6 * sigmaX + (2.4 * sigmaX * i) / 80;
+    const x = lclX - 0.6 * sigmaX + (7.2 * sigmaX * i) / 80;
     sampling.push({ x, pdf: normalPdf((x - clX) / sigmaX) / sigmaX });
   }
 
