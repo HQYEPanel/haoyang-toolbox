@@ -82,7 +82,13 @@ export function solveGaussian(input: GaussianInput): GaussianResult {
     curveBefore.push({ zMm: z, wMm: w0 * Math.sqrt(1 + (z / zR) ** 2) });
   }
   const curveAfter: GaussianCurvePoint[] = [];
-  const zEnd = Math.min(waistPos + 3 * zR2, d1 + Math.min(3000, Math.max(50, 6 * zR2)));
+  const spanCap = Math.min(3000, Math.max(50, 6 * zR2));
+  // 正常束腰画到束腰后 3 zR2 处；虚束腰（新束腰位于透镜前方，waistPos + 3 zR2 < d1）时
+  // 至少覆盖透镜后一段距离，否则 zEnd 会被钳到 d1 导致整条曲线退化为一个点。
+  const zEnd = Math.max(
+    Math.min(waistPos + 3 * zR2, d1 + spanCap),
+    d1 + Math.min(spanCap, Math.max(50, 3 * zR2)),
+  );
   const afterN = 64;
   const end = Math.max(zEnd, d1 + 1e-6);
   for (let i = 0; i <= afterN; i += 1) {

@@ -324,6 +324,17 @@ describe("gaussian-lab: 高斯光束与薄透镜变换", () => {
     expect(r.divergenceAfterMrad).toBeCloseTo(5.18, 2);
   });
 
+  it("虚束腰（新束腰在透镜前方）时出射曲线仍覆盖透镜后一段距离", () => {
+    // 小瑞利长度 + 物距在 (0, f) 内且 d1(f−d1) > zR² → d2 < 0
+    const r = solveGaussian({ waistUm: 10, wavelengthNm: 632.8, focalMm: 100, lensDistanceMm: 50 });
+    expect(r.waistAfterFromLensMm).toBeLessThan(0);
+    expect(r.waistAfterPosMm).toBeLessThan(r.input.lensDistanceMm);
+    const last = r.curveAfter[r.curveAfter.length - 1]!;
+    expect(last.zMm).toBeGreaterThan(r.input.lensDistanceMm + 10);
+    expect(Number.isFinite(last.wMm)).toBe(true);
+    expect(last.wMm).toBeGreaterThan(r.curveAfter[0]!.wMm);
+  });
+
   it("非法输入抛出异常", () => {
     expect(() => solveGaussian({ ...base, waistUm: 5 })).toThrow();
     expect(() => solveGaussian({ ...base, wavelengthNm: 100 })).toThrow();

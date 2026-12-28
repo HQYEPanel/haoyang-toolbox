@@ -12318,7 +12318,7 @@
   "lotka-lab": {
     "name": "Predator–Prey Dynamics Lab",
     "description": "Solve the Lotka–Volterra and logistic prey–predator systems: fourth-order Runge–Kutta integration produces time series and phase trajectories, reporting equilibria, population extrema, invariant drift and predator extinction.",
-    "hint": "Without a carrying capacity the equations are dx/dt = αx − βxy and dy/dt = δxy − γy with nonzero equilibrium (γ/δ, α/β) and invariant H = δx − γlnx + βy − αlny. With carrying capacity K > 0 prey grow logistically: dx/dt = αx(1 − x/K) − βxy; if K > γ/δ the coexistence equilibrium is (γ/δ, (α/β)(1 − γ/(δK))), otherwise predators go extinct. Fixed-step RK4 (step 0.005) keeps populations nonnegative and outputs 401 sample points.",
+    "hint": "Without a carrying capacity the equations are dx/dt = αx − βxy and dy/dt = δxy − γy with nonzero equilibrium (γ/δ, α/β) and invariant H = δx − γlnx + βy − αlny. With carrying capacity K > 0 prey grow logistically: dx/dt = αx(1 − x/K) − βxy; if K > γ/δ the coexistence equilibrium is (γ/δ, (α/β)(1 − γ/(δK))), otherwise predators go extinct. Fixed-step RK4 (step 0.005) keeps populations nonnegative and outputs at most 401 evenly spaced sample points (exactly 401 for even durations).",
     "presets": {
       "classic": "Classic neutral cycles",
       "logistic": "Logistic prey (damped)",

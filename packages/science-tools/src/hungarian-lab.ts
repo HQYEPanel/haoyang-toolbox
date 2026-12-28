@@ -24,7 +24,7 @@ export interface AssignmentResult {
   totalCost: number;
   /** 被选中元素数值 */
   selected: number[];
-  /** 对偶变量（最小化问题的最优行/列势） */
+  /** 对偶变量（最小化问题的最优行/列势；最大化时为取相反数后矩阵的对偶势） */
   rowPotentials: number[];
   colPotentials: number[];
 }
