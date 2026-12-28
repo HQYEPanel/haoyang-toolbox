@@ -15078,5 +15078,318 @@
       "readout": "Circular speeds follow from μ and radius; the transfer block lists departure and arrival transfer speeds, semi-major axis, eccentricity and transfer time (shown in hours below 3 hours, otherwise in days); the delta-v block lists both burn increments, total delta-v and whether the transfer raises or lowers the orbit."
     },
     "invalid": "Enter valid values: gravitational parameter μ from 1000 to 100000000 km³/s²; orbital radii 1000–1000000 km; radii differ by at least 1 km and by more than one part in ten thousand."
+  },
+  "redobserver-lab": {
+    "name": "Reduced-Order Observer & State Feedback Lab",
+    "description": "Enter a second-order plant x' = A x + B u (four entries of A, two of B) where only x1 is measured, together with state-feedback gains k1 and k2, a desired reduced-order observer pole p and an initial estimation error e0. The Luenberger reduced-order observer is built with z = x2hat − L x1 and L = (a22 − p)/a12; the lab compares full-state feedback with observer-based feedback step responses and reports closed-loop poles, steady-state output, overshoot, settling time and estimation-error convergence.",
+    "hint": "The reduced-order observer estimates only the unmeasured x2: with z = x2hat − L x1 and L = (a22 − p)/a12 the error e = x2 − x2hat satisfies e' = p e; the z dynamics are z' = p z + (p L + a21 − L a11) y + (b2 − L b1) u with y = x1. State feedback uses the estimate, u = r − k1 y − k2 x2hat with x2hat = z + L y. a12 must be nonzero (observability condition for the reduced-order observer), otherwise the tool reports an error. The simulation starts from zero states with observer initial error e0 and integrates with RK4; the time span is chosen automatically from the slowest closed-loop pole and the observer pole.",
+    "presets": {
+      "standard": "Standard plant (closed-loop −3, −4; observer −8)",
+      "fastObs": "Fast observer (p = −20, initial error 1.5)",
+      "slowObs": "Slow observer (p = −0.6)",
+      "oscillator": "Undamped oscillator (complex closed-loop poles)",
+      "unstable": "Unstable plant (stabilized by feedback)"
+    },
+    "fields": {
+      "k1": "State-feedback gain k1",
+      "k2": "State-feedback gain k2",
+      "pole": "Desired observer pole p (1/s)",
+      "e0": "Initial observer error x2hat(0) − x2(0)",
+      "r": "Step setpoint r"
+    },
+    "labels": {
+      "chart": "Full-state vs observer-based output",
+      "legendFull": "Full-state feedback",
+      "legendObs": "Observer feedback",
+      "axisTime": "Time t (s)",
+      "axisY": "Output y",
+      "groupObserver": "Reduced-order observer",
+      "obsDet": "Observability determinant a12",
+      "gainL": "Observer gain L",
+      "observerPole": "Observer pole p",
+      "groupClosed": "Closed-loop properties",
+      "closedPoles": "Closed-loop poles",
+      "stable": "Closed-loop stable",
+      "yes": "Yes",
+      "no": "No",
+      "steady": "Steady-state output y_ss",
+      "groupStep": "Step performance",
+      "osFull": "Full-state overshoot",
+      "osObs": "Observer overshoot",
+      "tsFull": "Full-state settling time",
+      "tsObs": "Observer settling time",
+      "groupError": "Estimation error",
+      "errInitial": "Initial error",
+      "errFinal": "Final error",
+      "errSettle": "Error settling time (2%)"
+    },
+    "notes": {
+      "curves": "The blue solid line is the full-state feedback output; the orange dashed line uses the reduced-order observer estimate. The initial observer error separates the two responses at first, then they merge as the error decays with pole p.",
+      "readout": "The error e = x2 − x2hat decays exponentially as e' = p e; a more negative p gives faster convergence, but a very large L would amplify measurement noise (noise is not modeled here). Settling time is the last instant the output leaves the 2% band around its steady value; error settling time is the last instant the absolute error exceeds 2% of its initial value."
+    },
+    "invalid": "Enter valid parameters: A entries within −50 to 50 with nonzero a12; B entries within −100 to 100; feedback gains k1, k2 within 0 to 200; observer pole p a negative real in −100 to −0.01; initial error magnitude at most 20; setpoint r within 0.01 to 100."
+  },
+  "digitalpid-lab": {
+    "name": "Discrete PID & Incremental Control Lab",
+    "description": "A first-order plant G(s) = K/(τ s + 1) is discretized exactly under zero-order hold. Enter the sampling period, the three PID gains, the actuator limit and the step setpoint; the tool applies an incremental (velocity-form) PID with output clamping and anti-windup, then reports the continuous response curve, sample instants, z-plane closed-loop poles and maximum pole magnitude, overshoot, rise and settling times, IAE/ISE, peak control effort and saturated sample count.",
+    "hint": "Exact discretization of the plant gives y(k+1) = a y(k) + b u(k) with a = exp(−T/τ) and b = K(1 − a). Incremental PID: Δu(k) = q0 e(k) − q1 e(k−1) + q2 e(k−2), where q0 = Kp + Ki T + Kd/T, q1 = Kp + 2 Kd/T, q2 = Kd/T and e(k) = r − y(k). The control signal is clamped between 0 and the limit (enter 0 for no limit), and the clamped value is used as the next-step base, which provides anti-windup. Closed-loop poles come from the characteristic polynomial of the minimal state model: third order when Ki > 0 (states y, integral term, previous error), second order when Ki = 0 and Kd > 0, and a scalar pole a − b Kp for proportional-only control. The loop is stable only when all pole magnitudes are below 1.",
+    "presets": {
+      "pid": "PID tuning (K=2, τ=2, T=0.1)",
+      "pi": "PI control (no derivative)",
+      "pOnly": "Proportional only (steady-state error)",
+      "coarse": "Coarse sampling (T=0.8)",
+      "saturated": "Actuator saturation (limit 0.7, anti-windup)",
+      "unstable": "Overlong sampling period (T=2.5, unstable)"
+    },
+    "fields": {
+      "k": "Plant gain K",
+      "tau": "Plant time constant τ (s)",
+      "dt": "Sampling period T (s)",
+      "umax": "Control limit (0 = unlimited)",
+      "r": "Step setpoint r"
+    },
+    "labels": {
+      "chartStep": "Closed-loop step response",
+      "legendY": "Output y",
+      "legendRef": "Setpoint r",
+      "legendSample": "Samples and saturated points",
+      "axisTime": "Time t (s)",
+      "axisY": "Output y",
+      "groupModel": "Discrete model and coefficients",
+      "groupPoles": "z-plane closed-loop poles",
+      "poles": "Closed-loop poles",
+      "maxMag": "Maximum pole magnitude",
+      "stable": "Closed-loop stable",
+      "yes": "Yes",
+      "no": "No",
+      "groupPerf": "Performance metrics",
+      "overshoot": "Overshoot",
+      "rise": "Rise time (10%–90%)",
+      "settle": "Settling time (2%)",
+      "finalY": "Final output",
+      "steadyErr": "Final error",
+      "peakU": "Peak control effort",
+      "satSteps": "Saturated steps"
+    },
+    "notes": {
+      "curves": "The blue solid line is the continuous output under zero-order hold, orange dots mark sampled outputs, red dots mark samples where the control signal is clamped, and the green dashed line is the setpoint.",
+      "readout": "Overshoot and settling time are relative to the setpoint; IAE and ISE are trapezoidal integrals over the continuous response. When the loop is unstable, overshoot, rise and settling times are omitted and peak control effort can be very large."
+    },
+    "invalid": "Enter valid parameters: K, τ, T and r positive within limits; Kp, Ki and Kd nonnegative and not all zero; control limit between 0 and 1000 (0 means unlimited)."
+  },
+  "punching-lab": {
+    "name": "Concrete Punching & Beam Shear Lab",
+    "description": "Two modes: slab-column punching (enter column size, column position, slab thickness, effective depth, concrete tensile strength and local load; capacity is 0.7 βh ft η Um h0 with βs, αs, η1, η2, η and βh) and beam shear (enter section, concrete strengths, shear, stirrup legs, area, spacing, strength, concentrated-load flag and shear span ratio; compute concrete term, stirrup term, section limit and minimum stirrup ratio). The lab reports critical perimeter or component capacities, utilization and verdict, and draws the critical punching perimeter or beam stirrup schematic.",
+    "hint": "Punching: Fl ≤ 0.7 βh ft η Um h0, where Um = 2(c1 + c2 + 2 h0) is the critical perimeter at h0/2 from the column faces. βs is the long-to-short side ratio clamped to 2 until 4 (values below 2 are taken as 2, above 4 as 4), and η1 = 0.4 + 1.2/βs. αs is 40 for an interior column, 30 for an edge column and 20 for a corner column; η2 = 0.5 + αs h0/(4 Um) and η = min(η1, η2). βh is 1 for slab thickness up to 800 mm, otherwise (800/h) to the power 0.25. Beam shear: V ≤ αcv ft b h0 + fyv Asv h0/s with αcv = 0.7 for uniform load and αcv = 1.75/(λ + 1) for concentrated load (λ = a/h0 between 1 and 3); also require V ≤ 0.25 fc b h0 and stirrup ratio Asv/(b s) at least 0.24 ft/fyv.",
+    "presets": {
+      "punchMiddle": "Interior column punching (500×500, h0=180)",
+      "punchEdge": "Edge column punching (600×400, h0=200)",
+      "punchCorner": "Corner column punching (800×400, fails)",
+      "beamGeneral": "Beam shear, uniform load (V=180 kN)",
+      "beamConc": "Beam shear, concentrated load (V=160 kN, λ=2)",
+      "beamOver": "Beam shear overload (V=260 kN, s=200 mm)"
+    },
+    "fields": {
+      "c1": "Column long side c1 (mm)",
+      "c2": "Column short side c2 (mm)",
+      "colType": "Column position",
+      "slab": "Slab thickness h (mm)",
+      "h0Punch": "Slab effective depth h0 (mm)",
+      "h0Beam": "Beam effective depth h0 (mm)",
+      "ft": "Concrete tensile strength ft (MPa)",
+      "load": "Punching local load Fl (kN)",
+      "b": "Beam width b (mm)",
+      "h": "Beam height h (mm)",
+      "fc": "Concrete compressive strength fc (MPa)",
+      "shear": "Beam shear V (kN)",
+      "legs": "Stirrup legs",
+      "asv": "Area of one stirrup leg (mm²)",
+      "spacing": "Stirrup spacing s (mm)",
+      "fyv": "Stirrup strength fyv (MPa)",
+      "lambda": "Shear span ratio λ",
+      "concentrated": "Concentrated load (reduces concrete term via λ)"
+    },
+    "labels": {
+      "colMiddle": "Interior column",
+      "colEdge": "Edge column",
+      "colCorner": "Corner column",
+      "chartPunch": "Critical punching perimeter",
+      "chartBeam": "Beam shear and stirrups",
+      "legendColumn": "Column section",
+      "legendPerim": "Critical perimeter",
+      "beamNote": "Beam shear schematic (not to scale)",
+      "groupCheck": "Capacity check",
+      "capacity": "Punching or shear capacity",
+      "demand": "Load or shear demand",
+      "util": "Utilization",
+      "verdict": "Verdict",
+      "pass": "Pass",
+      "fail": "Fail",
+      "groupPunch": "Punching parameters",
+      "um": "Critical perimeter Um",
+      "betaS": "Side ratio βs",
+      "alphaS": "Column position factor αs",
+      "eta1": "Local load factor η1",
+      "eta2": "Perimeter factor η2",
+      "eta": "Combined factor η",
+      "betaH": "Size factor βh",
+      "groupBeam": "Beam shear parameters",
+      "alphaCv": "Concrete term factor αcv",
+      "concrete": "Concrete term Vc",
+      "stirrup": "Stirrup term Vs",
+      "limit": "Section limit 0.25 fc b h0",
+      "ratio": "Stirrup ratio ρsv",
+      "minRatio": "Minimum stirrup ratio",
+      "ratioOk": "Stirrup ratio OK",
+      "secOk": "Section size OK",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "notes": {
+      "methodPunch": "The gray rectangle is the column section and the orange dashed rectangle is the critical perimeter at h0/2 from the column faces (width c1 + h0, height c2 + h0); Um is its perimeter.",
+      "methodBeam": "Blue vertical lines indicate stirrups and orange arrows show top loads: three concentrated forces in concentrated-load mode and five distributed forces in uniform-load mode.",
+      "readout": "The check passes only when utilization is at most 1 and, in beam mode, both the section limit and minimum stirrup ratio are satisfied. Column position and size effect enter punching through η and βh; larger stirrup spacing reduces the stirrup contribution in beam shear."
+    },
+    "invalid": "Enter valid parameters: column sides 100 to 3000 mm, slab thickness 60 to 2000 mm with h0 below the slab thickness; beam width 100 to 2000 mm, beam height 150 to 3000 mm with h0 below the beam height; stirrup legs an integer from 1 to 6; remaining values within reasonable ranges."
+  },
+  "tworing-lab": {
+    "name": "Two-Loop Pipe Network Hardy Cross Lab",
+    "description": "Enter the total flow and resistance coefficients of five pipe segments. Water enters at A, splits to B and C, a bridge pipe links B and C, and both branches rejoin at outlet D. The two loop-closure equations are solved by a 2×2 Newton iteration; the lab reports each pipe flow, head losses, total head loss, nodal heads, initial and final loop closure, iteration count and a flow-direction schematic.",
+    "hint": "Each pipe has head loss h = r Q abs(Q). Using continuity the unknowns are q1 and q5: q2 = Q − q1, q3 = q1 − q5 and q4 = Q − q1 + q5. Loop I (A→B→C→A) closure is f1 = r1 q1 abs(q1) + r5 q5 abs(q5) − r2 q2 abs(q2); loop II (B→D→C→B) closure is f2 = r3 q3 abs(q3) − r4 q4 abs(q4) − r5 q5 abs(q5). Starting from q1 = Q/2 and q5 = 0, Newton iterations use the Jacobian of f1, f2 with respect to q1, q5 until both closures are below 1e-9. The total head loss from A to D equals h1 + h3 and also h2 + h4.",
+    "presets": {
+      "standard": "Standard network (r = 100, 200, 150, 250, 80)",
+      "balanced": "Symmetric network (all r=120, converges at once)",
+      "hardBridge": "High-resistance bridge (r5=800)",
+      "cross": "Strong cross-flow (r5=40, r2=300)"
+    },
+    "fields": {
+      "q": "Total flow Q (m³/s)"
+    },
+    "labels": {
+      "chartNet": "Network flow schematic",
+      "chartNote": "Arrows flip with the sign of each flow",
+      "groupFlows": "Pipe flows",
+      "groupHead": "Nodal heads (D as datum)",
+      "totalHead": "Total head loss",
+      "headA": "Head at A",
+      "headB": "Head at B",
+      "headC": "Head at C",
+      "groupSolve": "Iteration details",
+      "iterations": "Iterations",
+      "initClosure": "Initial closure f1",
+      "finalClosure": "Final closure f1",
+      "converged": "Converged",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "notes": {
+      "method": "Water enters at A and leaves at D. p1 is A→B, p2 is A→C, p3 is B→D, p4 is C→D and p5 is the bridge between B and C; arrows reverse when a flow is negative.",
+      "readout": "Comparing the initial and final values of f1 and f2 shows the convergence speed of the Newton iteration. Nodal heads use outlet D as zero datum; head at A is the total head loss and the head difference between B and C equals the head loss in bridge p5."
+    },
+    "invalid": "Enter valid parameters: total flow positive and at most 10000 m³/s, each pipe resistance positive and at most 1e7."
+  },
+  "bielliptic-lab": {
+    "name": "Bi-Elliptic Transfer Orbit Lab",
+    "description": "Enter the gravitational parameter, the initial and target circular orbit radii, and an intermediate apoapsis radius rb not smaller than the larger orbit radius. The lab computes the three impulses of the two half-ellipses, total delta-v, both semi-major axes and eccentricities, transfer time, and compares against a Hohmann transfer with the same radii (saving in km/s and percent, plus a verdict). A logarithmically scaled radial diagram shows both circles, both transfer ellipses and the three burn points.",
+    "hint": "The first transfer ellipse connects r1 and rb with semi-major axis a1 = (r1 + rb)/2; the second connects r2 and rb with a2 = (r2 + rb)/2. Speeds are sqrt(μ(2/r − 1/a)) at periapsis and sqrt(μ(2/rb − 1/a)) at apoapsis. The three impulses are the difference from circular speed at r1, the apoapsis speed change at rb between the two ellipses, and the difference from circular speed at r2. Transfer time is the sum of the two half-periods π sqrt(a³/μ); when rb equals the larger orbit radius one segment is degenerate and its time is omitted automatically, recovering the Hohmann transfer. The bi-elliptic route is better when its total delta-v is below the Hohmann value.",
+    "presets": {
+      "hohmannGeo": "LEO to GEO (rb equals r2, degenerates to Hohmann)",
+      "geoBi80k": "LEO to GEO (rb=80000 km)",
+      "geoBi200k": "LEO to GEO (rb=200000 km)",
+      "moonBi500k": "LEO to lunar orbit (rb=500000 km, slightly better than Hohmann)",
+      "marsBi": "Mars low orbit to areostationary"
+    },
+    "fields": {
+      "mu": "Gravitational parameter μ (km³/s²)",
+      "r1": "Initial orbit radius r1 (km)",
+      "r2": "Target orbit radius r2 (km)",
+      "rb": "Intermediate apoapsis radius rb (km)"
+    },
+    "labels": {
+      "chartOrbit": "Orbits and transfer ellipses (log radial scale)",
+      "orbitNote": "Radial distance is log-compressed for relative size only",
+      "groupDeltaV": "Delta-v and comparison",
+      "dv1": "First burn Δv1",
+      "dv2": "Intermediate burn Δv2",
+      "dv3": "Third burn Δv3",
+      "total": "Total delta-v",
+      "hohmann": "Hohmann total delta-v",
+      "savings": "Saving vs Hohmann",
+      "savingsPct": "Saving percent",
+      "verdict": "Comparison",
+      "better": "Bi-elliptic is better",
+      "worse": "Hohmann is better",
+      "groupOrbit": "Orbit parameters",
+      "a1": "First semi-major axis a1",
+      "a2": "Second semi-major axis a2",
+      "e1": "First eccentricity e1",
+      "e2": "Second eccentricity e2",
+      "vc1": "Initial circular speed",
+      "vc2": "Target circular speed",
+      "days": "Transfer time",
+      "ratio": "rb to larger radius ratio"
+    },
+    "notes": {
+      "method": "The blue circle is the initial orbit, the teal dashed circle is the target orbit, orange and purple dashed curves are the first and second transfer ellipses, and red dots mark the three burns (periapses and apoapsis on the horizontal axis).",
+      "readout": "For large radius ratios, raising apoapsis far out first and then changing periapsis often saves delta-v compared with a direct Hohmann transfer, at the cost of transfer time growing to months. When rb equals the larger radius the result degenerates to Hohmann with zero saving; a negative saving means the bi-elliptic route costs more."
+    },
+    "invalid": "Enter valid parameters: μ positive and at most 1e9 km³/s², r1 and r2 positive and unequal, rb not smaller than the larger of r1 and r2."
+  },
+  "phaseplane-lab": {
+    "name": "Phase Plane & Limit Cycle Lab",
+    "description": "Two modes: Van der Pol oscillator and damped pendulum. Enter initial conditions and duration, integrate with RK4 and plot the phase-plane trajectory (x1, x2); the mode and parameters can be switched freely. Van der Pol mode reports limit-cycle amplitude and peak variation, whether the limit cycle is reached, measured period versus the 2π small-μ value. Pendulum mode reports natural frequency, damping ratio, damping type, maximum angle, energy and final energy ratio, and measured period versus the small-angle period.",
+    "hint": "Van der Pol: x1' = x2, x2' = μ(1 − x1²) x2 − x1. For μ > 0 there is a stable limit cycle with amplitude near 2 and period increasing with μ (approaching 2π for small μ). Pendulum: x1' = x2, x2' = −(g/L) sin x1 − c x2. Natural frequency ω0 = sqrt(g/L) and damping ratio ζ = c/(2 ω0); ζ below 0.98 is underdamped, 0.98 to 1.02 critical, above 1.02 overdamped. Energy per unit mass is E = 0.5 L² x2² + g L(1 − cos x1). The period is the average interval between the last at most three positive peaks, avoiding start-up or decay transients.",
+    "presets": {
+      "vdp1": "Van der Pol (μ=1, initial 0.2, 30 s)",
+      "vdp3": "Strong nonlinearity (μ=3, relaxation oscillation)",
+      "vdp04": "Weak nonlinearity (μ=0.4, 60 s)",
+      "pendUnder": "Underdamped pendulum (c=0.3)",
+      "pendCritical": "Critically damped pendulum (c near 2ω0)",
+      "pendLarge": "Large-angle pendulum (above 1.5 rad, longer period)"
+    },
+    "fields": {
+      "mode": "System mode",
+      "mu": "Van der Pol parameter μ",
+      "x1v": "Initial displacement x1 (VdP)",
+      "x2v": "Initial velocity x2 (VdP)",
+      "x1p": "Initial angle x1 (rad)",
+      "x2p": "Initial angular velocity x2 (rad/s)",
+      "damping": "Damping coefficient c (1/s)",
+      "gravity": "Gravity g (m/s²)",
+      "length": "Pendulum length L (m)",
+      "duration": "Duration (s)"
+    },
+    "labels": {
+      "modeVdp": "Van der Pol oscillator",
+      "modePend": "Damped pendulum",
+      "chartPhase": "Phase-plane trajectory",
+      "axisX1": "State x1",
+      "axisX2": "State x2",
+      "groupVdp": "Limit-cycle metrics",
+      "amp": "Limit-cycle amplitude",
+      "varPct": "Tail peak variation",
+      "reached": "Limit cycle reached",
+      "period": "Measured period",
+      "periodTheory": "Theory (small-μ or small-angle limit)",
+      "yes": "Yes",
+      "no": "No",
+      "groupPend": "Pendulum metrics",
+      "w0": "Natural frequency ω0",
+      "zeta": "Damping ratio ζ",
+      "dampingType": "Damping type",
+      "under": "Underdamped",
+      "critical": "Critically damped",
+      "over": "Overdamped",
+      "maxAngle": "Maximum angle",
+      "energy": "Initial energy",
+      "energyRatio": "Final to initial energy ratio",
+      "finalAngle": "Final angle"
+    },
+    "notes": {
+      "methodVdp": "The blue curve is the phase trajectory, the orange dot is the start, the red dot is the end and the teal dashed circle is the radius-2 reference limit cycle (close to the true cycle for small μ). For larger μ the trajectory shows relaxation oscillations, the period clearly exceeds 2π and the x2 peaks grow strongly.",
+      "methodPend": "Closed curves around the origin correspond to sustained oscillation; underdamped trajectories spiral inward, while critical and overdamped trajectories return to the origin without circling.",
+      "readout": "In Van der Pol mode positive peaks in the second half of the trajectory give the mean amplitude and peak variation; variation below 5% counts as reaching the limit cycle. In pendulum mode the period averages the last three positive peaks; at large angles nonlinearity makes the measured period longer than the small-angle value 2π sqrt(L/g)."
+    },
+    "invalid": "Enter valid parameters: duration 1 to 200 s; μ 0 to 5; damping 0 to 20; gravity 0.1 to 50 m/s²; length 0.01 to 100 m; initial pendulum angle magnitude at most π radians; initial states within allowed ranges."
   }
 }

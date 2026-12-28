@@ -1141,3 +1141,44 @@ export {
   type KeplerInput,
   type KeplerResult,
 } from "./kepler-lab";
+export {
+  redObserverCoeffs,
+  solveRedObserver,
+  type RedObserverInput,
+  type RedObserverResult,
+  type RedObserverSample,
+} from "./redobserver-lab";
+export {
+  solveDigitalPid,
+  type DigitalPidCurvePoint,
+  type DigitalPidInput,
+  type DigitalPidPole,
+  type DigitalPidResult,
+  type DigitalPidSample,
+} from "./digitalpid-lab";
+export {
+  solvePunch,
+  type ColumnPosition,
+  type PunchInput,
+  type PunchMode,
+  type PunchResult,
+} from "./punching-lab";
+export {
+  solveTwoRing,
+  type TwoRingHistoryPoint,
+  type TwoRingInput,
+  type TwoRingResult,
+} from "./tworing-lab";
+export {
+  solveBiElliptic,
+  type BiEllipticInput,
+  type BiEllipticResult,
+} from "./bielliptic-lab";
+export {
+  solvePhase,
+  type DampingType,
+  type PhaseInput,
+  type PhaseMode,
+  type PhaseResult,
+  type PhaseSample,
+} from "./phaseplane-lab";
