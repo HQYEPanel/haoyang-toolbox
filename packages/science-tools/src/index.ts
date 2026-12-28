@@ -1103,3 +1103,41 @@ export {
   type NozzleRegime,
   type NozzleResult,
 } from "./nozzle-lab";
+export {
+  solveObserver,
+  type ObsComplex,
+  type ObserverInput,
+  type ObserverResult,
+  type ObserverSample,
+} from "./observer-lab";
+export {
+  solveZoh,
+  type ZohInput,
+  type ZohPole,
+  type ZohResult,
+  type ZohSample,
+} from "./zoh-lab";
+export {
+  bishopSafety,
+  solveBishop,
+  type BishopInput,
+  type BishopResult,
+  type BishopSlice,
+} from "./bishop-lab";
+export {
+  solvePipeNet,
+  type PipeNetInput,
+  type PipeNetResult,
+} from "./pipe-net-lab";
+export {
+  sectionNM,
+  solveEccolumn,
+  type EccolumnInput,
+  type EccolumnPoint,
+  type EccolumnResult,
+} from "./eccolumn-lab";
+export {
+  solveKepler,
+  type KeplerInput,
+  type KeplerResult,
+} from "./kepler-lab";

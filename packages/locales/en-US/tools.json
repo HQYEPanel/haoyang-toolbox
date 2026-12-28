@@ -14816,5 +14816,267 @@
       "readout": "Critical parameters follow from stagnation pressure, temperature and gas properties; area ratios above 1 have two exit Mach solutions, using the subsonic branch when unchoked and the supersonic branch when choked. The exit block gives the exit state and regime for the current back pressure: the design regime means back pressure is no higher than the isentropic exit pressure, while overexpanded means back pressure is higher and shocks may form outside the nozzle (values here remain the isentropic exit reference)."
     },
     "invalid": "Enter valid values: heat-capacity ratio 1.1–1.67; gas constant 100–3000 J/(kg·K); stagnation pressure 100–10000 kPa; stagnation temperature 200–2000 K; throat area 0.5–500 cm²; area ratio 1–10; back pressure from 1 kPa up to below the stagnation pressure."
+  },
+  "observer-lab": {
+    "name": "State Observer & Pole Placement Lab",
+    "description": "Enter a second-order system x' = A x + B u (four entries of A and two of B), output coefficients C = [c1, c2] and two desired observer poles. The lab checks observability (observability matrix and determinant), computes the full-order Luenberger observer gain L by the dual Ackermann formula, reports the observer matrix and characteristic polynomial, and integrates the plant and observer from different initial states with RK4, plotting y/ŷ and the unmeasured state x2/x̂2 plus error-norm metrics.",
+    "hint": "System x' = A x + B u with y = C x; the observability matrix Wo = [C; C·A] is nonsingular when observable. The desired observer polynomial is φ(s) = (s − o1)(s − o2) = s² + β1·s + β0; the dual Ackermann formula L = ([0, 1]·Wo inverse·φ(A)) transpose makes the characteristic polynomial of (A − L·C) equal φ(s). The estimation error e = x − x̂ satisfies e' = (A − L·C)·e, so it decays to zero whenever the observer poles are in the left half-plane. The simulation uses x(0) = (1, 0.5), observer initial state x̂(0) = (0, 0) and u = 0, with the time span set by the slowest observer pole.",
+    "presets": {
+      "standard": "Standard second-order plant (output x1)",
+      "oscillator": "Undamped oscillator (repeated observer poles)",
+      "unstable": "Unstable plant (estimate tracks a diverging trajectory)",
+      "partial": "Partial state measurement C = [1, 1]"
+    },
+    "fields": {
+      "c1": "Output coefficient c1",
+      "c2": "Output coefficient c2",
+      "pole1": "Desired observer pole o1 (1/s)",
+      "pole2": "Desired observer pole o2 (1/s)"
+    },
+    "labels": {
+      "chartOutput": "Output y and observed value ŷ",
+      "chartState": "Unmeasured state x2 and estimate x̂2",
+      "legendTrue": "True value",
+      "legendEst": "Observer estimate",
+      "axisTime": "Time t (s)",
+      "axisY": "Output y",
+      "axisX2": "State x2",
+      "groupObservability": "Observability",
+      "obsDet": "Observability determinant",
+      "observable": "Observable",
+      "yes": "Yes",
+      "no": "No",
+      "groupGain": "Observer gain and poles",
+      "openPoles": "Plant open-loop poles",
+      "observerPoles": "Observer poles",
+      "charPoly": "Observer polynomial (ascending)",
+      "groupError": "Estimation error",
+      "errInitial": "Initial error norm",
+      "errFinal": "Final error norm",
+      "settle": "Error settling time (2%)"
+    },
+    "notes": {
+      "curves": "In the upper chart the blue solid curve is the true output y and the orange dashed curve is the observer output ŷ; in the lower chart the blue curve is the unmeasured state x2 and the orange dashed curve is its estimate x̂2. The correction term y − ŷ weighted by L removes the initial state error, and both pairs of curves coincide after convergence.",
+      "readout": "An observability determinant near zero means the system is unobservable; when observable the block lists the observer gain L = [l1, l2], observer poles and characteristic polynomial. The error norm is the Euclidean norm of the state estimation error vector, and the settling time is the last time the error norm exceeds 2% of its initial value.",
+      "unobservable": "This system is unobservable (zero observability determinant), so no full-order observer gain makes the estimation error converge and the gain is not computed; ŷ and x̂2 remain at their zero initial values and the curves do not match the plant."
+    },
+    "invalid": "Enter valid values: entries of A and B from −50 to 50; C entries from −20 to 20 and not both zero; desired observer poles negative real numbers from −50 to −0.01."
+  },
+  "zoh-lab": {
+    "name": "Sampled-Data Control & Zero-Order Hold Lab",
+    "description": "Enter the continuous plant G(s) = K / [s(s+a)] with gain K and parameter a, the digital proportional gain Kp and the sampling period T. Zero-order-hold discretisation gives Ad and Bd; the lab compares the continuous closed-loop and the sampled-and-held discrete closed-loop unit-step responses, reporting continuous poles, discrete closed-loop poles and maximum pole magnitude, stability, the critical sampling period, and continuous overshoot and settling time.",
+    "hint": "Continuous plant in state space: A = [[0, 1], [0, −a]], B = [0, K], C = [1, 0]. Zero-order-hold discretisation: Ad = e^(A·T) = [[1, (1 − e^(−aT))/a], [0, e^(−aT)]]; Bd = ∫e^(A·τ)·B dτ = K·[T/a − (1 − e^(−aT))/a², (1 − e^(−aT))/a]. The digital controller u(k) = Kp·(r − y(k)) updates every T seconds and is held constant, giving the discrete loop x(k+1) = (Ad − Bd·Kp·C)·x(k) + Bd·Kp·r. The continuous loop is s² + a·s + Kp·K = 0; the discrete loop is stable if and only if both pole magnitudes are below 1, and the critical sampling period is the T at which the maximum pole magnitude first reaches 1.",
+    "presets": {
+      "standard": "Standard sampling (T = 0.2 s)",
+      "coarse": "Coarse sampling (T = 1.2 s, near critical)",
+      "overdamped": "Overdamped plant (a = 4)",
+      "unstableT": "Excessive sampling period (T = 3 s, unstable)"
+    },
+    "fields": {
+      "plantGainK": "Plant gain K",
+      "plantA": "Plant parameter a (1/s)",
+      "controllerKp": "Proportional gain Kp",
+      "sampleTime": "Sampling period T (s)"
+    },
+    "labels": {
+      "chartStep": "Continuous versus sampled-and-held step responses",
+      "legendCont": "Continuous loop",
+      "legendDisc": "Sampled-and-held loop",
+      "axisTime": "Time t (s)",
+      "axisY": "Output y",
+      "groupCont": "Continuous loop",
+      "contPoles": "Continuous closed-loop poles",
+      "overshoot": "Overshoot",
+      "settling": "Settling time (±2%)",
+      "steady": "Steady-state value",
+      "groupDisc": "Discrete loop",
+      "discPoles": "Discrete poles (z-plane)",
+      "maxMag": "Maximum pole magnitude",
+      "discStable": "Discrete stability",
+      "yes": "Yes",
+      "no": "No",
+      "criticalT": "Critical sampling period",
+      "groupMatrix": "ZOH-discretised plant"
+    },
+    "notes": {
+      "curve": "The blue solid curve is the continuous closed-loop step response and the green staircase is the sampled-and-held discrete output, which updates its control action once per period T. For small T they nearly coincide; as T approaches or exceeds the critical value the discrete output oscillates strongly or diverges while the continuous reference stays the same. Discrete values beyond the vertical range are clipped at the border.",
+      "readout": "The continuous block lists the continuous closed-loop poles (s-plane), overshoot, settling time and steady-state value; the discrete block lists the discrete poles (z-plane, with magnitudes for the stability test), maximum pole magnitude, stability and the critical sampling period; the matrix block lists the ZOH-discretised Ad and Bd."
+    },
+    "invalid": "Enter valid values: K from 0.1 to 20; a from 0.05 to 20 s⁻¹; Kp from 0.05 to 20; sampling period T from 0.001 to 20 s."
+  },
+  "bishop-lab": {
+    "name": "Slope Stability Bishop Method Lab",
+    "description": "Enter slope height, slope ratio 1:m, unit weight, cohesion, friction angle, pore-pressure ratio and slip-circle centre. The sliding mass is divided into 16 vertical slices and the simplified Bishop equation is iterated for the circular-slip factor of safety. The lab draws the slope surface, slip arc, slice lines and centre, and reports driving force, resisting force, iteration count, arc radius, entry point and the stability verdict.",
+    "hint": "The toe is at (0, 0) and the crest at (−mH, H); the slip arc passes through the toe with centre (xc, yc), radius R = √(xc² + yc²), and meets the crest surface at xL = xc − √(R² − (yc − H)²). Between xL and 0 the sliding mass is split into 16 vertical slices of width b; slice height is the gap between the ground surface and the arc, and slice weight W = γ·b·h. The base angle satisfies sinα = (x − xc)/R. Simplified Bishop: F = Σ[(c·b + (W − u·b)·tanφ)/mα] / ΣW·sinα with mα = cosα + sinα·tanφ/F and u·b = ru·W. Iteration continues until F converges; F of at least 1.3 is safe, 1.0 to 1.3 is marginal and below 1.0 is unstable.",
+    "presets": {
+      "standard": "Standard homogeneous slope (c = 20 kPa, φ = 20°)",
+      "soft": "Weak soil slope (F below 1)",
+      "dry": "Dry steep-ish slope (ru = 0)",
+      "deep": "Deep slip arc case"
+    },
+    "fields": {
+      "height": "Slope height H (m)",
+      "slopeRatio": "Slope ratio m in 1:m",
+      "gamma": "Unit weight γ (kN/m³)",
+      "cohesion": "Cohesion c (kPa)",
+      "friction": "Friction angle φ (°)",
+      "poreRatio": "Pore-pressure ratio ru",
+      "centerX": "Slip centre x (m)",
+      "centerY": "Slip centre y (m)"
+    },
+    "labels": {
+      "chart": "Slope surface, slip arc and slices",
+      "legendSlip": "Slip arc",
+      "legendSlices": "Slices",
+      "legendCenter": "Centre",
+      "axisX": "Horizontal distance x (m, toe at 0)",
+      "axisY": "Elevation y (m)",
+      "groupSafety": "Factor of safety",
+      "fos": "Factor of safety F",
+      "verdict": "Verdict",
+      "v-safe": "Stable",
+      "v-marginal": "Marginal",
+      "v-fail": "Unstable",
+      "driving": "Driving force ΣW·sinα",
+      "resisting": "Resisting force ΣT",
+      "iterations": "Iterations",
+      "groupArc": "Slip-arc geometry",
+      "radius": "Slip radius R",
+      "left": "Entry point xL",
+      "slices": "Effective slice count",
+      "bottom": "Lowest arc elevation"
+    },
+    "notes": {
+      "arc": "The black polyline is the ground surface (crest platform, slope face and toe ground), the blue arc is the toe-passing slip circle, grey vertical lines are the 16 slice boundaries, and the orange cross marks the centre with the dashed radius. Slice lines are drawn only inside the sliding mass.",
+      "readout": "The factor of safety F is obtained by iterating the simplified Bishop equation; the driving force sums the tangential weight components and the resisting force is the numerator (cohesion plus effective friction corrected by mα). The iteration count reflects the implicit dependence of mα on F, while radius, entry point and lowest elevation describe the slip geometry."
+    },
+    "invalid": "Enter valid values: height 3–50 m; m from 0.3 to 5; unit weight 14–24 kN/m³; cohesion 0–120 kPa; friction angle 0–45°; pore ratio 0–0.6; centre x from −80 to −0.5 m and y from 0.5 to 80 m, with the arc intersecting the crest surface and enough valid slices inside the slope."
+  },
+  "pipe-net-lab": {
+    "name": "Looped Pipe Network Hardy Cross Lab",
+    "description": "Enter the resistance coefficients of the four pipes of a square loop (pipes 1–4 clockwise 1→2→3→4→1, head loss h = r·Q·abs(Q)) and the nodal flow Qs injected at node 1 and withdrawn at node 3. Hardy Cross iterations correct the loop flow until the closure error converges; the lab draws the directed network and reports pipe flows, head losses, total head loss, iteration count and closure errors.",
+    "hint": "The four pipes are numbered clockwise 1→2, 2→3, 3→4 and 4→1 with clockwise flows Q1–Q4 taken positive. The initial guess splits flow equally along both paths: Q1 = Q2 = Qs/2, Q3 = Q4 = −Qs/2, which already satisfies nodal continuity. The loop equation is Σ r·Q·abs(Q) = 0; each iteration computes the closure S = Σ r·Q·abs(Q) and derivative D = 2·Σ r·abs(Q), then applies the common correction ΔQ = −S/D to all pipes, preserving continuity, until ΔQ vanishes. The head loss from node 1 to node 3 equals h1 + h2 along path 1→2→3 and also the sum of absolute losses along path 1→4→3. Here abs(Q) denotes the absolute value of flow Q.",
+    "presets": {
+      "standard": "Standard loop (r = 100/200/150/250)",
+      "balanced": "Symmetric network (equal resistances)",
+      "bottleneck": "Bottleneck pipe (r2 = 800)",
+      "small": "Small-flow case"
+    },
+    "fields": {
+      "r1": "Resistance r1 of pipe 1–2",
+      "r2": "Resistance r2 of pipe 2–3",
+      "r3": "Resistance r3 of pipe 3–4",
+      "r4": "Resistance r4 of pipe 4–1",
+      "flow": "Nodal flow Qs (m³/s)"
+    },
+    "labels": {
+      "chartNet": "Directed looped network and flow split",
+      "legendArrow": "Flow arrow",
+      "legendNode": "Node",
+      "source": "Inflow",
+      "sink": "Outflow",
+      "groupFlows": "Pipe flows (m³/s, clockwise positive)",
+      "groupHeads": "Pipe head losses (m)",
+      "totalHead": "Total head loss node 1 to 3",
+      "groupSolver": "Solver information",
+      "iterations": "Iterations",
+      "initialClosure": "Initial closure error",
+      "finalClosure": "Final closure error",
+      "converged": "Converged",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "notes": {
+      "chart": "In the square network node 1 is the inflow and node 3 the outflow, with pipes numbered clockwise 1→2→3→4→1. Line width scales with pipe flow, arrows show the actual flow direction (reversing when flow is negative), and labels give pipe flows in cubic metres per second.",
+      "readout": "Pipe flows are signed clockwise; a negative value means the actual flow opposes the numbering direction. Head losses are magnitudes abs(h) = r·Q². The solver block lists initial and final closure errors and iteration count; a closure near zero means the loop equation Σh = 0 is satisfied and both paths carry equal total head loss."
+    },
+    "invalid": "Enter valid values: pipe resistances from 1 to 20000; nodal flow Qs from 0.005 to 5 m³/s."
+  },
+  "eccolumn-lab": {
+    "name": "RC Eccentric Column N–M Interaction Lab",
+    "description": "Enter rectangular section width and height, cover to bar centre, steel area per side, concrete and steel design strengths, plus design axial force and moment. Using plane sections and a strip integration the lab builds the axial–moment interaction curve for a symmetrically reinforced section, reports pure-compression capacity, pure-bending capacity, peak moment, moment capacity at the given axial load and utilisation, and plots the N–M curve with the design point.",
+    "hint": "Plane sections: extreme compression strain εcu = 0.0033, neutral-axis depth c, strain at height y is ε = εcu·(c − y)/c; concrete compression stress is fc·min(1, ε/0.002) and tension concrete is ignored; the two rebar rows at y = a and y = h − a follow an elasto-plastic law with Es = 200000 MPa clamped to ±fy. Axial force Nu = Σσ·A (compression positive) and moment about mid-depth Mu = Σσ·A·(h/2 − y). Scanning c from 0.02h to 3h traces the interaction curve; at the design axial force N the moment capacity Mu is interpolated, and M/Mu at most 1 with N inside the curve range passes.",
+    "presets": {
+      "standard": "Standard section (300×500, N = 1200 kN)",
+      "lowN": "Low axial load case (N = 300 kN)",
+      "highN": "High axial load case (N = 2600 kN)",
+      "over": "Moment overload example"
+    },
+    "fields": {
+      "width": "Section width b (mm)",
+      "height": "Section height h (mm)",
+      "cover": "Bar-centre distance a (mm)",
+      "steelArea": "Steel area per side As (mm²)",
+      "fc": "Concrete strength fc (MPa)",
+      "fy": "Steel strength fy (MPa)",
+      "axial": "Design axial force N (kN)",
+      "moment": "Design moment M (kN·m)"
+    },
+    "labels": {
+      "chart": "N–M interaction curve and design point",
+      "legendCurve": "Interaction curve",
+      "legendPoint": "Design point",
+      "axisM": "Moment M (kN·m)",
+      "axisN": "Axial force N (kN)",
+      "groupSection": "Section and curve features",
+      "steelRatio": "Reinforcement ratio ρ",
+      "n0": "Pure-compression capacity N0",
+      "m0": "Pure-bending capacity M0",
+      "maxM": "Peak moment on curve",
+      "nRange": "Curve axial range (kN)",
+      "groupCheck": "Design-point check",
+      "capacity": "Moment capacity Mu at N",
+      "util": "Utilisation M/Mu",
+      "status": "Verdict",
+      "passes": "Pass",
+      "fails": "Fail"
+    },
+    "notes": {
+      "curve": "The blue curve is the N–M interaction envelope (non-negative axial force), with moment on the horizontal axis and axial force on the vertical axis; the green or red dot is the design point (M, N) with dashed projections to both axes. A design point inside the curve with utilisation at most 1 passes; a point outside fails.",
+      "readout": "The features block gives reinforcement ratio, theoretical pure-compression capacity, pure-bending capacity, peak moment and the axial range of the curve; the check block lists the interpolated moment capacity Mu at the design axial force, utilisation M/Mu and verdict. When the axial force lies outside the curve range Mu is not computed and the check fails.",
+      "outside": "The current axial force lies outside the range of the interaction curve (above pure compression or below the curve minimum), so no moment capacity can be interpolated and the design fails."
+    },
+    "invalid": "Enter valid values: width 150–1500 mm; height 200–2000 mm; a from 20 mm to 0.4h; steel area per side 100–20000 mm²; concrete strength 10–60 MPa; steel strength 200–600 MPa; axial force 0–30000 kN; moment 0.1–6000 kN·m."
+  },
+  "kepler-lab": {
+    "name": "Hohmann Transfer Orbit Lab",
+    "description": "Enter the central-body gravitational parameter μ, start circular radius r1 and target circular radius r2. The lab computes both circular orbital speeds, the transfer-ellipse speeds at departure and arrival, the two velocity increments and total delta-v, transfer semi-major axis, eccentricity and transfer time, and draws the start circle, target circle and transfer half-ellipse with departure and arrival markers.",
+    "hint": "Circular orbital speed v = √(μ/r). The transfer ellipse has perigee radius rp = min(r1, r2), apogee radius ra = max(r1, r2), semi-major axis a = (rp + ra)/2 and eccentricity e = (ra − rp)/(ra + rp). Transfer speeds at perigee and apogee are vp = √(μ·(2/rp − 1/a)) and va = √(μ·(2/ra − 1/a)). For an ascending transfer (r2 above r1) the first burn at perigee adds Δv1 = vp − v(rp) and the second at apogee adds Δv2 = v(ra) − va; for a descending transfer the burns are decelerations and the absolute speed differences are used. Total Δv = Δv1 + Δv2; the transfer time is the half period T = π·√(a³/μ).",
+    "presets": {
+      "leoGeo": "Earth LEO to GEO",
+      "leoMeo": "Earth LEO to MEO",
+      "leoMoon": "Earth LEO to lunar orbit",
+      "marsGeo": "Mars low orbit to areostationary orbit"
+    },
+    "fields": {
+      "mu": "Gravitational parameter μ (km³/s²)",
+      "r1": "Start circular radius r1 (km)",
+      "r2": "Target circular radius r2 (km)"
+    },
+    "labels": {
+      "chart": "Start circle, target circle and Hohmann half-ellipse",
+      "legendStart": "Departure",
+      "legendTarget": "Arrival",
+      "legendTransfer": "Transfer orbit",
+      "groupCircular": "Circular orbital speeds",
+      "vc1": "Start circular speed v1",
+      "vc2": "Target circular speed v2",
+      "groupTransfer": "Transfer ellipse",
+      "vt1": "Transfer speed at departure",
+      "vt2": "Transfer speed at arrival",
+      "aTransfer": "Transfer semi-major axis a",
+      "ecc": "Eccentricity e",
+      "time": "Transfer time",
+      "groupDv": "Velocity increments and direction",
+      "totalDv": "Total delta-v",
+      "direction": "Transfer direction",
+      "ascend": "Orbit raise",
+      "descend": "Orbit lower"
+    },
+    "notes": {
+      "chart": "The blue dashed circle is the start orbit (radius r1), the green dashed circle is the target orbit (radius r2), the orange arc is the Hohmann half-ellipse, and the blue and green dots mark departure and arrival. Departure is always on the right and arrival on the left, with the half-ellipse in the upper half-plane; radii are scaled uniformly to the largest radius.",
+      "readout": "Circular speeds follow from μ and radius; the transfer block lists departure and arrival transfer speeds, semi-major axis, eccentricity and transfer time (shown in hours below 3 hours, otherwise in days); the delta-v block lists both burn increments, total delta-v and whether the transfer raises or lowers the orbit."
+    },
+    "invalid": "Enter valid values: gravitational parameter μ from 1000 to 100000000 km³/s²; orbital radii 1000–1000000 km; radii differ by at least 1 km and by more than one part in ten thousand."
   }
 }

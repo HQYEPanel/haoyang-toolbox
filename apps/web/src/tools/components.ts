@@ -775,4 +775,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "pile-lab": defineAsyncComponent(() => import("./PileLabTool.vue")),
   "bearing-lab": defineAsyncComponent(() => import("./BearingLabTool.vue")),
   "nozzle-lab": defineAsyncComponent(() => import("./NozzleLabTool.vue")),
+  "observer-lab": defineAsyncComponent(() => import("./ObserverLabTool.vue")),
+  "zoh-lab": defineAsyncComponent(() => import("./ZohLabTool.vue")),
+  "bishop-lab": defineAsyncComponent(() => import("./BishopLabTool.vue")),
+  "pipe-net-lab": defineAsyncComponent(() => import("./PipeNetLabTool.vue")),
+  "eccolumn-lab": defineAsyncComponent(() => import("./EccolumnLabTool.vue")),
+  "kepler-lab": defineAsyncComponent(() => import("./KeplerLabTool.vue")),
 };
