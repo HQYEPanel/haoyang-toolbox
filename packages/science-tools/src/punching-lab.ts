@@ -3,7 +3,7 @@
  * 冲切（板柱节点）：Fl ≤ 0.7 βh ft η Um h0，η = min(η1, η2)，
  * η1 = 0.4 + 1.2/βs（βs 为长边/短边并夹在 2 至 4），η2 = 0.5 + αs h0/(4 Um)，
  * Um = 2(c1 + c2 + 2 h0)，βh 为截面高度影响系数。
- * 受剪（梁斜截面）：V ≤ αcv ft b h0 + fyv Asv h0 / s，αcv = 0.7（均布）或 1.75/(λ+1)（集中荷载），
+ * 受剪（梁斜截面）：V ≤ αcv ft b h0 + fyv Asv h0 / s，αcv = 0.7（均布）或 1.75/(λ+1)（集中荷载，λ 限制在 1.5 至 3），
  * 并验算截面限制条件 V ≤ 0.25 fc b h0 与最小配箍率 ρsv ≥ 0.24 ft/fyv。
  */
 
@@ -170,7 +170,9 @@ export function solvePunch(input: PunchInput): PunchResult {
   if (fyvMpa < 100 || fyvMpa > 600) throw new Error("input");
   if (concentrated && (shearSpanRatio < 1 || shearSpanRatio > 3)) throw new Error("input");
 
-  const alphaCv = concentrated ? 1.75 / (shearSpanRatio + 1) : 0.7;
+  // GB 50010 第 6.3.4 条：计算剪跨比 λ 小于 1.5 取 1.5，大于 3 取 3
+  const lambdaEff = Math.min(3, Math.max(1.5, shearSpanRatio));
+  const alphaCv = concentrated ? 1.75 / (lambdaEff + 1) : 0.7;
   const concreteKn = (alphaCv * ftMpa * beamWidthMm * effectiveDepthMm) / 1000;
   const asv = stirrupLegs * stirrupAreaMm2;
   const stirrupKn = (fyvMpa * asv * effectiveDepthMm) / stirrupSpacingMm / 1000;

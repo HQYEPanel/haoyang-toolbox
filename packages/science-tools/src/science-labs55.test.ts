@@ -310,6 +310,18 @@ describe("punching-lab", () => {
     expect(r.passes).toBe(true);
   });
 
+  it("clamps shear span ratio to 1.5 until 3 for concentrated loads", () => {
+    const low = solvePunch({ ...beamBase, concentrated: true, shearSpanRatio: 1, shearKn: 160 });
+    const edge = solvePunch({ ...beamBase, concentrated: true, shearSpanRatio: 1.5, shearKn: 160 });
+    expect(low.alphaCv).toBeCloseTo(1.75 / 2.5, 9);
+    expect(low.alphaCv).toBeCloseTo(edge.alphaCv, 12);
+    expect(low.concreteKn).toBeCloseTo(115.115, 3);
+    expect(low.capacityKn).toBeCloseTo(198.4118, 3);
+    expect(low.util).toBeCloseTo(160 / 198.4118, 4);
+    const mid = solvePunch({ ...beamBase, concentrated: true, shearSpanRatio: 3, shearKn: 160 });
+    expect(mid.alphaCv).toBeCloseTo(1.75 / 4, 9);
+  });
+
   it("beam overload fails the shear check", () => {
     const r = solvePunch({ ...beamBase, shearKn: 260, stirrupSpacingMm: 200 });
     expect(r.capacityKn).toBeCloseTo(177.5876, 3);

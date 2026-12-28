@@ -4,8 +4,10 @@
  * Tu = 0.35 ft Wt + 1.2 sqrt(ζ) fyv Ast1 Acor / s 计算，
  * 其中 Wt = b²(3h − b)/6、Acor = bcor hcor、ucor = 2(bcor + hcor)，
  * 配筋强度比 ζ = fy Astl s / (fyv Ast1 ucor) 限 0.6 至 1.7。
- * 剪扭模式另按剪扭相关性系数 βt 折减混凝土项，并分别验算受剪与受扭利用率；
- * 同时给出截面限制条件与最小配筋率要求。
+ * 剪扭模式另按剪扭相关性系数 βt 折减混凝土项（Vc = 0.7 (1.5 − βt) ft b h0），
+ * 并分别验算受剪与受扭利用率；最小受扭纵筋配筋率按
+ * ρtl,min = 0.6 sqrt(T / (V b)) ft / fy 计算（T/(V b) 超过 2 取 2，纯扭按 2 取）；
+ * 同时给出截面限制条件与最小配箍率要求。
  */
 
 export type TorsionMode = "pure" | "shearTorsion";
@@ -126,7 +128,7 @@ export function solveTorsion(input: TorsionInput): TorsionResult {
     const ratio = (shearKn * 1e3 * wtMm3) / (torqueKnm * 1e6 * bMm * h0Mm);
     betaT = clamp(1.5 / (1 + 0.5 * ratio), 0.5, 1.0);
     tConcreteKnm = (0.35 * betaT * ftMpa * wtMm3) / 1e6;
-    vConcreteKn = (0.7 * (1 - 0.5 * betaT) * ftMpa * bMm * h0Mm) / 1e3;
+    vConcreteKn = (0.7 * (1.5 - betaT) * ftMpa * bMm * h0Mm) / 1e3;
     vSteelKn = (fyvMpa * 2 * stirrupAreaMm2 * h0Mm) / stirrupSpacingMm / 1e3;
     vCapacityKn = vConcreteKn + vSteelKn;
     vUtil = shearKn / vCapacityKn;
@@ -140,7 +142,8 @@ export function solveTorsion(input: TorsionInput): TorsionResult {
   const rhoSv = stirrupAreaMm2 / (bMm * stirrupSpacingMm);
   const rhoSvMin = (0.28 * ftMpa) / fyvMpa;
   const rhoTl = longAreaMm2 / (bMm * hMm);
-  const tvRatio = mode === "pure" ? 0 : Math.min(2, (torqueKnm * 1e3) / (shearKn * bMm * h0Mm));
+  // GB 50010 式 (9.2.5)：ρtl,min = 0.6 sqrt(T/(V b)) ft / fy，T/(V b) 大于 2 取 2；纯扭无剪力按 2 取
+  const tvRatio = mode === "pure" ? 2 : Math.min(2, (torqueKnm * 1e3) / (shearKn * bMm));
   const rhoTlMin = (0.6 * Math.sqrt(tvRatio) * ftMpa) / fyMpa;
   const rebarOk = rhoSv >= rhoSvMin && rhoTl >= rhoTlMin;
   const sectionOk = tCapacityKnm <= tLimitKnm + 1e-9 && (vLimitKn === null || vCapacityKn! <= vLimitKn + 1e-9);

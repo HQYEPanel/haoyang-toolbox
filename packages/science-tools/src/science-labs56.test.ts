@@ -42,7 +42,8 @@ describe("torsion-lab", () => {
     expect(r.util).toBeCloseTo(0.710047, 5);
     expect(r.rhoSv).toBeCloseTo(0.00174444, 6);
     expect(r.rhoSvMin).toBeCloseTo(0.00148296, 6);
-    expect(r.rhoTlMin).toBe(0);
+    // 纯扭按 T/(V b) 上限 2：ρtl,min = 0.6·√2·ft/fy = 0.0033705
+    expect(r.rhoTlMin).toBeCloseTo(0.00337054, 6);
     expect(r.rebarOk).toBe(true);
     expect(r.sectionOk).toBe(true);
     expect(r.pass).toBe(true);
@@ -69,6 +70,8 @@ describe("torsion-lab", () => {
     expect(r.vUtil).toBeCloseTo(0.77732, 4);
     expect(r.util).toBeCloseTo(0.77732, 4);
     expect(r.controlling).toBe("shear");
+    // T/(V b) = 25000/(180·300) = 0.46296，ρtl,min = 0.6·√0.46296·1.43/360
+    expect(r.rhoTlMin).toBeCloseTo(0.00162165, 6);
     expect(r.pass).toBe(true);
   });
 
@@ -76,9 +79,21 @@ describe("torsion-lab", () => {
     const r = solveTorsion({ ...torBase, mode: "shearTorsion", stirrupSpacingMm: 100, torqueKnm: 15, shearKn: 260 });
     expect(r.betaT).toBeCloseTo(0.70408, 4);
     expect(r.tConcreteKnm).toBeCloseTo(6.34307, 4);
-    expect(r.vConcreteKn).toBeCloseTo(89.5078, 3);
-    expect(r.vUtil).toBeCloseTo(0.91388, 4);
+    // GB 50010 式 6.4.8-1：Vc = 0.7 (1.5 − βt) ft b h0
+    expect(r.vConcreteKn).toBeCloseTo(109.94657, 3);
+    expect(r.vSteelKn).toBeCloseTo(194.994, 3);
+    expect(r.vCapacityKn).toBeCloseTo(304.94057, 3);
+    expect(r.vUtil).toBeCloseTo(0.85263, 4);
+    expect(r.rhoTlMin).toBeCloseTo(0.00104516, 6);
     expect(r.pass).toBe(true);
+  });
+
+  it("pure torsion enforces the minimum longitudinal ratio", () => {
+    const r = solveTorsion({ ...torBase, longAreaMm2: 300 });
+    expect(r.rhoTl).toBeCloseTo(0.002, 6);
+    expect(r.rhoTlMin).toBeCloseTo(0.00337054, 6);
+    expect(r.rebarOk).toBe(false);
+    expect(r.pass).toBe(false);
   });
 
   it("insufficient stirrups and overload fail", () => {
@@ -224,6 +239,21 @@ describe("vehicledyn-lab", () => {
     expect(beyond.stable).toBe(false);
   });
 
+  it("negative steering mirrors response and metrics", () => {
+    const pos = solveVehicle(vehBase);
+    const neg = solveVehicle({ ...vehBase, steerDeg: -2 });
+    expect(neg.yawRateSs).toBeCloseTo(-pos.yawRateSs, 6);
+    expect(neg.peakYawRate).toBeCloseTo(-pos.peakYawRate, 6);
+    expect(neg.overshootPct).toBeCloseTo(pos.overshootPct, 4);
+    expect(neg.riseTimeS).toBeCloseTo(pos.riseTimeS!, 6);
+    expect(neg.settleTimeS).toBeCloseTo(pos.settleTimeS!, 6);
+    expect(neg.overshootPct).toBeCloseTo(0, 4);
+    const overNeg = solveVehicle({ ...vehBase, cfNrad: 70000, crNrad: 90000, speedMs: 20, steerDeg: -2 });
+    expect(overNeg.yawRateSs).toBeLessThan(0);
+    expect(overNeg.overshootPct).toBeCloseTo(5.92169, 4);
+    expect(overNeg.settleTimeS).toBeCloseTo(0.68, 3);
+  });
+
   it("rejects zero steering or excessive speed", () => {
     expect(() => solveVehicle({ ...vehBase, steerDeg: 0 })).toThrow("input");
     expect(() => solveVehicle({ ...vehBase, speedMs: 80 })).toThrow("input");
@@ -359,8 +389,8 @@ describe("poincare-lab", () => {
     expect(r.periodS).toBeCloseTo(2 * Math.PI, 6);
     expect(r.attractor).toBe("period1");
     expect(r.clusterCount).toBe(1);
-    expect(r.xMin).toBeCloseTo(1.136289, 5);
-    expect(r.xMax).toBeCloseTo(1.136289, 5);
+    expect(r.xMin).toBeCloseTo(1.1396887, 5);
+    expect(r.xMax).toBeCloseTo(1.1396887, 5);
     expect(r.lyapunov).toBeCloseTo(-0.94768, 4);
     expect(r.section.length).toBe(60);
     expect(r.bifurcation.length).toBe(31 * 20);
@@ -384,11 +414,25 @@ describe("poincare-lab", () => {
   });
 
   it("linear forced oscillator converges to a single point", () => {
+    // α = 1、ω = 1 时处于共振：稳态解 x = (γ/(δ ω)) sin(ω t)，截面点应为 (0, γ/δ) = (0, 1.5)
     const r = solvePoincare({ ...pcBase, alpha: 1, beta: 0, delta: 0.2, gamma: 0.3, bifurcationSteps: 12 });
     expect(r.attractor).toBe("period1");
     expect(r.clusterCount).toBe(1);
-    expect(r.xMin).toBeCloseTo(-0.07848295, 5);
+    expect(Math.abs(r.xMin)).toBeLessThan(1e-3);
+    expect(r.section[0]!.v).toBeCloseTo(1.5, 2);
     expect(r.lyapunov).toBeCloseTo(-0.62799, 4);
+  });
+
+  it("period-three window and chaos remain consistent with RK4 forcing phase", () => {
+    const p3 = solvePoincare({ ...pcBase, gamma: 0.37 });
+    expect(p3.attractor).toBe("multiperiod");
+    expect(p3.clusterCount).toBe(3);
+    expect(p3.xMin).toBeCloseTo(-1.2631, 3);
+    expect(p3.xMax).toBeCloseTo(0.5492, 3);
+    const chaos = solvePoincare({ ...pcBase, gamma: 0.42 });
+    expect(chaos.attractor).toBe("chaos");
+    expect(chaos.clusterCount).toBeGreaterThan(10);
+    expect(chaos.lyapunov).toBeCloseTo(0.69909, 3);
   });
 
   it("rejects inconsistent forcing range and non-integer counts", () => {

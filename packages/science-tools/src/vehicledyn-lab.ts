@@ -137,20 +137,27 @@ export function solveVehicle(input: VehicleInput): VehicleResult {
     }
   }
 
-  const peakYawRate = Math.max(...samples.map((s) => s.r));
-  const overshootPct = rSs > 1e-9 && stable ? ((peakYawRate - rSs) / rSs) * 100 : 0;
+  // 峰值取响应主方向的极值：负转角时 r 为负，需按绝对值比较并保留符号
+  const peakYawRate = samples.reduce((best, s) => (Math.abs(s.r) > Math.abs(best) ? s.r : best), 0);
   const targetAbs = Math.abs(rSs);
+  const overshootPct =
+    stable && targetAbs > 1e-9
+      ? Math.max(0, ((Math.abs(peakYawRate) - targetAbs) / targetAbs) * 100)
+      : 0;
   let riseTimeS: number | null = null;
   let settleTimeS: number | null = null;
   if (stable && targetAbs > 1e-9) {
     const firstLo = samples.find((s) => Math.abs(s.r) >= 0.1 * targetAbs);
     const firstHi = samples.find((s) => Math.abs(s.r) >= 0.9 * targetAbs);
     if (firstLo && firstHi) riseTimeS = Math.max(0, firstHi.t - firstLo.t);
-    let lastOut = 0;
-    for (const s of samples) {
-      if (Math.abs(s.r - rSs) > 0.02 * rSs) lastOut = s.t;
+    // 2% 相对偏差带用 |rSs| 作基准，正负转角对称；末点仍在带外视为未收敛
+    let lastOutIdx = -1;
+    for (let i = 0; i < samples.length; i += 1) {
+      if (Math.abs(samples[i]!.r - rSs) > 0.02 * targetAbs) lastOutIdx = i;
     }
-    settleTimeS = lastOut > 0 ? lastOut : null;
+    if (lastOutIdx < 0) settleTimeS = 0;
+    else if (lastOutIdx === samples.length - 1) settleTimeS = null;
+    else settleTimeS = samples[lastOutIdx]!.t;
   }
 
   return {
@@ -180,7 +187,8 @@ export function solveVehicle(input: VehicleInput): VehicleResult {
 
 export function vehicleGainSweep(input: VehicleInput, steps = 40): VehicleGainPoint[] {
   const uMin = 2;
-  const uMax = Math.min(90, Math.max(input.speedMs * 1.5, 90));
+  // 输入车速上限为 60 m/s，扫描上限取 90 m/s 的 1.5 倍以覆盖特征/临界车速
+  const uMax = 90;
   const out: VehicleGainPoint[] = [];
   for (let i = 0; i <= steps; i += 1) {
     const u = uMin + ((uMax - uMin) * i) / steps;

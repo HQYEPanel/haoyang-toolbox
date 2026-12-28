@@ -70,15 +70,16 @@ function integrateSection(
   const totalPeriods = transient + keep;
   for (let k = 0; k < totalPeriods; k += 1) {
     for (let s = 0; s < STEPS_PER_PERIOD; s += 1) {
-      const phase = (s * dt);
-      const f = (xx: number, vv: number): [number, number] => [
+      const phase = s * dt;
+      // RK4 四个阶段必须使用各自的时刻计算强迫力 γ cos(ω t)，否则外部激励被冻结在步初相位
+      const f = (xx: number, vv: number, ph: number): [number, number] => [
         vv,
-        -delta * vv - alpha * xx - beta * xx * xx * xx + gamma * Math.cos(omega * phase),
+        -delta * vv - alpha * xx - beta * xx * xx * xx + gamma * Math.cos(omega * ph),
       ];
-      const k1 = f(x, v);
-      const k2 = f(x + (dt / 2) * k1[0], v + (dt / 2) * k1[1]);
-      const k3 = f(x + (dt / 2) * k2[0], v + (dt / 2) * k2[1]);
-      const k4 = f(x + dt * k3[0], v + dt * k3[1]);
+      const k1 = f(x, v, phase);
+      const k2 = f(x + (dt / 2) * k1[0], v + (dt / 2) * k1[1], phase + dt / 2);
+      const k3 = f(x + (dt / 2) * k2[0], v + (dt / 2) * k2[1], phase + dt / 2);
+      const k4 = f(x + dt * k3[0], v + dt * k3[1], phase + dt);
       x += (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
       v += (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
     }
