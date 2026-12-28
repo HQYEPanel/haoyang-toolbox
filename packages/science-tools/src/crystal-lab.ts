@@ -393,12 +393,15 @@ export function parseCif(text: string): ParsedStructure {
 
 /** 解析 VASP POSCAR：标题、缩放（单值或三方向）、3 行晶格、元素行、计数行、可选 Selective dynamics、Direct/Cartesian 坐标。 */
 export function parsePoscar(text: string): ParsedStructure {
-  const lines = text
-    .split(/\r?\n/)
+  // VASP 第一行固定为标题（可为空行），其余空行忽略
+  const raw = text.replace(/^\uFEFF/, "").split(/\r?\n/);
+  const title = (raw[0] ?? "").trim();
+  const body = raw
+    .slice(1)
     .map((line) => line.trim())
     .filter((line) => line.length > 0);
-  if (lines.length < 8) throw new Error("input");
-  const title = lines[0] ?? "";
+  if (body.length < 8) throw new Error("input");
+  const lines = [title, ...body];
   const scaleTokens = (lines[1] ?? "").split(/\s+/).map(Number);
   if (scaleTokens.some((value) => !Number.isFinite(value))) throw new Error("input");
   let scales: [number, number, number];
@@ -467,12 +470,13 @@ export function parsePoscar(text: string): ParsedStructure {
 
 /** 自动识别输入的 CIF 或 POSCAR 并解析。 */
 export function parseStructure(text: string): ParsedStructure {
-  const trimmed = text.trim();
+  const trimmed = text.replace(/^\uFEFF/, "").trim();
   if (!trimmed) throw new Error("input");
   if (trimmed.toLowerCase().startsWith("data_") || trimmed.toLowerCase().includes("_cell_length_a")) {
     return parseCif(trimmed);
   }
-  return parsePoscar(trimmed);
+  // 保留首个空标题行：仅去掉尾部空白，不裁剪开头换行
+  return parsePoscar(text.replace(/^\uFEFF/, "").trimEnd());
 }
 
 /** 展开超胞（na×nb×nc）：原子分数坐标加上整数偏移，笛卡尔坐标按原晶胞换算。 */

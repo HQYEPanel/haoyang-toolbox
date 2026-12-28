@@ -132,7 +132,8 @@ export function mulFinite(k: number, point: Point, a: number, b: number, mod: nu
 
 /**
  * 枚举 F_p 上曲线 y² ≡ x³ + ax + b 的全部仿射点（按 x、y 升序）。
- * p 须为 3..97 的素数且曲线非奇异，否则抛 "input"（超过上限抛 "toolarge"）。
+ * p 须为 3..97 的素数，p 或参数非整数/超出范围抛 "input"，p 超过上限抛 "toolarge"，
+ * 曲线奇异（4a³ + 27b² ≡ 0 mod p）抛 "singular"。
  */
 export function listCurvePoints(a: number, b: number, mod: number): Point[] {
   if (!isInteger(a) || !isInteger(b) || !isInteger(mod) || mod < 3) throw new Error("input");

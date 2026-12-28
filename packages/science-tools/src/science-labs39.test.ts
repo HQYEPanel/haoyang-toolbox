@@ -344,6 +344,13 @@ Cartesian
     expect(fe.atoms[0]?.cart[0]).toBeCloseTo(1, 12);
     expect(() => parsePoscar("bad")).toThrow("input");
     expect(() => parsePoscar("t\n0\n1 0 0\n0 1 0\n0 0 1\nNa\n1\nDirect\n0 0 0")).toThrow("input");
+    // 标题为空行时仍按 VASP 规范把首行当标题
+    const blankTitle = "\n2.0\n1 0 0\n0 1 0\n0 0 1\nFe\n1\nDirect\n0 0 0\n";
+    const blank = parsePoscar(blankTitle);
+    expect(blank.title).toBe("");
+    expect(blank.cell[0]?.[0]).toBe(2);
+    expect(blank.atoms).toHaveLength(1);
+    expect(parseStructure(blankTitle).atoms).toHaveLength(1);
   });
 
   it("parses CIF with symmetry expansion and deduplicates sites", () => {
