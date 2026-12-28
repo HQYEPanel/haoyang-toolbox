@@ -1182,3 +1182,49 @@ export {
   type PhaseResult,
   type PhaseSample,
 } from "./phaseplane-lab";
+export {
+  solveTorsion,
+  type TorsionInput,
+  type TorsionMode,
+  type TorsionResult,
+} from "./torsion-lab";
+export {
+  solveJointPanel,
+  type JointPanelInput,
+  type JointPanelResult,
+  type JointPanelSweepPoint,
+} from "./jointpanel-lab";
+export {
+  solveVehicle,
+  vehicleGainSweep,
+  type SteeringType,
+  type VehicleGainPoint,
+  type VehicleInput,
+  type VehicleResult,
+  type VehicleSample,
+} from "./vehicledyn-lab";
+export {
+  solveMonteCarlo,
+  type MonteCarloInput,
+  type MonteCarloResult,
+  type ReliabilityBin,
+  type ReliabilityDist,
+} from "./montecarlo-lab";
+export {
+  rankineDome,
+  satProps,
+  solveRankine,
+  superheatedProps,
+  type DomePoint,
+  type RankineInput,
+  type RankineResult,
+  type RankineState,
+} from "./rankine-lab";
+export {
+  solvePoincare,
+  type AttractorType,
+  type BifurcationPoint,
+  type PoincareInput,
+  type PoincareResult,
+  type SectionPoint,
+} from "./poincare-lab";

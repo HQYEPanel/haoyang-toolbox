@@ -787,4 +787,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "tworing-lab": defineAsyncComponent(() => import("./TworingLabTool.vue")),
   "bielliptic-lab": defineAsyncComponent(() => import("./BiellipticLabTool.vue")),
   "phaseplane-lab": defineAsyncComponent(() => import("./PhaseplaneLabTool.vue")),
+  "torsion-lab": defineAsyncComponent(() => import("./TorsionLabTool.vue")),
+  "jointpanel-lab": defineAsyncComponent(() => import("./JointpanelLabTool.vue")),
+  "vehicledyn-lab": defineAsyncComponent(() => import("./VehicledynLabTool.vue")),
+  "montecarlo-lab": defineAsyncComponent(() => import("./MontecarloLabTool.vue")),
+  "rankine-lab": defineAsyncComponent(() => import("./RankineLabTool.vue")),
+  "poincare-lab": defineAsyncComponent(() => import("./PoincareLabTool.vue")),
 };
