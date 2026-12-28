@@ -155,11 +155,27 @@ export function solveOpamp(input: OpampInput): OpampResult {
   const cmrrDb = cmrrLin !== null ? 20 * Math.log10(cmrrLin) : null;
   const cmOutMv = cmrrLin !== null ? (Math.abs(input.vcmV) * idealMag * 1000) / cmrrLin : null;
 
+  // 电阻容差最坏组合：比值项 R2/R1（或 2Rf/Rg）乘 (1±ε)/(1∓ε)，同相/仪表拓扑的常数 1 项不受容差影响
   const tol = eps;
-  const tolGainMin =
-    idealGain < 0 ? -idealMag * ((1 + tol) / (1 - tol)) : idealMag * ((1 - tol) / (1 + tol));
-  const tolGainMax =
-    idealGain < 0 ? -idealMag * ((1 - tol) / (1 + tol)) : idealMag * ((1 + tol) / (1 - tol));
+  const lowFactor = (1 - tol) / (1 + tol);
+  const highFactor = (1 + tol) / (1 - tol);
+  let tolGainMin: number;
+  let tolGainMax: number;
+  if (input.topology === "inverting") {
+    tolGainMin = -idealMag * highFactor;
+    tolGainMax = -idealMag * lowFactor;
+  } else if (input.topology === "noninverting") {
+    const r = input.r2Ohm / input.r1Ohm;
+    tolGainMin = 1 + r * lowFactor;
+    tolGainMax = 1 + r * highFactor;
+  } else if (input.topology === "difference") {
+    tolGainMin = idealMag * lowFactor;
+    tolGainMax = idealMag * highFactor;
+  } else {
+    const r = input.rfOhm / input.rgOhm;
+    tolGainMin = 1 + 2 * r * lowFactor;
+    tolGainMax = 1 + 2 * r * highFactor;
+  }
 
   const fLo = Math.max(0.1, Math.min(fc, dominantPoleHz) / 100);
   const fHi = Math.min(1e10, Math.max(input.gbwHz * 10, input.freqHz * 10));

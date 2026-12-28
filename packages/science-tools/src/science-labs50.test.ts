@@ -134,8 +134,10 @@ describe("opamp-lab: 运算放大器电路", () => {
     expect(r.gainAtFreqMag).toBeCloseTo(10.99812, 4);
     expect(r.gainAtFreqDb).toBeCloseTo(20.82637, 3);
     expect(r.outputAmpV).toBeCloseTo(0.32994, 4);
-    expect(r.tolGainMin).toBeCloseTo(10.78218, 4);
-    expect(r.tolGainMax).toBeCloseTo(11.22222, 4);
+    expect(r.tolGainMin).toBeCloseTo(1 + 10 * (0.99 / 1.01), 6);
+    expect(r.tolGainMax).toBeCloseTo(1 + 10 * (1.01 / 0.99), 6);
+    expect(r.tolGainMin).toBeCloseTo(10.80198, 5);
+    expect(r.tolGainMax).toBeCloseTo(11.20202, 5);
   });
 
   it("difference amplifier reports worst-case CMRR from resistor tolerance", () => {
@@ -159,8 +161,10 @@ describe("opamp-lab: 运算放大器电路", () => {
     expect(r.cmrrDb).toBeCloseTo(60.42379, 4);
     expect(r.cmOutMv).toBeCloseTo(20, 6);
     expect(r.outputAmpV).toBeCloseTo(0.10495, 4);
-    expect(r.tolGainMin).toBeCloseTo(20.58416, 4);
-    expect(r.tolGainMax).toBeCloseTo(21.42424, 4);
+    expect(r.tolGainMin).toBeCloseTo(1 + 20 * (0.99 / 1.01), 6);
+    expect(r.tolGainMax).toBeCloseTo(1 + 20 * (1.01 / 0.99), 6);
+    expect(r.tolGainMin).toBeCloseTo(20.60396, 5);
+    expect(r.tolGainMax).toBeCloseTo(21.40404, 5);
   });
 
   it("flags output clipping and negative headroom at large drive", () => {
