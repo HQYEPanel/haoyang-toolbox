@@ -10663,7 +10663,7 @@
     "notes": {
       "mag": "The horizontal axis is the frequency ratio r (0–3); a dotted line marks the resonant peak and the red dot is the current operating point.",
       "phase": "Phase lag moves smoothly from 0 to 180 degrees and is exactly 90 degrees at r = 1.",
-      "time": "The plot shows the steady-state response x(t) = X·sin(ωt − φ) over three excitation cycles."
+      "time": "The plot shows the steady-state response x(t) = X·sin(ωt − φ) over three excitation cycles; at r = 0 the load is static, the displacement stays at F0/k, and the time axis follows the natural period."
     },
     "invalid": "Enter valid parameters: fn in 0–500 Hz, ζ in 0–2, r in 0–5, and positive mass and force."
   },

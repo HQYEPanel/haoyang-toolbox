@@ -161,6 +161,15 @@ describe("rootlocus-lab: 根轨迹与超前/滞后校正", () => {
     expect(r.compSettlingS).toBeCloseTo(2.7, 2);
   });
 
+  it("reports negative gain margin for an unstable high-gain plant instead of clamping to zero", () => {
+    const r = solveRootLocus({ ...base, plantGainK: 100 });
+    expect(r.uncompensated.stable).toBe(false);
+    expect(r.uncompensated.pmDeg!).toBeLessThan(0);
+    expect(r.uncompensated.wg).toBeCloseTo(2, 3);
+    // |L(j2)| = 100 / (2·√5·√20) = 5 → GM = −20·lg 5 ≈ −13.98 dB
+    expect(r.uncompensated.gmDb!).toBeCloseTo(-20 * Math.log10(5), 2);
+  });
+
   it("非法输入抛出 input", () => {
     expect(() => solveRootLocus({ ...base, poleA: 1, poleB: 1 })).toThrow();
     expect(() => solveRootLocus({ ...base, plantGainK: 0 })).toThrow();

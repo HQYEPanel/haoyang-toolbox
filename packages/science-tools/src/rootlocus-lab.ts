@@ -200,7 +200,7 @@ function computeMargins(input: RootLocusInput, compensated: boolean): LoopMargin
     prevMag = mag;
     prevPhase = phase;
   }
-  if (gmDb !== null && gmDb < 0) gmDb = 0;
+  if (gmDb !== null && Math.abs(gmDb) < 1e-12) gmDb = 0;
   return { wc, pmDeg, gainAtPmDb, wg, gmDb };
 }
 

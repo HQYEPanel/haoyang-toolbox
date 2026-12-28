@@ -55,6 +55,8 @@ describe("pidtune-lab: PID 参数整定与闭环仿真", () => {
     expect(r.responses[0]!.u.length).toBe(1601);
     expect(r.timeEndS).toBeCloseTo(120, 9);
     expect(r.selected.method).toBe("znOpen");
+    // finalY 与响应序列最后一个采样点严格一致（不再取多走一步的状态）
+    expect(r.responses[0]!.y[r.responses[0]!.y.length - 1]).toBe(by.znOpen!.finalY);
   });
 
   it("closed-loop metrics: ZN aggressive, IMC smooth", () => {

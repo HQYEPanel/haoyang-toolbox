@@ -85,7 +85,7 @@ function validate(input: ControlInput): void {
   const values = [plant.gain, plant.omegaN, plant.zeta, pid.kp, pid.ki, pid.kd];
   if (values.some((value) => !Number.isFinite(value))) throw new Error("input");
   if (!(plant.gain > 0 && plant.gain <= 100)) throw new Error("input");
-  if (!(plant.omegaN > 0 && plant.omegaN <= 100)) throw new Error("input");
+  if (!(plant.omegaN >= 1e-3 && plant.omegaN <= 100)) throw new Error("input");
   if (!(plant.zeta > 0 && plant.zeta <= 5)) throw new Error("input");
   for (const value of [pid.kp, pid.ki, pid.kd]) {
     if (!(value >= 0 && value <= 100)) throw new Error("input");
@@ -149,13 +149,13 @@ export function bodeAnalysis(input: ControlInput, points = 240, spanDecades = 3)
   if (!(spanDecades >= 1 && spanDecades <= 6)) throw new Error("input");
   const wMin = Math.max(MIN_OMEGA, input.plant.omegaN * Math.pow(10, -spanDecades));
   const wMax = Math.min(MAX_OMEGA, input.plant.omegaN * Math.pow(10, spanDecades));
+  const logMin = Math.log10(wMin);
+  const logMax = Math.log10(wMax);
   const list: BodePoint[] = [];
   let prevPhase: number | null = null;
   for (let i = 0; i < points; i += 1) {
-    const exponent = -spanDecades + (2 * spanDecades * i) / (points - 1);
-    let omega = input.plant.omegaN * Math.pow(10, exponent);
-    if (i === 0) omega = wMin;
-    if (i === points - 1) omega = wMax;
+    // 在截断后的端点之间按对数均匀取点，保证频率序列严格递增（ωn 很小时低端截断不再造成回折）
+    const omega = Math.pow(10, logMin + ((logMax - logMin) * i) / (points - 1));
     const raw = openLoopAt(input, omega);
     const phase = unwrapPhase(raw.phaseDeg, prevPhase);
     prevPhase = phase;
@@ -285,8 +285,21 @@ export function stepResponse(input: ControlInput, options: StepOptions = {}): St
   const tEnd = options.tEnd ?? Math.min(80, Math.max(4, 18 / Math.max(0.25, omegaN)));
   if (!Number.isFinite(tEnd) || tEnd <= 0 || tEnd > 500) throw new Error("input");
   const rate = Math.max(1, Math.abs(a2), Math.sqrt(Math.abs(a1)), Math.cbrt(Math.abs(a0)), omegaN);
-  const steps = Math.min(30000, Math.max(1600, Math.ceil(tEnd * rate * 10)));
-  const sim = simulateStep(input, tEnd, steps);
+  let steps = Math.min(30000, Math.max(1600, Math.ceil(tEnd * rate * 10)));
+  // 高增益/高微分使闭环特征值模很大时，RK4 需要 dt·|λ| 不超过约 2.78 才稳定；
+  // 用特征值模上界 (1 + max|a_i|) 限制步长，超出步数上限时缩短模拟时域而不是让数值发散。
+  const spectrum = 1 + Math.max(Math.abs(a2), Math.abs(a1), Math.abs(a0));
+  const minSteps = Math.ceil((tEnd * spectrum) / 2);
+  let simEnd = tEnd;
+  if (minSteps > steps) {
+    if (minSteps <= 30000) {
+      steps = minSteps;
+    } else {
+      steps = 30000;
+      simEnd = (steps * 2) / spectrum;
+    }
+  }
+  const sim = simulateStep(input, simEnd, steps);
 
   let steady: number | null = null;
   if (stable) {

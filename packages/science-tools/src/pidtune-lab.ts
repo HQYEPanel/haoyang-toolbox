@@ -200,7 +200,7 @@ function simulate(
       iae,
       ise,
       peakU,
-      finalY: y,
+      finalY: ys[ys.length - 1]!,
     },
     response: { method, tS, y: ys, u: us },
   };

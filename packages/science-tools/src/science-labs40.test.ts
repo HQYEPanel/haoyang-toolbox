@@ -507,6 +507,17 @@ describe("vibration-lab: single-degree-of-freedom forced response", () => {
     expect(series.points.every((point) => Math.abs(point.x) <= series.amplitude + 1e-12)).toBe(true);
   });
 
+  it("handles the r = 0 static load case without NaN in the time series", () => {
+    const series = steadyStateSeries({ ...base, ratio: 0 }, 2, 4);
+    expect(series.omega).toBe(0);
+    expect(series.phaseRad).toBe(0);
+    expect(series.period).toBeCloseTo(1 / 3, 12);
+    expect(series.points).toHaveLength(17);
+    expect(series.points.every((p) => Number.isFinite(p.t) && Number.isFinite(p.x))).toBe(true);
+    const staticDeflection = base.force / (base.mass * (2 * Math.PI * base.fn) ** 2);
+    for (const point of series.points) expect(point.x).toBeCloseTo(staticDeflection, 12);
+  });
+
   it("rejects out-of-range parameters", () => {
     expect(() => forcedResponse({ ...base, fn: 0 })).toThrow("input");
     expect(() => forcedResponse({ ...base, fn: 501 })).toThrow("input");

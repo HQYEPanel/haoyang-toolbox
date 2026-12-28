@@ -184,7 +184,8 @@ function solveGaussian(matrix: number[][], rhs: number[]): number[] | null {
   if (n === 0) return [];
   let maxDiag = 0;
   for (let i = 0; i < n; i += 1) maxDiag = Math.max(maxDiag, Math.abs(matrix[i]![i]!));
-  const tol = Math.max(1e-12, maxDiag * 1e-11);
+  // 相对容差：避免极小刚度模型（EA 很小时）被绝对下限误判为奇异
+  const tol = maxDiag > 0 ? maxDiag * 1e-11 : 0;
   for (let col = 0; col < n; col += 1) {
     let pivot = col;
     for (let row = col + 1; row < n; row += 1) {

@@ -136,14 +136,25 @@ export function sweepResponse(fn: number, zeta: number, mass: number, force: num
   return points;
 }
 
-/** 稳态位移时程 x(t) = X·sin(ωt − φ)，覆盖 cycles 个激励周期（默认 3），每周期 40 点。 */
+/**
+ * 稳态位移时程 x(t) = X·sin(ωt − φ)，覆盖 cycles 个激励周期（默认 3），每周期 40 点；
+ * r = 0 的静载工况下位移恒为静位移 F0/k，时间轴按对象固有周期铺开（避免 ω = 0 时出现 NaN）。
+ */
 export function steadyStateSeries(input: ForcedInput, cycles = 3, pointsPerCycle = 40): TimeSeriesResult {
   const result = forcedResponse(input);
   const perCycle = Math.max(8, Math.min(200, Math.floor(pointsPerCycle)));
   const totalCycles = Math.max(1, Math.min(20, Math.floor(cycles)));
+  const count = totalCycles * perCycle;
+  if (result.omega === 0) {
+    const period = 1 / input.fn;
+    const points: TimePoint[] = [];
+    for (let i = 0; i <= count; i += 1) {
+      points.push({ t: (period * totalCycles * i) / count, x: result.amplitude });
+    }
+    return { omega: 0, amplitude: result.amplitude, phaseRad: 0, period, points };
+  }
   const period = 1 / (result.omega / (2 * Math.PI));
   const phaseRad = (result.phaseDeg * Math.PI) / 180;
-  const count = totalCycles * perCycle;
   const points: TimePoint[] = [];
   for (let i = 0; i <= count; i += 1) {
     const t = (period * totalCycles * i) / count;

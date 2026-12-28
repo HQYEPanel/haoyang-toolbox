@@ -229,6 +229,43 @@ describe("control-lab: 伯德图、裕度与阶跃响应", () => {
       "input",
     );
   });
+
+  it("keeps the Bode frequency grid strictly increasing for extreme omegaN and spans", () => {
+    const small = bodeAnalysis({ plant: { gain: 1, omegaN: 0.05, zeta: 0.5 }, pid: { kp: 2, ki: 0, kd: 0 } });
+    for (let i = 1; i < small.points.length; i += 1) {
+      expect(small.points[i]!.omega).toBeGreaterThan(small.points[i - 1]!.omega);
+    }
+    expect(small.points[0]!.omega).toBeCloseTo(1e-4, 12);
+    expect(small.points[small.points.length - 1]!.omega).toBeCloseTo(50, 9);
+
+    const wide = bodeAnalysis(
+      { plant: { gain: 1, omegaN: 100, zeta: 0.5 }, pid: { kp: 2, ki: 1, kd: 1 } },
+      240,
+      6,
+    );
+    for (let i = 1; i < wide.points.length; i += 1) {
+      expect(wide.points[i]!.omega).toBeGreaterThan(wide.points[i - 1]!.omega);
+    }
+    expect(wide.points[wide.points.length - 1]!.omega).toBeCloseTo(1e6, 6);
+
+    expect(() =>
+      bodeAnalysis({ plant: { gain: 1, omegaN: 0.0001, zeta: 0.5 }, pid: { kp: 2, ki: 0, kd: 0 } }),
+    ).toThrow("input");
+  });
+
+  it("keeps RK4 stable for stiff high-gain stable loops", () => {
+    const stiff = {
+      plant: { gain: 100, omegaN: 1, zeta: 0.5 },
+      pid: { kp: 100, ki: 1, kd: 100 },
+    };
+    expect(isClosedLoopStable(stiff)).toBe(true);
+    const step = stepResponse(stiff);
+    expect(step.stable).toBe(true);
+    expect(step.points.length).toBeGreaterThan(1);
+    expect(step.points.every((p) => Number.isFinite(p.y))).toBe(true);
+    expect(step.finalValue).toBeCloseTo(1, 3);
+    expect(step.overshootPct).not.toBeNull();
+  });
 });
 
 describe("rlc-lab: 串联谐振与频率响应", () => {
@@ -339,6 +376,15 @@ describe("truss-lab: 平面桁架有限元", () => {
       expect(doubled.maxDisplacementMm).toBeCloseTo(2 * result.maxDisplacementMm, 8);
       expect(doubled.maxTension).toBeCloseTo(2 * result.maxTension, 8);
     }
+  });
+
+  it("solves very small-stiffness models without a false singular error", () => {
+    const result = solveTruss({ ...TRUSS_PRESETS.simple, e: 1e-8, area: 1e-8 });
+    expect(Number.isFinite(result.maxDisplacementMm)).toBe(true);
+    expect(result.maxDisplacementMm).toBeGreaterThan(0);
+    // 刚度 EA 缩小 4e19 倍（e、A 各缩小 1e10），位移按同比例放大
+    const ref = solveTruss({ ...TRUSS_PRESETS.simple, e: 200, area: 20 });
+    expect(result.maxDisplacementMm / ref.maxDisplacementMm / 4e19).toBeCloseTo(1, 6);
   });
 
   it("rejects mechanisms and invalid models", () => {
