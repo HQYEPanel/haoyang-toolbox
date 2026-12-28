@@ -1056,3 +1056,50 @@ export {
   type SpectralWindow,
   type SpectralWindowSpec,
 } from "./spectral-lab";
+export {
+  solveStateSpace,
+  type ComplexPair,
+  type StateSpaceInput,
+  type StateSpaceResult,
+  type StateStepSample,
+} from "./statespace-lab";
+export {
+  FAULT_TYPES,
+  solveSymComp,
+  type FaultType,
+  type Phasor,
+  type SymCompInput,
+  type SymCompResult,
+} from "./symcomp-lab";
+export {
+  solveGaussian,
+  type GaussianCurvePoint,
+  type GaussianInput,
+  type GaussianResult,
+} from "./gaussian-lab";
+export {
+  solvePile,
+  type PileInput,
+  type PileLayerInput,
+  type PileLayerResult,
+  type PileResult,
+} from "./pile-lab";
+export {
+  FOOTING_TYPES,
+  bearingFactors,
+  solveBearing,
+  type BearingCurvePoint,
+  type BearingInput,
+  type BearingResult,
+  type FootingType,
+} from "./bearing-lab";
+export {
+  areaRatioFromMach,
+  machFromAreaRatio,
+  pressureRatioFromMach,
+  solveNozzle,
+  type NozzleCurvePoint,
+  type NozzleInput,
+  type NozzleRegime,
+  type NozzleResult,
+} from "./nozzle-lab";

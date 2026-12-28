@@ -14508,5 +14508,313 @@
       "blackman": "Blackman window: coherent gain 0.42, main-lobe width 6 bins, peak sidelobe −58.1 dB, minimal leakage but the widest main lobe, useful for detecting weak signals next to strong interferers."
     },
     "invalid": "Enter valid values: amplitude 0.1–100; frequency from 0.01 Hz to below fs/2; sampling rate 100–200000 Hz; sample count 64, 128, 256, 512 or 1024; zero-padding factor 1, 2, 4 or 8."
+  },
+  "statespace-lab": {
+    "name": "State-Space Pole Placement Lab",
+    "description": "Enter a second-order system x' = A x + B u (four entries of A and two entries of B) and two desired closed-loop poles. The lab checks controllability and observability (controllability matrix, observability matrix and their determinants), computes the state-feedback gain K for controllable systems via Ackermann's formula, reports the closed-loop characteristic polynomial, poles and matrix, and compares open-loop and closed-loop unit-step responses (RK4 integration) and steady-state values.",
+    "hint": "System x' = A x + B u with output y = x1 (C = [1, 0]). Controllability matrix Mc = [B, A·B] is nonsingular when controllable; observability matrix O = [C; C·A] is nonsingular when observable. Desired characteristic polynomial φ(s) = (s − p1)(s − p2) = s² + α1·s + α0; Ackermann's formula K = [0, 1]·Mc inverse·φ(A) with φ(A) = A² + α1·A + α0·I. The closed-loop matrix is Ac = A − B·K whose eigenvalues are the desired poles. Step responses use u = 1, zero initial state and fourth-order Runge–Kutta; without a reference feedforward the closed-loop steady state changes with K.",
+    "presets": {
+      "standard": "Standard second-order system (poles at −1, −2)",
+      "oscillator": "Undamped oscillator (±2j)",
+      "unstable": "Unstable plant (right half-plane pole)",
+      "servo": "Servo plant (integrator + inertia)"
+    },
+    "fields": {
+      "a11": "a11",
+      "a12": "a12",
+      "a21": "a21",
+      "a22": "a22",
+      "b1": "b1",
+      "b2": "b2",
+      "pole1": "Desired pole p1 (1/s)",
+      "pole2": "Desired pole p2 (1/s)"
+    },
+    "labels": {
+      "chartStep": "Open-loop and closed-loop unit-step responses",
+      "axisTime": "Time t (s)",
+      "axisY": "Output y = x1",
+      "legendOpen": "Open loop",
+      "legendClosed": "State-feedback closed loop",
+      "groupConfig": "Controllability and observability",
+      "ctrlDet": "Controllability determinant",
+      "obsDet": "Observability determinant",
+      "controllable": "Controllable",
+      "observable": "Observable",
+      "yes": "Yes",
+      "no": "No",
+      "groupFeedback": "State feedback and closed-loop poles",
+      "openPoles": "Open-loop poles",
+      "closedPoles": "Closed-loop poles",
+      "charPoly": "Closed-loop polynomial (ascending)",
+      "steady": "Closed-loop steady state",
+      "status": "Closed-loop stability",
+      "stable": "Stable",
+      "unstable": "Unstable"
+    },
+    "notes": {
+      "step": "The grey dashed curve is the open-loop step response and the blue solid curve adds state feedback u = 1 − K·x; a diverging open-loop curve is clipped at the vertical-axis limit. Both share one time span set by the slowest desired closed-loop pole.",
+      "readout": "A controllability or observability determinant near zero means the system is uncontrollable or unobservable; only controllable systems allow arbitrary pole placement by state feedback. The gain K = [k1, k2] places the closed-loop poles at the desired locations, so the constant term of the closed-loop polynomial equals the product of the poles and the linear term equals minus their sum.",
+      "uncontrollable": "This system is not controllable (zero controllability determinant), so state feedback cannot place the poles arbitrarily and the gain and closed-loop response are not computed. Edit A or B, or switch preset."
+    },
+    "invalid": "Enter valid values: entries of A and B from −50 to 50 with B not both zero; desired poles negative real numbers from −50 to −0.01."
+  },
+  "symcomp-lab": {
+    "name": "Symmetrical Components & Short-Circuit Lab",
+    "description": "Select a fault type (single line-to-ground, line-to-line, double line-to-ground, three-phase), the prefault phase voltage and the positive-, negative- and zero-sequence network impedances (resistance and reactance). The lab applies symmetrical components to compute sequence currents, three-phase fault currents and phase-to-ground voltages at the fault (with phase A voltage as reference), draws the three-phase current phasor diagram, and reports the largest fault current.",
+    "hint": "With a = 1∠120°, positive-, negative- and zero-sequence currents combine as Ia = I1 + I2 + I0, Ib = a²·I1 + a·I2 + I0 and Ic = a·I1 + a²·I2 + I0. Bolted-fault boundary conditions: three-phase I1 = E/Z1, I2 = I0 = 0; single line-to-ground I1 = I2 = I0 = E/(Z1+Z2+Z0), Ia = 3·I1; line-to-line I1 = E/(Z1+Z2), I2 = −I1, I0 = 0; double line-to-ground I1 = E/(Z1 + Z2·Z0/(Z2+Z0)), I2 = −I1·Z0/(Z2+Z0), I0 = −I1·Z2/(Z2+Z0). Sequence voltages at the fault are V1 = E − I1·Z1, V2 = −I2·Z2, V0 = −I0·Z0, combined by the same formulas into phase voltages.",
+    "presets": {
+      "single": "Single line-to-ground fault (phase A)",
+      "lineLine": "Line-to-line fault (phases B, C)",
+      "dlg": "Double line-to-ground fault (phases B, C)",
+      "three": "Three-phase fault"
+    },
+    "types": {
+      "single": "Single line-to-ground",
+      "lineLine": "Line-to-line",
+      "doubleLineGround": "Double line-to-ground",
+      "threePhase": "Three-phase"
+    },
+    "fields": {
+      "faultType": "Fault type",
+      "voltage": "Prefault phase voltage E (kV)",
+      "r1": "Positive-sequence R1 (Ω)",
+      "x1": "Positive-sequence X1 (Ω)",
+      "r2": "Negative-sequence R2 (Ω)",
+      "x2": "Negative-sequence X2 (Ω)",
+      "r0": "Zero-sequence R0 (Ω)",
+      "x0": "Zero-sequence X0 (Ω)"
+    },
+    "labels": {
+      "chartPhasor": "Three-phase fault-current phasor diagram",
+      "groupSummary": "Fault summary",
+      "faultType": "Fault type",
+      "maxCurrent": "Largest fault current",
+      "groupSeq": "Sequence currents (kA)",
+      "i0": "Zero-sequence current I0",
+      "i1": "Positive-sequence current I1",
+      "i2": "Negative-sequence current I2",
+      "groupPhase": "Three-phase fault currents (kA)",
+      "phaseA": "Phase A current Ia",
+      "phaseB": "Phase B current Ib",
+      "phaseC": "Phase C current Ic",
+      "groupVoltage": "Voltages at the fault (kV)",
+      "voltageA": "Phase A to ground Va",
+      "voltageB": "Phase B to ground Vb",
+      "voltageC": "Phase C to ground Vc"
+    },
+    "notes": {
+      "phasor": "The phasor diagram takes phase A prefault voltage as reference (horizontal, to the right); the dashed circle marks the largest current magnitude, and red, green and blue arrows show phases A, B and C fault currents. Zero-magnitude phases are omitted.",
+      "readout": "Sequence and phase currents are shown in kiloamperes as magnitude and angle; voltages are phase-to-ground at the fault. In a single line-to-ground fault the faulted-phase current is the sum of the three equal sequence currents; in a line-to-line fault the healthy phase carries no current; in a double line-to-ground fault the two faulted-phase voltages collapse to zero; in a three-phase fault all currents are balanced and the fault voltage is zero."
+    },
+    "invalid": "Enter valid values: phase voltage 0.1–500 kV; each sequence resistance 0–200 Ω and reactance 0.001–200 Ω."
+  },
+  "gaussian-lab": {
+    "name": "Gaussian Beam & Thin-Lens Lab",
+    "description": "Enter the initial waist radius, wavelength, thin-lens focal length and waist-to-lens distance. Using the complex beam parameter q and thin-lens transformation q2 = f·q1/(f − q1), the lab computes the spot radius at the lens, the new waist radius and position, Rayleigh length, magnification and divergence, and plots spot radius versus propagation distance before and after the lens with lens and new-waist markers.",
+    "hint": "An initial waist w0 has Rayleigh length zR = π·w0²/λ, and q at the lens is q1 = d1 + j·zR; after the thin lens q2 = f·q1/(f − q1). From the real and imaginary parts of q2: new waist distance from lens d2 = −Re(q2) (positive means beyond the lens), new Rayleigh length zR2 = Im(q2), new waist w0' = √(λ·zR2/π), magnification M = w0'/w0. The far-field half-divergence is θ = λ/(π·w0). The spot radius is w(z) = w0·√(1 + (z/zR)²) where z is distance from the waist. All lengths are converted to millimetres (1 μm = 0.001 mm, 1 nm = 0.000001 mm).",
+    "presets": {
+      "hene": "He-Ne beam with moderate lens",
+      "collimate": "Incident curvature matches focal length (waist at lens)",
+      "expand": "Small waist far from lens",
+      "focus": "Large waist strongly focused"
+    },
+    "fields": {
+      "waist": "Initial waist w0 (μm)",
+      "wavelength": "Wavelength λ (nm)",
+      "focal": "Focal length f (mm)",
+      "lensDistance": "Waist-to-lens distance d1 (mm)"
+    },
+    "labels": {
+      "chart": "Spot radius along the propagation direction",
+      "legendCurve": "Spot radius w(z)",
+      "legendLens": "Lens position",
+      "legendWaist": "New waist",
+      "lensTag": "Lens",
+      "axisZ": "Propagation distance z (mm, origin at initial waist)",
+      "axisW": "Spot radius w (mm)",
+      "groupIn": "Input beam",
+      "zr0": "Rayleigh length zR0",
+      "wLens": "Spot radius at lens w(d1)",
+      "div0": "Far-field half-divergence θ0",
+      "groupOut": "Output beam",
+      "w0After": "New waist w0'",
+      "zr2": "New Rayleigh length zR'",
+      "d2": "New waist distance from lens d2",
+      "pos": "Absolute new-waist position",
+      "magnification": "Waist magnification M",
+      "div2": "Far-field half-divergence θ'",
+      "beamState": "Beam state",
+      "collimated": "Near collimated",
+      "focused": "Focusing",
+      "groupQ": "Output q parameter (at lens)"
+    },
+    "notes": {
+      "curve": "The blue curve is the spot radius versus propagation distance before and after the lens; the orange dashed line marks the lens, the green dot is the new waist after the lens and the green dashed line marks its position. The origin is the initial waist; the output branch is drawn up to three new Rayleigh lengths past the new waist, capped at 3 m beyond the lens.",
+      "readout": "The input block lists the initial Rayleigh length, spot radius at the lens and far-field half-divergence; the output block lists the new waist size, Rayleigh length, distance from the lens (negative means the waist lies before the lens), absolute position, magnification, divergence and beam state; the q block lists the real and imaginary parts of the output complex beam parameter at the lens."
+    },
+    "invalid": "Enter valid values: waist w0 from 10 to 1000 μm; wavelength 300–2000 nm; focal length 5–2000 mm; waist-to-lens distance 0–500 mm."
+  },
+  "pile-lab": {
+    "name": "Pile Foundation Axial Capacity Lab",
+    "description": "Enter pile diameter, length, pile count, vertical load, concrete compressive strength and layered soil parameters (one row per layer: thickness, side resistance, tip resistance). Using the empirical parameter method the lab computes the single-pile ultimate capacity (shaft plus tip), characteristic value, concrete axial capacity and design capacity, identifies the governing mechanism, checks the pile group under equally shared load, and sketches the soil profile and pile.",
+    "hint": "Pile perimeter up = π·d and tip area Ap = π·d²/4. Total shaft resistance Qsk = up·Σqsik·li, where li is the embedded length in layer i accumulated downward from the pile head and truncated at the pile length; tip resistance Qpk = qpk·Ap using the layer at the pile tip; ultimate capacity Quk = Qsk + Qpk and characteristic value Ra = Quk/2. The concrete axial capacity is estimated as fc·Ap (fc is the design compressive strength, 1 MPa = 1000 kN/m²), and the design capacity is the smaller of Ra and concrete capacity. For the group the load is shared equally: N = F/n and utilisation is N divided by design capacity.",
+    "presets": {
+      "friction": "Friction pile (tip in third layer)",
+      "endBearing": "End-bearing pile (large diameter in dense layer)",
+      "soft": "Long pile in soft soil",
+      "overload": "Too few piles (fails)"
+    },
+    "fields": {
+      "diameter": "Pile diameter d (mm)",
+      "length": "Pile length L (m)",
+      "pileCount": "Pile count n",
+      "load": "Vertical load F (kN)",
+      "concreteFc": "Concrete strength fc (MPa)",
+      "strata": "Soil layers (per row: thickness m, side kPa, tip kPa)"
+    },
+    "labels": {
+      "chartProfile": "Soil profile and pile sketch",
+      "legendPile": "Pile shaft",
+      "legendTip": "Pile tip",
+      "axisDepth": "Depth increasing downward",
+      "tipTag": "Bearing layer at tip",
+      "groupBearing": "Single-pile capacity (kN)",
+      "shaft": "Total shaft resistance Qsk",
+      "tip": "Tip resistance Qpk",
+      "quk": "Ultimate capacity Quk",
+      "ra": "Characteristic value Ra",
+      "concrete": "Concrete axial capacity",
+      "design": "Design capacity",
+      "governing": "Governing check",
+      "govShaft": "Shaft-controlled",
+      "govTip": "Tip-controlled",
+      "govConcrete": "Concrete-controlled",
+      "groupGeom": "Geometry and tip",
+      "ap": "Tip area Ap",
+      "up": "Perimeter up",
+      "tipLayer": "Tip layer index",
+      "groupGroup": "Pile group check",
+      "perPile": "Load per pile N",
+      "totalCap": "Group characteristic capacity",
+      "util": "Utilisation",
+      "status": "Verdict",
+      "passes": "Pass",
+      "fails": "Fail"
+    },
+    "notes": {
+      "profile": "Bands represent soil layers, the dark vertical bar is the pile shaft, the red dashed line marks the pile tip and the right-hand label shows the tip resistance of the bearing layer. Each layer label lists the layer number, thickness and side resistance.",
+      "readout": "Shaft and tip resistances sum to the ultimate capacity, divided by 2 for the characteristic value; the concrete axial capacity uses the design compressive strength times the tip area; the design capacity is the smaller of the two with the governing check shown. The group characteristic capacity is the single-pile value times the pile count, load per pile is total load divided by count, and utilisation at most 1 passes."
+    },
+    "invalid": "Enter valid values: diameter 300–2000 mm; length 3–80 m not exceeding total soil depth; pile count integer 1–60; load 50–300000 kN; concrete strength 10–60 MPa; 1–5 soil layers with thickness 0.5–40 m, side resistance 5–220 kPa and tip resistance 50–15000 kPa."
+  },
+  "bearing-lab": {
+    "name": "Bearing Capacity & Footing Sizing Lab",
+    "description": "Enter footing type (strip or rectangular), width, length, embedment depth, soil unit weight, cohesion, friction angle, vertical load and factor of safety. Using Terzaghi's equation with Vesic bearing factors the lab computes Nc, Nq, Nγ, shape factors, cohesion, surcharge and self-weight terms, ultimate bearing capacity, allowable bearing pressure and base pressure, checks the footing, and plots the three bearing factors versus friction angle.",
+    "hint": "Bearing factors: Nq = e^(π·tanφ) · tan²(45° + φ/2), Nc = (Nq − 1)/tanφ, Nγ = 2·(Nq + 1)·tanφ; at φ = 0, Nq = 1, Nc = 5.14 and Nγ = 0. Strip footing: qu = c·Nc + q·Nq + 0.5·γ·B·Nγ with base pressure p = F/B + γ·Df (F is load per metre length). Rectangular footing: qu = c·Nc·(1 + 0.3·B/L) + q·Nq + 0.5·γ·B·Nγ·(1 − 0.2·B/L) with p = F/(B·L) + γ·Df, where q = γ·Df is the surcharge at footing base level. Allowable bearing pressure fa = qu/FS, and utilisation p/fa at most 1 passes.",
+    "presets": {
+      "stripSand": "Strip footing on sand (φ = 30°)",
+      "rectClay": "Rectangular footing on clay (c = 30 kPa)",
+      "square": "Square footing (silty sand)",
+      "overload": "Undersized footing that fails"
+    },
+    "types": {
+      "strip": "Strip footing",
+      "rect": "Rectangular footing"
+    },
+    "fields": {
+      "footingType": "Footing type",
+      "width": "Width B (m)",
+      "length": "Length L (m)",
+      "depth": "Embedment Df (m)",
+      "gamma": "Unit weight γ (kN/m³)",
+      "cohesion": "Cohesion c (kPa)",
+      "friction": "Friction angle φ (°)",
+      "load": "Vertical load F (kN or kN/m)",
+      "fs": "Factor of safety FS"
+    },
+    "labels": {
+      "chartFactors": "Bearing factors versus friction angle",
+      "axisFriction": "Friction angle φ (°)",
+      "axisFactor": "Bearing factor (log scale)",
+      "nc": "Nc",
+      "nq": "Nq",
+      "ngamma": "Nγ",
+      "groupFactors": "Bearing factors and shape factors",
+      "shapeC": "Shape factor, cohesion term",
+      "shapeG": "Shape factor, self-weight term",
+      "groupUltimate": "Ultimate capacity terms (kPa)",
+      "q0": "Base surcharge q = γ·Df",
+      "tc": "Cohesion term c·Nc·shape",
+      "tq": "Surcharge term q·Nq",
+      "tg": "Self-weight term 0.5·γ·B·Nγ·shape",
+      "qu": "Ultimate capacity qu",
+      "qa": "Allowable bearing pressure fa",
+      "groupPressure": "Base pressure check",
+      "selfWeight": "Footing and backfill pressure",
+      "base": "Base pressure p",
+      "util": "Utilisation p/fa",
+      "status": "Verdict",
+      "passes": "Pass",
+      "fails": "Fail"
+    },
+    "notes": {
+      "curve": "The horizontal axis is friction angle from 0 to 45° and the vertical axis shows bearing factors on a log scale; the three curves are Nc, Nq and Nγ, the orange vertical line marks the current friction angle and the dots mark the current values. Nγ approaches zero at small φ, and all three factors rise steeply as φ increases.",
+      "readout": "The terms show the cohesion, surcharge and self-weight contributions to ultimate capacity; their sum is qu and dividing by the factor of safety gives fa. Base pressure adds the structural load pressure and the footing/backfill overburden, and utilisation at most 1 passes. Rectangular footings apply shape factors to the cohesion and self-weight terms while strip footings use fixed shape factors of 1 and 0.5."
+    },
+    "invalid": "Enter valid values: width 0.5–30 m; length 0.5–60 m; depth 0–12 m; unit weight 10–26 kN/m³; cohesion 0–120 kPa; friction angle 0–45°; load 10–300000 kN; factor of safety 1.5–6."
+  },
+  "nozzle-lab": {
+    "name": "Nozzle Isentropic Flow & Choking Lab",
+    "description": "Enter the gas heat-capacity ratio and gas constant, stagnation pressure, stagnation temperature, throat area, exit area ratio and back pressure. One-dimensional isentropic flow gives the critical pressure ratio, critical temperature, density, sonic speed and choked mass flow; the area–Mach relation yields subsonic and supersonic exit solutions; the lab decides whether the nozzle is choked and reports the flow regime (subsonic, choked convergent, fully expanded, overexpanded) together with exit Mach number, pressure, temperature, velocity, density and mass flow, and plots mass flow versus back-pressure ratio.",
+    "hint": "Critical (throat sonic) values: p*/p0 = (2/(γ+1))^(γ/(γ−1)), T* = 2·T0/(γ+1), ρ* = p0·(p*/p0)/(R·T*), a* = √(γ·R·T*) and choked mass flow = ρ*·a*·A*. Area–Mach relation: A/A* = (1/M)·[(2/(γ+1))·(1 + (γ−1)·M²/2)]^((γ+1)/(2(γ−1))); for area ratios above 1 there are both a subsonic and a supersonic solution. When the back-pressure ratio falls below the subsonic exit pressure ratio for that area ratio, the nozzle chokes and mass flow stays at the critical value with the exit on the supersonic isentropic solution. Above that ratio the flow is unchoked subsonic: the exit Mach number follows from the isentropic pressure relation and mass flow uses exit area and velocity.",
+    "presets": {
+      "designAir": "Air design case (area ratio 2.5)",
+      "subAir": "Air subsonic, unchoked",
+      "chokeAir": "Choked convergent nozzle (area ratio 1)",
+      "helium": "Helium nozzle with large expansion ratio"
+    },
+    "fields": {
+      "gamma": "Heat-capacity ratio γ",
+      "gasConstant": "Gas constant R (J/(kg·K))",
+      "p0": "Stagnation pressure p0 (kPa)",
+      "t0": "Stagnation temperature T0 (K)",
+      "throatArea": "Throat area A* (cm²)",
+      "areaRatio": "Exit area ratio A_e/A*",
+      "backPressure": "Back pressure p_b (kPa)"
+    },
+    "labels": {
+      "chartFlow": "Mass flow versus back-pressure ratio (plateau is choking)",
+      "legendCurve": "Flow curve",
+      "legendPoint": "Current case",
+      "axisPr": "Back-pressure ratio p_b/p0",
+      "axisMdot": "Mass flow (kg/s)",
+      "groupCritical": "Critical parameters",
+      "pcrit": "Critical pressure ratio",
+      "tstar": "Critical temperature T*",
+      "rhostar": "Critical density ρ*",
+      "mchoke": "Choked mass flow",
+      "groupArea": "Geometry and area-ratio solutions",
+      "exitArea": "Exit area A_e",
+      "mSub": "Subsonic area-ratio solution",
+      "mSup": "Supersonic area-ratio solution",
+      "groupExit": "Exit state",
+      "backRatio": "Back-pressure ratio",
+      "exitMach": "Exit Mach number",
+      "exitPressure": "Exit pressure",
+      "exitTemp": "Exit temperature",
+      "exitVelocity": "Exit velocity",
+      "exitDensity": "Exit density",
+      "mdot": "Mass flow",
+      "regime": "Flow regime",
+      "regSubsonic": "Subsonic (unchoked)",
+      "regChoked": "Choked convergent nozzle (sonic exit)",
+      "regDesign": "Choked + supersonic exit (fully expanded or underexpanded)",
+      "regOver": "Choked + overexpanded (shock may form outside)"
+    },
+    "notes": {
+      "curve": "The horizontal axis is back-pressure ratio p_b/p0 and the vertical axis is mass flow. The green dashed line is the choked-flow plateau and the orange vertical line and dot mark the current case; once the back-pressure ratio falls below the critical value the flow stops increasing, which signals choking.",
+      "readout": "Critical parameters follow from stagnation pressure, temperature and gas properties; area ratios above 1 have two exit Mach solutions, using the subsonic branch when unchoked and the supersonic branch when choked. The exit block gives the exit state and regime for the current back pressure: the design regime means back pressure is no higher than the isentropic exit pressure, while overexpanded means back pressure is higher and shocks may form outside the nozzle (values here remain the isentropic exit reference)."
+    },
+    "invalid": "Enter valid values: heat-capacity ratio 1.1–1.67; gas constant 100–3000 J/(kg·K); stagnation pressure 100–10000 kPa; stagnation temperature 200–2000 K; throat area 0.5–500 cm²; area ratio 1–10; back pressure from 1 kPa up to below the stagnation pressure."
   }
 }

@@ -769,4 +769,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "thinfilm-lab": defineAsyncComponent(() => import("./ThinfilmLabTool.vue")),
   "pumping-lab": defineAsyncComponent(() => import("./PumpingLabTool.vue")),
   "spectral-lab": defineAsyncComponent(() => import("./SpectralLabTool.vue")),
+  "statespace-lab": defineAsyncComponent(() => import("./StatespaceLabTool.vue")),
+  "symcomp-lab": defineAsyncComponent(() => import("./SymcompLabTool.vue")),
+  "gaussian-lab": defineAsyncComponent(() => import("./GaussianLabTool.vue")),
+  "pile-lab": defineAsyncComponent(() => import("./PileLabTool.vue")),
+  "bearing-lab": defineAsyncComponent(() => import("./BearingLabTool.vue")),
+  "nozzle-lab": defineAsyncComponent(() => import("./NozzleLabTool.vue")),
 };
