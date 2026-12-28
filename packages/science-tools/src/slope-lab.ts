@@ -101,7 +101,7 @@ export interface InfiniteSlopeResult {
   shearStrengthKpa: number;
   fs: number;
   stable: boolean;
-  /** 无黏性土临界坡角（°） */
+  /** 无黏性土（c=0）临界坡角（°）：干坡为 φ，沿坡渗流为 arctan((γ'/γsat)·tanφ) */
   betaCriticalDeg: number;
   /** 安全系数随深度曲线（61 点） */
   fsCurve: SlopeDepthPoint[];
@@ -154,9 +154,11 @@ export function solveRetaining(input: RetainingInput): RetainingResult {
   const zTension = Math.min(H, Math.max(0, zcRaw));
   const z0 = zTension;
   const pa = a0 * (H - z0) + (a1 / 2) * (H * H - z0 * z0);
-  const mo = (a0 / 2) * (H * H - z0 * z0) + (a1 / 3) * (H * H * H - z0 * z0 * z0);
+  // 主动压力对墙顶的力矩 ∫ z·σa(z) dz，用于求合力作用点深度
+  const mTop = (a0 / 2) * (H * H - z0 * z0) + (a1 / 3) * (H * H * H - z0 * z0 * z0);
   const activeThrust = Math.max(0, pa);
-  const overturningMoment = Math.max(0, mo);
+  // 绕墙趾（墙底）的倾覆力矩 = Pa·H − ∫ z·σa dz，合力距墙底高度 = M_o / Pa
+  const overturningMoment = Math.max(0, H * activeThrust - mTop);
   const thrustArm = activeThrust > 1e-9 ? overturningMoment / activeThrust : 0;
 
   const B = input.baseWidthM;
@@ -265,7 +267,9 @@ export function solveInfiniteSlope(input: InfiniteSlopeInput): InfiniteSlopeResu
     shearStrengthKpa: at.strength,
     fs: Number.isFinite(at.fs) ? at.fs : 1e6,
     stable: at.fs >= SLOPE_FS_ACCEPTABLE,
-    betaCriticalDeg: input.frictionDeg,
+    betaCriticalDeg: input.seepage
+      ? (Math.atan((gammaEff / gammaSat) * Math.tan(friction)) * 180) / Math.PI
+      : input.frictionDeg,
     fsCurve,
     maxDepthM: maxDepth,
   };

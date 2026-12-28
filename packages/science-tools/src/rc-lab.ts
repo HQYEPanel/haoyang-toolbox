@@ -65,6 +65,46 @@ const BETA1 = 0.8;
 const EC_U = 0.0033;
 const ES = 200000;
 
+/** GB 50010 混凝土轴心抗压强度设计值 fc 与轴心抗拉强度设计值 ft 对应表（N/mm²，C15–C80）。 */
+const CONCRETE_FT_TABLE: readonly [number, number][] = [
+  [7.2, 0.91],
+  [9.6, 1.1],
+  [11.9, 1.27],
+  [14.3, 1.43],
+  [16.7, 1.57],
+  [19.1, 1.71],
+  [21.1, 1.8],
+  [23.1, 1.89],
+  [25.3, 1.96],
+  [27.5, 2.04],
+  [29.7, 2.09],
+  [31.8, 2.14],
+  [33.8, 2.18],
+  [35.9, 2.22],
+];
+
+/** 由 fc 线性插值取混凝土轴心抗拉强度设计值 ft（N/mm²）。 */
+function concreteFt(fc: number): number {
+  const t = CONCRETE_FT_TABLE;
+  const last = t.length - 1;
+  if (fc <= t[0]![0]) {
+    const slope = (t[1]![1] - t[0]![1]) / (t[1]![0] - t[0]![0]);
+    return t[0]![1] + slope * (fc - t[0]![0]);
+  }
+  if (fc >= t[last]![0]) {
+    const slope = (t[last]![1] - t[last - 1]![1]) / (t[last]![0] - t[last - 1]![0]);
+    return t[last]![1] + slope * (fc - t[last]![0]);
+  }
+  for (let i = 1; i <= last; i += 1) {
+    const [fc1, ft1] = t[i]!;
+    if (fc <= fc1) {
+      const [fc0, ft0] = t[i - 1]!;
+      return ft0 + ((ft1 - ft0) * (fc - fc0)) / (fc1 - fc0);
+    }
+  }
+  return t[last]![1];
+}
+
 function validateRc(input: RcInput): void {
   const nums = [input.fcNmm2, input.fyNmm2, input.widthMm, input.heightMm, input.coverMm, input.momentKnM];
   if (nums.some((v) => !Number.isFinite(v))) throw new Error("input");
@@ -89,7 +129,7 @@ export function solveRcSection(input: RcInput): RcResult {
 
   const xiB = BETA1 / (1 + fy / (ES * EC_U));
   const rhoMax = (xiB * ALPHA1 * fc) / fy;
-  const ft = 0.1 * fc;
+  const ft = concreteFt(fc);
   const rhoMin = Math.max(0.002, (0.45 * ft) / fy);
   const asMin = rhoMin * b * h;
   const asMax = rhoMax * b * h0;

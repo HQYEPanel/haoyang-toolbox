@@ -39,11 +39,11 @@ describe("slope-lab: 重力式挡土墙土压力与稳定", () => {
     expect(r.kp).toBeCloseTo(3, 9);
     expect(r.tensionCrackM).toBe(0);
     expect(r.activeThrustKnM).toBeCloseTo(91.6667, 3);
-    expect(r.thrustArmM).toBeCloseTo(3.1818, 3);
-    expect(r.overturningMomentKnMM).toBeCloseTo(291.667, 2);
+    expect(r.thrustArmM).toBeCloseTo(1.8182, 3);
+    expect(r.overturningMomentKnMM).toBeCloseTo(166.667, 2);
     expect(r.wallWeightKnM).toBeCloseTo(480, 9);
     expect(r.resistingMomentKnMM).toBeCloseTo(960, 9);
-    expect(r.fsOverturning!).toBeCloseTo(3.2914, 3);
+    expect(r.fsOverturning!).toBeCloseTo(5.76, 3);
     expect(r.fsSliding!).toBeCloseTo(2.88, 3);
     expect(r.profile).toHaveLength(41);
     expect(r.profile[0]!.pressureKpa).toBeCloseTo(0, 9);
@@ -53,11 +53,11 @@ describe("slope-lab: 重力式挡土墙土压力与稳定", () => {
 
   it("wide base keeps resultant inside middle third and passes checks", () => {
     const r = solveRetaining(std);
-    expect(r.resultantXM).toBeCloseTo(1.392, 3);
-    expect(r.eccentricityM).toBeCloseTo(0.608, 3);
+    expect(r.resultantXM).toBeCloseTo(1.6528, 3);
+    expect(r.eccentricityM).toBeCloseTo(0.3472, 3);
     expect(r.tensionBase).toBe(false);
-    expect(r.qMaxKpa).toBeCloseTo(229.4, 1);
-    expect(r.qMinKpa).toBeCloseTo(10.6, 1);
+    expect(r.qMaxKpa).toBeCloseTo(182.5, 1);
+    expect(r.qMinKpa).toBeCloseTo(57.5, 1);
     expect(r.overturningOk && r.slidingOk && r.bearingOk && r.safe).toBe(true);
   });
 
@@ -68,12 +68,12 @@ describe("slope-lab: 重力式挡土墙土压力与稳定", () => {
     expect(r.kp).toBeCloseTo(2.03961, 5);
     expect(r.tensionCrackM).toBeCloseTo(1.02, 3);
     expect(r.activeThrustKnM).toBeCloseTo(38.097, 2);
-    expect(r.thrustArmM).toBeCloseTo(3.0067, 3);
-    expect(r.overturningMomentKnMM).toBeCloseTo(114.54, 2);
+    expect(r.thrustArmM).toBeCloseTo(0.9933, 3);
+    expect(r.overturningMomentKnMM).toBeCloseTo(37.843, 2);
     expect(r.wallWeightKnM).toBeCloseTo(268.8, 6);
-    expect(r.fsOverturning!).toBeCloseTo(3.285, 3);
+    expect(r.fsOverturning!).toBeCloseTo(9.9444, 3);
     expect(r.fsSliding!).toBeCloseTo(3.175, 2);
-    expect(r.qMaxKpa).toBeCloseTo(183.7, 1);
+    expect(r.qMaxKpa).toBeCloseTo(124.96, 1);
     expect(r.safe).toBe(true);
     const mid = r.profile[20]!;
     expect(mid.depthM).toBeCloseTo(2, 9);
@@ -92,6 +92,13 @@ describe("slope-lab: 重力式挡土墙土压力与稳定", () => {
     expect(cohesive.fsOverturning).toBeNull();
     expect(cohesive.fsSliding).toBeNull();
     expect(cohesive.overturningOk && cohesive.slidingOk).toBe(true);
+  });
+
+  it("overturning moment is taken about the toe for a triangular pressure diagram", () => {
+    const r = solveRetaining({ ...std, wallHeightM: 6, surchargeKpa: 0 });
+    expect(r.activeThrustKnM).toBeCloseTo((0.5 * (1 / 3) * 18 * 36), 9);
+    expect(r.thrustArmM).toBeCloseTo(2, 9);
+    expect(r.overturningMomentKnMM).toBeCloseTo(r.activeThrustKnM * 2, 6);
   });
 
   it("rejects invalid retaining parameters", () => {
@@ -135,6 +142,8 @@ describe("slope-lab: 无限边坡安全系数", () => {
     expect(r.shearStressKpa).toBeCloseTo(34.641, 3);
     expect(r.shearStrengthKpa).toBeCloseTo(19.102, 3);
     expect(r.fs).toBeCloseTo(0.5514, 4);
+    expect(r.betaCriticalDeg).toBeCloseTo(17.66, 2);
+    expect(r.betaCriticalDeg).toBeCloseTo((Math.atan((10.19 / 20) * Math.tan((32 * Math.PI) / 180)) * 180) / Math.PI, 6);
     expect(r.stable).toBe(false);
     expect(r.fsCurve[0]!.fs).toBeCloseTo(0.551, 3);
     expect(r.fsCurve[30]!.fs).toBeCloseTo(0.551, 3);

@@ -518,6 +518,29 @@ describe("bearing-lab: 地基承载力与基础尺寸", () => {
     expect(r.passes).toBe(true);
   });
 
+  it("矩形基础宽度大于长度时按短边归一化形状系数", () => {
+    const swapped: BearingInput = {
+      ...base,
+      footingType: "rect",
+      widthM: 8,
+      lengthM: 2,
+      depthM: 1.2,
+      gammaKnM3: 19,
+      cohesionKpa: 30,
+      frictionDeg: 12,
+      loadKn: 1200,
+      factorOfSafety: 2.5,
+    };
+    const wide = solveBearing(swapped);
+    const long = solveBearing({ ...swapped, widthM: 2, lengthM: 8 });
+    expect(wide.shapeCohesion).toBeCloseTo(1 + (0.3 * 2) / 8, 9);
+    expect(wide.shapeGamma).toBeCloseTo(0.5 * (1 - (0.2 * 2) / 8), 9);
+    expect(wide.shapeGamma).toBeGreaterThan(0);
+    expect(wide.qUltimateKpa).toBeCloseTo(long.qUltimateKpa, 9);
+    expect(wide.qUltimateKpa).toBeCloseTo(397.7146, 2);
+    expect(wide.util).toBeCloseTo(0.6148, 4);
+  });
+
   it("方形基础与超限示例", () => {
     const sq = solveBearing({
       ...base,

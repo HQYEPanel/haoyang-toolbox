@@ -243,8 +243,26 @@ describe("steelconn-lab: 螺栓群与角焊缝连接", () => {
     expect(r.boltCapacityKn).toBeCloseTo(78.5398, 4);
     expect(r.boltUtil).toBeCloseTo(0.6803, 4);
     expect(r.netAreaMm2).toBeCloseTo(3456, 9);
-    expect(r.netUtil).toBeCloseTo(0.35889, 4);
+    expect(r.netStressMpa).toBeCloseTo(92.5926, 4);
+    expect(r.netUtil).toBeCloseTo(0.43066, 4);
     expect(r.passes).toBe(true);
+  });
+
+  it("承压型净截面不折减而摩擦型折减 0.5·n1/n", () => {
+    const friction = solveSteelConn(base);
+    const bearing = solveSteelConn({ ...base, boltType: "bearing" });
+    expect(friction.netStressMpa).toBeCloseTo((170 * 1000 * (1 - 0.5 * 2 / 4)) / 2352, 9);
+    expect(bearing.netStressMpa).toBeCloseTo((170 * 1000) / 2352, 9);
+    expect(bearing.netStressMpa).toBeGreaterThan(friction.netStressMpa);
+  });
+
+  it("单螺栓偏心输入被拒绝而轴心单螺栓可用", () => {
+    expect(() => solveSteelConn({ ...base, rows: 1, cols: 1, eccentricityMm: 50 })).toThrow("input");
+    const single = solveSteelConn({ ...base, rows: 1, cols: 1, eccentricityMm: 0, shearKn: 30 });
+    expect(single.boltCount).toBe(1);
+    expect(single.maxBoltForceKn).toBeCloseTo(30, 9);
+    expect(Number.isFinite(single.boltUtil)).toBe(true);
+    expect(single.boltLayout).toHaveLength(1);
   });
 
   it("角焊缝侧面/正面受轴心力", () => {

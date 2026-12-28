@@ -144,6 +144,7 @@ export function solveSteelConn(input: SteelConnInput): SteelConnResult {
     if (pre < 20 || pre > 400 || mu < 0.2 || mu > 0.65) throw new Error("input");
     if (fv < 80 || fv > 400 || fc < 200 || fc > 900 || f < 100 || f > 600) throw new Error("input");
     if (v < 1 || v > 30000 || e < 0 || e > 5000) throw new Error("input");
+    if (rows * cols === 1 && e > 1e-9) throw new Error("input");
     if (!["friction", "bearing"].includes(input.boltType)) throw new Error("input");
 
     const n = rows * cols;
@@ -162,7 +163,8 @@ export function solveSteelConn(input: SteelConnInput): SteelConnResult {
     }
     const rMax = Math.sqrt(Math.max(...coords.map((c) => c.x * c.x + c.y * c.y)));
     const momentKnm = (v * e) / 1000;
-    const maxForce = v / n + (momentKnm * rMax) / sumR2;
+    const torsionTerm = sumR2 > 0 ? momentKnm / sumR2 : 0;
+    const maxForce = v / n + torsionTerm * rMax;
     const shearCap =
       input.boltType === "friction" ? 0.9 * 1 * mu * pre : (1 * (Math.PI * d * d) / 4 * fv) / 1000;
     const bearingCap = (d * t * fc) / 1000;
@@ -171,12 +173,13 @@ export function solveSteelConn(input: SteelConnInput): SteelConnResult {
 
     const netArea = (bw - cols * d0) * t;
     if (netArea <= 0) throw new Error("input");
-    const netFactor = 1 - (0.5 * cols) / n;
+    // 孔前传力折减 0.5·n1/n 仅适用于摩擦型连接；承压型按净截面全应力验算
+    const netFactor = input.boltType === "friction" ? 1 - (0.5 * cols) / n : 1;
     const netStress = (v * 1000 * netFactor) / netArea;
     const netUtil = netStress / f;
 
     const layout: BoltLayoutPoint[] = coords.map((c) => {
-      const force = v / n + (momentKnm * Math.hypot(c.x, c.y)) / sumR2;
+      const force = v / n + torsionTerm * Math.hypot(c.x, c.y);
       return {
         i: c.i,
         j: c.j,

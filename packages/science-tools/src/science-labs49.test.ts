@@ -760,6 +760,15 @@ describe("rc-lab: 单筋矩形截面受弯", () => {
     expect(r.utilizationPct).toBeCloseTo(100, 2);
   });
 
+  it("minimum reinforcement uses tabulated ft rather than 0.1 fc for high-strength concrete", () => {
+    const r = solveRcSection({ ...std, fcNmm2: 27.5, momentKnM: 20 });
+    expect(r.rhoMin).toBeCloseTo(Math.max(0.002, (0.45 * 2.04) / 360), 9);
+    expect(r.rhoMin).toBeCloseTo(0.00255, 6);
+    expect(r.asMinMm2).toBeCloseTo(r.rhoMin * 250 * 500, 6);
+    const low = solveRcSection({ ...std, fcNmm2: 9.6 });
+    expect(low.rhoMin).toBeCloseTo(Math.max(0.002, (0.45 * 1.1) / 360), 9);
+  });
+
   it("rejects invalid RC inputs", () => {
     expect(() => solveRcSection({ ...std, fcNmm2: 4 })).toThrow("input");
     expect(() => solveRcSection({ ...std, fcNmm2: 40 })).toThrow("input");

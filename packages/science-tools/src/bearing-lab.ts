@@ -82,12 +82,15 @@ export function solveBearing(input: BearingInput): BearingResult {
 
   const { nc, nq, ngamma } = bearingFactors(frictionDeg);
   const isStrip = footingType === "strip";
-  const shapeCohesion = isStrip ? 1 : 1 + (0.3 * widthM) / lengthM;
-  const shapeGamma = isStrip ? 0.5 : 0.5 * (1 - (0.2 * widthM) / lengthM);
+  // 矩形基础以短边为 B、长边为 L，使 B/L ≤ 1（避免宽度大于长度时 (1−0.2B/L) 变负）
+  const B = isStrip ? widthM : Math.min(widthM, lengthM);
+  const L = isStrip ? lengthM : Math.max(widthM, lengthM);
+  const shapeCohesion = isStrip ? 1 : 1 + (0.3 * B) / L;
+  const shapeGamma = isStrip ? 0.5 : 0.5 * (1 - (0.2 * B) / L);
   const q = gammaKnM3 * depthM;
   const termCohesion = cohesionKpa * nc * shapeCohesion;
   const termSurcharge = q * nq;
-  const termWeight = shapeGamma * gammaKnM3 * widthM * ngamma;
+  const termWeight = shapeGamma * gammaKnM3 * B * ngamma;
   const qu = termCohesion + termSurcharge + termWeight;
   const qa = qu / factorOfSafety;
   const selfWeight = gammaKnM3 * depthM;
