@@ -238,10 +238,46 @@ describe("pinch-lab: 换热网络夹点分析", () => {
     expect(r.grandComposite[0]).toEqual({ tempC: 245, heatKw: 35 });
     expect(r.grandComposite[4]).toEqual({ tempC: 105, heatKw: 0 });
     expect(r.grandComposite[6]).toEqual({ tempC: 35, heatKw: 15 });
-    expect(r.hotComposite[0]).toEqual({ tempC: 250, heatKw: 0 });
-    expect(r.hotComposite[r.hotComposite.length - 1]!.heatKw).toBeCloseTo(100, 9);
-    expect(r.coldComposite[0]).toEqual({ tempC: 30, heatKw: 35 });
-    expect(r.coldComposite[r.coldComposite.length - 1]!.heatKw).toBeCloseTo(155, 9);
+    expect(r.hotComposite[0]).toEqual({ tempC: 40, heatKw: 0 });
+    expect(r.hotComposite[r.hotComposite.length - 1]).toEqual({ tempC: 250, heatKw: 100 });
+    expect(r.coldComposite[0]).toEqual({ tempC: 30, heatKw: 15 });
+    expect(r.coldComposite[r.coldComposite.length - 1]).toEqual({ tempC: 200, heatKw: 135 });
+  });
+
+  it("composite curves keep ΔTmin vertically and QH,min horizontally", () => {
+    const r = solvePinch(
+      streams("H1 250 150 0.6; H2 120 40 0.5", "C1 100 200 1.0; C2 30 80 0.4", 10),
+    );
+    const tempAt = (pts: { tempC: number; heatKw: number }[], heat: number): number | null => {
+      for (let i = 1; i < pts.length; i += 1) {
+        const a = pts[i - 1]!;
+        const b = pts[i]!;
+        if (heat >= a.heatKw - 1e-9 && heat <= b.heatKw + 1e-9 && b.heatKw - a.heatKw > 1e-12) {
+          return a.tempC + ((b.tempC - a.tempC) * (heat - a.heatKw)) / (b.heatKw - a.heatKw);
+        }
+      }
+      return null;
+    };
+    let minGap = Infinity;
+    let maxGap = -Infinity;
+    for (let x = 15; x <= 100; x += 0.01) {
+      const th = tempAt(r.hotComposite, x);
+      const tc = tempAt(r.coldComposite, x);
+      if (th === null || tc === null) continue;
+      const gap = th - tc;
+      minGap = Math.min(minGap, gap);
+      maxGap = Math.max(maxGap, gap);
+    }
+    expect(minGap).toBeGreaterThanOrEqual(10 - 1e-6);
+    expect(minGap).toBeLessThan(10.02);
+    expect(maxGap).toBeGreaterThan(10);
+    // 夹点附近：热侧约 110 °C 与冷侧约 100 °C 位于相邻热量坐标；顶端水平间距 = QH,min
+    expect(tempAt(r.hotComposite, 35)).toBeCloseTo(110, 9);
+    expect(tempAt(r.coldComposite, 35.01)).toBeCloseTo(100.01, 6);
+    expect(r.coldComposite[r.coldComposite.length - 1]!.heatKw - r.hotComposite[r.hotComposite.length - 1]!.heatKw).toBeCloseTo(
+      r.minHeatingKw,
+      9,
+    );
   });
 
   it("compact 3H3C problem recovers 160 kW with pinch 140/130 °C", () => {
@@ -266,7 +302,7 @@ describe("pinch-lab: 换热网络夹点分析", () => {
     expect(r.grandComposite[3]!.heatKw).toBeCloseTo(0, 9);
     expect(r.grandComposite[r.grandComposite.length - 1]!.heatKw).toBeCloseTo(43, 9);
     expect(r.hotComposite[r.hotComposite.length - 1]!.heatKw).toBeCloseTo(203, 9);
-    expect(r.coldComposite[r.coldComposite.length - 1]!.heatKw).toBeCloseTo(200, 9);
+    expect(r.coldComposite[r.coldComposite.length - 1]!.heatKw).toBeCloseTo(223, 9);
   });
 
   it("balanced preset and high-duty preset match problem table", () => {
@@ -300,6 +336,7 @@ describe("pinch-lab: 换热网络夹点分析", () => {
     expect(heavy.intervals).toHaveLength(8);
     expect(heavy.grandComposite).toHaveLength(9);
     expect(heavy.hotComposite[heavy.hotComposite.length - 1]!.heatKw).toBeCloseTo(322, 9);
+    expect(heavy.coldComposite[heavy.coldComposite.length - 1]!.heatKw).toBeCloseTo(338, 9);
   });
 
   it("parses stream lists and rejects malformed input", () => {

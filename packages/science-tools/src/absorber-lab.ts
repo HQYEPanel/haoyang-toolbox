@@ -24,7 +24,7 @@ export interface AbsorberInput {
 }
 
 export interface AbsorberProfilePoint {
-  /** 距塔顶高度（m），塔顶 z = 0，塔底 z = Z */
+  /** 距塔顶高度（m），塔顶 z = 0（y = y2，贫气），塔底 z = Z（y = y1，富气） */
   zM: number;
   /** 气相溶质摩尔分数 y */
   y: number;
@@ -52,9 +52,9 @@ export interface AbsorberResult {
   liquidFlowKmolH: number;
   /** 吸收因子 A = L/(mG) */
   absorptionFactor: number;
-  /** 塔顶推动力 Δy1 = y1 − m·x1 */
+  /** 塔底推动力 Δy1 = y1 − m·x1（富气入口端） */
   dyIn: number;
-  /** 塔底推动力 Δy2 = y2 − m·x2 */
+  /** 塔顶推动力 Δy2 = y2 − m·x2（贫气出口端） */
   dyOut: number;
   /** 对数平均推动力 Δy_lm */
   dyLm: number;
@@ -127,10 +127,11 @@ export function solveAbsorber(input: AbsorberInput): AbsorberResult {
   const C = y2 / A - m * x2;
   const K = (input.massTransferKya * input.columnAreaM2) / input.gasFlowKmolH;
   const yAt = (z: number): number => {
+    // z 自塔顶（z = 0，y = y2）量至塔底（z = Z，y = y1）
     if (Math.abs(B) < 1e-8) {
-      return y1 - (y1 - y2) * (z / Z);
+      return y2 + (y1 - y2) * (z / Z);
     }
-    return (dyIn * Math.exp(-K * B * z) - C) / B;
+    return (dyIn * Math.exp(-K * B * (Z - z)) - C) / B;
   };
 
   const profile: AbsorberProfilePoint[] = [];

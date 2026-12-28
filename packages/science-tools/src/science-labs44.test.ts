@@ -91,6 +91,16 @@ describe("modulation-lab: 模拟调制波形、频谱与功率", () => {
     expect(wide.peakDeviationHz).toBe(50);
   });
 
+  it("FM at beta = 20 keeps high-order sidebands and conserves power", () => {
+    const r = solveModulation({ kind: "fm", ...base, deviation: 400 });
+    expect(r.modIndex).toBeCloseTo(20, 12);
+    expect(Math.max(...r.spectrum.map((line) => line.order))).toBe(30);
+    expect(r.spectrum.some((line) => line.order === 25)).toBe(true);
+    let power = 0;
+    for (const line of r.spectrum) power += (line.amplitude * line.amplitude) / 2;
+    expect(power).toBeCloseTo(r.totalPower, 6);
+  });
+
   it("validates inputs and reports bandwidth", () => {
     expect(modulationBandwidth({ kind: "am", ...base })).toBe(40);
     expect(modulationBandwidth({ kind: "fm", ...base, deviation: 50 })).toBe(140);

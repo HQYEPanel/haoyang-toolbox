@@ -152,7 +152,7 @@ export function solveAnova(input: AnovaInput): AnovaResult {
   const kwP = kwHCorrected > 0 ? chiSquarePValue(kwHCorrected, kwDf) : 1;
   const epsilon2 = kwHCorrected / (totalN - 1);
 
-  // 确定性抖动：按组内序号生成 [-0.28, 0.28]
+  // 确定性抖动：按组内序号生成，落在 [-0.33, 0.33]
   const strip: { group: number; value: number; jitter: number; rank: number }[] = [];
   let cursor = 0;
   for (let g = 0; g < k; g += 1) {

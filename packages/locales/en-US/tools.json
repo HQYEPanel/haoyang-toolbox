@@ -12219,7 +12219,7 @@
       "axisShiftTemp": "Shifted temperature (°C)"
     },
     "notes": {
-      "composite": "Red is the hot composite and blue the cold composite shifted right by QH,min. Their vertical separation is smallest near the pinch and equals ΔTmin; the position of minimum separation sets maximum heat recovery. Light red and light blue dashed lines mark the hot and cold pinch temperatures.",
+      "composite": "Red is the hot composite and blue the cold composite (both accumulated upward from the cold end in actual temperature, with the cold curve shifted right by QC,min). Their vertical separation is smallest near the pinch and equals ΔTmin; the position of minimum separation sets maximum heat recovery, and the horizontal separation at the top ends equals QH,min. Light red and light blue dashed lines mark the hot and cold pinch temperatures.",
       "ggc": "The grand composite plots shifted temperature vertically against cumulative downward heat flow horizontally. Zero heat flow on the vertical axis corresponds to the pinch temperature; the left end is heating utility QH,min and the right end cooling utility QC,min.",
       "multiple": "Several zero-flow boundaries were detected, so multiple pinch candidates exist; the readouts use the topmost pinch.",
       "readout": "Energy balance holds: total hot duty + QH,min = total cold duty + QC,min, and maximum recovery = total hot duty − QC,min. The kink in the grand composite curve marks the pinch."
@@ -12807,7 +12807,7 @@
   "absorber-lab": {
     "name": "Packed Absorption Column Mass Transfer Lab",
     "description": "For a dilute system with linear equilibrium y* = m·x, compute minimum liquid-to-gas ratio, operating line, absorption factor, log-mean driving force, transfer units and packing height from inlet gas composition, recovery, liquid ratio factor, gas flow and volumetric mass transfer coefficient; plots the x–y diagram and concentration profiles along the column.",
-    "hint": "Minimum liquid-to-gas ratio (L/G)min = (y1 − y2)/(y1/m − x2); the actual ratio is 1.05–4 times this minimum and the absorption factor is A = L/(mG). Top driving force Δy1 = y1 − m·x1, bottom Δy2 = y2 − m·x2, log-mean Δy_lm = (Δy1 − Δy2)/ln(Δy1/Δy2), overall gas transfer units NOG = (y1 − y2)/Δy_lm and liquid transfer units NOL = NOG/A; height of a transfer unit HOG = G/(Kya·Ω) and packing height Z = HOG·NOG. The column profile follows from the analytical solution of the differential balance, with z = 0 at the top and z = Z at the bottom.",
+    "hint": "Minimum liquid-to-gas ratio (L/G)min = (y1 − y2)/(y1/m − x2); the actual ratio is 1.05–4 times this minimum and the absorption factor is A = L/(mG). Bottom driving force Δy1 = y1 − m·x1, top Δy2 = y2 − m·x2, log-mean Δy_lm = (Δy1 − Δy2)/ln(Δy1/Δy2), overall gas transfer units NOG = (y1 − y2)/Δy_lm and liquid transfer units NOL = NOG/A; height of a transfer unit HOG = G/(Kya·Ω) and packing height Z = HOG·NOG. The column profile follows from the analytical solution of the differential balance, with z = 0 at the top and z = Z at the bottom.",
     "presets": {
       "standard": "Standard absorption",
       "high-liquid": "High liquid-to-gas ratio",
@@ -12842,8 +12842,8 @@
       "liquidFlow": "Liquid flow L",
       "absorptionFactor": "Absorption factor A",
       "ntuGroup": "Transfer units",
-      "dyIn": "Top driving force Δy1",
-      "dyOut": "Bottom driving force Δy2",
+      "dyIn": "Bottom driving force Δy1",
+      "dyOut": "Top driving force Δy2",
       "dyLm": "Log-mean driving force Δy_lm",
       "ntu": "Overall gas transfer units NOG",
       "nol": "Overall liquid transfer units NOL",

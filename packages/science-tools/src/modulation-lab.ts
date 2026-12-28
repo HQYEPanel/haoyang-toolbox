@@ -170,7 +170,7 @@ export function solveModulation(input: ModulationInput, samples = 801): Modulati
   } else {
     carrierPower = pc * besselJ(0, beta) ** 2;
     totalPower = pc;
-    const maxOrder = Math.min(24, Math.ceil(beta) + 8);
+    const maxOrder = Math.min(30, Math.ceil(beta) + 10);
     const lines: SpectralLine[] = [];
     for (let n = -maxOrder; n <= maxOrder; n += 1) {
       const amplitude = carrierAmp * Math.abs(besselJ(Math.abs(n), beta));

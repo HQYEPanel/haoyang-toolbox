@@ -1,6 +1,10 @@
 /**
  * 换热网络夹点分析实验室：问题表算法求最小加热/冷却公用工程与夹点温度，
  * 并输出热/冷组合曲线、总组合曲线与换热区间明细。
+ *
+ * 组合曲线约定：热/冷曲线均以实际温度、自冷端（最低温度）起按焓升序累加；
+ * 热曲线起点 (T_hot,min, 0)，冷曲线起点 (T_cold,min, QC,min)，
+ * 两曲线在同一热量坐标下的最小垂直间距等于 ΔTmin（位于夹点），顶端水平间距为 QH,min。
  */
 
 export interface PinchStreamInput {
@@ -51,7 +55,9 @@ export interface PinchResult {
   pinchColdC: number;
   multiplePinch: boolean;
   intervals: PinchInterval[];
+  /** 热组合曲线（实际温度升序，热量自 0 起累加） */
   hotComposite: PinchCurvePoint[];
+  /** 冷组合曲线（实际温度升序，热量自 QC,min 起累加） */
   coldComposite: PinchCurvePoint[];
   grandComposite: PinchCurvePoint[];
 }
@@ -198,30 +204,30 @@ export function solvePinch(input: PinchInput): PinchResult {
   const pinchShiftC = boundaryTemps[Math.min(pinchIndex, boundaryTemps.length - 1)] ?? 0;
   const multiplePinch = internalZeros.length > 1;
 
-  // 热组合曲线（实际温度，随散热递增）
+  // 热组合曲线：自热流最低出口温度起按实际温度升序累加放热量（以冷端为焓零点）
   const hotTemps = Array.from(
     new Set(input.hot.flatMap((s) => [s.supplyC, s.targetC])),
-  ).sort((a, b) => b - a);
+  ).sort((a, b) => a - b);
   const hotComposite: PinchCurvePoint[] = [];
   let hotAcc = 0;
   if (hotTemps.length > 0) hotComposite.push({ tempC: hotTemps[0]!, heatKw: 0 });
   for (let i = 0; i < hotTemps.length - 1; i += 1) {
-    const upper = hotTemps[i]!;
-    const lower = hotTemps[i + 1]!;
+    const lower = hotTemps[i]!;
+    const upper = hotTemps[i + 1]!;
     const mid = (upper + lower) / 2;
     let cpSum = 0;
-    for (const s of input.hot) if (mid <= s.supplyC && mid >= s.targetC) cpSum += s.cp;
+    for (const s of input.hot) if (mid >= s.targetC && mid <= s.supplyC) cpSum += s.cp;
     hotAcc += cpSum * (upper - lower);
-    hotComposite.push({ tempC: lower, heatKw: hotAcc });
+    hotComposite.push({ tempC: upper, heatKw: hotAcc });
   }
 
-  // 冷组合曲线（从最小加热公用工程起，随吸热升温）
+  // 冷组合曲线：同样自冷端按实际温度升序累加吸热量，并右移 QC,min（顶端与热曲线水平间距即 QH,min）
   const coldTemps = Array.from(
     new Set(input.cold.flatMap((s) => [s.supplyC, s.targetC])),
   ).sort((a, b) => a - b);
   const coldComposite: PinchCurvePoint[] = [];
-  let coldAcc = minHeatingKw;
-  if (coldTemps.length > 0) coldComposite.push({ tempC: coldTemps[0]!, heatKw: minHeatingKw });
+  let coldAcc = minCoolingKw;
+  if (coldTemps.length > 0) coldComposite.push({ tempC: coldTemps[0]!, heatKw: minCoolingKw });
   for (let i = 0; i < coldTemps.length - 1; i += 1) {
     const lower = coldTemps[i]!;
     const upper = coldTemps[i + 1]!;

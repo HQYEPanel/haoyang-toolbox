@@ -197,24 +197,37 @@ describe("absorber-lab: 填料吸收塔传质单元", () => {
     expect(r.packingHeightM).toBeCloseTo(8.8346, 3);
   });
 
-  it("column profile starts at rich gas and ends at lean gas", () => {
+  it("column profile runs from lean gas at the top to rich gas at the bottom", () => {
     const r = solveAbsorber(std);
     expect(r.profile).toHaveLength(41);
     expect(r.profile[0]!.zM).toBe(0);
-    expect(r.profile[0]!.y).toBeCloseTo(0.05, 9);
-    expect(r.profile[0]!.x).toBeCloseTo(0.027778, 5);
-    expect(r.profile[0]!.yStar).toBeCloseTo(0.033333, 5);
-    expect(r.profile[0]!.drivingForce).toBeCloseTo(0.016667, 5);
+    expect(r.profile[0]!.y).toBeCloseTo(0.0025, 5);
+    expect(r.profile[0]!.x).toBeCloseTo(0, 9);
+    expect(r.profile[0]!.yStar).toBeCloseTo(0, 9);
+    expect(r.profile[0]!.drivingForce).toBeCloseTo(0.0025, 5);
     expect(r.profile[40]!.zM).toBeCloseTo(r.packingHeightM, 9);
-    expect(r.profile[40]!.y).toBeCloseTo(0.0025, 5);
-    expect(r.profile[40]!.x).toBeCloseTo(0, 9);
-    expect(r.profile[40]!.drivingForce).toBeCloseTo(0.0025, 5);
+    expect(r.profile[40]!.y).toBeCloseTo(0.05, 9);
+    expect(r.profile[40]!.x).toBeCloseTo(0.027778, 5);
+    expect(r.profile[40]!.yStar).toBeCloseTo(0.033333, 5);
+    expect(r.profile[40]!.drivingForce).toBeCloseTo(0.016667, 5);
     expect(r.profile[20]!.y).toBeCloseTo(0.01576, 4);
     expect(r.profile[20]!.zM).toBeCloseTo(4.417, 2);
     for (let i = 1; i < r.profile.length; i += 1) {
-      expect(r.profile[i]!.y).toBeLessThanOrEqual(r.profile[i - 1]!.y + 1e-12);
+      expect(r.profile[i]!.y).toBeGreaterThanOrEqual(r.profile[i - 1]!.y - 1e-12);
       expect(r.profile[i]!.drivingForce).toBeGreaterThan(0);
     }
+  });
+
+  it("profile endpoints match the top and bottom driving forces", () => {
+    const r = solveAbsorber(std);
+    expect(r.profile[0]!.drivingForce).toBeCloseTo(r.dyOut, 9);
+    expect(r.profile[40]!.drivingForce).toBeCloseTo(r.dyIn, 9);
+    // A = 1 的线性极限（lgActual = m，即 factor = 1/回收率）：y 沿塔高线性，塔顶仍为贫气 y2
+    const linear = solveAbsorber({ ...std, liquidRatioFactor: 1 / 0.95 });
+    expect(linear.absorptionFactor).toBeCloseTo(1, 9);
+    expect(linear.profile[0]!.y).toBeCloseTo(linear.yOut, 9);
+    expect(linear.profile[40]!.y).toBeCloseTo(linear.input.yIn, 9);
+    expect(linear.profile[20]!.y).toBeCloseTo((linear.yOut + linear.input.yIn) / 2, 6);
   });
 
   it("more liquid lowers NTU and packing height", () => {
