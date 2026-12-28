@@ -793,4 +793,10 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "montecarlo-lab": defineAsyncComponent(() => import("./MontecarloLabTool.vue")),
   "rankine-lab": defineAsyncComponent(() => import("./RankineLabTool.vue")),
   "poincare-lab": defineAsyncComponent(() => import("./PoincareLabTool.vue")),
+  "obsfeedback-lab": defineAsyncComponent(() => import("./ObsfeedbackLabTool.vue")),
+  "zrootlocus-lab": defineAsyncComponent(() => import("./ZrootlocusLabTool.vue")),
+  "prestress-lab": defineAsyncComponent(() => import("./PrestressLabTool.vue")),
+  "punchmoment-lab": defineAsyncComponent(() => import("./PunchmomentLabTool.vue")),
+  "multisource-lab": defineAsyncComponent(() => import("./MultisourceLabTool.vue")),
+  "form-lab": defineAsyncComponent(() => import("./FormLabTool.vue")),
 };

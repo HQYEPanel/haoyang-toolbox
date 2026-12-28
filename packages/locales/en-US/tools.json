@@ -15744,5 +15744,328 @@
       "readout": "A negative Lyapunov exponent indicates convergence to a periodic attractor while a positive value indicates exponential separation, that is chaos; periodic windows appear as a few discrete points. Axes adapt to the parameter range, and the main gamma must lie within the sweep limits."
     },
     "invalid": "Enter valid parameters: damping 0 to 1, stiffness −5 to 5, nonnegative forcing amplitudes at most 5, main gamma inside the sweep range, frequency 0.2 to 5 rad/s, transient periods 10 to 100, retained periods 20 to 160 and integer sweep steps 12 to 60."
+  },
+  "obsfeedback-lab": {
+    "name": "Observer–State Feedback Joint Design Lab",
+    "description": "A second-order SISO plant x' = A x + B u with y = C x and C = [1, 0]: given A, B and the desired closed-loop and observer poles, Ackermann's formula gives the state feedback gain K and characteristic-polynomial matching gives the full-order observer gain L. The separation principle is verified and the ideal state-feedback step response is compared with the observer-based output feedback response (rest start with an initial estimation error), reporting K, L, closed-loop poles, overshoot, settling time and the time for the error norm to fall to 1% of its initial value.",
+    "hint": "Plant x' = A x + B u, y = x1 (C = [1, 0]). When the controllability matrix Wc = [B, AB] is nonsingular the closed-loop polynomial phi(s) = (s − p1)(s − p2) = s squared + alpha1 s + alpha0 with alpha1 = −(p1 + p2) and alpha0 = p1 p2 gives the Ackermann gain K = [0, 1] times Wc inverse times phi(A). The observer matrix A − L C has polynomial s squared − (o1 + o2)s + o1 o2, so l1 = a11 + a22 − (o1 + o2) and l2 = [o1 o2 − (a11 − l1)a22 + a12 a21]/a12 (requires a12 not zero, that is observability). The control law is u = Nbar r − K xhat with static feedforward Nbar = −1/(C Acl inverse B) so the ideal closed-loop steady output is 1; the estimation error e = x − xhat satisfies e' = (A − L C)e, hence the 4-state closed-loop eigenvalues are the union of feedback and observer poles (separation principle). Simulation uses x(0) = 0, e(0) = (0.5, −0.5), r = 1 and RK4 integration.",
+    "presets": {
+      "standard": "Standard design (p = −4, −5; o = −8, −9)",
+      "slowObserver": "Slow observer (o = −2, −2.5)",
+      "fastObserver": "Fast observer (o = −20, −25)",
+      "lightDamping": "Lightly damped plant (a22 = −0.4)"
+    },
+    "fields": {
+      "a11": "State matrix a11",
+      "a12": "State matrix a12",
+      "a21": "State matrix a21",
+      "a22": "State matrix a22",
+      "b1": "Input vector b1",
+      "b2": "Input vector b2",
+      "fbPole1": "Desired closed-loop pole p1",
+      "fbPole2": "Desired closed-loop pole p2",
+      "obsPole1": "Desired observer pole o1",
+      "obsPole2": "Desired observer pole o2"
+    },
+    "labels": {
+      "chartResponse": "Ideal and observer-based step responses",
+      "chartError": "Estimation error norm decay",
+      "axisTime": "Time t (s)",
+      "axisY": "Output y",
+      "axisErr": "Error norm",
+      "legendIdeal": "Ideal state feedback y",
+      "legendActual": "Observer feedback y",
+      "legendRef": "Reference 1",
+      "groupGain": "Feedback and observer gains",
+      "k1": "Feedback gain K1",
+      "k2": "Feedback gain K2",
+      "l1": "Observer gain L1",
+      "l2": "Observer gain L2",
+      "feedforward": "Static feedforward Nbar",
+      "groupPoles": "Poles and separation principle",
+      "fbPoles": "Closed-loop poles (actual)",
+      "obsPoles": "Observer poles (actual)",
+      "poleError": "Max pole placement error",
+      "separated": "Separation principle check",
+      "groupResponse": "Response metrics",
+      "idealOvershoot": "Ideal overshoot",
+      "actualOvershoot": "Actual overshoot",
+      "idealSettle": "Ideal settling time",
+      "actualSettle": "Actual settling time",
+      "errorSettle": "Time for error to reach 1%",
+      "simEnd": "Simulation length",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "notes": {
+      "response": "Blue is the ideal full-state feedback output, orange is the observer-based output and the grey dashed line is the reference 1; the initial estimation error makes the actual output deviate at the start and a faster observer removes the deviation earlier.",
+      "readout": "K and L place the closed-loop and observer poles at the specified values; the estimation error decays exponentially with the eigenvalues of A − L C. The settling time is when the output enters and stays within 2% of its steady value; the error time is when the error norm falls to 1% of its initial value."
+    },
+    "invalid": "Enter valid parameters: A and B entries finite between −1000 and 1000, and all desired closed-loop and observer poles negative real values from −50 to −0.05.",
+    "unobservable": "The plant is unobservable (a12 = 0 makes x2 unobservable from y = x1), so observer poles cannot be placed.",
+    "uncontrollable": "The plant is uncontrollable (the controllability matrix [B, AB] is singular), so closed-loop poles cannot be placed arbitrarily."
+  },
+  "zrootlocus-lab": {
+    "name": "Discrete z-Plane Root Locus & Sampled-Control Lab",
+    "description": "The continuous plant G(s) = 1/[s(s + a)] is discretized with a zero-order hold as G(z) = (b1 z + b0)/(z² + d1 z + d0); with proportional digital gain K the closed-loop characteristic equation is z² + (d1 + K b1)z + (d0 + K b0) = 0. Outputs the critical gain Kcr where the locus crosses the unit circle, the z-plane root locus, current closed-loop poles, largest pole magnitude, equivalent damping ratio and natural frequency, and for stable gains the discrete step response, overshoot and settling time.",
+    "hint": "With E = exp(−aT), G(z) = (b1 z + b0)/[z² + d1 z + d0] where b1 = (aT − 1 + E)/a, b0 = (1 − E − aT E)/a, d1 = −(1 + E), d0 = E is the ZOH discretization of 1/[s(s + a)]. Let A1 = d1 + K b1 and A0 = d0 + K b0; the second-order Schur stability conditions are A0 < 1 and A1 < 1 + A0 (because b1 + b0 > 0, the other side is an equality only at K = 0). The critical gain is the smaller of K_A0 = (1 − E)/b0 and K_A1 = 2(1 + E)/(b1 − b0) when b1 > b0, giving the stable range 0 < K < Kcr. For the dominant pole z, let r be its magnitude and theta its angle: ln z = −zeta omega_n T + j omega_n T sqrt(1 − zeta squared), so zeta = −ln r/sqrt(ln² r + theta²), omega_n = sqrt(ln² r + theta²)/T and estimated overshoot = exp(−pi zeta/sqrt(1 − zeta²)) × 100%. The step response T(z) = K(b1 z + b0)/(z² + A1 z + A0) is recursed for 80 samples.",
+    "presets": {
+      "mild": "Moderate damping (a = 1, T = 0.1 s, K = 4)",
+      "nearCritical": "Near critical gain (K = 16)",
+      "damped": "Well damped (a = 2, T = 0.5 s, K = 1)",
+      "unstable": "Above critical gain (K = 25)"
+    },
+    "fields": {
+      "plantA": "Plant parameter a (1/s)",
+      "sampleTimeS": "Sampling period T (s)",
+      "gain": "Proportional gain K"
+    },
+    "labels": {
+      "chartZ": "z-plane root locus",
+      "chartStep": "Discrete step response at current K",
+      "axisStep": "Sample step k",
+      "groupDiscrete": "ZOH discretization coefficients",
+      "b1": "Numerator coefficient b1",
+      "b0": "Numerator coefficient b0",
+      "d1": "Denominator coefficient d1",
+      "d0": "Denominator coefficient d0",
+      "groupStability": "Stability and closed-loop poles",
+      "kcr": "Critical gain Kcr",
+      "roots": "Current closed-loop poles",
+      "maxMag": "Largest pole magnitude",
+      "stable": "Stable",
+      "groupTime": "Time-domain metrics",
+      "zeta": "Equivalent damping ratio zeta",
+      "wn": "Equivalent natural frequency omega_n",
+      "osEst": "Overshoot estimate from zeta",
+      "os": "Measured overshoot",
+      "peak": "Peak sample",
+      "ts": "Settling time",
+      "yes": "Yes",
+      "no": "No",
+      "legendLocus": "Root locus",
+      "legendCrit": "Critical points on unit circle",
+      "legendCur": "Current K poles"
+    },
+    "notes": {
+      "z": "The blue curves are the root locus for K from 0 to 2.2Kcr, the red dashed circle is the unit circle, green open circles mark the crossings at the critical gain and orange dots are the closed-loop poles at the current K; a larger sampling period lowers the maximum stable gain.",
+      "readout": "The equivalent damping ratio and natural frequency come from the magnitude and angle of the dominant pole; the overshoot estimate uses the continuous second-order approximation while the measured overshoot and settling time come from the 80-sample discrete recursion.",
+      "unstable": "The current gain pushes closed-loop poles outside the unit circle, so the system is unstable and no step response is shown."
+    },
+    "invalid": "Enter valid parameters: plant parameter a from 0.1 to 20, sampling period T from 0.01 to 2 s, proportional gain K from 0 to 1000000."
+  },
+  "prestress-lab": {
+    "name": "Prestressed Concrete Flexural Member Lab",
+    "description": "Rectangular prestressed concrete flexural member: given section dimensions, tendon area and strength, jacking stress, total prestress loss, eccentricity, concrete strengths and service moment, it computes transformed section properties, effective prestress and prestressing force, concrete stresses at top and bottom faces, decompression and cracking moments, elastic service stresses, crack and flexural capacity checks with utilization, and draws the section with its stress distribution.",
+    "hint": "Rectangular section: A = b h, elastic modulus W = b h²/6, inertia I = b h³/12. Effective prestress sigma_pe = sigma_con − sigma_l and effective force Np = sigma_pe Ap. Concrete normal stresses (compression positive): sigma_pc,b = Np/A + Np ep/W at the bottom, sigma_pc,t = Np/A − Np ep/W at the top (ep positive downward from the centroid, so a tendon below the centroid compresses the bottom). Decompression moment M0 = sigma_pc,b W; cracking moment Mcr = (sigma_pc,b + gamma ftk) W with plastic influence factor gamma = 1.75 for a rectangle. Service elastic stresses: sigma_b = sigma_pc,b − M/W, sigma_t = sigma_pc,t + M/W; crack check M ≤ Mcr. Flexural capacity (tendon only, alpha1 = 1.0): x = fpy Ap/(fc b), h0 = h/2 + ep, Mu = fpy Ap (h0 − x/2) requiring x < h0; capacity check M ≤ Mu and utilization M/Mu.",
+    "presets": {
+      "ok": "Crack and capacity satisfied (M = 350 kN·m)",
+      "cracked": "Above cracking moment (M = 450 kN·m)",
+      "flexureFail": "Above flexural capacity (M = 650 kN·m)",
+      "upperTendon": "Tendon above centroid (ep = −150 mm)"
+    },
+    "fields": {
+      "bMm": "Section width b (mm)",
+      "hMm": "Section depth h (mm)",
+      "apMm2": "Tendon area Ap (mm²)",
+      "fpyMpa": "Tendon strength fpy (MPa)",
+      "sigmaConMpa": "Jacking stress sigma_con (MPa)",
+      "sigmaLossMpa": "Total prestress loss sigma_l (MPa)",
+      "eccentricityMm": "Eccentricity ep (mm, downward positive)",
+      "fcMpa": "Concrete compressive strength fc (MPa)",
+      "ftkMpa": "Concrete tensile strength ftk (MPa)",
+      "momentKnm": "Service moment M (kN m)"
+    },
+    "labels": {
+      "chartSection": "Section and service stress distribution",
+      "axisStress": "Normal stress (compression positive)",
+      "tendonLabel": "Tendon",
+      "groupPrestress": "Effective prestress",
+      "sigmaPe": "Effective prestress sigma_pe",
+      "np": "Effective force Np",
+      "pcBottom": "Bottom prestress sigma_pc,b",
+      "pcTop": "Top prestress sigma_pc,t",
+      "m0": "Decompression moment M0",
+      "mcr": "Cracking moment Mcr",
+      "groupService": "Service stresses and crack check",
+      "sb": "Bottom stress sigma_b",
+      "st": "Top stress sigma_t",
+      "tension": "Bottom elastic tensile stress",
+      "crack": "Crack check",
+      "yes": "Yes",
+      "no": "No",
+      "groupFlexure": "Flexural capacity",
+      "h0": "Effective depth h0",
+      "x": "Compression zone depth x",
+      "mu": "Flexural capacity Mu",
+      "util": "Utilization M/Mu",
+      "flexure": "Capacity check",
+      "verdict": "Verdict",
+      "pass": "Satisfied",
+      "fail": "Not satisfied"
+    },
+    "notes": {
+      "chart": "The left rectangle is the section with the centroid dashed line and the red dot is the tendon; the right diagram shows the linear normal stress distribution at service with compression positive to the right and labels sigma_t and sigma_b.",
+      "readout": "Negative bottom stress means tension. The crack check uses M ≤ Mcr with the plastic factor 1.75 and the capacity check uses M ≤ Mu. Note that the elastic edge tension may exceed ftk while the plastic cracking moment still rules no cracking; this is the difference between cracking moment and linear elastic stress."
+    },
+    "invalid": "Enter valid parameters: b from 150 to 2000 mm, h from 250 to 2500 mm, Ap from 100 to 20000 mm², fpy from 800 to 2000 MPa, sigma_con from 0.2 to 1 times fpy, sigma_l nonnegative and below sigma_con, eccentricity within 0.4h, fc from 20 to 80 MPa, ftk from 1.5 to 5 MPa, M from 0 to 100000 kN m, and the compression zone depth x must be below the effective depth h0."
+  },
+  "punchmoment-lab": {
+    "name": "Punching Shear with Unbalanced Moment Lab",
+    "description": "Using the ACI 318 eccentric shear stress model, this lab computes punching shear stresses at a rectangular slab-column connection under combined vertical shear and unbalanced moment: critical section b1 = c1 + d and b2 = c2 + d (c1 along the moment direction), perimeter bo = 2(b1 + b2), nominal stress vc, moment transfer factors gamma_v and gamma_m, equivalent polar moment Jc, direct and moment-induced stresses, maximum/minimum stresses and the phi vc check.",
+    "hint": "The critical section sits d/2 from the column faces: b1 = c1 + d along the unbalanced moment direction, b2 = c2 + d, bo = 2(b1 + b2); beta is the column long-to-short side ratio. Nominal shear stress vc = min[0.33, 0.17(1 + 2/beta), 0.083(2 + alpha_s d/bo)] sqrt(f'c) in MPa (alpha_s = 40 interior, 30 edge, 20 corner). The unbalanced moment is transferred by eccentric shear: gamma_v = 1 − 1/[1 + (2/3) sqrt(b1/b2)], gamma_m = 1 − gamma_v, and Jc = d b1 cubed/6 + b1 d cubed/6 + d b2 b1 squared/2 in mm to the fourth. Direct stress vV = Vu/(bo d), moment stress vM = gamma_v Mu (b1/2)/Jc, vmax = vV + vM and vmin = vV − vM; the check is vmax ≤ phi vc with phi = 0.75.",
+    "presets": {
+      "interiorOk": "Interior column ok (Vu = 400 kN, Mu = 80 kN m)",
+      "interiorFail": "Interior column over limit (Vu = 500 kN, Mu = 200 kN m)",
+      "edgeOk": "Edge column ok (alpha_s = 30)",
+      "largeColumn": "Large corner column (c1 = 1200 mm, alpha_s = 20)"
+    },
+    "fields": {
+      "c1Mm": "Column side c1 along moment direction (mm)",
+      "c2Mm": "Column side c2 perpendicular (mm)",
+      "dMm": "Slab effective depth d (mm)",
+      "fcMpa": "Concrete strength f'c (MPa)",
+      "vuKn": "Design vertical shear Vu (kN)",
+      "muKnm": "Design unbalanced moment Mu (kN m)",
+      "phi": "Strength reduction factor phi",
+      "alphaS": "Column position factor alpha_s"
+    },
+    "labels": {
+      "chartSection": "Critical section and shear stress distribution",
+      "eccDir": "Moment direction",
+      "axisStress": "Shear stress (MPa)",
+      "legendCrit": "Critical section (dashed)",
+      "legendCol": "Column section",
+      "legendCap": "phi vc limit",
+      "alphaInterior": "Interior alpha_s = 40",
+      "alphaEdge": "Edge alpha_s = 30",
+      "alphaCorner": "Corner alpha_s = 20",
+      "groupSection": "Critical section and moment transfer",
+      "b1": "b1 = c1 + d",
+      "b2": "b2 = c2 + d",
+      "bo": "Critical perimeter bo",
+      "beta": "Aspect ratio beta",
+      "gv": "Moment transfer factor gamma_v",
+      "gm": "Column share gamma_m",
+      "jc": "Equivalent polar moment Jc",
+      "groupStress": "Shear stress components",
+      "vv": "Direct shear stress vV",
+      "vm": "Moment shear stress vM",
+      "vmax": "Max shear stress vmax",
+      "vmin": "Min shear stress vmin",
+      "groupCapacity": "Punching capacity check",
+      "vc": "Nominal stress vc",
+      "phivc": "Design limit phi vc",
+      "util": "Utilization",
+      "verdict": "Verdict",
+      "pass": "Satisfied",
+      "fail": "Not satisfied"
+    },
+    "notes": {
+      "chart": "The dashed rectangle on the left is the critical section at d/2 from the column faces (b1 along the moment direction) and grey is the column; the right diagram is the linear shear stress along b1: the orange trapezoid runs from vmax at the eccentric side to vmin, the green dashed line is the average vV and the red dashed line is the phi vc limit.",
+      "readout": "gamma_v is the fraction of unbalanced moment transferred by slab eccentric shear (the rest gamma_m goes to the column); vmax adds direct and moment-induced stresses while vmin is the algebraic value on the opposite side. vmax not exceeding phi vc satisfies the punching check."
+    },
+    "invalid": "Enter valid parameters: c1 and c2 from 200 to 2000 mm, d from 80 to 600 mm, f'c from 15 to 80 MPa, Vu from 1 to 5000 kN, Mu from 0 to 5000 kN m, phi from 0.6 to 0.9 and alpha_s from 20 to 40."
+  },
+  "multisource-lab": {
+    "name": "Multi-Source Looped Pipe Network Lab",
+    "description": "A four-node looped network (nodes 1 and 2 are fixed-head sources, nodes 3 and 4 are demand nodes, five pipes 1–3, 1–4, 2–3, 2–4 and 3–4 with head loss h = R q abs(q)): given the two source heads, two nodal demands and five resistance coefficients, a 2x2 Newton method solves the heads at nodes 3 and 4 and outputs pipe flows and directions, head losses, supply from each source, backflow flags and iteration information.",
+    "hint": "Pipe flow q_ij = sign(Hi − Hj) sqrt(abs(Hi − Hj)/Rij) with q in L/s and h in m. Continuity at nodes 3 and 4 gives f3 = q13 + q23 − q34 − Q3 = 0 and f4 = q14 + q24 + q34 − Q4 = 0; with derivative dq_ij/dHi = 1/(2 sqrt(Rij abs(Hi − Hj))) the 2x2 Jacobian is assembled and solved by Newton iteration with backtracking line search and a step limit, converging when the residual is below 1e-8 L/s. Back-substitution yields flows and h = R q abs(q); source 1 supplies Q1 = q13 + q14 and source 2 supplies Q2 = q23 + q24; negative Q1 or Q2 means water flows from the network back into that source.",
+    "presets": {
+      "symmetric": "Equal-head symmetric network",
+      "differentHeads": "Different heads (H1 = 65 m, H2 = 50 m)",
+      "backflow": "Backflow into low-head source (H1 = 45 m, H2 = 75 m)",
+      "asymmetric": "Asymmetric demand (Q3 = 0, Q4 = 100 L/s)"
+    },
+    "fields": {
+      "h1M": "Source 1 head H1 (m)",
+      "h2M": "Source 2 head H2 (m)",
+      "q3Lps": "Demand at node 3 Q3 (L/s)",
+      "q4Lps": "Demand at node 4 Q4 (L/s)",
+      "r13": "Pipe 1–3 resistance R13",
+      "r14": "Pipe 1–4 resistance R14",
+      "r23": "Pipe 2–3 resistance R23",
+      "r24": "Pipe 2–4 resistance R24",
+      "r34": "Pipe 3–4 resistance R34"
+    },
+    "labels": {
+      "chartNet": "Network topology, flows and nodal heads",
+      "groupNode": "Nodal heads and solution",
+      "h3": "Head at node 3 H3",
+      "h4": "Head at node 4 H4",
+      "minHead": "Lowest-head node",
+      "iter": "Iterations",
+      "converged": "Converged",
+      "groupSource": "Source supply",
+      "q1": "Source 1 supply Q1",
+      "q2": "Source 2 supply Q2",
+      "total": "Total supply",
+      "demand": "Total demand",
+      "backflow": "Backflow",
+      "groupFlows": "Pipe flows (defined direction positive)",
+      "q13": "Pipe 1 to 3",
+      "q14": "Pipe 1 to 4",
+      "q23": "Pipe 2 to 3",
+      "q24": "Pipe 2 to 4",
+      "q34": "Pipe 3 to 4",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "notes": {
+      "chart": "Nodes 1 and 2 are fixed-head sources (blue circles), nodes 3 and 4 are demand nodes (orange circles); line width is proportional to flow, blue flows along the defined direction and orange in reverse, arrows show the actual direction, and labels give heads and demands.",
+      "readout": "Each pipe satisfies h = R q abs(q) = Hi − Hj; negative supply at a source indicates backflow into it. Total supply equals total demand. The lowest-head node may fall below zero, which marks an unrealistically low-pressure condition."
+    },
+    "invalid": "Enter valid parameters: H1 and H2 from 5 to 200 m, Q3 and Q4 from 0 to 500 L/s with a positive total demand, and the five resistance coefficients from 0.00001 to 100."
+  },
+  "form-lab": {
+    "name": "Structural Reliability FORM & Sensitivity Lab",
+    "description": "Resistance R and load effect S are independent with limit state g = R − S and each follows a normal or lognormal distribution given its mean and coefficient of variation. In independent standard normal u space, HL-RF iteration finds the minimum-distance design point: outputs the reliability index beta, failure probability Pf = Phi(−beta), design point (R*, S*), direction cosines alpha with importance, central-point beta0, sensitivities of beta to means and standard deviations, and the limit-state curve in the u plane illustrating the geometry of beta.",
+    "hint": "Normal variable X = mu + sigma u; lognormal variable X = exp(lambda + zeta u) with zeta = sqrt(ln(1 + delta squared)) and lambda = ln mu − zeta squared/2 (sigma = delta mu). The limit state in standard normal space is g(u) = R(u1) − S(u2) with gradient (dR/du1, −dS/du2). HL-RF iterates u(k+1) = [(grad g . u(k) − g)/norm(grad g) squared] grad g; on convergence (absolute g below 1e-9 and step below 1e-10) beta = norm(u*), Pf = Phi(−beta), design point R* = R(u1*) and S* = S(u2*), direction cosine alpha = u*/beta and importance alpha squared times 100%. If HL-RF does not converge, an angle sweep with bisection in the u plane is used instead. central-point beta0 = (muR − muS)/sqrt(sigmaR squared + sigmaS squared); sensitivities come from central differences of beta with respect to mu and sigma. Requires muR > muS (origin in the safe domain).",
+    "presets": {
+      "standard": "Standard normal case",
+      "near": "Low reliability normal case (beta about 0.91)",
+      "lognormal": "Lognormal (FORM differs from central point)",
+      "highRel": "High reliability (beta about 5.14)"
+    },
+    "fields": {
+      "muR": "Resistance mean muR",
+      "covR": "Resistance CoV deltaR",
+      "muS": "Load effect mean muS",
+      "covS": "Load effect CoV deltaS",
+      "dist": "Distribution type"
+    },
+    "labels": {
+      "chart": "Limit-state curve and design point in u plane",
+      "distNormal": "Normal",
+      "distLognormal": "Lognormal",
+      "legendCurve": "Limit-state curve g(u) = 0",
+      "legendBeta": "beta vector (origin to design point)",
+      "legendPoint": "Design point u*",
+      "groupForm": "FORM results",
+      "beta": "Reliability index beta",
+      "pf": "Failure probability Pf",
+      "betaCenter": "Central-point beta0",
+      "iter": "Iterations",
+      "solver": "Solver",
+      "solver_hlrf": "HL-RF iteration",
+      "solver_angle": "Angle sweep fallback",
+      "groupPoint": "Design point and importance",
+      "designR": "Design resistance R*",
+      "designS": "Design load S*",
+      "alphaR": "Direction cosine alpha1",
+      "alphaS": "Direction cosine alpha2",
+      "importanceR": "Resistance importance",
+      "importanceS": "Load importance",
+      "groupSens": "Parameter sensitivity",
+      "dMuR": "d beta/d muR",
+      "dMuS": "d beta/d muS",
+      "dSigmaR": "d beta/d sigmaR",
+      "dSigmaS": "d beta/d sigmaS"
+    },
+    "notes": {
+      "chart": "The blue curve is the limit state g(u) = 0 in the u plane, the red dot is the design point u*, and the orange dashed vector from the origin to the design point has length beta; the closer the curve to the origin the larger the failure probability.",
+      "readout": "Larger beta means smaller failure probability with Pf = Phi(−beta). The squared direction cosines alpha give each variable's share of the failure probability (importance): resistance has negative alpha and load effect positive alpha. For normal variables FORM equals the central-point beta0; for lognormal variables the limit state is nonlinear in standard normal space, the two differ and FORM is more accurate. Sensitivities are partial derivatives of beta with respect to mu or sigma holding the distribution type and other parameters fixed."
+    },
+    "invalid": "Enter valid parameters: muR from 1 to 10000000 and muS from 1 to 10000000 with muR greater than muS, and coefficients of variation from 0.01 to 0.6."
   }
 }

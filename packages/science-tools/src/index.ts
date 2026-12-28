@@ -1228,3 +1228,42 @@ export {
   type PoincareResult,
   type SectionPoint,
 } from "./poincare-lab";
+export {
+  solveObsFeedback,
+  type ObsFeedbackInput,
+  type ObsFeedbackResult,
+  type ObsSimPoint,
+  type Pole2,
+  type RespMetrics,
+} from "./obsfeedback-lab";
+export {
+  solveZRootLocus,
+  type ZRoot,
+  type ZRootInput,
+  type ZRootPoint,
+  type ZRootResult,
+  type ZStepPoint,
+} from "./zrootlocus-lab";
+export {
+  PRESTRESS_GAMMA,
+  solvePrestress,
+  type PrestressInput,
+  type PrestressResult,
+} from "./prestress-lab";
+export {
+  solvePunchMoment,
+  type PunchMomentInput,
+  type PunchMomentResult,
+} from "./punchmoment-lab";
+export {
+  solveMultiSource,
+  type MultiSourceFlows,
+  type MultiSourceInput,
+  type MultiSourceResult,
+} from "./multisource-lab";
+export {
+  solveForm,
+  type FormDist,
+  type FormInput,
+  type FormResult,
+} from "./form-lab";
