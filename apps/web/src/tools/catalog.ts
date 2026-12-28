@@ -6305,7 +6305,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["受扭", "剪扭相关", "配筋强度比", "箍筋", "钢筋混凝土"],
     keywords: ["reinforced concrete torsion", "shear torsion", "torsional reinforcement", "beta t", "torsion-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
   {
     id: "jointpanel-lab",
@@ -6313,7 +6313,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["节点域", "梁柱节点", "抗剪承载力", "加劲肋", "钢结构"],
     keywords: ["beam-column joint panel", "panel zone shear", "stiffener", "aisc 360", "jointpanel-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
   {
     id: "vehicledyn-lab",
@@ -6321,7 +6321,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["车辆动力学", "自行车模型", "不足转向", "横摆角速度", "操纵稳定性"],
     keywords: ["bicycle model", "vehicle dynamics", "understeer gradient", "yaw rate", "vehicledyn-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
   {
     id: "montecarlo-lab",
@@ -6329,7 +6329,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["Monte Carlo", "可靠度", "失效概率", "可靠指标", "不确定性"],
     keywords: ["monte carlo reliability", "failure probability", "reliability index", "safety margin", "montecarlo-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
   {
     id: "rankine-lab",
@@ -6337,7 +6337,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["朗肯循环", "湿蒸汽", "热效率", "排汽干度", "工程热力学"],
     keywords: ["rankine cycle", "steam power", "thermal efficiency", "exhaust quality", "rankine-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
   {
     id: "poincare-lab",
@@ -6345,7 +6345,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["庞加莱截面", "分岔", "Duffing 振子", "李雅普诺夫指数", "混沌"],
     keywords: ["poincare section", "bifurcation diagram", "duffing oscillator", "lyapunov exponent", "poincare-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
   {
     id: "obsfeedback-lab",
@@ -6353,7 +6353,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["观测器", "状态反馈", "极点配置", "分离原理", "Ackermann"],
     keywords: ["observer state feedback", "pole placement", "ackermann", "separation principle", "obsfeedback-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
   {
     id: "zrootlocus-lab",
@@ -6361,7 +6361,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["z 平面", "根轨迹", "零阶保持", "采样控制", "临界增益"],
     keywords: ["z plane root locus", "discrete control", "zero order hold", "schur stability", "zrootlocus-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
   {
     id: "prestress-lab",
@@ -6369,7 +6369,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["预应力混凝土", "有效预应力", "消压弯矩", "开裂弯矩", "抗弯承载力"],
     keywords: ["prestressed concrete", "effective prestress", "cracking moment", "decompression moment", "prestress-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
   {
     id: "punchmoment-lab",
@@ -6377,7 +6377,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["冲切", "不平衡弯矩", "偏心剪应力", "板柱节点", "ACI 318"],
     keywords: ["punching shear", "unbalanced moment", "eccentric shear stress", "slab column", "punchmoment-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
   {
     id: "multisource-lab",
@@ -6385,7 +6385,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["多水源", "环状管网", "节点水头", "牛顿法", "管网平差"],
     keywords: ["multi-source network", "looped pipe network", "nodal head", "newton method", "multisource-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
   {
     id: "form-lab",
@@ -6393,6 +6393,6 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["FORM", "验算点法", "可靠指标", "灵敏度", "二阶矩"],
     keywords: ["form reliability", "first order reliability", "hl-rf", "design point", "sensitivity", "form-lab"],
-    addedIn: "0.48.0",
+    addedIn: "0.49.0",
   },
 ];
