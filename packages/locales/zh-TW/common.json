@@ -111,5 +111,17 @@
   "formula": {
     "errInput": "請輸入有效的數字參數。",
     "errToolarge": "計算結果超出可表示範圍，請檢查輸入。"
+  },
+  "update": {
+    "check": "檢查更新",
+    "checking": "正在檢查更新…",
+    "latest": "已是最新版本",
+    "available": "發現新版本 v{version}",
+    "install": "下載並安裝",
+    "downloading": "正在下載更新 {percent}%",
+    "ready": "更新已安裝，重新啟動應用程式後生效",
+    "restart": "重新啟動應用程式",
+    "failed": "更新失敗：{message}",
+    "close": "關閉"
   }
 }

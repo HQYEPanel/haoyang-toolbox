@@ -111,5 +111,17 @@
   "formula": {
     "errInput": "Enter valid numeric values.",
     "errToolarge": "The result is out of range. Check your inputs."
+  },
+  "update": {
+    "check": "Check for updates",
+    "checking": "Checking for updates…",
+    "latest": "You are on the latest version",
+    "available": "New version v{version} is available",
+    "install": "Download and install",
+    "downloading": "Downloading update {percent}%",
+    "ready": "Update installed. Restart the app to apply it.",
+    "restart": "Restart app",
+    "failed": "Update failed: {message}",
+    "close": "Close"
   }
 }

@@ -39,6 +39,18 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEIyNjY2RTZFMzlCMzA2QzgKUldUSUJyTTVibTVtc3N1RXhPR3lNa25rK05GWTQ5OERFTkZJek1HalRHOWZGRFRUb3JZOWg4czgK",
+      "endpoints": [
+        "https://github.com/HQYEPanel/haoyang-toolbox/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }

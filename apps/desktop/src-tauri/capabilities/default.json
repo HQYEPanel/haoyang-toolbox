@@ -17,6 +17,8 @@
           "url": "https://*"
         }
       ]
-    }
+    },
+    "updater:default",
+    "process:default"
   ]
 }

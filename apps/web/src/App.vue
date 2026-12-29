@@ -7,6 +7,7 @@ import { LocaleSwitcher } from "@haoyang/ui";
 import { currentLocale, setLocale, SUPPORTED_LOCALES, type SupportedLocale } from "./i18n";
 import { setupDesktopBridge } from "./desktop";
 import { focusSearchInput, setClipboardText } from "./portal";
+import UpdateChecker from "./components/UpdateChecker.vue";
 
 const { t } = useI18n();
 const route = useRoute();
@@ -95,7 +96,10 @@ onBeforeUnmount(() => {
       <div class="hy-container hy-footer__inner">
         <div class="hy-footer__row">
           <span>{{ t("common.footer.license") }}</span>
-          <span>{{ t("common.footer.note") }}</span>
+          <span class="hy-footer__actions">
+            <UpdateChecker />
+            <span>{{ t("common.footer.note") }}</span>
+          </span>
         </div>
         <div class="hy-footer__row">
           <span>{{ t("common.footer.rights") }}</span>
