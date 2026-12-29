@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { RouterLink, RouterView, useRoute } from "vue-router";
+import { computed, nextTick, onBeforeUnmount, onMounted } from "vue";
+import { RouterLink, RouterView, useRoute, useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import { LOCALE_NATIVE_LABELS } from "@haoyang/locales";
 import { LocaleSwitcher } from "@haoyang/ui";
 import { currentLocale, setLocale, SUPPORTED_LOCALES, type SupportedLocale } from "./i18n";
+import { setupDesktopBridge } from "./desktop";
+import { focusSearchInput, setClipboardText } from "./portal";
 
 const { t } = useI18n();
 const route = useRoute();
+const router = useRouter();
 
 const locale = computed({
   get: () => currentLocale.value,
@@ -18,6 +21,37 @@ const localeOptions = SUPPORTED_LOCALES.map((code) => ({
   value: code,
   label: LOCALE_NATIVE_LABELS[code],
 }));
+
+async function focusHomeSearch(): Promise<void> {
+  if (route.name !== "home") await router.push("/");
+  await nextTick();
+  focusSearchInput();
+}
+
+function onAppKeydown(event: KeyboardEvent): void {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    void focusHomeSearch();
+  }
+}
+
+onMounted(() => {
+  window.addEventListener("keydown", onAppKeydown);
+  // 桌面端：托盘/全局快捷键发出的事件（Web 环境为空操作）
+  void setupDesktopBridge({
+    onFocusSearch: () => {
+      void focusHomeSearch();
+    },
+    onClipboardText: (text) => {
+      setClipboardText(text);
+      if (route.name !== "home") void router.push("/");
+    },
+  });
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("keydown", onAppKeydown);
+});
 </script>
 
 <template>

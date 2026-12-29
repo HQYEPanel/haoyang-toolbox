@@ -2,8 +2,10 @@
 import { computed, onErrorCaptured, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import { useI18n } from "vue-i18n";
+import { CopyButton } from "@haoyang/ui";
 import { CATALOG } from "../tools/catalog";
 import { TOOL_COMPONENTS } from "../tools/components";
+import { usageStore } from "../usage";
 
 const route = useRoute();
 const { t, te } = useI18n();
@@ -35,6 +37,22 @@ watch(
     crashed.value = false;
   }
 );
+
+const favorite = computed(() => (meta.value ? usageStore.isFavorite(meta.value.id) : false));
+const pageUrl = computed(() => (typeof window === "undefined" ? "" : window.location.href));
+
+function toggleFavorite(): void {
+  if (meta.value && available.value) usageStore.toggleFavorite(meta.value.id);
+}
+
+// 打开可用工具时记入“最近使用”与使用次数（仅存本机 localStorage）
+watch(
+  () => route.params.id,
+  (id) => {
+    if (typeof id === "string" && id && available.value) usageStore.recordVisit(id);
+  },
+  { immediate: true }
+);
 </script>
 
 <template>
@@ -43,9 +61,29 @@ watch(
 
     <template v-if="meta && available && component && !crashed">
       <header class="hy-tool-head">
-        <div class="hy-tool-head__meta">
-          <span class="hy-chip">{{ t(`common.categories.${meta.category}`) }}</span>
-          <span class="hy-chip hy-chip--ghost">{{ t(`common.status.${meta.status}`) }}</span>
+        <div class="hy-tool-head__row">
+          <div class="hy-tool-head__meta">
+            <span class="hy-chip">{{ t(`common.categories.${meta.category}`) }}</span>
+            <span class="hy-chip hy-chip--ghost">{{ t(`common.status.${meta.status}`) }}</span>
+          </div>
+          <div class="hy-tool-head__actions">
+            <button
+              type="button"
+              class="hy-btn hy-btn--ghost hy-fav-btn"
+              :class="{ 'is-active': favorite }"
+              :aria-pressed="favorite ? 'true' : 'false'"
+              :title="favorite ? t('common.tool.favorited') : t('common.tool.favorite')"
+              @click="toggleFavorite"
+            >
+              <span aria-hidden="true">{{ favorite ? "★" : "☆" }}</span>
+              {{ favorite ? t("common.tool.favorited") : t("common.tool.favorite") }}
+            </button>
+            <CopyButton
+              :text="pageUrl"
+              :label="t('common.tool.copyLink')"
+              :copied-label="t('common.tool.copied')"
+            />
+          </div>
         </div>
         <h1>{{ name }}</h1>
         <p>{{ description }}</p>

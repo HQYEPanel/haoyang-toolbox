@@ -44,7 +44,26 @@
     "clearSearch": "Clear filters",
     "activeTitle": "Available tools",
     "plannedTitle": "Planned tools",
-    "plannedSubtitle": "Built step by step along the roadmap. Suggestions are welcome in the repository."
+    "plannedSubtitle": "Built step by step along the roadmap. Suggestions are welcome in the repository.",
+    "recommendedTitle": "Recommended",
+    "favoritesTitle": "Favorites",
+    "recentsTitle": "Recently used",
+    "frequentTitle": "Frequently used",
+    "clearRecents": "Clear recents",
+    "removeFavorite": "Remove from favorites",
+    "usedTimes": "Used {count} times",
+    "clipboardTitle": "Clipboard content",
+    "clipboardHint": "Clipboard captured. Open a tool below and paste it in.",
+    "clipboardEmpty": "The clipboard is empty or could not be read.",
+    "clipboardClose": "Dismiss",
+    "clipboardKinds": {
+      "empty": "Empty",
+      "json": "JSON",
+      "url": "URL",
+      "base64": "Base64",
+      "timestamp": "Timestamp",
+      "text": "Text"
+    }
   },
   "tool": {
     "back": "Back to all tools",
@@ -72,7 +91,11 @@
       "working": "Working…"
     },
     "badImage": "Could not read this image.",
-    "tooLarge": "Image too large. Choose a smaller file."
+    "tooLarge": "Image too large. Choose a smaller file.",
+    "favorite": "Favorite",
+    "favorited": "Favorited",
+    "copyLink": "Copy link",
+    "copied": "Copied"
   },
   "footer": {
     "license": "Web: AGPL-3.0 · Desktop: GPL-3.0 · Shared libraries: MIT",
