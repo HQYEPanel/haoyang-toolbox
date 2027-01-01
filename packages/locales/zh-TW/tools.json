@@ -16066,5 +16066,72 @@
       "readout": "β 越大失效機率越小，Pf = Φ(−β)。方向餘弦 α 的平方表示各變數對失效機率的貢獻（重要度）：抗力 α 為負、荷載效應 α 為正。常態變數下 FORM 與中心點法 β0 一致；對數常態變數的功能函式在標準常態空間為非線性，兩者出現差異而 FORM 更準確。靈敏度為 β 對 μ 或 σ 的偏導數（保持分布類型與其餘參數不變）。"
     },
     "invalid": "請輸入有效參數：μR 為 1 至 10000000、μS 為 1 至 10000000 且 μR 大於 μS，變異系數為 0.01 至 0.6。"
+  },
+  "json-excel": {
+    "name": "JSON 轉 Excel",
+    "description": "把 JSON 陣列或物件轉換為表格，線上預覽後匯出 .xlsx 檔案（可在 Excel、WPS、Numbers 開啟），全程在瀏覽器本機完成。",
+    "hint": "物件陣列會依欄位聯集產生表格，巢狀物件與陣列預設以 JSON 文字寫入儲存格；勾選「展開巢狀物件」會把 a.b 形式的子欄位拆成獨立欄（最多 4 段路徑）。單一物件產生一列，純量陣列產生單欄 value。",
+    "placeholder": "貼上 JSON，例如物件陣列或單一物件…",
+    "sheetName": "工作表名稱",
+    "expandNested": "展開巢狀物件（點路徑欄）",
+    "download": "匯出 Excel（.xlsx）",
+    "preview": "表格預覽",
+    "summary": "{rows} 列 × {cols} 欄",
+    "previewNote": "預覽僅顯示前 50 列，匯出的檔案包含全部資料。",
+    "empty": "貼上 JSON 後這裡會顯示表格預覽與匯出按鈕。",
+    "errors": {
+      "empty": "請輸入 JSON 內容。",
+      "invalid": "JSON 解析失敗，請檢查格式是否正確。",
+      "unsupported": "頂層需為物件或陣列，才能轉換為表格。",
+      "nodata": "沒有可寫入表格的資料（陣列為空或物件沒有欄位）。",
+      "too-large": "輸入過大（上限 2 MB），請精簡後再試。",
+      "too-many-columns": "欄數過多（上限 100 欄），請減少欄位或關閉巢狀展開。",
+      "too-many-rows": "列數過多（上限 20000 列），請分批匯出。"
+    }
+  },
+  "json-tree": {
+    "name": "JSON 樹狀檢視編輯",
+    "description": "把 JSON 解析成可展開收合的樹狀檢視，線上編輯鍵名、值與型別、增刪節點、調整陣列順序，並即時輸出格式化後的 JSON。",
+    "hint": "輸入合法 JSON 後自動產生樹，預設展開兩層。點擊值可編輯，點擊鍵名可重新命名，型別下拉可在字串、數字、布林、null、物件、陣列之間轉換，支援復原與重做。修改上方輸入文字會重設樹。",
+    "placeholder": "貼上 JSON，例如包含 name、tags、active 欄位的物件…",
+    "outputPlaceholder": "編輯後的 JSON 會即時顯示在這裡",
+    "treeTitle": "樹狀檢視",
+    "root": "根",
+    "expandAll": "全部展開",
+    "collapseAll": "全部收合",
+    "undo": "復原",
+    "redo": "重做",
+    "download": "下載 JSON",
+    "expand": "展開",
+    "collapse": "收合",
+    "editValue": "編輯值",
+    "renameKey": "重新命名鍵",
+    "addChild": "新增子項",
+    "removeNode": "刪除節點",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "nodeType": "節點型別",
+    "toggleBool": "切換布林值",
+    "apply": "確認",
+    "cancel": "取消",
+    "fieldCount": "{count} 個欄位",
+    "itemCount": "{count} 項",
+    "kinds": {
+      "object": "物件",
+      "array": "陣列",
+      "string": "字串",
+      "number": "數字",
+      "boolean": "布林",
+      "null": "null"
+    },
+    "empty": "輸入合法 JSON 後這裡會顯示樹狀檢視。",
+    "errors": {
+      "invalid": "JSON 解析失敗，請檢查格式是否正確。",
+      "too-large": "輸入過大（上限 200 KB），請精簡後再試。",
+      "too-many-nodes": "節點過多（上限 5000 個），請精簡後再試。"
+    },
+    "keyEmpty": "鍵名不能為空。",
+    "keyDuplicate": "鍵名已存在，請換一個。",
+    "numberInvalid": "請輸入有效的數字。"
   }
 }

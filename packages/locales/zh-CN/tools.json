@@ -16066,5 +16066,72 @@
       "readout": "β 越大失效概率越小，Pf = Φ(−β)。方向余弦 α 的平方表示各变量对失效概率的贡献（重要度）：抗力 α 为负、荷载效应 α 为正。正态变量下 FORM 与中心点法 β0 一致；对数正态变量的功能函数在标准正态空间为非线性，两者出现差异而 FORM 更准确。灵敏度为 β 对 μ 或 σ 的偏导数（保持分布类型与其余参数不变）。"
     },
     "invalid": "请输入有效参数：μR 为 1 至 10000000、μS 为 1 至 10000000 且 μR 大于 μS，变异系数为 0.01 至 0.6。"
+  },
+  "json-excel": {
+    "name": "JSON 转 Excel",
+    "description": "把 JSON 数组或对象转换为表格，在线预览后导出 .xlsx 文件（可在 Excel、WPS、Numbers 中打开），全程在浏览器本地完成。",
+    "hint": "对象数组会按字段并集生成表格，嵌套对象与数组默认按 JSON 文本写入单元格；勾选「展开嵌套对象」会把 a.b 形式的子字段拆成独立列（最多 4 段路径）。单个对象生成一行，纯量数组生成单列 value。",
+    "placeholder": "粘贴 JSON，例如对象数组或单个对象…",
+    "sheetName": "工作表名称",
+    "expandNested": "展开嵌套对象（点路径列）",
+    "download": "导出 Excel（.xlsx）",
+    "preview": "表格预览",
+    "summary": "{rows} 行 × {cols} 列",
+    "previewNote": "预览仅显示前 50 行，导出的文件包含全部数据。",
+    "empty": "粘贴 JSON 后这里会显示表格预览与导出按钮。",
+    "errors": {
+      "empty": "请输入 JSON 内容。",
+      "invalid": "JSON 解析失败，请检查格式是否正确。",
+      "unsupported": "顶层需为对象或数组，才能转换为表格。",
+      "nodata": "没有可写入表格的数据（数组为空或对象没有字段）。",
+      "too-large": "输入过大（上限 2 MB），请精简后再试。",
+      "too-many-columns": "列数过多（上限 100 列），请减少字段或关闭嵌套展开。",
+      "too-many-rows": "行数过多（上限 20000 行），请分批导出。"
+    }
+  },
+  "json-tree": {
+    "name": "JSON 树形视图编辑",
+    "description": "把 JSON 解析成可展开折叠的树形视图，在线编辑键名、值与类型、增删节点、调整数组顺序，并实时输出格式化后的 JSON。",
+    "hint": "输入合法 JSON 后自动生成树，默认展开两层。点击值可编辑，点击键名可重命名，类型下拉可在字符串、数字、布尔、null、对象、数组之间转换，支持撤销与重做。修改上方输入文本会重置树。",
+    "placeholder": "粘贴 JSON，例如包含 name、tags、active 字段的对象…",
+    "outputPlaceholder": "编辑后的 JSON 会实时显示在这里",
+    "treeTitle": "树形视图",
+    "root": "根",
+    "expandAll": "全部展开",
+    "collapseAll": "全部折叠",
+    "undo": "撤销",
+    "redo": "重做",
+    "download": "下载 JSON",
+    "expand": "展开",
+    "collapse": "折叠",
+    "editValue": "编辑值",
+    "renameKey": "重命名键",
+    "addChild": "添加子项",
+    "removeNode": "删除节点",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "nodeType": "节点类型",
+    "toggleBool": "切换布尔值",
+    "apply": "确认",
+    "cancel": "取消",
+    "fieldCount": "{count} 个字段",
+    "itemCount": "{count} 项",
+    "kinds": {
+      "object": "对象",
+      "array": "数组",
+      "string": "字符串",
+      "number": "数字",
+      "boolean": "布尔",
+      "null": "null"
+    },
+    "empty": "输入合法 JSON 后这里会显示树形视图。",
+    "errors": {
+      "invalid": "JSON 解析失败，请检查格式是否正确。",
+      "too-large": "输入过大（上限 200 KB），请精简后再试。",
+      "too-many-nodes": "节点过多（上限 5000 个），请精简后再试。"
+    },
+    "keyEmpty": "键名不能为空。",
+    "keyDuplicate": "键名已存在，请换一个。",
+    "numberInvalid": "请输入有效的数字。"
   }
 }

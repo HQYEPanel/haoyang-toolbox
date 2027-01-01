@@ -798,5 +798,6 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "prestress-lab": defineAsyncComponent(() => import("./PrestressLabTool.vue")),
   "punchmoment-lab": defineAsyncComponent(() => import("./PunchmomentLabTool.vue")),
   "multisource-lab": defineAsyncComponent(() => import("./MultisourceLabTool.vue")),
-  "form-lab": defineAsyncComponent(() => import("./FormLabTool.vue")),
+  "form-lab": defineAsyncComponent(() => import("./FormLabTool.vue")),  "json-excel": defineAsyncComponent(() => import("./JsonExcelTool.vue")),
+  "json-tree": defineAsyncComponent(() => import("./JsonTreeTool.vue")),
 };

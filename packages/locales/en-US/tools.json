@@ -16067,5 +16067,72 @@
       "readout": "Larger beta means smaller failure probability with Pf = Phi(−beta). The squared direction cosines alpha give each variable's share of the failure probability (importance): resistance has negative alpha and load effect positive alpha. For normal variables FORM equals the central-point beta0; for lognormal variables the limit state is nonlinear in standard normal space, the two differ and FORM is more accurate. Sensitivities are partial derivatives of beta with respect to mu or sigma holding the distribution type and other parameters fixed."
     },
     "invalid": "Enter valid parameters: muR from 1 to 10000000 and muS from 1 to 10000000 with muR greater than muS, and coefficients of variation from 0.01 to 0.6."
+  },
+  "json-excel": {
+    "name": "JSON to Excel",
+    "description": "Turn a JSON array or object into a table, preview it in the browser and export an .xlsx file that opens in Excel, WPS or Numbers. Everything runs locally.",
+    "hint": "Arrays of objects become a table using the union of all fields. Nested objects and arrays are written as JSON text by default; enable “Expand nested objects” to split a.b paths into separate columns (up to 4 path segments). A single object becomes one row and an array of primitives becomes a single value column.",
+    "placeholder": "Paste JSON, e.g. an array of objects or a single object…",
+    "sheetName": "Sheet name",
+    "expandNested": "Expand nested objects (dot-path columns)",
+    "download": "Export Excel (.xlsx)",
+    "preview": "Table preview",
+    "summary": "{rows} rows × {cols} columns",
+    "previewNote": "The preview shows the first 50 rows; the exported file contains all data.",
+    "empty": "Paste JSON to preview the table and export it.",
+    "errors": {
+      "empty": "Enter JSON first.",
+      "invalid": "Could not parse the JSON. Check the syntax.",
+      "unsupported": "The top level must be an object or an array to build a table.",
+      "nodata": "Nothing to export: the array is empty or the object has no fields.",
+      "too-large": "Input is too large (2 MB limit).",
+      "too-many-columns": "Too many columns (100 limit). Reduce fields or turn off nested expansion.",
+      "too-many-rows": "Too many rows (20000 limit). Export in batches."
+    }
+  },
+  "json-tree": {
+    "name": "JSON tree editor",
+    "description": "Parse JSON into an expandable tree, edit keys, values and types inline, add or remove nodes, reorder arrays and see formatted JSON update live.",
+    "hint": "A valid JSON document becomes a tree expanded two levels by default. Click a value to edit it, click a key to rename it, use the type selector to switch between string, number, boolean, null, object and array, and undo or redo changes. Editing the input above resets the tree.",
+    "placeholder": "Paste JSON, e.g. an object with name, tags and active fields…",
+    "outputPlaceholder": "The edited JSON updates here",
+    "treeTitle": "Tree view",
+    "root": "root",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "undo": "Undo",
+    "redo": "Redo",
+    "download": "Download JSON",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "editValue": "Edit value",
+    "renameKey": "Rename key",
+    "addChild": "Add child",
+    "removeNode": "Delete node",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "nodeType": "Node type",
+    "toggleBool": "Toggle boolean",
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "fieldCount": "{count} fields",
+    "itemCount": "{count} items",
+    "kinds": {
+      "object": "Object",
+      "array": "Array",
+      "string": "String",
+      "number": "Number",
+      "boolean": "Boolean",
+      "null": "null"
+    },
+    "empty": "Enter valid JSON to see the tree.",
+    "errors": {
+      "invalid": "Could not parse the JSON. Check the syntax.",
+      "too-large": "Input is too large (200 KB limit).",
+      "too-many-nodes": "Too many nodes (5000 limit)."
+    },
+    "keyEmpty": "Key cannot be empty.",
+    "keyDuplicate": "A key with that name already exists.",
+    "numberInvalid": "Enter a valid number."
   }
 }

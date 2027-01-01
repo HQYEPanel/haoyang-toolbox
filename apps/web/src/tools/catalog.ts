@@ -6395,4 +6395,20 @@ export const CATALOG: ToolMeta[] = [
     keywords: ["form reliability", "first order reliability", "hl-rf", "design point", "sensitivity", "form-lab"],
     addedIn: "0.49.0",
   },
+  {
+    id: "json-excel",
+    category: "file",
+    status: "stable",
+    tags: ["JSON", "Excel", "XLSX", "表格", "导出"],
+    keywords: ["json", "excel", "xlsx", "table", "export", "daochu", "json-to-excel"],
+    addedIn: "0.49.0",
+  },
+  {
+    id: "json-tree",
+    category: "file",
+    status: "stable",
+    tags: ["JSON", "树形视图", "在线编辑", "节点"],
+    keywords: ["json", "tree", "viewer", "editor", "shuxing", "bianji", "json-tree"],
+    addedIn: "0.49.0",
+  },
 ];
