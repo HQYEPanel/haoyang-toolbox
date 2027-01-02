@@ -2,6 +2,39 @@
 
 （暂无）
 
+## [0.50.0] - 2027-01-02
+
+### 新增：门户式体验（本地收藏、最近使用、常用工具、剪贴板推荐与搜索快捷键）
+
+- 新增 `apps/web/src/usage.ts`（localStorage 键 `haoyang-toolbox:usage:v1`：收藏上限 48、最近 8 条去重置顶、使用次数；存储异常容错；可注入存储与时钟）与 `apps/web/src/portal.ts`（剪贴板内容识别 json / url / base64 / timestamp / text / empty 与推荐工具、240 字符预览、portalStore、focusSearchInput），配套单测 20 例。
+- 首页：无使用历史时显示「推荐工具」8 张；有使用历史时显示「我的收藏」「最近使用（可清空）」「常用工具（使用 2 次及以上）」；剪贴板推荐面板；`Ctrl+K`（全局）与 `/`（首页）聚焦搜索框，`Esc` 清空；搜索或分类筛选时隐藏门户区。保留全部工具网格与卡片计数，门户卡片使用独立 `.hy-portal-card` 类。
+- 工具卡片新增收藏星标（`.hy-card__fav`，不嵌套按钮、不改 `.hy-card`），工具页头部新增「收藏 / 已收藏」与「复制链接」，打开工具时记录访问。
+- 三语 `common.json` 新增 21 条门户与工具页文案（zh-CN 12041 → 12062）。
+
+### 新增：桌面工具盒（Tauri 2）与签名自动更新
+
+- 桌面壳：系统托盘（显示 / 隐藏窗口、从剪贴板打开工具、退出；左键切换显示）、全局快捷键 `Ctrl+Shift+Space` 唤起主窗口并聚焦搜索框、单实例唤起、关闭主窗口隐藏到托盘、托盘菜单在后台线程读取剪贴板并通过事件发给前端。新增 Tauri 插件：`tauri-plugin-single-instance`、`tauri-plugin-global-shortcut`、`tauri-plugin-clipboard-manager`；`Cargo.toml` 启用 `tray-icon` feature。
+- 前端桌面桥接 `apps/web/src/desktop.ts` 只在桌面环境动态加载 `@tauri-apps/api/event` 监听 `focus-search` 与 `clipboard-text`，Web 端为空操作。
+- 自动更新：新增 `tauri-plugin-updater` 与 `tauri-plugin-process`；`tauri.conf.json` 启用 `createUpdaterArtifacts`，`plugins.updater` 配置签名公钥与 GitHub Releases `latest.json` 端点；页脚「检查更新」（仅桌面端显示，Web 端隐藏）支持检查、发现新版本、下载并安装（显示进度）、重启应用。三语 `common.update` 新增 10 条（zh-CN 12062 → 12072）。
+- 发布流水线：Desktop Build 在推送 `v*` 标签时使用 GitHub Secrets 中的签名密钥构建，生成 `updater-dist/latest.json`、`haoyang-toolbox_<version>_x64-setup.exe` 与 `.sig`，自动创建或上传到对应 GitHub Release；手动 `workflow_dispatch` 只构建不发布。新增 `scripts/build-updater-manifest.mjs` 生成更新清单。
+- 说明：v0.50.0 是首个带自动更新的版本；v0.49.0 及更早版本需手动安装一次 v0.50.0，之后可在桌面端页脚检查更新。
+
+### 新增：后续工具扩充（13 个新工具与 2 项扩展）
+
+- JSON 处理（2 个）：`json-excel`（JSON 转 Excel：对象数组按字段并集建表、标量数组单列 `value`、单对象单行、嵌套对象点路径展开最多 4 段；手写最小 OOXML + `zipStore` 本地导出 `.xlsx`，上限 2 MB / 20000 行 / 100 列）、`json-tree`（JSON 树形视图编辑：默认展开两层、行内编辑值与键名、六种类型互转、增删节点、数组上移下移、撤销 / 重做 50 步、实时格式化输出与下载）。
+- 开发、图片与文本（6 个）：`js-obfuscate`（JS 代码混淆：JSFuck、Base64 + eval、HEX 转义，后续扩展 AAEncode 颜文字与 JJEncode，共 5 种模式）、`css-effects`（玻璃拟态 / 新拟态 / 霓虹文字 / 3D 卡片 CSS 生成与实时预览）、`json-escape`（JSON 转义 / 反转义，支持常见转义、`\uXXXX`、`\xXX`）、`chinese-colors`（161 种中国传统色、9 个色系，可搜索与按色系筛选）、`image-palette`（图片取色与主色提取，最多 8 种主色及占比）、`zh-segment`（中文分词与词频统计，基于 `Intl.Segmenter`，不支持的浏览器退化为正则切分）。
+- 综合工具（5 个）：`gif-make`（GIF 动图合成：中位切分量化 + LZW 编码，最多 60 张图、8 帧示例，可调宽度 / 延迟 / 循环 / 调色板颜色数并下载）、`json-color`（JSON 语法着色：压缩 / 2 空格 / 4 空格，带行号、图例与统计）、`mongo-query`（MongoDB 查询命令生成：find / findOne / countDocuments / updateMany / deleteMany / aggregate）、`htpasswd`（htpasswd 密码生成：APR1-MD5、SHA-1、明文与 bcrypt（`$2y$`，工作因子 4–14 默认 10，22 位盐；与 PHP `password_hash` 向量一致；密码超过 72 字节提示截断））、`escape-encode`（传统 JS escape / unescape 编码）。
+- 纯函数模块分布在 `file-tools`（`json-excel.ts`、`json-tree.ts`、`json-highlight.ts`、`json-escape.ts`、`htpasswd.ts`、`chinese-colors.ts`）、`dev-tools`（`js-obfuscate.ts`、`css-effects.ts`、`mongo-query.ts`）、`image-tools`（`image-palette.ts`、`gif-encode.ts`）与 `text-tools`（`segment.ts`、`js-escape.ts`），全部从 `index.ts` 导出并注册到目录与组件映射。
+
+### 工程、依赖与验证
+
+- 工具总数 797 → **810**（科学计算 462、交互实验室 119 不变；文本处理 43 → 45、图片处理 38 → 41、文件与开发 92 → 100）。
+- 三语词条 zh-CN 12041 → **12364** 条，三语逐键一致。
+- 新增依赖：`bcryptjs` 3.0.3（BSD-3-Clause，file-tools，按需分块加载）、`@tauri-apps/api`、`@tauri-apps/plugin-updater`、`@tauri-apps/plugin-process`（MIT OR Apache-2.0）；`Cargo.toml` / `Cargo.lock` 增加 single-instance、global-shortcut、clipboard-manager、updater、process 插件与 `tray-icon` feature。
+- 测试：全仓 1283 → **1414 用例 / 128 个测试文件**（新增 20 + 10 + 30 + 37 + 27 + 7 = 131 例，涵盖使用记录、门户逻辑、更新状态机、JSON 工具、混淆、CSS、GIF、MongoDB、htpasswd、Escape、分词等）。
+- 验证：`pnpm check:i18n`（3 种语言 × 3 个命名空间，zh-CN 12364 条文案、工具 810 个）、`pnpm typecheck`、`pnpm build` 通过；全仓 vitest 1414 用例通过；无头 Chrome 端到端脚本覆盖门户、批次 57–61 各工具与下载产物；Desktop Build 多次手动触发通过（含签名产物与 `Cargo.lock` 更新）。
+- 许可证与依赖清单（`docs/licensing.md`）补充 bcryptjs、Tauri 插件、中国传统色数据与 JS 混淆参考实现的许可说明。
+
 ## [0.49.0] - 2026-12-28
 
 ### 新增：批次 56 · 交互实验室 6 个（混凝土受扭与剪扭、钢结构节点域、车辆操纵动力学、Monte Carlo 可靠度、湿蒸汽朗肯循环、Duffing 分岔与庞加莱截面）

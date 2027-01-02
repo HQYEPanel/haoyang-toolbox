@@ -29,7 +29,7 @@ const { t } = useI18n();
 
 const SAMPLE = `{
   "name": "昊炀开源工具箱",
-  "version": "0.49.0",
+  "version": "0.50.0",
   "free": true,
   "tags": ["json", "tree", "editor"],
   "meta": {

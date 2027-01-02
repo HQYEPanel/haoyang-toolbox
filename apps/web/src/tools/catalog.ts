@@ -6401,7 +6401,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["JSON", "Excel", "XLSX", "表格", "导出"],
     keywords: ["json", "excel", "xlsx", "table", "export", "daochu", "json-to-excel"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "json-tree",
@@ -6409,7 +6409,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["JSON", "树形视图", "在线编辑", "节点"],
     keywords: ["json", "tree", "viewer", "editor", "shuxing", "bianji", "json-tree"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "js-obfuscate",
@@ -6417,7 +6417,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["JavaScript", "混淆", "JSFuck", "Base64"],
     keywords: ["javascript obfuscate", "jsfuck", "aaencode", "hex escape", "hunxiao", "js-obfuscate"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "css-effects",
@@ -6425,7 +6425,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["CSS", "玻璃拟态", "新拟态", "霓虹", "3D 卡片"],
     keywords: ["css generator", "glassmorphism", "neumorphism", "neon text", "3d card", "css-effects"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "json-escape",
@@ -6433,7 +6433,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["JSON", "转义", "反转义", "字符串字面量"],
     keywords: ["json escape", "json unescape", "string literal", "zhuanyi", "json-escape"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "chinese-colors",
@@ -6441,7 +6441,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["中国传统色", "色板", "配色", "颜色"],
     keywords: ["chinese colors", "traditional colors", "palette", "color names", "chinese-colors"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "image-palette",
@@ -6449,7 +6449,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["图片取色", "主色提取", "色板", "像素"],
     keywords: ["image color picker", "dominant colors", "palette extract", "pixel color", "image-palette"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "zh-segment",
@@ -6457,7 +6457,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["中文分词", "词频", "统计", "文本"],
     keywords: ["chinese segmentation", "word segment", "tokenize", "fenci", "zh-segment"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "gif-make",
@@ -6465,7 +6465,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["GIF", "动图", "合成", "多图"],
     keywords: ["gif maker", "animated gif", "gif encode", "hecheng", "gif-make"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "json-color",
@@ -6473,7 +6473,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["JSON", "语法着色", "高亮", "格式化"],
     keywords: ["json highlight", "json color", "syntax highlight", "zhuose", "json-color"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "mongo-query",
@@ -6481,7 +6481,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["MongoDB", "mongosh", "查询", "命令"],
     keywords: ["mongodb", "mongo query", "mongosh", "find", "aggregate", "mongo-query"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "htpasswd",
@@ -6489,7 +6489,7 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["htpasswd", "APR1", "SHA1", "Apache"],
     keywords: ["htpasswd", "apr1", "md5 crypt", "apache auth", "basic auth", "htpasswd"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
   {
     id: "escape-encode",
@@ -6497,6 +6497,6 @@ export const CATALOG: ToolMeta[] = [
     status: "stable",
     tags: ["escape", "unescape", "%uXXXX", "编码"],
     keywords: ["escape", "unescape", "percent encoding", "bianma", "escape-encode"],
-    addedIn: "0.49.0",
+    addedIn: "0.50.0",
   },
 ];

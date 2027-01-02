@@ -27,6 +27,8 @@
 | `vue-tsc` 3.4 | 类型检查 | MIT | |
 | `vitest` 5.1 | 测试 | MIT | |
 | `@tauri-apps/cli` 2.13 | desktop（构建） | MIT OR Apache-2.0 | 仅开发期 |
+| `@tauri-apps/api` 2.x、`@tauri-apps/plugin-updater` 2.x、`@tauri-apps/plugin-process` 2.x | web（运行时，仅桌面端动态加载） | MIT OR Apache-2.0 | 桌面事件监听与自动更新检查 / 安装 / 重启；Web 端不加载 |
+| `tauri-plugin-single-instance`、`tauri-plugin-global-shortcut`、`tauri-plugin-clipboard-manager`、`tauri-plugin-updater`、`tauri-plugin-process` 2.x（Cargo） | desktop | MIT OR Apache-2.0 | 单实例、全局快捷键、剪贴板入口、签名自动更新与重启 |
 | `tauri` 2.x（Cargo） | desktop | MIT OR Apache-2.0 | 首次编译时由 Cargo 锁定具体版本 |
 | `tauri-build` 2.x（Cargo） | desktop | MIT OR Apache-2.0 | |
 | `serde` / `serde_json` 1.x（Cargo） | desktop | MIT OR Apache-2.0 | |
@@ -38,6 +40,9 @@
 | `cron-parser` 5.11 | dev-tools（运行时） | MIT | Cron 表达式未来执行时间；随工具按需加载 |
 | 传递依赖：`luxon` 3.7（MIT）、`nearley` 2.20（MIT）、`moo` 0.5（BSD-3-Clause）、`commander` 2.20（MIT）、`argparse` 2.0（Python-2.0）、`railroad-diagrams` 1.0（CC0-1.0） | dev-tools 传递引入 | 均为宽松许可 | 经 `cron-parser` / `sql-formatter` 引入，与 AGPL/GPL/MIT 兼容 |
 | OpenCC 字符映射（`zh-maps/s2t.json`、`t2s.json`） | text-tools | Apache-2.0 | 约 10 万字节，来源注释保留在 `zh.ts` 文件头 |
+| `bcryptjs` 3.0.3 | file-tools（运行时） | BSD-3-Clause | htpasswd 的 bcrypt（$2y$）方案；随工具按需加载（约 63 KB） |
+| 中国传统色数据（`chinese-colors.ts`） | file-tools | MIT | 161 色 / 9 色系，来自 zerosoul/chinese-colors（Copyright (c) 2019 Tristan Yang）；来源注释保留在文件头 |
+| JSFuck / AAEncode / JJEncode 参考实现 | dev-tools（`js-obfuscate.ts`） | MIT | 算法改写自公开 MIT 实现（JSFuck 0.5.0、jamtg/aaencode-and-aadecode、blaiprat/grunt-jjencode）；来源注释保留在文件头 |
 | `pnpm` 11 | 包管理 | MIT | 仅开发期 |
 | 批次 3（v0.4.0）工具 | file-tools / net-tools | — | AES / HMAC / TOTP 使用浏览器标准 WebCrypto，无新增第三方依赖 |
 | 批次 4a（v0.5.0）图片工具 | image-tools / apps/web | — | 使用浏览器 Canvas 2D 原生能力，无新增第三方依赖 |
