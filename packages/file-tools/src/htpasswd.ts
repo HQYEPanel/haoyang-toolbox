@@ -1,14 +1,17 @@
 /**
- * Apache htpasswd 密码条目生成（纯本地）：支持 APR1-MD5（$apr1$，htpasswd -m）、
- * SHA-1（{SHA}，htpasswd -s）与明文（htpasswd -p，不推荐）。
- * 说明：未包含 bcrypt（$2y$）方案。
+ * Apache htpasswd 密码条目生成（纯本地）：
+ * - bcrypt（$2y$，htpasswd -B，基于 bcryptjs，BSD-3-Clause，推荐）
+ * - APR1-MD5（$apr1$，htpasswd -m）
+ * - SHA-1（{SHA}，htpasswd -s）
+ * - 明文（htpasswd -p，不推荐）
  */
 
+import bcrypt from "bcryptjs";
 import { md5Bytes } from "./md5";
 
-export type HtpasswdScheme = "apr1" | "sha1" | "plain";
+export type HtpasswdScheme = "apr1" | "bcrypt" | "sha1" | "plain";
 
-export type HtpasswdError = "user" | "empty-password" | "invalid-salt";
+export type HtpasswdError = "user" | "empty-password" | "invalid-salt" | "invalid-cost";
 
 export interface HtpasswdResult {
   ok: boolean;
@@ -16,12 +19,25 @@ export interface HtpasswdResult {
   line: string;
   /** 密码哈希部分（明文方案下等于密码） */
   hash: string;
-  /** APR1 使用的盐（8 位） */
+  /** 使用的盐：APR1 为 8 位原始盐，bcrypt 为 22 位原始盐 */
   salt?: string;
+  /** bcrypt 的工作因子（log2 轮数），仅 bcrypt 方案返回 */
+  cost?: number;
+  /** bcrypt 只使用密码前 72 字节（UTF-8），超出时为 true；仅 bcrypt 方案返回 */
+  truncated?: boolean;
   error?: HtpasswdError;
 }
 
 export const HTPASSWD_SALT_ALPHABET = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+/** bcrypt 盐长度（22 个 bcrypt Base64 字符，对应 16 字节随机数） */
+export const HTPASSWD_BCRYPT_SALT_LENGTH = 22;
+/** bcrypt 工作因子范围：4（最低，最快）到 14（上限，避免浏览器同步计算卡顿） */
+export const HTPASSWD_BCRYPT_COST_MIN = 4;
+export const HTPASSWD_BCRYPT_COST_MAX = 14;
+export const HTPASSWD_BCRYPT_COST_DEFAULT = 10;
+/** bcrypt 只使用密码前 72 个 UTF-8 字节 */
+export const HTPASSWD_BCRYPT_MAX_PASSWORD_BYTES = 72;
 
 const encoder = new TextEncoder();
 
@@ -190,12 +206,19 @@ function randomSalt(): string {
   return chars.join("");
 }
 
-/** 生成 htpasswd 条目；APR1 未指定 salt 时随机生成并回传。 */
+/**
+ * 生成 htpasswd 条目：
+ * - APR1 未指定 salt 时随机生成 8 位盐并回传；
+ * - bcrypt 未指定 salt 时随机生成 22 位盐，输出 $2y$<cost>$<salt><hash>，与 Apache htpasswd -B、PHP password_hash 一致；
+ *   cost 省略时默认 10，超出 4–14 返回 invalid-cost；盐须为 22 位 [./0-9A-Za-z]；
+ * - 密码超过 72 个 UTF-8 字节时 bcrypt 只取前 72 字节，并在 truncated 中标记。
+ */
 export function generateHtpasswd(
   user: string,
   password: string,
   scheme: HtpasswdScheme,
-  salt?: string
+  salt?: string,
+  cost?: number
 ): HtpasswdResult {
   const name = user.trim();
   if (!name || /[:\r\n]/.test(name)) return { ok: false, line: "", hash: "", error: "user" };
@@ -219,6 +242,30 @@ export function generateHtpasswd(
     }
     const hash = apr1Md5(password, usedSalt);
     return { ok: true, line: `${name}:${hash}`, hash, salt: usedSalt };
+  }
+  if (scheme === "bcrypt") {
+    const rounds = cost === undefined ? HTPASSWD_BCRYPT_COST_DEFAULT : cost;
+    if (
+      !Number.isInteger(rounds) ||
+      rounds < HTPASSWD_BCRYPT_COST_MIN ||
+      rounds > HTPASSWD_BCRYPT_COST_MAX
+    ) {
+      return { ok: false, line: "", hash: "", error: "invalid-cost" };
+    }
+    let usedSalt = salt ?? "";
+    if (salt !== undefined && salt !== "") {
+      if (salt.length !== HTPASSWD_BCRYPT_SALT_LENGTH || /[^./0-9A-Za-z]/.test(salt)) {
+        return { ok: false, line: "", hash: "", error: "invalid-salt" };
+      }
+      usedSalt = salt;
+    } else {
+      // genSaltSync 返回 $2b$<cost>$<22 位盐>，取第 7 位起的原始盐
+      usedSalt = bcrypt.genSaltSync(rounds).slice(7);
+    }
+    const fullSalt = `$2y$${String(rounds).padStart(2, "0")}$${usedSalt}`;
+    const hash = bcrypt.hashSync(password, fullSalt);
+    const truncated = utf8(password).length > HTPASSWD_BCRYPT_MAX_PASSWORD_BYTES;
+    return { ok: true, line: `${name}:${hash}`, hash, salt: usedSalt, cost: rounds, truncated };
   }
   return { ok: false, line: "", hash: "", error: "user" };
 }

@@ -16375,17 +16375,19 @@
   },
   "htpasswd": {
     "name": "htpasswd generator",
-    "description": "Generate Apache htpasswd entries with APR1-MD5 ($apr1$, htpasswd -m), SHA-1 (htpasswd -s) or plaintext (htpasswd -p) for HTTP basic auth. Computed locally.",
-    "hint": "Enter a user name and password and click Generate. APR1 accepts an optional 8-character salt (letters, digits, dot and slash) and generates a random one when left blank; user names cannot contain a colon and passwords cannot be empty. Append the line to your .htpasswd file. Note: bcrypt is not included; prefer bcrypt or a server-side tool in production.",
+    "description": "Generate Apache htpasswd entries with bcrypt ($2y$, htpasswd -B, recommended), APR1-MD5 ($apr1$, htpasswd -m), SHA-1 (htpasswd -s) or plaintext (htpasswd -p) for HTTP basic auth. Computed locally.",
+    "hint": "Enter a user name and password and click Generate; changing any field updates the result. bcrypt uses a cost of 4-14 (default 10, higher is slower and stronger); APR1 accepts an optional 8-character salt and bcrypt an optional 22-character salt, generated randomly when blank. User names cannot contain a colon and passwords cannot be empty. bcrypt only uses the first 72 bytes (UTF-8) of the password. Append the line to your .htpasswd file.",
     "title": "Account and scheme",
     "schemeLabel": "Scheme",
     "schemes": {
       "apr1": "APR1-MD5",
+      "bcrypt": "bcrypt (recommended)",
       "sha1": "SHA-1",
       "plain": "Plaintext (not recommended)"
     },
     "schemeNotes": {
       "apr1": "$apr1$ is Apache's default MD5 variant. It is widely supported but a weak hash, fine for low-risk use.",
+      "bcrypt": "bcrypt is the recommended scheme ($2y$, same format as Apache htpasswd -B and PHP password_hash). It uses a random salt and is deliberately slow, making brute-force attacks far harder than APR1-MD5 or SHA-1.",
       "sha1": "The SHA-1 scheme is just Base64-encoded SHA-1 without a salt and offers low security; keep it for legacy compatibility only.",
       "plain": "The password is stored in clear text: anyone who can read the file can log in. Use only for local testing."
     },
@@ -16402,8 +16404,14 @@
       "user": "User name cannot be empty and must not contain a colon or newline.",
       "emptyPassword": "Password cannot be empty.",
       "invalidSalt": "Salt must be exactly 8 characters using letters, digits, dot and slash only.",
-      "generic": "Generation failed. Check the input."
-    }
+      "generic": "Generation failed. Check the input.",
+      "invalidCost": "Cost must be an integer between 4 and 14."
+    },
+    "bcryptSalt": "Salt (22 chars, blank for random)",
+    "bcryptSaltPlaceholder": "e.g. abcdefghijklmnopqrstuu",
+    "cost": "Cost (4-14)",
+    "costUsed": "Cost used: {cost}",
+    "truncatedNote": "The password is longer than 72 bytes (UTF-8); bcrypt only uses the first 72 bytes."
   },
   "escape-encode": {
     "name": "Escape encoder / decoder",

@@ -64,3 +64,92 @@ describe("generateHtpasswd", () => {
     expect(generateHtpasswd("alice", "x", "apr1", "abcd!fgh")).toMatchObject({ ok: false, error: "invalid-salt" });
   });
 });
+
+describe("generateHtpasswd bcrypt 方案", () => {
+  it("与 PHP crypt / password_hash 参考向量一致（$2y$）", () => {
+    expect(generateHtpasswd("alice", "password", "bcrypt", "N9qo8uLOickgx2ZMRZoMye", 10)).toEqual({
+      ok: true,
+      salt: "N9qo8uLOickgx2ZMRZoMye",
+      cost: 10,
+      truncated: false,
+      hash: "$2y$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq",
+      line: "alice:$2y$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq",
+    });
+    expect(generateHtpasswd("bob", "p@ss word", "bcrypt", "abcdefghijklmnopqrstuu", 4)).toMatchObject({
+      ok: true,
+      salt: "abcdefghijklmnopqrstuu",
+      cost: 4,
+      hash: "$2y$04$abcdefghijklmnopqrstuuvw/ifNsWQhqQWZ91Qp73GgCj3VF2XGi",
+    });
+    expect(generateHtpasswd("李雷", "你好世界", "bcrypt", "abcdefghijklmnopqrstuu", 4)).toMatchObject({
+      ok: true,
+      hash: "$2y$04$abcdefghijklmnopqrstuum7w/7dJ0hZU5PnpSZ4c2Sq.EyE/QQEi",
+      line: "李雷:$2y$04$abcdefghijklmnopqrstuum7w/7dJ0hZU5PnpSZ4c2Sq.EyE/QQEi",
+    });
+  });
+
+  it("省略工作因子时默认 10，结果为 $2y$ 前缀", () => {
+    const r = generateHtpasswd("alice", "password", "bcrypt", "N9qo8uLOickgx2ZMRZoMye");
+    expect(r.ok).toBe(true);
+    expect(r.cost).toBe(10);
+    expect(r.hash).toBe("$2y$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq");
+  });
+
+  it("省略盐时随机生成 22 位 bcrypt 盐，哈希前缀与盐一致", () => {
+    const r = generateHtpasswd("alice", "password", "bcrypt", undefined, 4);
+    expect(r.ok).toBe(true);
+    expect(r.salt).toMatch(/^[./0-9A-Za-z]{22}$/);
+    expect(r.cost).toBe(4);
+    expect(r.hash.startsWith("$2y$04$")).toBe(true);
+    expect(r.hash.slice(7, 29)).toBe(r.salt);
+    expect(r.hash).toHaveLength(60);
+    expect(r.line).toBe(`alice:${r.hash}`);
+    const other = generateHtpasswd("alice", "password", "bcrypt", undefined, 4);
+    expect(other.hash).not.toBe(r.hash);
+  });
+
+  it("工作因子超出 4–14 或不是整数时返回 invalid-cost", () => {
+    const bad = [3, 15, 0, -1, 4.5, Number.NaN, Number.POSITIVE_INFINITY];
+    for (const cost of bad) {
+      expect(generateHtpasswd("alice", "pw", "bcrypt", "abcdefghijklmnopqrstuu", cost)).toMatchObject({
+        ok: false,
+        error: "invalid-cost",
+      });
+    }
+  });
+
+  it("盐必须是 22 位 bcrypt Base64 字符", () => {
+    const badSalts = ["short", "abcdefghijklmnopqrstu", "abcdefghijklmnopqrstuvw", "abcdefghijklmnopqrstu!", "abcdefghijklmnopqrstu+/"];
+    for (const salt of badSalts) {
+      expect(generateHtpasswd("alice", "pw", "bcrypt", salt, 4)).toMatchObject({ ok: false, error: "invalid-salt" });
+    }
+  });
+
+  it("密码超过 72 个 UTF-8 字节只取前 72 字节并标记 truncated", () => {
+    const salt = "abcdefghijklmnopqrstuu";
+    const at72 = generateHtpasswd("alice", "a".repeat(72), "bcrypt", salt, 4);
+    const over = generateHtpasswd("alice", "a".repeat(72) + "tail", "bcrypt", salt, 4);
+    expect(at72.truncated).toBe(false);
+    expect(over.truncated).toBe(true);
+    expect(over.hash).toBe(at72.hash);
+    const cn24 = generateHtpasswd("alice", "你".repeat(24), "bcrypt", salt, 4);
+    const cn25 = generateHtpasswd("alice", "你".repeat(25), "bcrypt", salt, 4);
+    expect(cn24.truncated).toBe(false);
+    expect(cn25.truncated).toBe(true);
+    expect(cn25.hash).toBe(cn24.hash);
+  });
+
+  it("非 bcrypt 方案忽略 cost 参数且不返回 bcrypt 字段", () => {
+    expect(generateHtpasswd("alice", "password", "apr1", "abcdefgh", 4)).toEqual({
+      ok: true,
+      salt: "abcdefgh",
+      hash: "$apr1$abcdefgh$FBwExRW4dCc8aL.OvjpIE1",
+      line: "alice:$apr1$abcdefgh$FBwExRW4dCc8aL.OvjpIE1",
+    });
+    expect(generateHtpasswd("alice", "password", "sha1", undefined, 3)).toEqual({
+      ok: true,
+      hash: "{SHA}W6ph5Mm5Pz8GgiULbPgzG37mj9g=",
+      line: "alice:{SHA}W6ph5Mm5Pz8GgiULbPgzG37mj9g=",
+    });
+  });
+});

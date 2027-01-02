@@ -16374,17 +16374,19 @@
   },
   "htpasswd": {
     "name": "htpasswd 密码生成",
-    "description": "生成 Apache htpasswd 密码条目，支持 APR1-MD5（$apr1$，htpasswd -m）、SHA-1（htpasswd -s）与明文（htpasswd -p），用于网站基本认证，全程本地计算。",
-    "hint": "填写用户名与密码后点击生成；APR1 可以指定 8 位盐（字母、数字、点与斜杠），留空则随机生成；用户名不能包含冒号，密码不能为空。生成结果可直接追加到 .htpasswd 文件。说明：未提供 bcrypt 方案，生产环境优先使用 bcrypt 或由服务端工具生成。",
+    "description": "生成 Apache htpasswd 密码条目，支持 bcrypt（$2y$，htpasswd -B，推荐）、APR1-MD5（$apr1$，htpasswd -m）、SHA-1（htpasswd -s）与明文（htpasswd -p），用于网站基本认证，全程本地计算。",
+    "hint": "填写用户名与密码后点击生成，修改输入会自动更新；bcrypt 使用工作因子 4–14（默认 10，越高越慢越安全），APR1 可指定 8 位盐、bcrypt 可指定 22 位盐，留空则随机生成；用户名不能包含冒号，密码不能为空。bcrypt 只使用密码前 72 字节（UTF-8）。生成结果可直接追加到 .htpasswd 文件。",
     "title": "账号与加密方式",
     "schemeLabel": "加密方式",
     "schemes": {
       "apr1": "APR1-MD5",
+      "bcrypt": "bcrypt（推荐）",
       "sha1": "SHA-1",
       "plain": "明文（不推荐）"
     },
     "schemeNotes": {
       "apr1": "$apr1$ 为 Apache 默认的 MD5 变体，兼容性好，属于弱哈希，适合低风险场景。",
+      "bcrypt": "bcrypt 是当前推荐的方案（$2y$，与 Apache htpasswd -B、PHP password_hash 同格式），带随机盐、计算刻意缓慢，抗暴力破解能力远强于 APR1-MD5 与 SHA-1。",
       "sha1": "SHA-1 方案只做 SHA-1 加 Base64，不加盐，安全性较低，仅用于兼容旧系统。",
       "plain": "明文保存密码，任何人读到文件即可登录，仅用于本地测试。"
     },
@@ -16401,8 +16403,14 @@
       "user": "用户名不能为空，且不能包含冒号或换行。",
       "emptyPassword": "密码不能为空。",
       "invalidSalt": "盐必须恰好 8 位，只能包含字母、数字、点与斜杠。",
-      "generic": "生成失败，请检查输入。"
-    }
+      "generic": "生成失败，请检查输入。",
+      "invalidCost": "工作因子必须是 4–14 的整数。"
+    },
+    "bcryptSalt": "盐（22 位，可留空自动生成）",
+    "bcryptSaltPlaceholder": "例如 abcdefghijklmnopqrstuu",
+    "cost": "工作因子（4–14）",
+    "costUsed": "工作因子：{cost}",
+    "truncatedNote": "密码超过 72 字节（UTF-8），bcrypt 只使用前 72 字节。"
   },
   "escape-encode": {
     "name": "Escape 编码 / 解码",

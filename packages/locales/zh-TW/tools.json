@@ -16374,17 +16374,19 @@
   },
   "htpasswd": {
     "name": "htpasswd 密碼產生器",
-    "description": "產生 Apache htpasswd 密碼條目，支援 APR1-MD5（$apr1$，htpasswd -m）、SHA-1（htpasswd -s）與明文（htpasswd -p），用於網站基本認證，全程本機計算。",
-    "hint": "填寫使用者名稱與密碼後點擊產生；APR1 可以指定 8 位元鹽（字母、數字、點與斜線），留空則隨機產生；使用者名稱不能包含冒號，密碼不能為空。產生的結果可直接附加到 .htpasswd 檔案。說明：未提供 bcrypt 方案，正式環境優先使用 bcrypt 或由伺服器工具產生。",
+    "description": "產生 Apache htpasswd 密碼條目，支援 bcrypt（$2y$，htpasswd -B，推薦）、APR1-MD5（$apr1$，htpasswd -m）、SHA-1（htpasswd -s）與明文（htpasswd -p），用於網站基本認證，全程本機計算。",
+    "hint": "填寫使用者名稱與密碼後點擊產生，修改輸入會自動更新；bcrypt 使用工作因子 4–14（預設 10，越高越慢越安全），APR1 可指定 8 位元鹽、bcrypt 可指定 22 位元鹽，留空則隨機產生；使用者名稱不能包含冒號，密碼不能為空。bcrypt 只使用密碼前 72 位元組（UTF-8）。產生的結果可直接附加到 .htpasswd 檔案。",
     "title": "帳號與加密方式",
     "schemeLabel": "加密方式",
     "schemes": {
       "apr1": "APR1-MD5",
+      "bcrypt": "bcrypt（推薦）",
       "sha1": "SHA-1",
       "plain": "明文（不推薦）"
     },
     "schemeNotes": {
       "apr1": "$apr1$ 為 Apache 預設的 MD5 變體，相容性好，屬於弱雜湊，適合低風險場景。",
+      "bcrypt": "bcrypt 是目前推薦的方案（$2y$，與 Apache htpasswd -B、PHP password_hash 同格式），帶隨機鹽、計算刻意緩慢，抗暴力破解能力遠強於 APR1-MD5 與 SHA-1。",
       "sha1": "SHA-1 方案只做 SHA-1 加 Base64，不加鹽，安全性較低，僅用於相容舊系統。",
       "plain": "明文保存密碼，任何人讀到檔案即可登入，僅用於本機測試。"
     },
@@ -16401,8 +16403,14 @@
       "user": "使用者名稱不能為空，且不能包含冒號或換行。",
       "emptyPassword": "密碼不能為空。",
       "invalidSalt": "鹽必須恰好 8 位元，只能包含字母、數字、點與斜線。",
-      "generic": "產生失敗，請檢查輸入。"
-    }
+      "generic": "產生失敗，請檢查輸入。",
+      "invalidCost": "工作因子必須是 4–14 的整數。"
+    },
+    "bcryptSalt": "鹽（22 位元，可留空自動產生）",
+    "bcryptSaltPlaceholder": "例如 abcdefghijklmnopqrstuu",
+    "cost": "工作因子（4–14）",
+    "costUsed": "工作因子：{cost}",
+    "truncatedNote": "密碼超過 72 位元組（UTF-8），bcrypt 只使用前 72 位元組。"
   },
   "escape-encode": {
     "name": "Escape 編碼 / 解碼",
