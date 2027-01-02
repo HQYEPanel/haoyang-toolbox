@@ -6531,4 +6531,12 @@ export const CATALOG: ToolMeta[] = [
     keywords: ["txt dedupe", "duplicate file", "hash", "folder", "quchong", "txt-file-dedupe"],
     addedIn: "0.51.0",
   },
+  {
+    id: "keyword-mining",
+    category: "seo",
+    status: "stable",
+    tags: ["关键词挖掘", "长尾词", "联想词", "关键词扩展", "SEO"],
+    keywords: ["keyword mining", "keyword suggestion", "long tail", "autocomplete", "guanjianci", "wajue", "keyword-mining"],
+    addedIn: "0.51.0",
+  },
 ];

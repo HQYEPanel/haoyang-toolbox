@@ -815,4 +815,5 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "batch-file-replace": defineAsyncComponent(() => import("./BatchFileReplaceTool.vue")),
   "url-collect": defineAsyncComponent(() => import("./UrlCollectTool.vue")),
   "txt-file-dedupe": defineAsyncComponent(() => import("./TxtFileDedupeTool.vue")),
+  "keyword-mining": defineAsyncComponent(() => import("./KeywordMiningTool.vue")),
 };
