@@ -16136,15 +16136,17 @@
   },
   "js-obfuscate": {
     "name": "JS 代码混淆",
-    "description": "把 JavaScript 代码转换为 JSFuck（只由六种符号组成）、Base64 包装或十六进制转义形式，代码只在本地处理，可用于理解混淆原理或做浅层代码保护。",
-    "hint": "JSFuck 输出只含方括号、圆括号、感叹号与加号，体积会膨胀很多，适合短代码；Base64 与十六进制模式用 eval 包装，体积较小。混淆不能替代真正的代码安全，重要的密钥与逻辑不要放在前端。",
+    "description": "把 JavaScript 代码转换为 JSFuck（只由六种符号组成）、Base64 包装、十六进制转义、AAEncode（颜文字）或 JJEncode 形式，代码只在本地处理，可用于理解混淆原理或做浅层代码保护。",
+    "hint": "支持五种方式：JSFuck（只由六种符号组成）、Base64 + eval、十六进制转义、AAEncode（颜文字）与 JJEncode。JSFuck 体积会膨胀很多，适合短代码；其他模式体积较小。混淆不能替代真正的代码安全，重要的密钥与逻辑不要放在前端。",
     "placeholder": "粘贴要混淆的 JavaScript 代码…",
     "outputPlaceholder": "混淆后的代码会显示在这里",
     "modeLabel": "混淆方式",
     "modes": {
       "jsfuck": "JSFuck（六种符号）",
       "base64": "Base64 + eval",
-      "hex": "十六进制转义"
+      "hex": "十六进制转义",
+      "aaencode": "AAEncode（颜文字）",
+      "jjencode": "JJEncode"
     },
     "wrapEval": "生成可执行代码",
     "parentScope": "在当前作用域 eval",
@@ -16278,5 +16280,147 @@
     "count": "次数",
     "ratio": "占比",
     "noTop": "文本中没有可统计的词语。"
+  },
+  "gif-make": {
+    "name": "GIF 动图合成",
+    "description": "把多张图片合成一张 GIF 动图：可调宽度、每帧延迟、循环次数与颜色数，支持预览与下载，编码全部在浏览器本地完成。",
+    "hint": "选择多张图片或点击「示例动图」体验：所有帧统一按第一张图的宽高比缩放并居中放在白底上（最多 60 张）；合成后的 GIF 默认无限循环，可调整循环次数（0 表示无限）与每帧延迟。",
+    "choose": "选择图片",
+    "sample": "示例动图",
+    "sampleNote": "已生成 {count} 帧演示画面（移动的彩色圆点），可直接预览或下载。",
+    "empty": "选择多张图片，或点击「示例动图」开始合成。",
+    "width": "画布宽度（px）",
+    "delay": "每帧延迟（ms）",
+    "loop": "循环次数（0 为无限）",
+    "colors": "调色板颜色数",
+    "generate": "生成 GIF",
+    "note": "所有帧会按统一画布尺寸重新绘制；图片越多、宽度越大，生成耗时越长。",
+    "frameCount": "{count} 帧",
+    "dimensions": "{width} × {height}",
+    "previewAlt": "GIF 预览",
+    "noPreview": "生成后的 GIF 会显示在这里。",
+    "errors": {
+      "invalid": "请选择图片文件。",
+      "tooLarge": "单张图片不能超过 {size}。",
+      "tooMany": "图片数量过多（上限 {max} 张）。",
+      "noFrames": "请先选择图片或生成示例动图。",
+      "encode": "GIF 生成失败：图片过大或帧数过多，请减小宽度或减少帧数。"
+    }
+  },
+  "json-color": {
+    "name": "JSON 语法着色",
+    "description": "把 JSON 格式化后用不同颜色区分键、字符串、数字、布尔与 null，带行号与图例，方便阅读与截图分享，全程本地处理。",
+    "hint": "粘贴 JSON 后自动校验并按 2 空格缩进着色；可切换压缩、2 空格或 4 空格排版。着色只展示重新格式化后的结果，不保留原始空白。",
+    "placeholder": "粘贴要着色的 JSON…",
+    "indentLabel": "缩进方式",
+    "indentCompact": "压缩",
+    "indent2": "2 空格",
+    "indent4": "4 空格",
+    "legend": {
+      "key": "键",
+      "string": "字符串",
+      "number": "数字",
+      "boolean": "布尔",
+      "null": "null"
+    },
+    "stats": "共 {lines} 行 · {keys} 个键 · {strings} 个字符串 · {numbers} 个数字",
+    "empty": "输入 JSON 后这里会显示彩色高亮结果。",
+    "errors": {
+      "invalid": "JSON 解析失败，请检查格式是否正确。",
+      "tooLarge": "输入过长（上限 2 MB）。"
+    }
+  },
+  "mongo-query": {
+    "name": "MongoDB 查询命令生成",
+    "description": "把 JSON 形式的过滤条件、投影、排序、更新与聚合管道拼成可直接粘贴到 mongosh 的 db 集合命令，覆盖 find、findOne、countDocuments、updateMany、deleteMany 与 aggregate。",
+    "hint": "选择操作后填写集合名与对应的 JSON 字段：过滤条件留空等于空对象；limit 与 skip 只接受非负整数，为 0 时省略；命令中的 JSON 会被压缩为单行。集合名仅允许字母、数字、下划线、点与连字符，且需以字母或下划线开头。",
+    "title": "操作与参数",
+    "opLabel": "操作类型",
+    "ops": {
+      "find": "find",
+      "findOne": "findOne",
+      "countDocuments": "countDocuments",
+      "updateMany": "updateMany",
+      "deleteMany": "deleteMany",
+      "aggregate": "aggregate"
+    },
+    "collection": "集合名",
+    "collectionPlaceholder": "例如 users",
+    "filter": "过滤条件（JSON 对象）",
+    "filterPlaceholder": "例如包含 status 与 age 条件的对象",
+    "projection": "投影（JSON 对象）",
+    "projectionPlaceholder": "例如排除 password 字段",
+    "sort": "排序（JSON 对象）",
+    "sortPlaceholder": "例如按 createdAt 降序",
+    "skip": "跳过条数（skip）",
+    "limit": "返回条数（limit）",
+    "update": "更新文档（JSON 对象）",
+    "updatePlaceholder": "例如包含 $set 操作符的对象",
+    "pipeline": "聚合管道（JSON 数组）",
+    "pipelinePlaceholder": "例如 $match 与 $group 阶段组成的数组",
+    "note": "生成的命令用于 mongosh / mongo shell，请在执行前核对字段名与引号。",
+    "outputNote": "把命令粘贴到 mongosh 后按回车执行。",
+    "errors": {
+      "collection": "集合名不合法：需以字母或下划线开头，仅含字母、数字、下划线、点与连字符。",
+      "filter": "过滤条件需为合法 JSON 对象。",
+      "projection": "投影需为合法 JSON 对象。",
+      "sort": "排序需为合法 JSON 对象。",
+      "limit": "limit 需为非负整数。",
+      "skip": "skip 需为非负整数。",
+      "update": "更新文档需为合法 JSON 对象。",
+      "pipeline": "聚合管道需为合法 JSON 数组。",
+      "generic": "生成失败，请检查输入。"
+    }
+  },
+  "htpasswd": {
+    "name": "htpasswd 密码生成",
+    "description": "生成 Apache htpasswd 密码条目，支持 APR1-MD5（$apr1$，htpasswd -m）、SHA-1（htpasswd -s）与明文（htpasswd -p），用于网站基本认证，全程本地计算。",
+    "hint": "填写用户名与密码后点击生成；APR1 可以指定 8 位盐（字母、数字、点与斜杠），留空则随机生成；用户名不能包含冒号，密码不能为空。生成结果可直接追加到 .htpasswd 文件。说明：未提供 bcrypt 方案，生产环境优先使用 bcrypt 或由服务端工具生成。",
+    "title": "账号与加密方式",
+    "schemeLabel": "加密方式",
+    "schemes": {
+      "apr1": "APR1-MD5",
+      "sha1": "SHA-1",
+      "plain": "明文（不推荐）"
+    },
+    "schemeNotes": {
+      "apr1": "$apr1$ 为 Apache 默认的 MD5 变体，兼容性好，属于弱哈希，适合低风险场景。",
+      "sha1": "SHA-1 方案只做 SHA-1 加 Base64，不加盐，安全性较低，仅用于兼容旧系统。",
+      "plain": "明文保存密码，任何人读到文件即可登录，仅用于本地测试。"
+    },
+    "user": "用户名",
+    "userPlaceholder": "例如 admin",
+    "password": "密码",
+    "passwordPlaceholder": "输入密码",
+    "salt": "盐（8 位，可留空自动生成）",
+    "saltPlaceholder": "例如 abcdefgh",
+    "empty": "填写用户名与密码后点击「生成」。",
+    "saltUsed": "本次使用的盐：{salt}",
+    "usage": "把结果整行追加到 .htpasswd 文件，或放入 Nginx auth_basic_user_file 指定的文件。",
+    "errors": {
+      "user": "用户名不能为空，且不能包含冒号或换行。",
+      "emptyPassword": "密码不能为空。",
+      "invalidSalt": "盐必须恰好 8 位，只能包含字母、数字、点与斜杠。",
+      "generic": "生成失败，请检查输入。"
+    }
+  },
+  "escape-encode": {
+    "name": "Escape 编码 / 解码",
+    "description": "传统 JavaScript escape / unescape 编码转换：把非安全字符转为 %XX 或 %uXXXX，并可反向还原；适合处理旧系统链接、cookie 与遗留代码，全部本地完成。",
+    "hint": "escape 会保留字母、数字以及 at 符号、星号、下划线、加号、减号、点与斜杠，其余字符按 %XX（码值小于 256）或 %uXXXX 输出，emoji 等代理对会拆成两个 %uXXXX；unescape 还原 %XX 与 %uXXXX，非法或不完整的序列保持原样。",
+    "placeholderEscape": "粘贴要 escape 编码的文本…",
+    "placeholderUnescape": "粘贴包含 %XX 或 %uXXXX 的文本…",
+    "outputPlaceholder": "结果会显示在这里",
+    "modeLabel": "转换方向",
+    "modes": {
+      "escape": "escape 编码",
+      "unescape": "unescape 解码"
+    },
+    "swap": "交换并切换",
+    "summary": "输入 {input} 字符 → 输出 {output} 字符",
+    "errors": {
+      "empty": "请输入内容。",
+      "tooLarge": "输入过长（上限 20 万字符）。"
+    }
   }
 }

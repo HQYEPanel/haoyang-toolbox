@@ -69,6 +69,26 @@ describe("wrapBase64 / wrapHex", () => {
   });
 });
 
+describe("aaencode / jjencode", () => {
+  it("AAEncode 输出可执行且结果正确", () => {
+    const result = obfuscateJs('globalThis.__obfProbe = "你好" + (2 * 3);', { mode: "aaencode" });
+    expect(result.ok).toBe(true);
+    expect(result.text).not.toContain("globalThis.__obfProbe");
+    run(result.text);
+    expect((globalThis as unknown as { __obfProbe?: unknown }).__obfProbe).toBe("你好6");
+  });
+
+  it("JJEncode 输出可执行且结果正确", () => {
+    const result = obfuscateJs('globalThis.__obfProbe2 = [1, 2, 3].map(function (n) { return n * n; }).join("-");', {
+      mode: "jjencode",
+    });
+    expect(result.ok).toBe(true);
+    expect(result.text.startsWith("$=~[];$=")).toBe(true);
+    run(result.text);
+    expect((globalThis as unknown as { __obfProbe2?: unknown }).__obfProbe2).toBe("1-4-9");
+  });
+});
+
 describe("obfuscateJs 校验", () => {
   it("空输入与超长输入返回错误码", () => {
     expect(obfuscateJs("   ", { mode: "base64" })).toMatchObject({ ok: false, error: "empty" });
@@ -78,7 +98,7 @@ describe("obfuscateJs 校验", () => {
   });
 
   it("各模式返回长度", () => {
-    for (const mode of ["jsfuck", "base64", "hex"] as const) {
+    for (const mode of ["jsfuck", "base64", "hex", "aaencode", "jjencode"] as const) {
       const result = obfuscateJs("var x = 1;", { mode });
       expect(result.ok).toBe(true);
       expect(result.length).toBe(result.text.length);

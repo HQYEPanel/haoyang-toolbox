@@ -807,4 +807,9 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "chinese-colors": defineAsyncComponent(() => import("./ChineseColorsTool.vue")),
   "image-palette": defineAsyncComponent(() => import("./ImagePaletteTool.vue")),
   "zh-segment": defineAsyncComponent(() => import("./ZhSegmentTool.vue")),
+  "gif-make": defineAsyncComponent(() => import("./GifMakeTool.vue")),
+  "json-color": defineAsyncComponent(() => import("./JsonColorTool.vue")),
+  "mongo-query": defineAsyncComponent(() => import("./MongoQueryTool.vue")),
+  "htpasswd": defineAsyncComponent(() => import("./HtpasswdTool.vue")),
+  "escape-encode": defineAsyncComponent(() => import("./EscapeTool.vue")),
 };

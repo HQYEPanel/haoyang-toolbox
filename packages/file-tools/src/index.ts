@@ -314,3 +314,25 @@ export {
   type ChineseColor,
   type ChineseColorFamily,
 } from "./chinese-colors";
+
+export {
+  JSON_HIGHLIGHT_MAX_INPUT,
+  highlightJson,
+  type JsonHighlightError,
+  type JsonHighlightLine,
+  type JsonHighlightResult,
+  type JsonHighlightStats,
+  type JsonHighlightToken,
+  type JsonIndent,
+  type JsonTokenKind,
+} from "./json-highlight";
+
+export {
+  HTPASSWD_SALT_ALPHABET,
+  apr1Md5,
+  generateHtpasswd,
+  sha1Bytes,
+  type HtpasswdError,
+  type HtpasswdResult,
+  type HtpasswdScheme,
+} from "./htpasswd";

@@ -66,3 +66,13 @@ export {
   type JsObfuscateResult,
 } from "./js-obfuscate";
 export { CSS_EFFECT_KINDS, buildCssEffect, type CssEffectKind, type CssEffectParams, type CssEffectResult } from "./css-effects";
+
+export {
+  MONGO_OPERATIONS,
+  MONGO_QUERY_MAX_INPUT,
+  buildMongoCommand,
+  type MongoOperation,
+  type MongoQueryError,
+  type MongoQueryInput,
+  type MongoQueryResult,
+} from "./mongo-query";

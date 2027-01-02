@@ -102,6 +102,26 @@ function closeWrapNote(): boolean {
         >
           {{ t("tools.js-obfuscate.modes.hex") }}
         </button>
+        <button
+          type="button"
+          class="hy-btn"
+          id="jo-mode-aaencode"
+          :class="{ 'hy-btn--active': mode === 'aaencode' }"
+          :aria-pressed="mode === 'aaencode'"
+          @click="mode = 'aaencode'"
+        >
+          {{ t("tools.js-obfuscate.modes.aaencode") }}
+        </button>
+        <button
+          type="button"
+          class="hy-btn"
+          id="jo-mode-jjencode"
+          :class="{ 'hy-btn--active': mode === 'jjencode' }"
+          :aria-pressed="mode === 'jjencode'"
+          @click="mode = 'jjencode'"
+        >
+          {{ t("tools.js-obfuscate.modes.jjencode") }}
+        </button>
       </div>
       <div v-if="mode === 'jsfuck'" class="jo-options">
         <label class="jo-check" for="jo-wrap">
@@ -150,6 +170,9 @@ function closeWrapNote(): boolean {
 </template>
 
 <style scoped>
+.hy-seg {
+  flex-wrap: wrap;
+}
 .jo-options {
   display: flex;
   flex-wrap: wrap;

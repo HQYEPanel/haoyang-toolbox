@@ -16136,15 +16136,17 @@
   },
   "js-obfuscate": {
     "name": "JS 程式碼混淆",
-    "description": "把 JavaScript 程式碼轉換為 JSFuck（只由六種符號組成）、Base64 包裝或十六進位跳脫形式，程式碼只在本機處理，可用於理解混淆原理或做淺層程式碼保護。",
-    "hint": "JSFuck 輸出只含方括號、圓括號、驚嘆號與加號，體積會膨脹很多，適合短程式碼；Base64 與十六進位模式用 eval 包裝，體積較小。混淆不能取代真正的程式碼安全，重要的金鑰與邏輯不要放在前端。",
+    "description": "把 JavaScript 程式碼轉換為 JSFuck（只由六種符號組成）、Base64 包裝、十六進位跳脫、AAEncode（顏文字）或 JJEncode 形式，程式碼只在本機處理，可用於理解混淆原理或做淺層程式碼保護。",
+    "hint": "支援五種方式：JSFuck（只由六種符號組成）、Base64 + eval、十六進位跳脫、AAEncode（顏文字）與 JJEncode。JSFuck 體積會膨脹很多，適合短程式碼；其他模式體積較小。混淆不能取代真正的程式碼安全，重要的金鑰與邏輯不要放在前端。",
     "placeholder": "貼上要混淆的 JavaScript 程式碼…",
     "outputPlaceholder": "混淆後的程式碼會顯示在這裡",
     "modeLabel": "混淆方式",
     "modes": {
       "jsfuck": "JSFuck（六種符號）",
       "base64": "Base64 + eval",
-      "hex": "十六進位跳脫"
+      "hex": "十六進位跳脫",
+      "aaencode": "AAEncode（顏文字）",
+      "jjencode": "JJEncode"
     },
     "wrapEval": "產生可執行程式碼",
     "parentScope": "在目前作用域 eval",
@@ -16278,5 +16280,147 @@
     "count": "次數",
     "ratio": "佔比",
     "noTop": "文字中沒有可統計的詞語。"
+  },
+  "gif-make": {
+    "name": "GIF 動圖合成",
+    "description": "把多張圖片合成一張 GIF 動畫：可調寬度、每個影格延遲、循環次數與顏色數，支援預覽與下載，編碼全部在瀏覽器本機完成。",
+    "hint": "選擇多張圖片或點擊「範例動圖」體驗：所有影格統一按第一張圖片的寬高比縮放並置中放在白底上（最多 60 張）；合成後的 GIF 預設無限循環，可調整循環次數（0 表示無限）與每個影格延遲。",
+    "choose": "選擇圖片",
+    "sample": "範例動圖",
+    "sampleNote": "已產生 {count} 個影格示範畫面（移動的彩色圓點），可直接預覽或下載。",
+    "empty": "選擇多張圖片，或點擊「範例動圖」開始合成。",
+    "width": "畫布寬度（px）",
+    "delay": "每個影格延遲（ms）",
+    "loop": "循環次數（0 為無限）",
+    "colors": "調色盤顏色數",
+    "generate": "產生 GIF",
+    "note": "所有影格會按統一畫布尺寸重新繪製；圖片越多、寬度越大，產生耗時越長。",
+    "frameCount": "{count} 個影格",
+    "dimensions": "{width} × {height}",
+    "previewAlt": "GIF 預覽",
+    "noPreview": "產生後的 GIF 會顯示在這裡。",
+    "errors": {
+      "invalid": "請選擇圖片檔案。",
+      "tooLarge": "單張圖片不能超過 {size}。",
+      "tooMany": "圖片數量過多（上限 {max} 張）。",
+      "noFrames": "請先選擇圖片或產生範例動圖。",
+      "encode": "GIF 產生失敗：圖片過大或影格過多，請減小寬度或減少影格。"
+    }
+  },
+  "json-color": {
+    "name": "JSON 語法著色",
+    "description": "把 JSON 格式化後用不同顏色區分鍵、字串、數字、布林與 null，帶行號與圖例，方便閱讀與截圖分享，全程本機處理。",
+    "hint": "貼上 JSON 後自動驗證並以 2 個空格縮排著色；可切換壓縮、2 個空格或 4 個空格排版。著色只顯示重新格式化後的結果，不保留原始空白。",
+    "placeholder": "貼上要著色的 JSON…",
+    "indentLabel": "縮排方式",
+    "indentCompact": "壓縮",
+    "indent2": "2 空格",
+    "indent4": "4 空格",
+    "legend": {
+      "key": "鍵",
+      "string": "字串",
+      "number": "數字",
+      "boolean": "布林",
+      "null": "null"
+    },
+    "stats": "共 {lines} 行 · {keys} 個鍵 · {strings} 個字串 · {numbers} 個數字",
+    "empty": "輸入 JSON 後這裡會顯示彩色高亮結果。",
+    "errors": {
+      "invalid": "JSON 解析失敗，請檢查格式是否正確。",
+      "tooLarge": "輸入過長（上限 2 MB）。"
+    }
+  },
+  "mongo-query": {
+    "name": "MongoDB 查詢命令產生器",
+    "description": "把 JSON 形式的過濾條件、投影、排序、更新與聚合管道拼成可直接貼到 mongosh 的 db 集合命令，涵蓋 find、findOne、countDocuments、updateMany、deleteMany 與 aggregate。",
+    "hint": "選擇操作後填寫集合名稱與對應的 JSON 欄位：過濾條件留空等於空物件；limit 與 skip 只接受非負整數，為 0 時省略；命令中的 JSON 會被壓縮為單行。集合名稱僅允許字母、數字、底線、點與連字號，且需以字母或底線開頭。",
+    "title": "操作與參數",
+    "opLabel": "操作類型",
+    "ops": {
+      "find": "find",
+      "findOne": "findOne",
+      "countDocuments": "countDocuments",
+      "updateMany": "updateMany",
+      "deleteMany": "deleteMany",
+      "aggregate": "aggregate"
+    },
+    "collection": "集合名稱",
+    "collectionPlaceholder": "例如 users",
+    "filter": "過濾條件（JSON 物件）",
+    "filterPlaceholder": "例如包含 status 與 age 條件的物件",
+    "projection": "投影（JSON 物件）",
+    "projectionPlaceholder": "例如排除 password 欄位",
+    "sort": "排序（JSON 物件）",
+    "sortPlaceholder": "例如依 createdAt 降序",
+    "skip": "跳過筆數（skip）",
+    "limit": "回傳筆數（limit）",
+    "update": "更新文件（JSON 物件）",
+    "updatePlaceholder": "例如包含 $set 運算子的物件",
+    "pipeline": "聚合管道（JSON 陣列）",
+    "pipelinePlaceholder": "例如 $match 與 $group 階段組成的陣列",
+    "note": "產生的命令用於 mongosh / mongo shell，請在執行前核對欄位名稱與引號。",
+    "outputNote": "把命令貼到 mongosh 後按 Enter 執行。",
+    "errors": {
+      "collection": "集合名稱不合法：需以字母或底線開頭，僅含字母、數字、底線、點與連字號。",
+      "filter": "過濾條件需為合法 JSON 物件。",
+      "projection": "投影需為合法 JSON 物件。",
+      "sort": "排序需為合法 JSON 物件。",
+      "limit": "limit 需為非負整數。",
+      "skip": "skip 需為非負整數。",
+      "update": "更新文件需為合法 JSON 物件。",
+      "pipeline": "聚合管道需為合法 JSON 陣列。",
+      "generic": "產生失敗，請檢查輸入。"
+    }
+  },
+  "htpasswd": {
+    "name": "htpasswd 密碼產生器",
+    "description": "產生 Apache htpasswd 密碼條目，支援 APR1-MD5（$apr1$，htpasswd -m）、SHA-1（htpasswd -s）與明文（htpasswd -p），用於網站基本認證，全程本機計算。",
+    "hint": "填寫使用者名稱與密碼後點擊產生；APR1 可以指定 8 位元鹽（字母、數字、點與斜線），留空則隨機產生；使用者名稱不能包含冒號，密碼不能為空。產生的結果可直接附加到 .htpasswd 檔案。說明：未提供 bcrypt 方案，正式環境優先使用 bcrypt 或由伺服器工具產生。",
+    "title": "帳號與加密方式",
+    "schemeLabel": "加密方式",
+    "schemes": {
+      "apr1": "APR1-MD5",
+      "sha1": "SHA-1",
+      "plain": "明文（不推薦）"
+    },
+    "schemeNotes": {
+      "apr1": "$apr1$ 為 Apache 預設的 MD5 變體，相容性好，屬於弱雜湊，適合低風險場景。",
+      "sha1": "SHA-1 方案只做 SHA-1 加 Base64，不加鹽，安全性較低，僅用於相容舊系統。",
+      "plain": "明文保存密碼，任何人讀到檔案即可登入，僅用於本機測試。"
+    },
+    "user": "使用者名稱",
+    "userPlaceholder": "例如 admin",
+    "password": "密碼",
+    "passwordPlaceholder": "輸入密碼",
+    "salt": "鹽（8 位元，可留空自動產生）",
+    "saltPlaceholder": "例如 abcdefgh",
+    "empty": "填寫使用者名稱與密碼後點擊「產生」。",
+    "saltUsed": "本次使用的鹽：{salt}",
+    "usage": "把結果整行附加到 .htpasswd 檔案，或放入 Nginx auth_basic_user_file 指定的檔案。",
+    "errors": {
+      "user": "使用者名稱不能為空，且不能包含冒號或換行。",
+      "emptyPassword": "密碼不能為空。",
+      "invalidSalt": "鹽必須恰好 8 位元，只能包含字母、數字、點與斜線。",
+      "generic": "產生失敗，請檢查輸入。"
+    }
+  },
+  "escape-encode": {
+    "name": "Escape 編碼 / 解碼",
+    "description": "傳統 JavaScript escape / unescape 編碼轉換：把非安全字元轉為 %XX 或 %uXXXX，並可反向還原；適合處理舊系統連結、cookie 與遺留程式碼，全部本機完成。",
+    "hint": "escape 會保留字母、數字以及 at 符號、星號、底線、加號、減號、點與斜線，其餘字元按 %XX（碼值小於 256）或 %uXXXX 輸出，emoji 等代理對會拆成兩個 %uXXXX；unescape 還原 %XX 與 %uXXXX，非法或不完整的序列保持原樣。",
+    "placeholderEscape": "貼上要 escape 編碼的文字…",
+    "placeholderUnescape": "貼上包含 %XX 或 %uXXXX 的文字…",
+    "outputPlaceholder": "結果會顯示在這裡",
+    "modeLabel": "轉換方向",
+    "modes": {
+      "escape": "escape 編碼",
+      "unescape": "unescape 解碼"
+    },
+    "swap": "交換並切換",
+    "summary": "輸入 {input} 字元 → 輸出 {output} 字元",
+    "errors": {
+      "empty": "請輸入內容。",
+      "tooLarge": "輸入過長（上限 20 萬字元）。"
+    }
   }
 }

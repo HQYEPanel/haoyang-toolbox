@@ -16137,15 +16137,17 @@
   },
   "js-obfuscate": {
     "name": "JavaScript obfuscator",
-    "description": "Convert JavaScript into JSFuck (only six symbols), a Base64 eval wrapper or hex escapes. Everything runs locally; useful for learning obfuscation or light code protection.",
-    "hint": "JSFuck uses only brackets, parentheses, exclamation marks and plus signs, so the output grows a lot and suits short snippets. Base64 and hex modes wrap the code in eval and stay much smaller. Obfuscation is not real security: never ship secrets or critical logic in front-end code.",
+    "description": "Convert JavaScript into JSFuck (only six symbols), a Base64 eval wrapper, hex escapes, AAEncode (kaomoji) or JJEncode. Everything runs locally; useful for learning obfuscation or light code protection.",
+    "hint": "Five modes: JSFuck (only six symbols), Base64 + eval, hex escape, AAEncode (kaomoji) and JJEncode. JSFuck output grows a lot and suits short snippets; the other modes stay smaller. Obfuscation is not real security: never ship secrets or critical logic in front-end code.",
     "placeholder": "Paste the JavaScript code to obfuscate…",
     "outputPlaceholder": "The obfuscated code appears here",
     "modeLabel": "Mode",
     "modes": {
       "jsfuck": "JSFuck (six symbols)",
       "base64": "Base64 + eval",
-      "hex": "Hex escape"
+      "hex": "Hex escape",
+      "aaencode": "AAEncode (kaomoji)",
+      "jjencode": "JJEncode"
     },
     "wrapEval": "Produce executable code",
     "parentScope": "Eval in current scope",
@@ -16279,5 +16281,147 @@
     "count": "Count",
     "ratio": "Share",
     "noTop": "No words to count in the text."
+  },
+  "gif-make": {
+    "name": "GIF maker",
+    "description": "Combine several images into an animated GIF: adjust width, frame delay, loop count and palette size, preview and download. All encoding happens locally in the browser.",
+    "hint": "Pick multiple images or click Sample GIF: every frame is scaled to the first image's aspect ratio and centred on a white background (up to 60 images). The output loops forever by default; you can change the loop count (0 means forever) and frame delay.",
+    "choose": "Choose images",
+    "sample": "Sample GIF",
+    "sampleNote": "Generated {count} demo frames with moving coloured dots, ready to preview or download.",
+    "empty": "Choose several images, or click Sample GIF to start.",
+    "width": "Canvas width (px)",
+    "delay": "Frame delay (ms)",
+    "loop": "Loop count (0 = forever)",
+    "colors": "Palette colors",
+    "generate": "Generate GIF",
+    "note": "Every frame is redrawn onto the same canvas; more frames and larger widths take longer.",
+    "frameCount": "{count} frames",
+    "dimensions": "{width} × {height}",
+    "previewAlt": "GIF preview",
+    "noPreview": "The generated GIF appears here.",
+    "errors": {
+      "invalid": "Choose image files.",
+      "tooLarge": "Each image must be at most {size}.",
+      "tooMany": "Too many images ({max} limit).",
+      "noFrames": "Choose images or generate the sample GIF first.",
+      "encode": "GIF generation failed: try a smaller width or fewer frames."
+    }
+  },
+  "json-color": {
+    "name": "JSON syntax highlighter",
+    "description": "Format JSON and colour keys, strings, numbers, booleans and null with line numbers and a legend, ready to read or screenshot. Everything runs locally.",
+    "hint": "Paste JSON to validate it and highlight it with 2-space indentation; switch between compact, 2-space and 4-space layouts. Only the reformatted result is shown, so original whitespace is not preserved.",
+    "placeholder": "Paste JSON to highlight…",
+    "indentLabel": "Indentation",
+    "indentCompact": "Compact",
+    "indent2": "2 spaces",
+    "indent4": "4 spaces",
+    "legend": {
+      "key": "Key",
+      "string": "String",
+      "number": "Number",
+      "boolean": "Boolean",
+      "null": "null"
+    },
+    "stats": "{lines} lines · {keys} keys · {strings} strings · {numbers} numbers",
+    "empty": "Highlighted JSON appears here after you enter it.",
+    "errors": {
+      "invalid": "Could not parse the JSON. Check the syntax.",
+      "tooLarge": "Input is too long (2 MB limit)."
+    }
+  },
+  "mongo-query": {
+    "name": "MongoDB query builder",
+    "description": "Turn JSON filters, projections, sorts, updates and aggregation pipelines into ready-to-paste mongosh commands for find, findOne, countDocuments, updateMany, deleteMany and aggregate.",
+    "hint": "Pick an operation then fill in the collection and relevant JSON fields: an empty filter becomes an empty object, limit and skip accept non-negative integers and 0 omits them, and JSON is compacted to one line. Collection names may use letters, digits, underscore, dot and hyphen and must start with a letter or underscore.",
+    "title": "Operation and parameters",
+    "opLabel": "Operation",
+    "ops": {
+      "find": "find",
+      "findOne": "findOne",
+      "countDocuments": "countDocuments",
+      "updateMany": "updateMany",
+      "deleteMany": "deleteMany",
+      "aggregate": "aggregate"
+    },
+    "collection": "Collection",
+    "collectionPlaceholder": "e.g. users",
+    "filter": "Filter (JSON object)",
+    "filterPlaceholder": "e.g. an object with status and age conditions",
+    "projection": "Projection (JSON object)",
+    "projectionPlaceholder": "e.g. exclude the password field",
+    "sort": "Sort (JSON object)",
+    "sortPlaceholder": "e.g. sort by createdAt descending",
+    "skip": "Skip",
+    "limit": "Limit",
+    "update": "Update document (JSON object)",
+    "updatePlaceholder": "e.g. an object with a $set operator",
+    "pipeline": "Aggregation pipeline (JSON array)",
+    "pipelinePlaceholder": "e.g. an array of $match and $group stages",
+    "note": "The command targets mongosh / mongo shell; double-check field names and quotes before running it.",
+    "outputNote": "Paste the command into mongosh and press Enter to run it.",
+    "errors": {
+      "collection": "Invalid collection name: start with a letter or underscore and use only letters, digits, underscore, dot and hyphen.",
+      "filter": "Filter must be a valid JSON object.",
+      "projection": "Projection must be a valid JSON object.",
+      "sort": "Sort must be a valid JSON object.",
+      "limit": "Limit must be a non-negative integer.",
+      "skip": "Skip must be a non-negative integer.",
+      "update": "Update document must be a valid JSON object.",
+      "pipeline": "Aggregation pipeline must be a valid JSON array.",
+      "generic": "Could not build the command. Check the input."
+    }
+  },
+  "htpasswd": {
+    "name": "htpasswd generator",
+    "description": "Generate Apache htpasswd entries with APR1-MD5 ($apr1$, htpasswd -m), SHA-1 (htpasswd -s) or plaintext (htpasswd -p) for HTTP basic auth. Computed locally.",
+    "hint": "Enter a user name and password and click Generate. APR1 accepts an optional 8-character salt (letters, digits, dot and slash) and generates a random one when left blank; user names cannot contain a colon and passwords cannot be empty. Append the line to your .htpasswd file. Note: bcrypt is not included; prefer bcrypt or a server-side tool in production.",
+    "title": "Account and scheme",
+    "schemeLabel": "Scheme",
+    "schemes": {
+      "apr1": "APR1-MD5",
+      "sha1": "SHA-1",
+      "plain": "Plaintext (not recommended)"
+    },
+    "schemeNotes": {
+      "apr1": "$apr1$ is Apache's default MD5 variant. It is widely supported but a weak hash, fine for low-risk use.",
+      "sha1": "The SHA-1 scheme is just Base64-encoded SHA-1 without a salt and offers low security; keep it for legacy compatibility only.",
+      "plain": "The password is stored in clear text: anyone who can read the file can log in. Use only for local testing."
+    },
+    "user": "User name",
+    "userPlaceholder": "e.g. admin",
+    "password": "Password",
+    "passwordPlaceholder": "Enter a password",
+    "salt": "Salt (8 chars, blank for random)",
+    "saltPlaceholder": "e.g. abcdefgh",
+    "empty": "Fill in a user name and password, then click Generate.",
+    "saltUsed": "Salt used: {salt}",
+    "usage": "Append the whole line to your .htpasswd file or to the file named by Nginx auth_basic_user_file.",
+    "errors": {
+      "user": "User name cannot be empty and must not contain a colon or newline.",
+      "emptyPassword": "Password cannot be empty.",
+      "invalidSalt": "Salt must be exactly 8 characters using letters, digits, dot and slash only.",
+      "generic": "Generation failed. Check the input."
+    }
+  },
+  "escape-encode": {
+    "name": "Escape encoder / decoder",
+    "description": "Legacy JavaScript escape / unescape conversion: turn unsafe characters into %XX or %uXXXX and back, handy for old links, cookies and legacy code. Everything runs locally.",
+    "hint": "escape keeps letters, digits and the at sign, asterisk, underscore, plus, minus, dot and slash, and encodes everything else as %XX (codes below 256) or %uXXXX; emoji surrogate pairs become two %uXXXX sequences. unescape restores %XX and %uXXXX and leaves invalid or incomplete sequences untouched.",
+    "placeholderEscape": "Paste text to escape…",
+    "placeholderUnescape": "Paste text containing %XX or %uXXXX…",
+    "outputPlaceholder": "The result appears here",
+    "modeLabel": "Direction",
+    "modes": {
+      "escape": "escape",
+      "unescape": "unescape"
+    },
+    "swap": "Swap and switch",
+    "summary": "{input} chars in → {output} chars out",
+    "errors": {
+      "empty": "Enter some content first.",
+      "tooLarge": "Input is too long (200,000 character limit)."
+    }
   }
 }

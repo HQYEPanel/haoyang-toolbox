@@ -99,3 +99,13 @@ export {
   type PaletteColor,
   type RgbaPixel,
 } from "./image-palette";
+export {
+  GIF_MAX_FRAMES,
+  GIF_MAX_FRAME_PIXELS,
+  GIF_MAX_TOTAL_PIXELS,
+  buildGifPalette,
+  encodeGif,
+  lzwEncode,
+  type GifEncodeFrame,
+  type GifEncodeOptions,
+} from "./gif-encode";

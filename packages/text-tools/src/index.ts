@@ -194,3 +194,5 @@ export {
   type SegmentToken,
   type SegmentTopWord,
 } from "./segment";
+
+export { JS_ESCAPE_MAX_INPUT, jsEscape, jsUnescape } from "./js-escape";
