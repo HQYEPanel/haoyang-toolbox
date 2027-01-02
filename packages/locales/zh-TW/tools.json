@@ -16133,5 +16133,150 @@
     "keyEmpty": "鍵名不能為空。",
     "keyDuplicate": "鍵名已存在，請換一個。",
     "numberInvalid": "請輸入有效的數字。"
+  },
+  "js-obfuscate": {
+    "name": "JS 程式碼混淆",
+    "description": "把 JavaScript 程式碼轉換為 JSFuck（只由六種符號組成）、Base64 包裝或十六進位跳脫形式，程式碼只在本機處理，可用於理解混淆原理或做淺層程式碼保護。",
+    "hint": "JSFuck 輸出只含方括號、圓括號、驚嘆號與加號，體積會膨脹很多，適合短程式碼；Base64 與十六進位模式用 eval 包裝，體積較小。混淆不能取代真正的程式碼安全，重要的金鑰與邏輯不要放在前端。",
+    "placeholder": "貼上要混淆的 JavaScript 程式碼…",
+    "outputPlaceholder": "混淆後的程式碼會顯示在這裡",
+    "modeLabel": "混淆方式",
+    "modes": {
+      "jsfuck": "JSFuck（六種符號）",
+      "base64": "Base64 + eval",
+      "hex": "十六進位跳脫"
+    },
+    "wrapEval": "產生可執行程式碼",
+    "parentScope": "在目前作用域 eval",
+    "wrapNote": "未勾選「產生可執行程式碼」時，輸出是一個求值為原原始碼字串的表達式，可以再交給 eval 或 Function 執行。",
+    "note": "把輸出貼到瀏覽器主控台或腳本檔末尾即可執行；輸出只有符號，可讀性為零。",
+    "summary": "輸入 {input} 字元 → 輸出 {output} 字元",
+    "errors": {
+      "empty": "請輸入 JavaScript 程式碼。",
+      "tooLarge": "輸入過長（JSFuck 上限 {limit} 字元，其他模式 20000 字元），請精簡後再試。",
+      "failed": "混淆失敗，請檢查程式碼後重試。"
+    }
+  },
+  "css-effects": {
+    "name": "CSS 視覺效果產生器",
+    "description": "調整顏色、圓角、模糊與強度等參數，即時產生玻璃擬態、新擬態、霓虹文字與 3D 卡片的 CSS 程式碼，可預覽並一鍵複製。",
+    "hint": "選擇一種效果後調整參數，右側會即時顯示預覽與對應的 CSS 規則。參數越界時會自動限制到允許範圍，所有計算都在本機完成。",
+    "title": "效果與參數",
+    "kindsLabel": "效果類型",
+    "kinds": {
+      "glass": "玻璃擬態",
+      "neumorph": "新擬態",
+      "neon": "霓虹文字",
+      "card3d": "3D 卡片"
+    },
+    "fields": {
+      "color": "主色",
+      "radius": "圓角（px）",
+      "blur": "模糊（px）",
+      "opacity": "不透明度（0–1）",
+      "distance": "偏移 / 透視（px）",
+      "intensity": "強度",
+      "angle": "旋轉角度（°）"
+    },
+    "preview": "即時預覽",
+    "previewCard": "昊炀工具箱",
+    "previewNeon": "NEON 霓虹",
+    "hints": {
+      "glass": "玻璃擬態：半透明背景配合 backdrop-filter 模糊，讓背後的彩色內容透出來，適合卡片與懸浮面板。",
+      "neumorph": "新擬態：與背景同色的卡片，透過一明一暗兩層柔和陰影形成凹凸質感，背景色與主色接近時效果最好。",
+      "neon": "霓虹文字：用多層 text-shadow 疊加同色輝光，深色背景上最醒目，調大強度可增強發光範圍。",
+      "card3d": "3D 卡片：用 perspective 與 rotateY / rotateX 讓卡片傾斜呈現立體感，可疊加過渡動畫做懸浮效果。"
+    }
+  },
+  "json-escape": {
+    "name": "JSON 跳脫 / 反跳脫",
+    "description": "把 JSON 壓縮後跳脫成可嵌入 Java、JavaScript、Go、C# 等程式碼的字串字面量，或把跳脫字串還原為原始文字，全程在瀏覽器本機完成。",
+    "hint": "跳脫模式會先驗證並壓縮 JSON，再對引號、反斜線與換行等字元跳脫，輸出帶雙引號的單行字串；反跳脫支援常見反斜線跳脫（引號、反斜線、斜線、換行、定位字元等）、\\uXXXX 與 \\xXX，外層引號可有可無。",
+    "modeLabel": "轉換方向",
+    "modes": {
+      "escape": "跳脫",
+      "unescape": "反跳脫"
+    },
+    "placeholderEscape": "貼上 JSON，例如包含 name 與 list 欄位的物件…",
+    "placeholderUnescape": "貼上跳脫後的字串（帶不帶外層引號均可）…",
+    "outputPlaceholder": "結果會顯示在這裡",
+    "swap": "交換並切換",
+    "summary": "輸入 {input} 字元 → 輸出 {output} 字元",
+    "validJson": "反跳脫的結果是合法 JSON，可以直接拿去格式化或查詢。",
+    "errors": {
+      "empty": "請輸入內容。",
+      "invalidJson": "JSON 解析失敗，請檢查格式是否正確。",
+      "invalidEscape": "跳脫序列不合法或輸入不完整，請檢查反斜線後的字元。",
+      "tooLarge": "輸入過長（上限 100 萬字元）。"
+    }
+  },
+  "chinese-colors": {
+    "name": "中國傳統色",
+    "description": "收錄 161 種中國傳統色，按紅、黃、綠、藍、蒼、水、灰白、黑、金銀九個色系分組，可搜尋名稱或 HEX，點選即可查看 RGB、HSL 與釋義。",
+    "hint": "資料來自公開的中國傳統色整理資料，內建於本機，不發起網路請求。上方可輸入顏色名稱或 HEX 搜尋，也可按色系篩選；點擊色塊在右側查看詳情並複製 HEX 與 RGB。",
+    "title": "中國傳統色",
+    "count": "{count} 種顏色",
+    "searchPlaceholder": "搜尋顏色名稱或 HEX，如 胭脂 / 9d2933",
+    "familyLabel": "按色系篩選",
+    "allFamilies": "全部 {count}",
+    "families": {
+      "red": "紅",
+      "yellow": "黃",
+      "green": "綠",
+      "blue": "藍",
+      "cyan": "蒼",
+      "water": "水",
+      "gray": "灰白",
+      "black": "黑",
+      "gold": "金銀"
+    },
+    "empty": "沒有符合的顏色，換個關鍵字試試。",
+    "copyHex": "複製 HEX",
+    "copyRgb": "複製 RGB"
+  },
+  "image-palette": {
+    "name": "圖片取色與主色擷取",
+    "description": "上傳圖片後點擊任意位置讀取像素顏色，並自動擷取最多 8 種主色及佔比，可複製 HEX、RGB 或全部色值，圖片只在本機解析。",
+    "hint": "上傳圖片或點擊「範例圖片」體驗：畫布會縮放顯示，點擊圖片任意位置即可取色；右側同時列出按佔比排序的主色板，點擊色塊也能切換目前顏色。圖片不會離開瀏覽器。",
+    "sample": "範例圖片",
+    "sampleInfo": "範例圖片：400 × 240，四個等面積色塊",
+    "fileInfo": "{name} · {width} × {height} · {size}",
+    "empty": "選擇一張圖片，或點擊「範例圖片」看看取色效果。",
+    "clickHint": "點擊圖片任意位置取色。",
+    "transparent": "這裡幾乎完全透明，換個位置試試。",
+    "picked": "目前顏色",
+    "noColor": "還沒有取到顏色。",
+    "paletteTitle": "主色板",
+    "copyAll": "複製全部 HEX",
+    "noPalette": "讀取圖片後會在這裡列出主要顏色。",
+    "errors": {
+      "invalid": "請選擇圖片檔案。",
+      "tooLarge": "圖片過大（上限 10 MB）。",
+      "failed": "圖片讀取失敗，請換一張圖片重試。"
+    }
+  },
+  "zh-segment": {
+    "name": "中文分詞與詞頻統計",
+    "description": "把中文或中英混合文字切分成詞語，統計字元、詞數、不同詞數與句子數，並列出高頻詞及佔比，全部在本機完成。",
+    "hint": "使用瀏覽器內建的中文詞典分詞，不連網：詞元依句展示，標點與空白置灰；可勾選「去掉標點與空白」只保留詞語並以空格連接。高頻詞按出現次數排序，英文詞忽略大小寫合併。",
+    "placeholder": "貼上要分詞的中文或中英混合文字…",
+    "removePunctuation": "去掉標點與空白",
+    "statsTitle": "統計",
+    "stats": {
+      "chars": "字元數",
+      "charsNoSpace": "去空白字元",
+      "words": "詞語數",
+      "unique": "不同詞語",
+      "sentences": "句子數",
+      "tokens": "詞元總數"
+    },
+    "tokensTitle": "分詞結果",
+    "segmentedTitle": "詞語拼接",
+    "empty": "輸入文字後這裡會顯示分詞結果。",
+    "topTitle": "高頻詞",
+    "word": "詞語",
+    "count": "次數",
+    "ratio": "佔比",
+    "noTop": "文字中沒有可統計的詞語。"
   }
 }

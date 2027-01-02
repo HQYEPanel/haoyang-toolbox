@@ -297,3 +297,20 @@ export {
   type RenameKeyResult,
   type TreeRow,
 } from "./json-tree";
+
+export {
+  JSON_ESCAPE_MAX_INPUT,
+  escapeJsonText,
+  unescapeJsonText,
+  type JsonEscapeError,
+  type JsonEscapeResult,
+} from "./json-escape";
+export {
+  CHINESE_COLORS,
+  CHINESE_COLOR_FAMILIES,
+  CHINESE_COLOR_GROUPS,
+  findChineseColor,
+  searchChineseColors,
+  type ChineseColor,
+  type ChineseColorFamily,
+} from "./chinese-colors";

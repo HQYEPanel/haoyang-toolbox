@@ -52,3 +52,17 @@ export {
   type UaOs,
   type UaRandomResult,
 } from "./ua-generator";
+
+export {
+  JSFUCK_MAX_INPUT,
+  JS_OBFUSCATE_MAX_INPUT,
+  jsfuckEncode,
+  obfuscateJs,
+  wrapBase64,
+  wrapHex,
+  type JsObfuscateError,
+  type JsObfuscateMode,
+  type JsObfuscateOptions,
+  type JsObfuscateResult,
+} from "./js-obfuscate";
+export { CSS_EFFECT_KINDS, buildCssEffect, type CssEffectKind, type CssEffectParams, type CssEffectResult } from "./css-effects";

@@ -185,3 +185,12 @@ export {
   type HtmlTableOptions,
 } from "./html-table";
 export { integerToWords, usdToWords, type UsdWordsResult } from "./usd-words";
+export {
+  countSentences,
+  segmentChinese,
+  type SegmentOptions,
+  type SegmentResult,
+  type SegmentStats,
+  type SegmentToken,
+  type SegmentTopWord,
+} from "./segment";

@@ -16133,5 +16133,150 @@
     "keyEmpty": "键名不能为空。",
     "keyDuplicate": "键名已存在，请换一个。",
     "numberInvalid": "请输入有效的数字。"
+  },
+  "js-obfuscate": {
+    "name": "JS 代码混淆",
+    "description": "把 JavaScript 代码转换为 JSFuck（只由六种符号组成）、Base64 包装或十六进制转义形式，代码只在本地处理，可用于理解混淆原理或做浅层代码保护。",
+    "hint": "JSFuck 输出只含方括号、圆括号、感叹号与加号，体积会膨胀很多，适合短代码；Base64 与十六进制模式用 eval 包装，体积较小。混淆不能替代真正的代码安全，重要的密钥与逻辑不要放在前端。",
+    "placeholder": "粘贴要混淆的 JavaScript 代码…",
+    "outputPlaceholder": "混淆后的代码会显示在这里",
+    "modeLabel": "混淆方式",
+    "modes": {
+      "jsfuck": "JSFuck（六种符号）",
+      "base64": "Base64 + eval",
+      "hex": "十六进制转义"
+    },
+    "wrapEval": "生成可执行代码",
+    "parentScope": "在当前作用域 eval",
+    "wrapNote": "未勾选「生成可执行代码」时，输出是一个求值为原源码字符串的表达式，可以再交给 eval 或 Function 执行。",
+    "note": "把输出粘贴到浏览器控制台或脚本文件末尾即可运行；输出只有符号，可读性为零。",
+    "summary": "输入 {input} 字符 → 输出 {output} 字符",
+    "errors": {
+      "empty": "请输入 JavaScript 代码。",
+      "tooLarge": "输入过长（JSFuck 上限 {limit} 字符，其他模式 20000 字符），请精简后再试。",
+      "failed": "混淆失败，请检查代码后重试。"
+    }
+  },
+  "css-effects": {
+    "name": "CSS 视觉效果生成器",
+    "description": "调节颜色、圆角、模糊与强度等参数，实时生成玻璃拟态、新拟态、霓虹文字与 3D 卡片的 CSS 代码，可预览并一键复制。",
+    "hint": "选择一种效果后调整参数，右侧会实时显示预览与对应的 CSS 规则。参数越界时会自动限制到允许范围，所有计算都在本地完成。",
+    "title": "效果与参数",
+    "kindsLabel": "效果类型",
+    "kinds": {
+      "glass": "玻璃拟态",
+      "neumorph": "新拟态",
+      "neon": "霓虹文字",
+      "card3d": "3D 卡片"
+    },
+    "fields": {
+      "color": "主色",
+      "radius": "圆角（px）",
+      "blur": "模糊（px）",
+      "opacity": "不透明度（0–1）",
+      "distance": "偏移 / 透视（px）",
+      "intensity": "强度",
+      "angle": "旋转角度（°）"
+    },
+    "preview": "实时预览",
+    "previewCard": "昊炀工具箱",
+    "previewNeon": "NEON 霓虹",
+    "hints": {
+      "glass": "玻璃拟态：半透明背景配合 backdrop-filter 模糊，让背后的彩色内容透出来，适合卡片与悬浮面板。",
+      "neumorph": "新拟态：与背景同色的卡片，通过一明一暗两层柔和阴影形成凹凸质感，背景色与主色接近时效果最好。",
+      "neon": "霓虹文字：用多层 text-shadow 叠加同色辉光，深色背景上最醒目，调大强度可增强发光范围。",
+      "card3d": "3D 卡片：用 perspective 与 rotateY / rotateX 让卡片倾斜呈现立体感，可叠加过渡动画做悬浮效果。"
+    }
+  },
+  "json-escape": {
+    "name": "JSON 转义 / 反转义",
+    "description": "把 JSON 压缩后转义成可嵌入 Java、JavaScript、Go、C# 等代码的字符串字面量，或把转义字符串还原为原始文本，全程在浏览器本地完成。",
+    "hint": "转义模式会先校验并压缩 JSON，再对引号、反斜杠与换行等字符转义，输出带双引号的单行字符串；反转义支持常见反斜杠转义（引号、反斜杠、斜线、换行、制表符等）、\\uXXXX 与 \\xXX，外层引号可有可无。",
+    "modeLabel": "转换方向",
+    "modes": {
+      "escape": "转义",
+      "unescape": "反转义"
+    },
+    "placeholderEscape": "粘贴 JSON，例如包含 name 与 list 字段的对象…",
+    "placeholderUnescape": "粘贴转义后的字符串（带不带外层引号均可）…",
+    "outputPlaceholder": "结果会显示在这里",
+    "swap": "交换并切换",
+    "summary": "输入 {input} 字符 → 输出 {output} 字符",
+    "validJson": "反转义的结果是合法 JSON，可以直接拿去格式化或查询。",
+    "errors": {
+      "empty": "请输入内容。",
+      "invalidJson": "JSON 解析失败，请检查格式是否正确。",
+      "invalidEscape": "转义序列不合法或输入不完整，请检查反斜杠后的字符。",
+      "tooLarge": "输入过长（上限 100 万字符）。"
+    }
+  },
+  "chinese-colors": {
+    "name": "中国传统色",
+    "description": "收录 161 种中国传统色，按红、黄、绿、蓝、苍、水、灰白、黑、金银九个色系分组，可搜索名称或 HEX，点选即可查看 RGB、HSL 与释义。",
+    "hint": "数据来自公开的中国传统色整理资料，内置在本地，不发起网络请求。上方可输入颜色名称或 HEX 搜索，也可按色系筛选；点击色块在右侧查看详情并复制 HEX 与 RGB。",
+    "title": "中国传统色",
+    "count": "{count} 种颜色",
+    "searchPlaceholder": "搜索颜色名称或 HEX，如 胭脂 / 9d2933",
+    "familyLabel": "按色系筛选",
+    "allFamilies": "全部 {count}",
+    "families": {
+      "red": "红",
+      "yellow": "黄",
+      "green": "绿",
+      "blue": "蓝",
+      "cyan": "苍",
+      "water": "水",
+      "gray": "灰白",
+      "black": "黑",
+      "gold": "金银"
+    },
+    "empty": "没有匹配的颜色，换个关键词试试。",
+    "copyHex": "复制 HEX",
+    "copyRgb": "复制 RGB"
+  },
+  "image-palette": {
+    "name": "图片取色与主色提取",
+    "description": "上传图片后点击任意位置读取像素颜色，并自动提取最多 8 种主色及占比，可复制 HEX、RGB 或全部色值，图片只在本地解析。",
+    "hint": "上传图片或点击「示例图片」体验：画布会缩放显示，点击图像任意位置即可取色；右侧同时列出按占比排序的主色板，点击色块也能切换当前颜色。图片不会离开浏览器。",
+    "sample": "示例图片",
+    "sampleInfo": "示例图片：400 × 240，四个等面积色块",
+    "fileInfo": "{name} · {width} × {height} · {size}",
+    "empty": "选择一张图片，或点击「示例图片」看看取色效果。",
+    "clickHint": "点击图片任意位置取色。",
+    "transparent": "这里几乎完全透明，换一个位置试试。",
+    "picked": "当前颜色",
+    "noColor": "还没有取到颜色。",
+    "paletteTitle": "主色板",
+    "copyAll": "复制全部 HEX",
+    "noPalette": "读取图片后会在这里列出主要颜色。",
+    "errors": {
+      "invalid": "请选择图片文件。",
+      "tooLarge": "图片过大（上限 10 MB）。",
+      "failed": "图片读取失败，请换一张图片重试。"
+    }
+  },
+  "zh-segment": {
+    "name": "中文分词与词频统计",
+    "description": "把中文或中英混合文本切分成词语，统计字符、词数、不同词数与句子数，并列出高频词及占比，全部在本地完成。",
+    "hint": "使用浏览器内置的中文词典分词，不联网：词元按句依次展示，标点与空白置灰；可勾选「去掉标点与空白」只保留词语并用空格拼接。高频词按出现次数排序，英文词忽略大小写合并。",
+    "placeholder": "粘贴要分词的中文或中英混合文本…",
+    "removePunctuation": "去掉标点与空白",
+    "statsTitle": "统计",
+    "stats": {
+      "chars": "字符数",
+      "charsNoSpace": "去空白字符",
+      "words": "词语数",
+      "unique": "不同词语",
+      "sentences": "句子数",
+      "tokens": "词元总数"
+    },
+    "tokensTitle": "分词结果",
+    "segmentedTitle": "词语拼接",
+    "empty": "输入文本后这里会显示分词结果。",
+    "topTitle": "高频词",
+    "word": "词语",
+    "count": "次数",
+    "ratio": "占比",
+    "noTop": "文本中没有可统计的词语。"
   }
 }

@@ -91,3 +91,11 @@ export {
   type AvatarSymmetry,
 } from "./pixel-avatar";
 export { parseSvgSize, svgExportSize, type SvgExportSize, type SvgSize } from "./svg-view";
+export {
+  extractPalette,
+  pickPixel,
+  rgbToHexString,
+  type ExtractPaletteOptions,
+  type PaletteColor,
+  type RgbaPixel,
+} from "./image-palette";

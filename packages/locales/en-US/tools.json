@@ -16134,5 +16134,150 @@
     "keyEmpty": "Key cannot be empty.",
     "keyDuplicate": "A key with that name already exists.",
     "numberInvalid": "Enter a valid number."
+  },
+  "js-obfuscate": {
+    "name": "JavaScript obfuscator",
+    "description": "Convert JavaScript into JSFuck (only six symbols), a Base64 eval wrapper or hex escapes. Everything runs locally; useful for learning obfuscation or light code protection.",
+    "hint": "JSFuck uses only brackets, parentheses, exclamation marks and plus signs, so the output grows a lot and suits short snippets. Base64 and hex modes wrap the code in eval and stay much smaller. Obfuscation is not real security: never ship secrets or critical logic in front-end code.",
+    "placeholder": "Paste the JavaScript code to obfuscate…",
+    "outputPlaceholder": "The obfuscated code appears here",
+    "modeLabel": "Mode",
+    "modes": {
+      "jsfuck": "JSFuck (six symbols)",
+      "base64": "Base64 + eval",
+      "hex": "Hex escape"
+    },
+    "wrapEval": "Produce executable code",
+    "parentScope": "Eval in current scope",
+    "wrapNote": "With executable output turned off, the result is an expression that evaluates to the original source string; pass it to eval or Function yourself.",
+    "note": "Paste the output into the browser console or the end of a script to run it. The JSFuck output is all symbols and completely unreadable.",
+    "summary": "{input} chars in → {output} chars out",
+    "errors": {
+      "empty": "Enter JavaScript code first.",
+      "tooLarge": "Input is too long (JSFuck limit {limit} chars; 20000 for other modes).",
+      "failed": "Obfuscation failed. Check the code and try again."
+    }
+  },
+  "css-effects": {
+    "name": "CSS effects generator",
+    "description": "Tune colour, radius, blur and intensity to generate CSS for glassmorphism, neumorphism, neon text and 3D cards with a live preview and one-click copy.",
+    "hint": "Pick an effect and adjust the parameters; the preview and CSS rule update live on the right. Out-of-range values are clamped automatically and everything runs locally.",
+    "title": "Effect and parameters",
+    "kindsLabel": "Effect type",
+    "kinds": {
+      "glass": "Glassmorphism",
+      "neumorph": "Neumorphism",
+      "neon": "Neon text",
+      "card3d": "3D card"
+    },
+    "fields": {
+      "color": "Base colour",
+      "radius": "Radius (px)",
+      "blur": "Blur (px)",
+      "opacity": "Opacity (0–1)",
+      "distance": "Offset / perspective (px)",
+      "intensity": "Intensity",
+      "angle": "Rotation (deg)"
+    },
+    "preview": "Live preview",
+    "previewCard": "Haoyang Toolbox",
+    "previewNeon": "NEON",
+    "hints": {
+      "glass": "Glassmorphism: a translucent panel with backdrop-filter blur lets colourful content show through, great for cards and floating panels.",
+      "neumorph": "Neumorphism: a card matching the background uses one light and one dark soft shadow to look raised or pressed. Works best when the background is close to the base colour.",
+      "neon": "Neon text: stacked text-shadows in the same colour create a glow that pops on dark backgrounds. Raise intensity for a wider halo.",
+      "card3d": "3D card: perspective plus rotateY and rotateX tilts the card in space; pair it with a transition for hover effects."
+    }
+  },
+  "json-escape": {
+    "name": "JSON escape / unescape",
+    "description": "Compress JSON and escape it into a string literal for Java, JavaScript, Go, C# and more, or unescape an escaped string back to plain text. Everything happens locally in the browser.",
+    "hint": "Escape mode validates and compacts the JSON first, then escapes quotes, backslashes and line breaks into a single-line double-quoted literal. Unescape mode handles common backslash escapes (quotes, backslash, slash, newlines, tabs and more), \\uXXXX and \\xXX; surrounding quotes are optional.",
+    "modeLabel": "Direction",
+    "modes": {
+      "escape": "Escape",
+      "unescape": "Unescape"
+    },
+    "placeholderEscape": "Paste JSON, e.g. an object with name and list fields…",
+    "placeholderUnescape": "Paste an escaped string, with or without surrounding quotes…",
+    "outputPlaceholder": "The result appears here",
+    "swap": "Swap and switch",
+    "summary": "{input} chars in → {output} chars out",
+    "validJson": "The unescaped result is valid JSON, ready for formatting or querying.",
+    "errors": {
+      "empty": "Enter some content first.",
+      "invalidJson": "Could not parse the JSON. Check the syntax.",
+      "invalidEscape": "Invalid or incomplete escape sequence. Check the character after each backslash.",
+      "tooLarge": "Input is too long (1,000,000 character limit)."
+    }
+  },
+  "chinese-colors": {
+    "name": "Chinese traditional colors",
+    "description": "161 traditional Chinese colors grouped into nine families (red, yellow, green, blue, cyan, water, gray, black, gold). Search by name or hex and click a swatch to see RGB, HSL and notes.",
+    "hint": "The data comes from a public traditional-color collection bundled locally, so no network request is made. Search by name or hex, filter by family and click a swatch to inspect it and copy HEX or RGB.",
+    "title": "Chinese traditional colors",
+    "count": "{count} colors",
+    "searchPlaceholder": "Search name or hex, e.g. 月白 / d6ecf0",
+    "familyLabel": "Filter by family",
+    "allFamilies": "All {count}",
+    "families": {
+      "red": "Red",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "cyan": "Cyan",
+      "water": "Water",
+      "gray": "Gray",
+      "black": "Black",
+      "gold": "Gold"
+    },
+    "empty": "No matching colors. Try another keyword.",
+    "copyHex": "Copy HEX",
+    "copyRgb": "Copy RGB"
+  },
+  "image-palette": {
+    "name": "Image color picker and palette",
+    "description": "Upload an image, click anywhere to read the pixel color and automatically extract up to eight dominant colors with their share. Copy HEX, RGB or all colors; images are processed locally.",
+    "hint": "Upload an image or click Sample image: the canvas is scaled to fit and clicking anywhere picks that pixel. The palette panel lists dominant colors sorted by share and clicking a swatch switches the current color. Images never leave the browser.",
+    "sample": "Sample image",
+    "sampleInfo": "Sample image: 400 × 240 with four equal colour blocks",
+    "fileInfo": "{name} · {width} × {height} · {size}",
+    "empty": "Choose an image, or click Sample image to try the picker.",
+    "clickHint": "Click anywhere on the image to pick a color.",
+    "transparent": "This spot is almost fully transparent. Try another one.",
+    "picked": "Current color",
+    "noColor": "No color picked yet.",
+    "paletteTitle": "Dominant colors",
+    "copyAll": "Copy all HEX",
+    "noPalette": "Dominant colors appear here after an image is loaded.",
+    "errors": {
+      "invalid": "Choose an image file.",
+      "tooLarge": "Image is too large (10 MB limit).",
+      "failed": "Could not read the image. Try another one."
+    }
+  },
+  "zh-segment": {
+    "name": "Chinese word segmenter",
+    "description": "Split Chinese or mixed Chinese-English text into words, count characters, words, unique words and sentences, and list the most frequent words with their share. All local.",
+    "hint": "Segmentation uses the built-in dictionary segmenter of your browser and never goes online. Tokens are shown in order with punctuation and spaces dimmed; tick Remove punctuation to keep only words joined by spaces. Frequent words are sorted by count and Latin words are case-insensitive.",
+    "placeholder": "Paste Chinese or mixed Chinese-English text to segment…",
+    "removePunctuation": "Remove punctuation and spaces",
+    "statsTitle": "Statistics",
+    "stats": {
+      "chars": "Characters",
+      "charsNoSpace": "No spaces",
+      "words": "Words",
+      "unique": "Unique words",
+      "sentences": "Sentences",
+      "tokens": "Tokens"
+    },
+    "tokensTitle": "Segmentation",
+    "segmentedTitle": "Segmented text",
+    "empty": "The segmentation appears here after you enter text.",
+    "topTitle": "Frequent words",
+    "word": "Word",
+    "count": "Count",
+    "ratio": "Share",
+    "noTop": "No words to count in the text."
   }
 }
