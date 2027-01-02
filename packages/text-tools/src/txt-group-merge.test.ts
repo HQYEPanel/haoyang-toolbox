@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
+  isInSkippedMergeDir,
   mergeTitleFromFileName,
   mergeTxtArticles,
+  planTxtMerge,
+  renderTxtGroup,
   sanitizeMergePrefix,
   todayMonthDay,
   TXT_MERGE_DEFAULT_BATCH,
+  TXT_MERGE_MAX_FILES,
+  TXT_MERGE_MAX_FILE_BYTES,
+  TXT_MERGE_MAX_TOTAL_BYTES,
 } from "./txt-group-merge";
 
 const sources = [
@@ -88,5 +94,78 @@ describe("辅助函数", () => {
     const r = mergeTxtArticles([{ name: "a.txt", content: "x" }], { batchSize: 1 });
     expect(r.groups[0]!.fileName.endsWith("-1.txt")).toBe(true);
     expect(r.groups[0]!.fileName).toMatch(/^\d{4}-1\.txt$/);
+  });
+});
+
+describe("planTxtMerge 与 renderTxtGroup", () => {
+  it("分组计划与完整合并结果一致，字符数无需拼接即可得到", () => {
+    const plan = planTxtMerge(sources, { batchSize: 2, prefix: "0102" });
+    const merged = mergeTxtArticles(sources, { batchSize: 2, prefix: "0102" });
+    expect(plan.ok).toBe(true);
+    expect(plan.ordered.map((s) => s.name)).toEqual([
+      "冬天的故事.txt",
+      "夏天的故事.txt",
+      "dir/小满.txt",
+      "春天的故事.txt",
+      "秋天的故事.txt",
+    ]);
+    expect(plan.groups.map((g) => g.fileName)).toEqual(merged.groups.map((g) => g.fileName));
+    expect(plan.groups.map((g) => g.chars)).toEqual(merged.groups.map((g) => g.chars));
+    for (const group of plan.groups) {
+      const text = renderTxtGroup(plan, group.index);
+      expect(text).toBe(merged.groups[group.index - 1]!.text);
+      expect(text.length).toBe(group.chars);
+      expect(plan.ordered.slice(group.start, group.end)).toHaveLength(group.count);
+    }
+    expect(plan.totalChars).toBe(merged.totalChars);
+  });
+
+  it("renderTxtGroup 支持 maxChars 提前截断，且结果是完整文本的前缀", () => {
+    const plan = planTxtMerge(sources, { batchSize: 2, prefix: "0102" });
+    const full = renderTxtGroup(plan, 1);
+    const head = renderTxtGroup(plan, 1, 10);
+    expect(head.length).toBeGreaterThanOrEqual(10);
+    expect(head.length).toBeLessThan(full.length);
+    expect(full.startsWith(head)).toBe(true);
+    expect(renderTxtGroup(plan, 99)).toBe("");
+    expect(renderTxtGroup(plan, 0)).toBe("");
+  });
+
+  it("计划失败时不返回分组，renderTxtGroup 返回空串", () => {
+    const bad = planTxtMerge(sources, { batchSize: 0 });
+    expect(bad).toMatchObject({ ok: false, error: "batch", groups: [], ordered: [] });
+    expect(renderTxtGroup(bad, 1)).toBe("");
+    expect(planTxtMerge([])).toMatchObject({ ok: false, error: "empty" });
+    expect(planTxtMerge(sources, { separator: "" })).toMatchObject({ ok: false, error: "separator" });
+  });
+
+  it("chars 按标题 + 分隔符 + 正文 + 换行逐篇累加", () => {
+    const plan = planTxtMerge(
+      [
+        { name: "a.txt", content: "一二三" },
+        { name: "b.txt", content: "abc" },
+      ],
+      { batchSize: 1, prefix: "P", separator: "@@" }
+    );
+    expect(plan.groups.map((g) => g.chars)).toEqual([1 + 2 + 3 + 1, 1 + 2 + 3 + 1]);
+  });
+});
+
+describe("上传上限与跳过目录", () => {
+  it("导出网页版的容量上限常量", () => {
+    expect(TXT_MERGE_MAX_FILES).toBe(10000);
+    expect(TXT_MERGE_MAX_FILE_BYTES).toBe(32 * 1024 * 1024);
+    expect(TXT_MERGE_MAX_TOTAL_BYTES).toBe(256 * 1024 * 1024);
+  });
+
+  it("isInSkippedMergeDir 只检查中间的目录段", () => {
+    expect(isInSkippedMergeDir("文章/已处理/a.txt")).toBe(true);
+    expect(isInSkippedMergeDir("文章/合成/子目录/a.txt")).toBe(true);
+    expect(isInSkippedMergeDir("文章\\合成\\a.txt")).toBe(true);
+    expect(isInSkippedMergeDir("已处理/a.txt")).toBe(false);
+    expect(isInSkippedMergeDir("合成/a.txt")).toBe(false);
+    expect(isInSkippedMergeDir("文章/合成.txt")).toBe(false);
+    expect(isInSkippedMergeDir("a.txt")).toBe(false);
+    expect(isInSkippedMergeDir("已处理.txt")).toBe(false);
   });
 });

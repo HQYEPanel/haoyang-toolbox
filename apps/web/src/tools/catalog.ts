@@ -6503,8 +6503,8 @@ export const CATALOG: ToolMeta[] = [
     id: "txt-group-merge",
     category: "text",
     status: "stable",
-    tags: ["TXT", "分组合并", "文章导入", "格式转换"],
-    keywords: ["txt merge", "group merge", "split", "batch", "fenzu", "hebing", "txt-group-merge"],
+    tags: ["TXT", "分组合并", "文章导入", "格式转换", "小旋风文章格式转换"],
+    keywords: ["txt merge", "group merge", "split", "batch", "fenzu", "hebing", "xiaoxuanfeng", "wenzhang", "txt-group-merge"],
     addedIn: "0.51.0",
   },
   {
