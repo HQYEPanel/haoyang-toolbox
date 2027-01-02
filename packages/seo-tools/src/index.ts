@@ -36,3 +36,21 @@ export {
   type RobotsGroup,
   type RobotsPresetId,
 } from "./robots-txt";
+
+export {
+  URL_COLLECT_DEFAULT_LIMIT,
+  URL_COLLECT_MAX_LIMIT,
+  URL_COLLECT_STATIC_EXTENSIONS,
+  buildUrlCollectRows,
+  decodeHtmlEntities,
+  extractHtmlLinks,
+  extractHtmlTitle,
+  isStaticResourceUrl,
+  parseCollectedPage,
+  urlCollectRowsToCsv,
+  urlCollectRowsToTxt,
+  type UrlCollectOptions,
+  type UrlCollectPage,
+  type UrlCollectRow,
+  type UrlPageResult,
+} from "./url-collect";

@@ -811,5 +811,8 @@ export const TOOL_COMPONENTS: Record<string, Component> = {
   "json-color": defineAsyncComponent(() => import("./JsonColorTool.vue")),
   "mongo-query": defineAsyncComponent(() => import("./MongoQueryTool.vue")),
   "htpasswd": defineAsyncComponent(() => import("./HtpasswdTool.vue")),
-  "escape-encode": defineAsyncComponent(() => import("./EscapeTool.vue")),
+  "escape-encode": defineAsyncComponent(() => import("./EscapeTool.vue")),  "txt-group-merge": defineAsyncComponent(() => import("./TxtGroupMergeTool.vue")),
+  "batch-file-replace": defineAsyncComponent(() => import("./BatchFileReplaceTool.vue")),
+  "url-collect": defineAsyncComponent(() => import("./UrlCollectTool.vue")),
+  "txt-file-dedupe": defineAsyncComponent(() => import("./TxtFileDedupeTool.vue")),
 };

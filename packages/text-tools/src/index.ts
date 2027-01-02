@@ -196,3 +196,19 @@ export {
 } from "./segment";
 
 export { JS_ESCAPE_MAX_INPUT, jsEscape, jsUnescape } from "./js-escape";
+
+export {
+  TXT_MERGE_DEFAULT_BATCH,
+  TXT_MERGE_DEFAULT_SEPARATOR,
+  TXT_MERGE_MAX_BATCH,
+  TXT_MERGE_MAX_SEPARATOR,
+  mergeTitleFromFileName,
+  mergeTxtArticles,
+  sanitizeMergePrefix,
+  todayMonthDay,
+  type TxtMergeError,
+  type TxtMergeGroup,
+  type TxtMergeOptions,
+  type TxtMergeResult,
+  type TxtMergeSource,
+} from "./txt-group-merge";
